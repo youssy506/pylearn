@@ -1,0 +1,351 @@
+{
+ "number": 38,
+ "summary": "A list comprehension is a concise way to create a list: `[expression for value in iterable if condition]`.\nThe video first doubles 1–10 with a normal loop and append(), then rewrites it as\n`[x * 2 for x in range(1, 11)]`. It continues with triples and squares, upper-casing strings and taking\neach fruit's first letter (`fruit[0]`), then filters with conditions: positive, negative, even\n(`num % 2 == 0`) and odd numbers, and passing grades (`grade >= 60`).",
+ "objectives": [
+  "Rewrite a for-loop-plus-append as a list comprehension",
+  "Read the formula: expression · for value in iterable · optional if condition",
+  "Transform items (x * 2, fruit.upper(), fruit[0])",
+  "Filter items with a condition"
+ ],
+ "why": "Building a new list from an old one, transformed or filtered, is something you'll do constantly.\nComprehensions say it in one readable line and are what other Python programmers expect to see.",
+ "terms": [
+  "list comprehension",
+  "expression",
+  "filter",
+  "modulus %"
+ ],
+ "concepts": [
+  {
+   "term": "The formula",
+   "text": "`[expression for value in iterable if condition]`: for every value, if the condition holds, put expression in the new list."
+  },
+  {
+   "term": "Expression",
+   "text": "What goes into the new list: `x * 2`, `fruit.upper()`, `fruit[0]`, or just `num` if you only filter."
+  },
+  {
+   "term": "Condition (optional)",
+   "text": "`if num >= 0` keeps only the values that pass. Values that fail are skipped, not replaced."
+  },
+  {
+   "term": "Equivalent loop",
+   "text": "`result = []` / `for x in it:` / `if cond:` / `result.append(expr)`, the same thing in four lines."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Loop vs comprehension",
+   "code": "doubles = []\nfor x in range(1, 11):\n    doubles.append(x * 2)\nprint(doubles)\n\ndoubles = [x * 2 for x in range(1, 11)]\nprint(doubles)",
+   "explain": "Both build [2, 4, ..., 20]. range(1, 11) stops before 11.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Transforming strings",
+   "code": "fruits = [\"apple\", \"orange\", \"banana\", \"coconut\"]\nfruits = [fruit.upper() for fruit in fruits]\nprint(fruits)\n\nfruit_chars = [fruit[0] for fruit in fruits]\nprint(fruit_chars)",
+   "explain": "The expression can call methods or index into each item.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Filtering with a condition",
+   "code": "numbers = [1, -2, 3, -4, 5, -6, 8, -7]\npositive_nums = [num for num in numbers if num >= 0]\neven_nums = [num for num in numbers if num % 2 == 0]\nprint(positive_nums)\nprint(even_nums)\n\ngrades = [85, 42, 79, 90, 56, 61, 30]\npassing_grades = [grade for grade in grades if grade >= 60]\nprint(passing_grades)",
+   "explain": "When you only filter, the expression is just the value itself (num, grade).",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "[expr for x in iterable]",
+   "meaning": "Transform every item"
+  },
+  {
+   "code": "[x for x in iterable if cond]",
+   "meaning": "Keep only items that pass"
+  },
+  {
+   "code": "[expr for x in iterable if cond]",
+   "meaning": "Filter, then transform"
+  },
+  {
+   "code": "num % 2 == 0",
+   "meaning": "Even-number test"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Putting the condition before `for`.",
+   "fix": "The filtering `if` goes at the end: `[x for x in nums if x > 0]`.",
+   "code": "[x if x > 0 for x in nums]   # SyntaxError"
+  },
+  {
+   "mistake": "Off-by-one with range.",
+   "fix": "range(1, 10) stops at 9. For 1–10 write range(1, 11).",
+   "code": null
+  },
+  {
+   "mistake": "Forgetting to store the result.",
+   "fix": "A comprehension creates a NEW list; assign it: `doubles = [...]`.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "`[a if cond else b for x in it]` (a conditional expression at the front) is different from filtering: it keeps every item but chooses what to put in. The video only uses the filtering form.",
+  "Use a normal loop when the logic needs several steps; comprehensions are for simple transform/filter jobs."
+ ],
+ "guided": [
+  {
+   "prompt": "Create `squares` containing the squares of 1 to 5 using a comprehension, then print it.",
+   "starter": "squares = [___ for z in range(1, ___)]\nprint(squares)",
+   "solution": "squares = [z * z for z in range(1, 6)]\nprint(squares)",
+   "hint": "The expression multiplies z by itself; range must stop one past 5.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "[1, 9, 25]",
+   "code": "print([n * n for n in [1, 2, 3, 4, 5] if n % 2 == 1])"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "['A', 'B']",
+   "code": "print([w[0] for w in [\"Apple\", \"Banana\"]])"
+  },
+  {
+   "kind": "concept",
+   "question": "Rewrite as a loop: `evens = [n for n in nums if n % 2 == 0]`",
+   "answer": "evens = []\nfor n in nums:\n    if n % 2 == 0:\n        evens.append(n)",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "[expression for value in iterable if condition]",
+  "The expression transforms; the if filters.",
+  "A comprehension builds a new list; assign it to a name."
+ ],
+ "cards": [
+  {
+   "kind": "syntax",
+   "front": "Write a comprehension of the numbers 1–10 tripled.",
+   "back": "[y * 3 for y in range(1, 11)]",
+   "code": null,
+   "id": "py038-c1"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "[2, 4]",
+   "code": "print([n for n in [1, 2, 3, 4] if n % 2 == 0])",
+   "id": "py038-c2"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "['HI', 'YO']",
+   "code": "print([s.upper() for s in [\"hi\", \"yo\"]])",
+   "id": "py038-c3"
+  },
+  {
+   "kind": "debug",
+   "front": "Fix the syntax error.",
+   "back": "The filter goes at the end: [x for x in nums if x > 0]",
+   "code": "positives = [x if x > 0 for x in nums]",
+   "id": "py038-c4"
+  },
+  {
+   "kind": "explain",
+   "front": "In `[grade for grade in grades if grade >= 60]`, why is the expression just `grade`?",
+   "back": "We aren't changing the values, only choosing which to keep, so each kept grade goes in unchanged.",
+   "code": null,
+   "id": "py038-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "From a list of words, make a list of only the words longer than 3 letters.",
+   "back": "[word for word in words if len(word) > 3]",
+   "code": null,
+   "id": "py038-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Squares 1–10",
+   "objective": "Write your first comprehension.",
+   "prompt": "Use a list comprehension to build the squares of 1 to 10 and print the list.",
+   "example_in": "(no input)",
+   "example_out": "[1, 4, 9, 16, 25, 36, 49, 64, 81, 100]",
+   "starter": "squares = []\nprint(squares)",
+   "hints": [
+    "The iterable is range(1, 11).",
+    "The expression is n * n (or n ** 2).",
+    "squares = [n * n for n in range(1, 11)]"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "[1, 4, 9, 16, 25, 36, 49, 64, 81, 100]"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "squares == [n * n for n in range(1, 11)]",
+     "name": "list stored in squares",
+     "rand": null
+    }
+   ],
+   "solution": "squares = [n * n for n in range(1, 11)]\nprint(squares)",
+   "explain": "For each n from 1 to 10 the expression n * n is placed in the new list.",
+   "id": "py038-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Passing grades",
+   "objective": "Filter with a condition.",
+   "prompt": "From `grades = [85, 42, 79, 90, 56, 61, 30]` build `passing_grades` (60 or above) with a\ncomprehension and print it.",
+   "example_in": "(no input)",
+   "example_out": "[85, 79, 90, 61]",
+   "starter": "grades = [85, 42, 79, 90, 56, 61, 30]",
+   "hints": [
+    "The condition goes at the end: `if grade >= 60`.",
+    "passing_grades = [grade for grade in grades if grade >= 60]"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "[85, 79, 90, 61]"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "passing_grades == [85, 79, 90, 61]",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "grades = [85, 42, 79, 90, 56, 61, 30]\npassing_grades = [grade for grade in grades if grade >= 60]\nprint(passing_grades)",
+   "explain": "Only grades for which `grade >= 60` is True are kept; the expression `grade` keeps them unchanged.",
+   "id": "py038-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Split evens and odds",
+   "objective": "Use two comprehensions inside a function.",
+   "prompt": "Write `evens_and_odds(nums)` that returns a tuple `(evens, odds)` of two lists, keeping the original order.\n\n`evens_and_odds([1, -2, 3, -4, 8, -7])` → `([-2, -4, 8], [1, 3, -7])`",
+   "example_in": "evens_and_odds([1, 2, 3])",
+   "example_out": "([2], [1, 3])",
+   "starter": "def evens_and_odds(nums):\n    evens = []\n    odds = []\n    return evens, odds",
+   "hints": [
+    "Even: num % 2 == 0. Odd: num % 2 == 1 (also True for negative odd numbers in Python, or use != 0).",
+    "evens = [num for num in nums if num % 2 == 0]"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "evens_and_odds([1, -2, 3, -4, 8, -7]) == ([-2, -4, 8], [1, 3, -7])",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "evens_and_odds([]) == ([], [])",
+     "name": "empty list",
+     "rand": null
+    }
+   ],
+   "solution": "def evens_and_odds(nums):\n    evens = [num for num in nums if num % 2 == 0]\n    odds = [num for num in nums if num % 2 != 0]\n    return evens, odds",
+   "explain": "Each comprehension filters the same list with the opposite condition. Returning `evens, odds` returns a tuple of the two lists.",
+   "id": "py038-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Initials of long words",
+   "objective": "Filter and transform in one comprehension.",
+   "prompt": "Ask for a sentence. Print a list of the **uppercase first letters** of every word longer than 3 letters.\n\n`the quick brown fox jumps` → `['Q', 'B', 'J']`\n\nHint: `sentence.split()` turns a sentence into a list of words.",
+   "example_in": "the quick brown fox jumps",
+   "example_out": "['Q', 'B', 'J']",
+   "starter": "sentence = input(\"Enter a sentence: \")\nwords = sentence.split()",
+   "hints": [
+    "The iterable is words; the condition is len(word) > 3.",
+    "The expression takes the first letter and makes it uppercase: word[0].upper().",
+    "print([word[0].upper() for word in words if len(word) > 3])"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "the quick brown fox jumps"
+     ],
+     "expect": [
+      "['Q', 'B', 'J']"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "a big elephant"
+     ],
+     "expect": [
+      "['E']"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "no way"
+     ],
+     "expect": [
+      "[]"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "sentence = input(\"Enter a sentence: \")\nwords = sentence.split()\nprint([word[0].upper() for word in words if len(word) > 3])",
+   "explain": "The condition filters out short words; the expression then transforms each remaining word into its capitalised first letter.",
+   "id": "py038-e4"
+  }
+ ],
+ "video": {
+  "number": 38,
+  "id": "YlY2g2xrl6Q",
+  "duration": 620,
+  "title": "Learn Python LIST COMPREHENSIONS in 10 minutes!",
+  "url": "https://www.youtube.com/watch?v=YlY2g2xrl6Q&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "038_list-comprehensions",
+ "notebook": "notebooks/python/038_list-comprehensions.ipynb",
+ "phase": "p1",
+ "module": "p1m4",
+ "module_title": "Functions, scope & modules"
+}

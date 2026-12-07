@@ -1,0 +1,395 @@
+{
+ "number": 29,
+ "summary": "Rock paper scissors: options tuple, the computer picks random.choice(options), the\nplayer's input is re-prompted with `while player not in options`, then win conditions:\ntie if equal, and three 'you win' cases using and (rock/scissors, paper/rock,\nscissors/paper), else 'you lose'. The whole game is wrapped in `while running:` and a\n'Play again? (y/n)' prompt sets running = False (shown both with a variable and inline\nwith `if not input(...).lower() == \"y\"`).",
+ "objectives": [
+  "Validate a choice with `not in`",
+  "Express game rules with and/or conditions",
+  "Wrap a game in a play-again loop and reset state each round"
+ ],
+ "why": "Encoding rules as conditions is the essence of programming business logic. Resetting\nstate at the start of each round is a classic source of bugs in loops.",
+ "terms": [],
+ "concepts": [
+  {
+   "term": "while choice not in options",
+   "text": "Keeps asking until the input is one of the valid options."
+  },
+  {
+   "term": "Win table",
+   "text": "Each winning pair is one `player == A and computer == B` clause."
+  },
+  {
+   "term": "Reset per round",
+   "text": "player and computer are re-assigned at the top of each game loop iteration."
+  },
+  {
+   "term": "Replay flag",
+   "text": "running = False when the player doesn't want to play again."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Rock paper scissors",
+   "code": "import random\n\noptions = (\"rock\", \"paper\", \"scissors\")\nrunning = True\n\nwhile running:\n    player = None\n    computer = random.choice(options)\n\n    while player not in options:\n        player = input(\"Enter a choice (rock, paper, scissors): \")\n\n    print(f\"Player: {player}\")\n    print(f\"Computer: {computer}\")\n\n    if player == computer:\n        print(\"It's a tie!\")\n    elif player == \"rock\" and computer == \"scissors\":\n        print(\"You win!\")\n    elif player == \"paper\" and computer == \"rock\":\n        print(\"You win!\")\n    elif player == \"scissors\" and computer == \"paper\":\n        print(\"You win!\")\n    else:\n        print(\"You lose!\")\n\n    if not input(\"Play again? (y/n): \").lower() == \"y\":\n        running = False\n\nprint(\"Thanks for playing!\")",
+   "explain": "Try typing 'gun' — it's rejected.",
+   "stdin": [
+    "gun",
+    "rock",
+    "y",
+    "paper",
+    "n"
+   ],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "while x not in options:",
+   "meaning": "Re-prompt until valid"
+  },
+  {
+   "code": "random.choice(options)",
+   "meaning": "Computer's move"
+  },
+  {
+   "code": "if not input(\"again? \").lower() == \"y\":",
+   "meaning": "Inline replay check"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Forgetting to reset player = None each round.",
+   "fix": "Then the validation loop is skipped in round 2 because player is still valid from round 1.",
+   "code": null
+  },
+  {
+   "mistake": "Writing the lose cases explicitly and missing one.",
+   "fix": "List ties and wins; everything else is a loss (else).",
+   "code": null
+  },
+  {
+   "mistake": "Case sensitivity: 'Rock' not in options.",
+   "fix": "Lowercase the input first.",
+   "code": null
+  }
+ ],
+ "accuracy": [],
+ "guided": [
+  {
+   "prompt": "Print `You win!` if player beats computer with rock vs scissors or paper vs rock.",
+   "starter": "player, computer = \"paper\", \"rock\"\nif (player == \"rock\" ___ computer == \"scissors\") ___ (player == \"paper\" and computer == \"rock\"):\n    print(\"You win!\")",
+   "solution": "player, computer = \"paper\", \"rock\"\nif (player == \"rock\" and computer == \"scissors\") or (player == \"paper\" and computer == \"rock\"):\n    print(\"You win!\")",
+   "hint": "Each pair is an and; the pairs are joined by or.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "True",
+   "code": "options = (\"rock\", \"paper\", \"scissors\")\nprint(\"gun\" not in options)"
+  },
+  {
+   "kind": "concept",
+   "question": "Why is player set to None at the start of each round?",
+   "answer": "So the `while player not in options` loop runs again and asks for a new choice.",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "`not in` + while = input validation against a set of options.",
+  "Encode rules as and-pairs; let else catch the rest.",
+  "Reset per-round state at the top of the game loop."
+ ],
+ "cards": [
+  {
+   "kind": "debug",
+   "front": "Round 2 never asks for the player's choice. Why?",
+   "back": "player still holds the valid choice from round 1; reset player = None at the start of each round.",
+   "code": null,
+   "id": "py029-c1"
+  },
+  {
+   "kind": "concept",
+   "front": "Why only code the tie and win cases?",
+   "back": "With three outcomes, anything that isn't a tie or a win must be a loss, so else covers it.",
+   "code": null,
+   "id": "py029-c2"
+  },
+  {
+   "kind": "syntax",
+   "front": "Keep asking until choice is one of the options.",
+   "back": "while choice not in options:\n    choice = input(...)",
+   "code": null,
+   "id": "py029-c3"
+  },
+  {
+   "kind": "apply",
+   "front": "How would you add 'lizard' and 'spock'?",
+   "back": "Add them to options and add the new winning pairs — a dict mapping each choice to what it beats scales better.",
+   "code": null,
+   "id": "py029-c4"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "One round",
+   "objective": "Implement validation and the win rules.",
+   "prompt": "computer = random.choice((\"rock\", \"paper\", \"scissors\")). Ask the player until they\ntype a valid option (lowercase it). Print `Computer: <c>` then `It's a tie!`,\n`You win!` or `You lose!`.",
+   "example_in": "gun\nRock",
+   "example_out": "Computer: scissors\nYou win!",
+   "starter": "import random\noptions = (\"rock\", \"paper\", \"scissors\")",
+   "hints": [
+    "player = None before the validation loop.",
+    "while player not in options:",
+    "Three elif win clauses."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "gun",
+      "Rock"
+     ],
+     "expect": [
+      "Computer: scissors",
+      "You win!"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": {
+      "choice": [
+       "scissors"
+      ]
+     }
+    },
+    {
+     "stdin": [
+      "paper"
+     ],
+     "expect": [
+      "Computer: paper",
+      "It's a tie!"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": {
+      "choice": [
+       "paper"
+      ]
+     }
+    },
+    {
+     "stdin": [
+      "scissors"
+     ],
+     "expect": [
+      "You lose!"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": {
+      "choice": [
+       "rock"
+      ]
+     }
+    }
+   ],
+   "solution": "import random\noptions = (\"rock\", \"paper\", \"scissors\")\ncomputer = random.choice(options)\nplayer = None\nwhile player not in options:\n    player = input(\"Enter a choice: \").lower()\nprint(f\"Computer: {computer}\")\nif player == computer:\n    print(\"It's a tie!\")\nelif player == \"rock\" and computer == \"scissors\":\n    print(\"You win!\")\nelif player == \"paper\" and computer == \"rock\":\n    print(\"You win!\")\nelif player == \"scissors\" and computer == \"paper\":\n    print(\"You win!\")\nelse:\n    print(\"You lose!\")",
+   "explain": "The validation loop guarantees player is valid; then the tie and three win pairs are checked, and else handles all losses.",
+   "id": "py029-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Best of N with replay",
+   "objective": "Wrap a round in a play-again loop with a scoreboard.",
+   "prompt": "Play rounds until the player answers anything except y to `Play again?`. Track\nwins, losses and ties and print `Wins: <w> Losses: <l> Ties: <t>` at the end.",
+   "example_in": "rock\ny\nrock\ny\nrock\nn",
+   "example_out": "Wins: 1 Losses: 1 Ties: 1",
+   "starter": "import random\noptions = (\"rock\", \"paper\", \"scissors\")",
+   "hints": [
+    "Three counters before the outer loop.",
+    "Reset player and computer at the top of each round.",
+    "Ask `Play again?` at the bottom of the loop."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "rock",
+      "y",
+      "rock",
+      "y",
+      "rock",
+      "n"
+     ],
+     "expect": [
+      "Wins: 1 Losses: 1 Ties: 1"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": {
+      "choice": [
+       "scissors",
+       "paper",
+       "rock"
+      ]
+     }
+    }
+   ],
+   "solution": "import random\noptions = (\"rock\", \"paper\", \"scissors\")\nwins = losses = ties = 0\nrunning = True\nwhile running:\n    computer = random.choice(options)\n    player = None\n    while player not in options:\n        player = input(\"Choice: \").lower()\n    if player == computer:\n        ties += 1\n    elif (player == \"rock\" and computer == \"scissors\") or (player == \"paper\" and computer == \"rock\") or (player == \"scissors\" and computer == \"paper\"):\n        wins += 1\n    else:\n        losses += 1\n    if input(\"Play again? (y/n): \").lower() != \"y\":\n        running = False\nprint(f\"Wins: {wins} Losses: {losses} Ties: {ties}\")",
+   "explain": "Per-round state (choices) is reset inside the loop; cumulative state (counters) lives outside it.",
+   "id": "py029-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Rules as data",
+   "objective": "Replace if-chains with a dictionary lookup.",
+   "prompt": "Use beats = {\"rock\": \"scissors\", \"paper\": \"rock\", \"scissors\": \"paper\"} to decide one\nround: print `It's a tie!`, `You win!` or `You lose!`. No and-chains allowed.",
+   "example_in": "paper",
+   "example_out": "You win!",
+   "starter": "import random\nbeats = {\"rock\": \"scissors\", \"paper\": \"rock\", \"scissors\": \"paper\"}",
+   "hints": [
+    "computer = random.choice(list(beats))",
+    "You win if beats[player] == computer.",
+    "Validate with `while player not in beats`."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "paper"
+     ],
+     "expect": [
+      "You win!"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": {
+      "choice": [
+       "rock"
+      ]
+     }
+    },
+    {
+     "stdin": [
+      "rock"
+     ],
+     "expect": [
+      "You lose!"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": {
+      "choice": [
+       "paper"
+      ]
+     }
+    },
+    {
+     "stdin": [
+      "x",
+      "rock"
+     ],
+     "expect": [
+      "It's a tie!"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": {
+      "choice": [
+       "rock"
+      ]
+     }
+    }
+   ],
+   "solution": "import random\nbeats = {\"rock\": \"scissors\", \"paper\": \"rock\", \"scissors\": \"paper\"}\ncomputer = random.choice(list(beats))\nplayer = None\nwhile player not in beats:\n    player = input(\"Choice: \").lower()\nif player == computer:\n    print(\"It's a tie!\")\nelif beats[player] == computer:\n    print(\"You win!\")\nelse:\n    print(\"You lose!\")",
+   "explain": "Encoding rules as data means adding a new move is one dictionary entry, not three new elif lines — a classic refactoring.",
+   "id": "py029-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Rock paper scissors lizard spock",
+   "objective": "Extend the data model when one move beats several others.",
+   "prompt": "Moves: rock, paper, scissors, lizard, spock. Each beats two others:\nrock → scissors, lizard; paper → rock, spock; scissors → paper, lizard;\nlizard → spock, paper; spock → scissors, rock. Decide one round as before.",
+   "example_in": "spock",
+   "example_out": "You win!",
+   "starter": "import random",
+   "hints": [
+    "Values can be tuples: {\"rock\": (\"scissors\", \"lizard\"), ...}",
+    "Win if computer in beats[player].",
+    "Same tie / win / lose structure."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "spock"
+     ],
+     "expect": [
+      "You win!"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": {
+      "choice": [
+       "rock"
+      ]
+     }
+    },
+    {
+     "stdin": [
+      "lizard"
+     ],
+     "expect": [
+      "You lose!"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": {
+      "choice": [
+       "rock"
+      ]
+     }
+    },
+    {
+     "stdin": [
+      "paper"
+     ],
+     "expect": [
+      "You win!"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": {
+      "choice": [
+       "spock"
+      ]
+     }
+    }
+   ],
+   "solution": "import random\nbeats = {\"rock\": (\"scissors\", \"lizard\"), \"paper\": (\"rock\", \"spock\"), \"scissors\": (\"paper\", \"lizard\"), \"lizard\": (\"spock\", \"paper\"), \"spock\": (\"scissors\", \"rock\")}\ncomputer = random.choice(list(beats))\nplayer = None\nwhile player not in beats:\n    player = input(\"Choice: \").lower()\nif player == computer:\n    print(\"It's a tie!\")\nelif computer in beats[player]:\n    print(\"You win!\")\nelse:\n    print(\"You lose!\")",
+   "explain": "Making each value a tuple and testing membership with `in` scales the data-driven design without changing the decision logic.",
+   "id": "py029-e4"
+  }
+ ],
+ "video": {
+  "number": 29,
+  "id": "fn68QNcatfo",
+  "duration": 569,
+  "title": "ROCK PAPER SCISSORS game in Python",
+  "url": "https://www.youtube.com/watch?v=fn68QNcatfo&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "029_rock-paper-scissors-game-in-python",
+ "notebook": "notebooks/python/029_rock-paper-scissors-game-in-python.ipynb",
+ "phase": "p1",
+ "module": "p1m3",
+ "module_title": "Collections & games"
+}

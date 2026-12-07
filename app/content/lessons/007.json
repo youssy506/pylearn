@@ -1,0 +1,439 @@
+{
+ "number": 7,
+ "summary": "A beginner calculator: input an operator (+ - * /) and two numbers, show that adding\nunconverted input concatenates (\"10\" + \"11\" = \"101\"), cast with float(), choose the\noperation with if/elif, round results with round(result, 3), and add an else branch for\nan invalid operator such as \"pizza\".",
+ "objectives": [
+  "Combine input, casting and if/elif into a complete program",
+  "Explain why input must be cast before arithmetic",
+  "Handle invalid input with a final else",
+  "Use pass as a temporary placeholder"
+ ],
+ "why": "This is the first program that is a real tool. Building it practises the core loop of\nprogramming: read input → decide → compute → output, and planning for bad input.",
+ "terms": [],
+ "concepts": [
+  {
+   "term": "String concatenation surprise",
+   "text": "input() returns text, so \"10\" + \"11\" is \"101\". float() fixes it."
+  },
+  {
+   "term": "Dispatch with if/elif",
+   "text": "Compare the operator against each supported symbol and run the matching calculation."
+  },
+  {
+   "term": "pass",
+   "text": "A do-nothing statement you can put in an empty block while you write the rest."
+  },
+  {
+   "term": "Defensive else",
+   "text": "A final else catches anything you didn't plan for and tells the user."
+  }
+ ],
+ "examples": [
+  {
+   "title": "The calculator from the video",
+   "code": "operator = input(\"Enter an operator (+ - * /): \")\nnum1 = float(input(\"Enter the 1st number: \"))\nnum2 = float(input(\"Enter the 2nd number: \"))\n\nif operator == \"+\":\n    result = num1 + num2\n    print(round(result, 3))\nelif operator == \"-\":\n    result = num1 - num2\n    print(round(result, 3))\nelif operator == \"*\":\n    result = num1 * num2\n    print(round(result, 3))\nelif operator == \"/\":\n    result = num1 / num2\n    print(round(result, 3))\nelse:\n    print(f\"{operator} is not a valid operator\")",
+   "explain": "Try 420 / 69, then try the operator pizza.",
+   "stdin": [
+    "/",
+    "420",
+    "69"
+   ],
+   "desktop": null
+  },
+  {
+   "title": "Why cast?",
+   "code": "a = \"10\"\nb = \"11\"\nprint(a + b)                # 1011? No: \"1011\"\nprint(float(a) + float(b))  # 21.0",
+   "explain": "Strings join; numbers add.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "pass",
+   "meaning": "Placeholder statement that does nothing"
+  },
+  {
+   "code": "round(x, 3)",
+   "meaning": "Round to three decimal places"
+  },
+  {
+   "code": "if op == \"+\": ... elif op == \"-\": ...",
+   "meaning": "Choose behaviour from a symbol"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Adding raw input values.",
+   "fix": "Cast with float() first; otherwise + concatenates.",
+   "code": null
+  },
+  {
+   "mistake": "Computing before checking the operator is valid.",
+   "fix": "Do the calculation inside each branch, and report invalid operators in else.",
+   "code": null
+  },
+  {
+   "mistake": "Dividing by zero.",
+   "fix": "num2 = 0 with / raises ZeroDivisionError. Check for it (see the problem exercise).",
+   "code": null
+  }
+ ],
+ "accuracy": [],
+ "guided": [
+  {
+   "prompt": "Add a branch so the operator `%` returns the remainder.",
+   "starter": "op = \"%\"\na, b = 10.0, 3.0\nif op == \"+\":\n    print(a + b)\nelif op == ___:\n    print(___)\nelse:\n    print(\"invalid\")",
+   "solution": "op = \"%\"\na, b = 10.0, 3.0\nif op == \"+\":\n    print(a + b)\nelif op == \"%\":\n    print(a % b)\nelse:\n    print(\"invalid\")",
+   "hint": "Compare op to the string \"%\" and use the % operator.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "Inputs: 10 then 11 (no casting). What is printed?",
+   "answer": "1011",
+   "code": "a = input()\nb = input()\nprint(a + b)"
+  },
+  {
+   "kind": "concept",
+   "question": "Why does the else branch matter in this program?",
+   "answer": "Users can type anything. Without else, an invalid operator would silently do nothing (or crash later).",
+   "code": null
+  },
+  {
+   "kind": "concept",
+   "question": "What does `pass` do and why use it?",
+   "answer": "Nothing. It fills a block that must exist syntactically while you haven't written it yet.",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "Real programs = input → cast → decide → compute → output.",
+  "Cast input before maths or + will join strings.",
+  "Always plan an else for unexpected input."
+ ],
+ "cards": [
+  {
+   "kind": "predict",
+   "front": "The user enters 10 and 11. What is printed?",
+   "back": "1011 (strings concatenate)",
+   "code": "x = input()\ny = input()\nprint(x + y)",
+   "id": "py007-c1"
+  },
+  {
+   "kind": "concept",
+   "front": "What is `pass` for?",
+   "back": "A placeholder statement that does nothing, used where Python requires a block you haven't written yet.",
+   "code": null,
+   "id": "py007-c2"
+  },
+  {
+   "kind": "debug",
+   "front": "The user types + but the program says '+ is not a valid operator'. Why?",
+   "back": "The comparison string is ' +' with a leading space, which never equals '+'. Compare against exactly \"+\".",
+   "code": "op = input(\"op: \")\nif op == \" +\":\n    print(\"add\")\nelse:\n    print(f\"{op} is not a valid operator\")",
+   "id": "py007-c3"
+  },
+  {
+   "kind": "apply",
+   "front": "How would you stop the calculator crashing when dividing by zero?",
+   "back": "Before dividing, check: if num2 == 0: print an error, else compute num1 / num2.",
+   "code": null,
+   "id": "py007-c4"
+  },
+  {
+   "kind": "explain",
+   "front": "Why is the result of 5 + 6 printed as 11.0 in the calculator?",
+   "back": "Both inputs were cast with float(), and float + float gives a float.",
+   "code": null,
+   "id": "py007-c5"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Four-function calculator",
+   "objective": "Rebuild the video's calculator from memory.",
+   "prompt": "Ask for an operator (+ - * /) then two numbers. Print the result rounded to 3 decimals.\nFor any other operator print `<op> is not a valid operator`.",
+   "example_in": "/\n420\n69",
+   "example_out": "6.087",
+   "starter": "operator = input(\"Enter an operator (+ - * /): \")",
+   "hints": [
+    "float() both numbers.",
+    "One elif per operator.",
+    "print(round(result, 3))"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "+",
+      "5.5",
+      "6.9"
+     ],
+     "expect": [
+      "12.4"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "/",
+      "420",
+      "69"
+     ],
+     "expect": [
+      "6.087"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "*",
+      "3",
+      "4"
+     ],
+     "expect": [
+      "12.0"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "pizza",
+      "1",
+      "2"
+     ],
+     "expect": [
+      "pizza is not a valid operator"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "operator = input(\"Enter an operator (+ - * /): \")\nnum1 = float(input(\"Enter the 1st number: \"))\nnum2 = float(input(\"Enter the 2nd number: \"))\nif operator == \"+\":\n    print(round(num1 + num2, 3))\nelif operator == \"-\":\n    print(round(num1 - num2, 3))\nelif operator == \"*\":\n    print(round(num1 * num2, 3))\nelif operator == \"/\":\n    print(round(num1 / num2, 3))\nelse:\n    print(f\"{operator} is not a valid operator\")",
+   "explain": "Each branch handles one operator; the else catches everything else. Rounding to 3 places hides float noise like 12.399999999.",
+   "id": "py007-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "More operators",
+   "objective": "Extend an existing program with new cases.",
+   "prompt": "Same calculator, but also support `**` (power) and `%` (remainder). Round to 3 decimals.",
+   "example_in": "**\n2\n10",
+   "example_out": "1024.0",
+   "starter": "",
+   "hints": [
+    "Add two elif branches.",
+    "elif operator == \"**\":",
+    "% on floats works too: 10.0 % 3.0 is 1.0"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "**",
+      "2",
+      "10"
+     ],
+     "expect": [
+      "1024.0"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "%",
+      "10",
+      "3"
+     ],
+     "expect": [
+      "1.0"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "-",
+      "1",
+      "0.5"
+     ],
+     "expect": [
+      "0.5"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "operator = input(\"Operator: \")\nnum1 = float(input(\"1st: \"))\nnum2 = float(input(\"2nd: \"))\nif operator == \"+\":\n    result = num1 + num2\nelif operator == \"-\":\n    result = num1 - num2\nelif operator == \"*\":\n    result = num1 * num2\nelif operator == \"/\":\n    result = num1 / num2\nelif operator == \"**\":\n    result = num1 ** num2\nelif operator == \"%\":\n    result = num1 % num2\nelse:\n    result = None\nif result is None:\n    print(f\"{operator} is not a valid operator\")\nelse:\n    print(round(result, 3))",
+   "explain": "Storing the result in each branch and printing once at the end avoids repeating the print/round line six times.",
+   "id": "py007-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Safe division",
+   "objective": "Anticipate and handle a runtime error.",
+   "prompt": "Calculator with + - * /. If the user divides by zero, print\n`Cannot divide by zero` instead of crashing.",
+   "example_in": "/\n5\n0",
+   "example_out": "Cannot divide by zero",
+   "starter": "",
+   "hints": [
+    "The check belongs inside the / branch.",
+    "if num2 == 0:",
+    "Use a nested if inside elif operator == \"/\":"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "/",
+      "5",
+      "0"
+     ],
+     "expect": [
+      "Cannot divide by zero"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "/",
+      "9",
+      "3"
+     ],
+     "expect": [
+      "3.0"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "+",
+      "2",
+      "2"
+     ],
+     "expect": [
+      "4.0"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "operator = input(\"Operator: \")\nnum1 = float(input(\"1st: \"))\nnum2 = float(input(\"2nd: \"))\nif operator == \"+\":\n    print(round(num1 + num2, 3))\nelif operator == \"-\":\n    print(round(num1 - num2, 3))\nelif operator == \"*\":\n    print(round(num1 * num2, 3))\nelif operator == \"/\":\n    if num2 == 0:\n        print(\"Cannot divide by zero\")\n    else:\n        print(round(num1 / num2, 3))\nelse:\n    print(f\"{operator} is not a valid operator\")",
+   "explain": "A nested if inside the division branch tests the one input that would crash. Preventing an error is better than letting it happen (error handling comes in a later lesson).",
+   "id": "py007-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Words instead of symbols",
+   "objective": "Normalise messy input before comparing.",
+   "prompt": "Accept the operator as a word: plus, minus, times or divide — in any capitalisation\n(PLUS, Plus…). Print the result rounded to 3 decimals or `Unknown operation`.",
+   "example_in": "TIMES\n6\n7",
+   "example_out": "42.0",
+   "starter": "",
+   "hints": [
+    "Strings have a .lower() method that returns an all-lowercase copy.",
+    "op = input(...).lower()",
+    "Compare with \"plus\", \"minus\", \"times\", \"divide\"."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "TIMES",
+      "6",
+      "7"
+     ],
+     "expect": [
+      "42.0"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "Plus",
+      "1",
+      "2"
+     ],
+     "expect": [
+      "3.0"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "divide",
+      "1",
+      "3"
+     ],
+     "expect": [
+      "0.333"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "modulo",
+      "1",
+      "3"
+     ],
+     "expect": [
+      "Unknown operation"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "op = input(\"Operation: \").lower()\nnum1 = float(input(\"1st: \"))\nnum2 = float(input(\"2nd: \"))\nif op == \"plus\":\n    print(round(num1 + num2, 3))\nelif op == \"minus\":\n    print(round(num1 - num2, 3))\nelif op == \"times\":\n    print(round(num1 * num2, 3))\nelif op == \"divide\":\n    print(round(num1 / num2, 3))\nelse:\n    print(\"Unknown operation\")",
+   "explain": "Converting input to one canonical form (lowercase) before comparing means you only write each comparison once. You'll see .lower() again in lessons 12 and 22.",
+   "id": "py007-e4"
+  }
+ ],
+ "video": {
+  "number": 7,
+  "id": "yUrYouDQZL8",
+  "duration": 352,
+  "title": "Let's code a simple python calculator!",
+  "url": "https://www.youtube.com/watch?v=yUrYouDQZL8&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "007_let-s-code-a-simple-python-calculator",
+ "notebook": "notebooks/python/007_let-s-code-a-simple-python-calculator.ipynb",
+ "phase": "p1",
+ "module": "p1m1",
+ "module_title": "First programs & decisions"
+}

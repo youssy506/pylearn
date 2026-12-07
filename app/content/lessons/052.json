@@ -1,0 +1,387 @@
+{
+ "number": 52,
+ "summary": "super() is a function used in a child class (the subclass) to call methods of its parent (the\nsuperclass). It lets you extend the functionality of inherited methods. The video starts with Circle,\nSquare and Triangle classes that each repeat the color and filled attributes in their constructors,\nand shows how renaming filled to is_filled means hunting through every copy. The shared attributes\nmove into a parent `Shape(color, is_filled)`, and each child's constructor calls\n`super().__init__(color, is_filled)` before setting its own radius, width or height. The objects are\ncreated with keyword arguments. Shape gets a describe() method that uses a conditional expression\n('filled' if self.is_filled else 'not filled'). When a child defines its own describe(), that version\nis used instead (**method overriding**). Calling `super().describe()` inside the child's version runs\nthe parent's describe too, so the area line and the color line both appear: 78.5, 36 and 28.0 cm².",
+ "objectives": [
+  "Call the parent's constructor with super().__init__(...) instead of repeating attribute code",
+  "Override a parent method by defining one with the same name in the child",
+  "Extend an overridden method by calling super().method() inside it",
+  "Decide where to put shared attributes and where to put specific ones"
+ ],
+ "why": "Most real class hierarchies need children that start like their parent and then add something.\nsuper() is the standard way to reuse the parent's setup and behaviour instead of copying it, so a\nfix in the parent reaches every child.",
+ "terms": [
+  "super()",
+  "superclass",
+  "subclass",
+  "method overriding",
+  "extending a method",
+  "keyword arguments",
+  "conditional expression"
+ ],
+ "concepts": [
+  {
+   "term": "super().__init__(...)",
+   "text": "Inside a child's constructor, runs the parent's constructor with the arguments you pass. The parent sets the shared attributes, and the child adds its own afterwards."
+  },
+  {
+   "term": "Method overriding",
+   "text": "If a child defines a method with the same name as the parent, the child's version is used for child objects."
+  },
+  {
+   "term": "Extending with super()",
+   "text": "Inside the child's method, `super().describe()` still calls the parent's version, so you can add to it instead of replacing it. You choose the order."
+  },
+  {
+   "term": "Think 'parent'",
+   "text": "Read `super()` as 'my parent class': `super().__init__(color, is_filled)` ≈ `Shape.__init__(self, color, is_filled)`."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Shapes that share color and is_filled",
+   "code": "class Shape:\n    def __init__(self, color, is_filled):\n        self.color = color\n        self.is_filled = is_filled\n\n    def describe(self):\n        print(f\"It is {self.color} and {'filled' if self.is_filled else 'not filled'}\")\n\n\nclass Circle(Shape):\n    def __init__(self, color, is_filled, radius):\n        super().__init__(color, is_filled)\n        self.radius = radius\n\n    def describe(self):\n        super().describe()\n        print(f\"It is a circle with an area of {3.14 * self.radius * self.radius}cm²\")\n\n\nclass Square(Shape):\n    def __init__(self, color, is_filled, width):\n        super().__init__(color, is_filled)\n        self.width = width\n\n    def describe(self):\n        super().describe()\n        print(f\"It is a square with an area of {self.width * self.width}cm²\")\n\n\nclass Triangle(Shape):\n    def __init__(self, color, is_filled, width, height):\n        super().__init__(color, is_filled)\n        self.width = width\n        self.height = height\n\n    def describe(self):\n        super().describe()\n        print(f\"It is a triangle with an area of {self.width * self.height / 2}cm²\")\n\n\ncircle = Circle(color=\"red\", is_filled=True, radius=5)\nsquare = Square(color=\"blue\", is_filled=False, width=6)\ntriangle = Triangle(color=\"yellow\", is_filled=True, width=7, height=8)\n\nprint(f\"{circle.radius}cm\")\ncircle.describe()\nsquare.describe()\ntriangle.describe()",
+   "explain": "Each child's describe() first runs the parent's version (color and fill), then adds its own area line.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Override vs. extend",
+   "code": "class Parent:\n    def greet(self):\n        print(\"Hello from Parent\")\n\n\nclass Replacer(Parent):\n    def greet(self):\n        print(\"Hello from Replacer\")\n\n\nclass Extender(Parent):\n    def greet(self):\n        print(\"Hello from Extender\")\n        super().greet()\n\n\nReplacer().greet()\nprint(\"---\")\nExtender().greet()",
+   "explain": "Replacer overrides greet completely. Extender overrides it but also calls the parent's version.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "super().__init__(color, is_filled)",
+   "meaning": "Run the parent's constructor"
+  },
+  {
+   "code": "def describe(self):  # same name as parent",
+   "meaning": "Override a method"
+  },
+  {
+   "code": "super().describe()",
+   "meaning": "Call the parent's version inside the override"
+  },
+  {
+   "code": "Circle(color=\"red\", is_filled=True, radius=5)",
+   "meaning": "Keyword arguments for clarity"
+  },
+  {
+   "code": "'filled' if self.is_filled else 'not filled'",
+   "meaning": "Conditional expression"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Writing a child __init__ without calling super().__init__.",
+   "fix": "The child's constructor replaces the parent's, so color and is_filled are never set → AttributeError later.",
+   "code": "class Circle(Shape):\n    def __init__(self, color, is_filled, radius):\n        self.radius = radius"
+  },
+  {
+   "mistake": "Passing self to super().__init__.",
+   "fix": "super() already binds self. Write `super().__init__(color, is_filled)`, not `super().__init__(self, color, is_filled)`.",
+   "code": null
+  },
+  {
+   "mistake": "Forgetting the parentheses: super.__init__(...).",
+   "fix": "super is a function: `super().__init__(...)`.",
+   "code": null
+  },
+  {
+   "mistake": "Overriding when you meant to extend.",
+   "fix": "If you still want the parent's behaviour, call super().method() inside your version.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "3.14 is a rough value of π. The math module's math.pi (3.141592653589793) gives more accurate areas.",
+  "super() follows the MRO from the previous lesson, so with multiple inheritance it calls the *next* class in that order, which isn't always the class you see in the inheritance list."
+ ],
+ "guided": [
+  {
+   "prompt": "Use super() so the Dog gets its name from Animal. Expected output: `Rex the Labrador`.",
+   "starter": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\n\nclass Dog(Animal):\n    def __init__(self, name, breed):\n        ___().__init__(___)\n        self.breed = breed\n\n\ndog = Dog(\"Rex\", \"Labrador\")\nprint(f\"{dog.name} the {dog.breed}\")",
+   "solution": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\n\nclass Dog(Animal):\n    def __init__(self, name, breed):\n        super().__init__(name)\n        self.breed = breed\n\n\ndog = Dog(\"Rex\", \"Labrador\")\nprint(f\"{dog.name} the {dog.breed}\")",
+   "hint": "Call the parent's constructor and pass only what the parent needs.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "B\nA",
+   "code": "class A:\n    def hello(self):\n        print(\"A\")\n\nclass B(A):\n    def hello(self):\n        print(\"B\")\n        super().hello()\n\nB().hello()"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "It is blue and not filled",
+   "code": "class Shape:\n    def __init__(self, color, is_filled):\n        self.color = color\n        self.is_filled = is_filled\n\n    def describe(self):\n        print(f\"It is {self.color} and {'filled' if self.is_filled else 'not filled'}\")\n\nclass Square(Shape):\n    def __init__(self, color, is_filled, width):\n        super().__init__(color, is_filled)\n        self.width = width\n\nSquare(\"blue\", False, 6).describe()"
+  },
+  {
+   "kind": "debug",
+   "question": "This raises AttributeError: 'Circle' object has no attribute 'color'. Fix it.",
+   "answer": "Circle's constructor never runs Shape's. Add `super().__init__(color, is_filled)` as its first line.",
+   "code": "class Circle(Shape):\n    def __init__(self, color, is_filled, radius):\n        self.radius = radius\n\nprint(Circle(\"red\", True, 5).color)"
+  }
+ ],
+ "takeaways": [
+  "super() = the parent class, from inside a child.",
+  "super().__init__(...) reuses the parent's setup; then add the child's own attributes.",
+  "Same method name in the child = override.",
+  "Override + super().method() = extend."
+ ],
+ "cards": [
+  {
+   "kind": "syntax",
+   "front": "Inside Circle.__init__(self, color, is_filled, radius), call the parent constructor.",
+   "back": "super().__init__(color, is_filled)",
+   "code": null,
+   "id": "py052-c1"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "child",
+   "code": "class P:\n    def who(self):\n        print(\"parent\")\n\nclass C(P):\n    def who(self):\n        print(\"child\")\n\nC().who()",
+   "id": "py052-c2"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "parent\nchild",
+   "code": "class P:\n    def who(self):\n        print(\"parent\")\n\nclass C(P):\n    def who(self):\n        super().who()\n        print(\"child\")\n\nC().who()",
+   "id": "py052-c3"
+  },
+  {
+   "kind": "concept",
+   "front": "What is method overriding?",
+   "back": "A child defines a method with the same name as one in its parent; for child objects, the child's version runs instead.",
+   "code": null,
+   "id": "py052-c4"
+  },
+  {
+   "kind": "debug",
+   "front": "Why does `Dog(\"Rex\", \"Lab\").name` raise AttributeError?",
+   "back": "Dog's __init__ replaces Animal's and never calls super().__init__(name), so name is never set.",
+   "code": "class Dog(Animal):\n    def __init__(self, name, breed):\n        self.breed = breed",
+   "id": "py052-c5"
+  },
+  {
+   "kind": "explain",
+   "front": "Why move color and is_filled into Shape?",
+   "back": "All shapes have them. Defined once in the parent, they're set by super().__init__ and any change (like renaming filled to is_filled) happens in one place.",
+   "code": null,
+   "id": "py052-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Call the parent constructor",
+   "objective": "Use super().__init__ to set shared attributes.",
+   "prompt": "Circle and Square should get `color` and `is_filled` from Shape's constructor. Fix their\nconstructors with super() so the program prints `red True 5` and `blue False 6`.",
+   "example_in": "(no input)",
+   "example_out": "red True 5\nblue False 6",
+   "starter": "class Shape:\n    def __init__(self, color, is_filled):\n        self.color = color\n        self.is_filled = is_filled\n\n\nclass Circle(Shape):\n    def __init__(self, color, is_filled, radius):\n        self.radius = radius\n\n\nclass Square(Shape):\n    def __init__(self, color, is_filled, width):\n        self.width = width\n\n\ncircle = Circle(\"red\", True, 5)\nsquare = Square(\"blue\", False, 6)\nprint(circle.color, circle.is_filled, circle.radius)\nprint(square.color, square.is_filled, square.width)",
+   "hints": [
+    "Each child constructor must run the parent's constructor first.",
+    "super().__init__(color, is_filled)"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "red True 5",
+      "blue False 6"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "Circle('green', False, 1).color == 'green'",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "class Shape:\n    def __init__(self, color, is_filled):\n        self.color = color\n        self.is_filled = is_filled\n\n\nclass Circle(Shape):\n    def __init__(self, color, is_filled, radius):\n        super().__init__(color, is_filled)\n        self.radius = radius\n\n\nclass Square(Shape):\n    def __init__(self, color, is_filled, width):\n        super().__init__(color, is_filled)\n        self.width = width\n\n\ncircle = Circle(\"red\", True, 5)\nsquare = Square(\"blue\", False, 6)\nprint(circle.color, circle.is_filled, circle.radius)\nprint(square.color, square.is_filled, square.width)",
+   "explain": "Defining __init__ in a child replaces the parent's. super().__init__ runs the parent's code too, so the shared attributes are set in one place.",
+   "id": "py052-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Extend describe()",
+   "objective": "Override a method and still use the parent's version.",
+   "prompt": "Give Square its own describe() that first prints `It is a square with an area of 36cm²`\n(width × width) and then runs Shape's describe(). Expected output:\n\n    It is a square with an area of 36cm²\n    It is blue and not filled",
+   "example_in": "(no input)",
+   "example_out": "It is a square with an area of 36cm²\nIt is blue and not filled",
+   "starter": "class Shape:\n    def __init__(self, color, is_filled):\n        self.color = color\n        self.is_filled = is_filled\n\n    def describe(self):\n        print(f\"It is {self.color} and {'filled' if self.is_filled else 'not filled'}\")\n\n\nclass Square(Shape):\n    def __init__(self, color, is_filled, width):\n        super().__init__(color, is_filled)\n        self.width = width\n\n\nsquare = Square(\"blue\", False, 6)\nsquare.describe()",
+   "hints": [
+    "Define describe(self) inside Square.",
+    "Print the area line with an f-string, then call super().describe()."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "It is a square with an area of 36cm²",
+      "It is blue and not filled"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "'describe' in vars(Square)",
+     "name": "Square overrides describe",
+     "rand": null
+    }
+   ],
+   "solution": "class Shape:\n    def __init__(self, color, is_filled):\n        self.color = color\n        self.is_filled = is_filled\n\n    def describe(self):\n        print(f\"It is {self.color} and {'filled' if self.is_filled else 'not filled'}\")\n\n\nclass Square(Shape):\n    def __init__(self, color, is_filled, width):\n        super().__init__(color, is_filled)\n        self.width = width\n\n    def describe(self):\n        print(f\"It is a square with an area of {self.width * self.width}cm²\")\n        super().describe()\n\n\nsquare = Square(\"blue\", False, 6)\nsquare.describe()",
+   "explain": "Square.describe overrides Shape.describe, and super().describe() runs the original as well. Moving that call before or after the print changes the order of the two lines.",
+   "id": "py052-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Managers are employees",
+   "objective": "Use super() in both the constructor and a returning method.",
+   "prompt": "`Employee(name, salary)` has `describe()` returning `\"Sandy earns $4000\"`.\n\nWrite `Manager(Employee)`:\n- its constructor takes name and salary, calls the parent's, and starts an empty `team` list\n- `add_member(name)` appends to the team\n- `describe()` returns the parent's text plus `\" and manages 2 people\"`",
+   "example_in": "manager with 2 team members",
+   "example_out": "Mr. Krabs earns $5000 and manages 2 people",
+   "starter": "class Employee:\n    def __init__(self, name, salary):\n        self.name = name\n        self.salary = salary\n\n    def describe(self):\n        return f\"{self.name} earns ${self.salary}\"\n\n\nclass Manager(Employee):\n    def __init__(self, name, salary):\n        self.team = []\n\n\nboss = Manager(\"Mr. Krabs\", 5000)\nboss.add_member(\"SpongeBob\")\nboss.add_member(\"Squidward\")",
+   "hints": [
+    "The Manager constructor must call super().__init__(name, salary).",
+    "add_member: self.team.append(name).",
+    "describe: return super().describe() + f\" and manages {len(self.team)} people\""
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "boss.name == 'Mr. Krabs' and boss.salary == 5000",
+     "name": "constructor calls the parent",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "boss.team == ['SpongeBob', 'Squidward']",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "boss.describe() == 'Mr. Krabs earns $5000 and manages 2 people'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "Employee('Sandy', 4000).describe() == 'Sandy earns $4000'",
+     "name": "parent unchanged",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "Manager('A', 1).team is not Manager('B', 2).team",
+     "name": "each manager has its own team",
+     "rand": null
+    }
+   ],
+   "solution": "class Employee:\n    def __init__(self, name, salary):\n        self.name = name\n        self.salary = salary\n\n    def describe(self):\n        return f\"{self.name} earns ${self.salary}\"\n\n\nclass Manager(Employee):\n    def __init__(self, name, salary):\n        super().__init__(name, salary)\n        self.team = []\n\n    def add_member(self, name):\n        self.team.append(name)\n\n    def describe(self):\n        return super().describe() + f\" and manages {len(self.team)} people\"\n\n\nboss = Manager(\"Mr. Krabs\", 5000)\nboss.add_member(\"SpongeBob\")\nboss.add_member(\"Squidward\")",
+   "explain": "Because describe() returns a string, the child can take the parent's result and build on it. If Employee's wording ever changes, Manager picks it up automatically.",
+   "id": "py052-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Armored knights",
+   "objective": "Extend a non-constructor method with super().",
+   "prompt": "`Character(name, hp)` has `take_damage(amount)`, which lowers hp (never below 0) and returns\nthe new hp, and `is_alive()`.\n\nWrite `Knight(name, hp, armor)`: armor reduces every hit by that amount (a hit can't do less\nthan 0 damage). Knight.take_damage must reuse Character.take_damage via super() for the\nactual hp change.",
+   "example_in": "Knight('Arthur', 100, 5).take_damage(20)",
+   "example_out": "85",
+   "starter": "class Character:\n    def __init__(self, name, hp):\n        self.name = name\n        self.hp = hp\n\n    def take_damage(self, amount):\n        self.hp = max(0, self.hp - amount)\n        return self.hp\n\n    def is_alive(self):\n        return self.hp > 0\n\n\nclass Knight(Character):\n    def __init__(self, name, hp, armor):\n        super().__init__(name, hp)\n\n\narthur = Knight(\"Arthur\", 100, 5)\nh1 = arthur.take_damage(20)\nh2 = arthur.take_damage(3)",
+   "hints": [
+    "Store the armor: self.armor = armor.",
+    "Override take_damage(self, amount): reduced = max(0, amount - self.armor).",
+    "return super().take_damage(reduced)"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "h1 == 85",
+     "name": "armor absorbs 5",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "h2 == 85",
+     "name": "small hits do nothing",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "Knight('Lance', 10, 2).take_damage(100) == 0",
+     "name": "hp never below 0",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "Character('Bob', 10).take_damage(4) == 6",
+     "name": "Character unchanged",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda k: (k.take_damage(9), k.is_alive()))(Knight('Gal', 5, 1)) == (0, False)",
+     "name": "is_alive is inherited",
+     "rand": null
+    }
+   ],
+   "solution": "class Character:\n    def __init__(self, name, hp):\n        self.name = name\n        self.hp = hp\n\n    def take_damage(self, amount):\n        self.hp = max(0, self.hp - amount)\n        return self.hp\n\n    def is_alive(self):\n        return self.hp > 0\n\n\nclass Knight(Character):\n    def __init__(self, name, hp, armor):\n        super().__init__(name, hp)\n        self.armor = armor\n\n    def take_damage(self, amount):\n        reduced = max(0, amount - self.armor)\n        return super().take_damage(reduced)\n\n\narthur = Knight(\"Arthur\", 100, 5)\nh1 = arthur.take_damage(20)\nh2 = arthur.take_damage(3)",
+   "explain": "The knight only changes *how much* damage arrives; the rule for applying it (subtract, never below 0) stays in Character. That's extending, not copying: fix the rule in one place and knights follow.",
+   "id": "py052-e4"
+  }
+ ],
+ "video": {
+  "number": 52,
+  "id": "HzyhmZqiaE8",
+  "duration": 786,
+  "title": "SUPER() in Python explained!",
+  "url": "https://www.youtube.com/watch?v=HzyhmZqiaE8&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "052_super-in-python-explained",
+ "notebook": "notebooks/python/052_super-in-python-explained.ipynb",
+ "phase": "p1",
+ "module": "p1m5",
+ "module_title": "Object-oriented programming"
+}

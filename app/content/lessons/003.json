@@ -1,0 +1,306 @@
+{
+ "number": 3,
+ "summary": "Type casting: converting a value from one data type to another. The video uses type() to\ninspect values, explicitly converts with float(), int(), str() and bool() (showing that\nint() drops the decimal part and that bool() is False only for 0 and empty strings), and\nshows implicit casting when an int is divided by a float.",
+ "objectives": [
+  "Inspect a value's type with type()",
+  "Convert explicitly with int(), float(), str(), bool()",
+  "Predict bool() results for numbers and strings",
+  "Recognise implicit conversion in arithmetic"
+ ],
+ "why": "Data often arrives in the wrong type. input() always gives you text, files give you text,\nbut you need numbers to calculate. Casting is how you translate between types on purpose.",
+ "terms": [],
+ "concepts": [
+  {
+   "term": "type()",
+   "text": "Returns the data type of a value: type(25) is int. Wrap it in print() to see it."
+  },
+  {
+   "term": "Explicit casting",
+   "text": "You convert on purpose: int(\"21\") -> 21, float(21) -> 21.0, str(True) -> \"True\"."
+  },
+  {
+   "term": "int() truncates",
+   "text": "int(1.9) is 1. It chops off the decimal part; it does not round."
+  },
+  {
+   "term": "Truthiness",
+   "text": "bool(x) is False for 0, 0.0 and the empty string \"\". Everything else in this lesson (even \" \" or -1) is True."
+  },
+  {
+   "term": "Implicit casting",
+   "text": "Python converts automatically in some operations: 2 / 2.0 gives the float 1.0."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Inspecting and converting",
+   "code": "name = \"Bro\"\nage = 21\ngpa = 1.9\nstudent = True\n\nprint(type(name), type(age), type(gpa), type(student))\n\nage = float(age)\ngpa = int(gpa)\nstudent = str(student)\nprint(age, gpa, student, type(student))",
+   "explain": "float(21) is 21.0; int(1.9) is 1 (truncated); str(True) is the text 'True'.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "What is truthy?",
+   "code": "print(bool(0), bool(42), bool(-1))\nprint(bool(\"\"), bool(\" \"), bool(\"Bro\"))",
+   "explain": "Only zero and the empty string are False. A single space is still a character, so it's True.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Implicit conversion",
+   "code": "x = 2\ny = 2.0\nx = x / y\nprint(x, type(x))",
+   "explain": "Dividing an int by a float gives a float, so x becomes 1.0.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "type(value)",
+   "meaning": "Get the data type"
+  },
+  {
+   "code": "int(x)  float(x)  str(x)  bool(x)",
+   "meaning": "Explicit conversions"
+  },
+  {
+   "code": "x = int(x)",
+   "meaning": "Convert and reassign the variable"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Expecting int() to round.",
+   "fix": "int(3.99) is 3. Use round(3.99) if you want 4.",
+   "code": null
+  },
+  {
+   "mistake": "Converting but not storing the result.",
+   "fix": "int(age) returns a new value; write age = int(age).",
+   "code": "age = \"21\"\nint(age)\nprint(age + 1)   # still TypeError"
+  },
+  {
+   "mistake": "int(\"3.5\") crashes.",
+   "fix": "int() can't parse a decimal string. Use float(\"3.5\") first (or int(float(\"3.5\"))).",
+   "code": null
+  },
+  {
+   "mistake": "Thinking bool(\"False\") is False.",
+   "fix": "It's True — any non-empty string is truthy, even the text \"False\".",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "Precisely, int() truncates *toward zero*: int(-1.9) is -1, not -2. For positive numbers that matches the video's 'drops the decimal'."
+ ],
+ "guided": [
+  {
+   "prompt": "Convert the text \"19.99\" to a number and add 0.01 so it prints 20.0.",
+   "starter": "price = \"19.99\"\nprice = ___(price)\nprint(price + ___)",
+   "solution": "price = \"19.99\"\nprice = float(price)\nprint(price + 0.01)",
+   "hint": "It contains a decimal point, so it must become a float.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "1 False True",
+   "code": "print(int(1.99), bool(0), bool(\"0\"))"
+  },
+  {
+   "kind": "concept",
+   "question": "Why is bool(\"0\") True?",
+   "answer": "\"0\" is a non-empty string (one character). Only the empty string is falsy.",
+   "code": null
+  },
+  {
+   "kind": "predict",
+   "question": "What type is z?",
+   "answer": "float — dividing with / always produces a float in Python 3.",
+   "code": "z = 10 / 5"
+  }
+ ],
+ "takeaways": [
+  "type() tells you what you're working with.",
+  "int(), float(), str(), bool() convert explicitly; remember to reassign.",
+  "int() truncates decimals; it never rounds.",
+  "0, 0.0 and \"\" are falsy; nearly everything else is truthy."
+ ],
+ "cards": [
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "3",
+   "code": "print(int(3.99))",
+   "id": "py003-c1"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "True\nFalse",
+   "code": "print(bool(\" \"))\nprint(bool(\"\"))",
+   "id": "py003-c2"
+  },
+  {
+   "kind": "debug",
+   "front": "Why does this still crash, and how do you fix it?",
+   "back": "int(age) result was thrown away. Write age = int(age).",
+   "code": "age = \"21\"\nint(age)\nprint(age + 1)",
+   "id": "py003-c3"
+  },
+  {
+   "kind": "concept",
+   "front": "Explicit vs implicit type casting?",
+   "back": "Explicit: you call int()/float()/str()/bool(). Implicit: Python converts for you, e.g. 2 / 2.0 -> 1.0.",
+   "code": null,
+   "id": "py003-c4"
+  },
+  {
+   "kind": "apply",
+   "front": "A user typed their name; how can bool() tell you if they typed anything?",
+   "back": "bool(name) is False only for the empty string, so `if bool(name):` (or just `if name:`) means they typed something.",
+   "code": null,
+   "id": "py003-c5"
+  },
+  {
+   "kind": "explain",
+   "front": "Why might you cast a float to an int?",
+   "back": "To drop the decimal portion, e.g. to get whole units — knowing it truncates rather than rounds.",
+   "code": null,
+   "id": "py003-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Birthday maths",
+   "objective": "Convert text to a number before arithmetic.",
+   "prompt": "age_text = \"21\" holds an age as text. Convert it to an int, add 1, and print:\n\n    Next year you will be 22",
+   "example_in": "(no input)",
+   "example_out": "Next year you will be 22",
+   "starter": "age_text = \"21\"",
+   "hints": [
+    "Strings can't be added to numbers.",
+    "age = int(age_text)",
+    "print(f\"Next year you will be {age + 1}\")"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Next year you will be 22"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "age_text = \"21\"\nage = int(age_text)\nprint(f\"Next year you will be {age + 1}\")",
+   "explain": "int() turns the text \"21\" into the number 21 so + means addition instead of failing.",
+   "id": "py003-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Join or add?",
+   "objective": "See how the type decides what + does.",
+   "prompt": "Given a = \"12\" and b = \"30\", print two lines:\nfirst the two strings joined together, then their numeric sum.\n\n    1230\n    42",
+   "example_in": "(no input)",
+   "example_out": "1230\n42",
+   "starter": "a = \"12\"\nb = \"30\"",
+   "hints": [
+    "With strings, + joins (concatenates).",
+    "Convert both to int for the sum.",
+    "print(int(a) + int(b))"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "1230\n",
+      "42"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "a = \"12\"\nb = \"30\"\nprint(a + b)\nprint(int(a) + int(b))",
+   "explain": "The same + operator concatenates strings but adds numbers — the data type decides the behaviour.",
+   "id": "py003-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Truthiness table",
+   "objective": "Predict and verify bool() conversions.",
+   "prompt": "Print bool() of each value on its own line, in this order:\n0, 7, -3, \"\", \" \", \"False\"\nPredict each answer *before* running!",
+   "example_in": "(no input)",
+   "example_out": "False\nTrue\nTrue\nFalse\nTrue\nTrue",
+   "starter": "",
+   "hints": [
+    "Zero is the only falsy number here.",
+    "Only the empty string is a falsy string.",
+    "print(bool(0)) ... and so on"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "False\nTrue\nTrue\nFalse\nTrue\nTrue"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "print(bool(0))\nprint(bool(7))\nprint(bool(-3))\nprint(bool(\"\"))\nprint(bool(\" \"))\nprint(bool(\"False\"))",
+   "explain": "Numbers are falsy only when zero; strings only when empty. \"False\" is five characters, so it's truthy.",
+   "id": "py003-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Round vs truncate",
+   "objective": "Distinguish int() from round() on positive and negative numbers.",
+   "prompt": "For x = 2.7 and y = -2.7 print int(x), round(x), int(y), round(y),\neach on its own line. Then explain to yourself why int(y) is -2 and not -3.",
+   "example_in": "(no input)",
+   "example_out": "2\n3\n-2\n-3",
+   "starter": "x = 2.7\ny = -2.7",
+   "hints": [
+    "round() goes to the nearest whole number.",
+    "int() chops toward zero.",
+    "print(int(x))\nprint(round(x)) ..."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "2\n3\n-2\n-3"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "x = 2.7\ny = -2.7\nprint(int(x))\nprint(round(x))\nprint(int(y))\nprint(round(y))",
+   "explain": "int() truncates toward zero (-2.7 -> -2) while round() picks the nearest integer (-2.7 -> -3). They only agree when the decimal part is small.",
+   "id": "py003-e4"
+  }
+ ],
+ "video": {
+  "number": 3,
+  "id": "Qtq83lAoogM",
+  "duration": 457,
+  "title": "Learn type casting in 7 minutes!",
+  "url": "https://www.youtube.com/watch?v=Qtq83lAoogM&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "003_type-casting",
+ "notebook": "notebooks/python/003_type-casting.ipynb",
+ "phase": "p1",
+ "module": "p1m1",
+ "module_title": "First programs & decisions"
+}

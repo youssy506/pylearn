@@ -1,0 +1,342 @@
+{
+ "number": 20,
+ "summary": "Countdown timer: import time, time.sleep(seconds), read a duration, loop\n`for x in range(my_time, 0, -1)`, compute seconds = x % 60, minutes = int(x / 60) % 60,\nhours = int(x / 3600), display f\"{hours:02}:{minutes:02}:{seconds:02}\", sleep 1 second\nper iteration, then print \"TIME'S UP!\".",
+ "objectives": [
+  "Pause a program with time.sleep()",
+  "Count down with a negative range step",
+  "Convert total seconds into hours/minutes/seconds with / and %",
+  "Format a clock with zero padding"
+ ],
+ "why": "Breaking a quantity into units with division and remainder is a pattern you'll meet in\nclocks, currency (cents), pagination and data sizes.",
+ "terms": [],
+ "concepts": [
+  {
+   "term": "time.sleep(s)",
+   "text": "Pauses the program for s seconds (from the time module)."
+  },
+  {
+   "term": "range(n, 0, -1)",
+   "text": "n, n-1, …, 1."
+  },
+  {
+   "term": "% 60",
+   "text": "Keeps seconds/minutes in 0–59 — the remainder after removing whole minutes/hours."
+  },
+  {
+   "term": "int(x / 60)",
+   "text": "Whole minutes in x seconds. (x // 60 does the same with integer division.)"
+  }
+ ],
+ "examples": [
+  {
+   "title": "Countdown timer",
+   "code": "import time\n\nmy_time = int(input(\"Enter the time in seconds: \"))\nfor x in range(my_time, 0, -1):\n    seconds = x % 60\n    minutes = int(x / 60) % 60\n    hours = int(x / 3600)\n    print(f\"{hours:02}:{minutes:02}:{seconds:02}\")\n    time.sleep(1)\nprint(\"TIME'S UP!\")",
+   "explain": "In the app runner time.sleep is skipped; run it in the notebook or VS Code to see real timing.",
+   "stdin": [
+    "65"
+   ],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "import time",
+   "meaning": "Load the time module"
+  },
+  {
+   "code": "time.sleep(1)",
+   "meaning": "Wait one second"
+  },
+  {
+   "code": "f\"{h:02}:{m:02}:{s:02}\"",
+   "meaning": "Zero-padded clock"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Forgetting % 60 on minutes.",
+   "fix": "3700 seconds would show 61 minutes. Minutes must wrap at 60 too.",
+   "code": null
+  },
+  {
+   "mistake": "Range stop of 1 instead of 0.",
+   "fix": "range(n, 1, -1) never shows 1. The stop is exclusive.",
+   "code": null
+  },
+  {
+   "mistake": "Not converting the division to int.",
+   "fix": "x / 60 is a float like 1.083; int() (or //) gives whole minutes.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "`int(x / 60)` works for positive numbers; Python's integer division `x // 60` is the idiomatic equivalent."
+ ],
+ "guided": [
+  {
+   "prompt": "Convert 3725 seconds to h, m, s and print 01:02:05.",
+   "starter": "x = 3725\nh = int(x / ___)\nm = int(x / 60) % ___\ns = x % ___\nprint(f\"{h:02}:{m:02}:{s:02}\")",
+   "solution": "x = 3725\nh = int(x / 3600)\nm = int(x / 60) % 60\ns = x % 60\nprint(f\"{h:02}:{m:02}:{s:02}\")",
+   "hint": "3600 seconds per hour, 60 per minute.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "01:01:05",
+   "code": "x = 3665\nprint(f\"{int(x / 3600):02}:{int(x / 60) % 60:02}:{x % 60:02}\")"
+  },
+  {
+   "kind": "concept",
+   "question": "Why does minutes need % 60 but hours doesn't (in this program)?",
+   "answer": "Minutes must wrap after 59 into hours. There's no 'days' field, so hours can grow freely.",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "time.sleep pauses; range(n, 0, -1) counts down.",
+  "Units: divide for the big unit, % for what's left.",
+  ":02 zero-pads clock fields."
+ ],
+ "cards": [
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "05",
+   "code": "print(f\"{65 % 60:02}\")",
+   "id": "py020-c1"
+  },
+  {
+   "kind": "syntax",
+   "front": "Pause the program for half a second.",
+   "back": "import time\ntime.sleep(0.5)",
+   "code": null,
+   "id": "py020-c2"
+  },
+  {
+   "kind": "concept",
+   "front": "How do you get whole minutes from x seconds?",
+   "back": "int(x / 60) or x // 60",
+   "code": null,
+   "id": "py020-c3"
+  },
+  {
+   "kind": "debug",
+   "front": "The timer never displays 1. Why?",
+   "back": "The stop value 1 is excluded. Use range(t, 0, -1).",
+   "code": "for x in range(t, 1, -1):\n    print(x)",
+   "id": "py020-c4"
+  },
+  {
+   "kind": "apply",
+   "front": "Convert 250 cents into dollars and cents.",
+   "back": "dollars = 250 // 100 (2), cents = 250 % 100 (50)",
+   "code": null,
+   "id": "py020-c5"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Countdown clock",
+   "objective": "Rebuild the timer display.",
+   "prompt": "Ask for seconds and print each remaining time as HH:MM:SS from that value down to 1, then `TIME'S UP!`. Use time.sleep(1) between lines.",
+   "example_in": "3",
+   "example_out": "00:00:03\n00:00:02\n00:00:01\nTIME'S UP!",
+   "starter": "import time",
+   "hints": [
+    "for x in range(t, 0, -1):",
+    "seconds = x % 60, minutes = int(x / 60) % 60, hours = int(x / 3600)",
+    "f\"{hours:02}:{minutes:02}:{seconds:02}\""
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "3"
+     ],
+     "expect": [
+      "00:00:03\n00:00:02\n00:00:01\nTIME'S UP!"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "3601"
+     ],
+     "expect": [
+      "01:00:01\n01:00:00\n00:59:59"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "import time\nt = int(input(\"Seconds: \"))\nfor x in range(t, 0, -1):\n    seconds = x % 60\n    minutes = int(x / 60) % 60\n    hours = int(x / 3600)\n    print(f\"{hours:02}:{minutes:02}:{seconds:02}\")\n    time.sleep(1)\nprint(\"TIME'S UP!\")",
+   "explain": "The second test crosses an hour boundary (3601 → 3600 → 3599), which only displays correctly if minutes wrap with % 60.",
+   "id": "py020-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Count-up stopwatch",
+   "objective": "Reuse the unit conversion for counting up.",
+   "prompt": "Ask for seconds n and print MM:SS for every second from 0 up to n inclusive.",
+   "example_in": "2",
+   "example_out": "00:00\n00:01\n00:02",
+   "starter": "",
+   "hints": [
+    "range(0, n + 1)",
+    "minutes = int(x / 60); seconds = x % 60",
+    "No hours this time."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "2"
+     ],
+     "expect": [
+      "00:00\n00:01\n00:02\n"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "61"
+     ],
+     "expect": [
+      "00:59\n01:00\n01:01\n"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "n = int(input(\"Seconds: \"))\nfor x in range(0, n + 1):\n    print(f\"{int(x / 60):02}:{x % 60:02}\")",
+   "explain": "Same arithmetic, different direction: the range now goes up and includes n.",
+   "id": "py020-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Human-readable duration",
+   "objective": "Convert seconds to days, hours, minutes, seconds.",
+   "prompt": "Ask for a number of seconds and print `<d>d <h>h <m>m <s>s`, e.g. 90061 → `1d 1h 1m 1s`.",
+   "example_in": "90061",
+   "example_out": "1d 1h 1m 1s",
+   "starter": "",
+   "hints": [
+    "86400 seconds in a day.",
+    "hours must now wrap with % 24.",
+    "days = x // 86400; hours = x // 3600 % 24 ..."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "90061"
+     ],
+     "expect": [
+      "1d 1h 1m 1s"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "59"
+     ],
+     "expect": [
+      "0d 0h 0m 59s"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "172800"
+     ],
+     "expect": [
+      "2d 0h 0m 0s"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "x = int(input(\"Seconds: \"))\ndays = x // 86400\nhours = x // 3600 % 24\nminutes = x // 60 % 60\nseconds = x % 60\nprint(f\"{days}d {hours}h {minutes}m {seconds}s\")",
+   "explain": "Adding a bigger unit means the next unit down must now wrap (hours % 24), exactly as minutes wrap at 60.",
+   "id": "py020-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Pomodoro plan",
+   "objective": "Combine loops and time maths in a new scenario.",
+   "prompt": "Ask how many work sessions (n). Each session is 25 minutes of work followed by a\n5-minute break, except no break after the last session. Print each block as\n`Work <i>: <start> - <end>` / `Break <i>: <start> - <end>` with times in HH:MM\nstarting from 00:00.",
+   "example_in": "2",
+   "example_out": "Work 1: 00:00 - 00:25\nBreak 1: 00:25 - 00:30\nWork 2: 00:30 - 00:55",
+   "starter": "",
+   "hints": [
+    "Track the current minute in a variable.",
+    "A helper expression for HH:MM: f\"{m // 60:02}:{m % 60:02}\"",
+    "Only print a break if i < n."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "2"
+     ],
+     "expect": [
+      "Work 1: 00:00 - 00:25",
+      "Break 1: 00:25 - 00:30",
+      "Work 2: 00:30 - 00:55"
+     ],
+     "absent": [
+      "Break 2"
+     ],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "3"
+     ],
+     "expect": [
+      "Work 3: 01:00 - 01:25"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "n = int(input(\"Sessions: \"))\nm = 0\nfor i in range(1, n + 1):\n    start = m\n    m += 25\n    print(f\"Work {i}: {start // 60:02}:{start % 60:02} - {m // 60:02}:{m % 60:02}\")\n    if i < n:\n        start = m\n        m += 5\n        print(f\"Break {i}: {start // 60:02}:{start % 60:02} - {m // 60:02}:{m % 60:02}\")",
+   "explain": "A running 'current time' variable advanced by each block, plus the same divide/modulus formatting, models a schedule.",
+   "id": "py020-e4"
+  }
+ ],
+ "video": {
+  "number": 20,
+  "id": "KseiSR0MCTI",
+  "duration": 356,
+  "title": "Countdown timer program in Python",
+  "url": "https://www.youtube.com/watch?v=KseiSR0MCTI&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "020_countdown-timer-program-in-python",
+ "notebook": "notebooks/python/020_countdown-timer-program-in-python.ipynb",
+ "phase": "p1",
+ "module": "p1m2",
+ "module_title": "Strings & loops"
+}

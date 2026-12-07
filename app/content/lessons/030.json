@@ -1,0 +1,373 @@
+{
+ "number": 30,
+ "summary": "Dice roller with ASCII art: Unicode box-drawing characters (┌ ─ ┐ │ └ ┘ ●) build die faces;\ndice_art is a dictionary mapping 1–6 to a tuple of 5 strings; roll random.randint(1, 6)\nnum_of_dice times into a list, total the dice, and print the art vertically with nested\nloops (for each die, for each line) or horizontally (for each of the 5 lines, for each die,\nprint(end=\"\")).",
+ "objectives": [
+  "Store multi-line art as a dict of tuples",
+  "Roll and total several dice",
+  "Print the same data vertically or side by side with nested loops"
+ ],
+ "why": "Rendering data as text is the same problem as rendering pixels: loop over rows, then over\nthe things in each row. The horizontal printer forces you to think 'line by line across\nall dice' — a genuine perspective shift.",
+ "terms": [],
+ "concepts": [
+  {
+   "term": "Dict of tuples",
+   "text": "dice_art[3] is a tuple of 5 strings — the 5 lines of the face showing 3."
+  },
+  {
+   "term": "Vertical printing",
+   "text": "for die in dice: for line in dice_art[die]: print(line)."
+  },
+  {
+   "term": "Horizontal printing",
+   "text": "for line in range(5): for die in dice: print(dice_art[die][line], end=\"\"); then print()."
+  },
+  {
+   "term": "Unicode",
+   "text": "Characters like ● and ┌ are ordinary string characters; '\\u25CF' is ●."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Dice roller",
+   "code": "import random\n\ndice_art = {\n    1: (\"┌─────────┐\", \"│         │\", \"│    ●    │\", \"│         │\", \"└─────────┘\"),\n    2: (\"┌─────────┐\", \"│  ●      │\", \"│         │\", \"│      ●  │\", \"└─────────┘\"),\n    3: (\"┌─────────┐\", \"│  ●      │\", \"│    ●    │\", \"│      ●  │\", \"└─────────┘\"),\n    4: (\"┌─────────┐\", \"│  ●   ●  │\", \"│         │\", \"│  ●   ●  │\", \"└─────────┘\"),\n    5: (\"┌─────────┐\", \"│  ●   ●  │\", \"│    ●    │\", \"│  ●   ●  │\", \"└─────────┘\"),\n    6: (\"┌─────────┐\", \"│  ●   ●  │\", \"│  ●   ●  │\", \"│  ●   ●  │\", \"└─────────┘\"),\n}\ndice = []\ntotal = 0\nnum_of_dice = int(input(\"How many dice?: \"))\n\nfor die in range(num_of_dice):\n    dice.append(random.randint(1, 6))\n\nfor line in range(5):\n    for die in dice:\n        print(dice_art.get(die)[line], end=\"\")\n    print()\n\nfor die in dice:\n    total += die\nprint(f\"total: {total}\")",
+   "explain": "Horizontal version: line 0 of every die, then line 1 of every die…",
+   "stdin": [
+    "3"
+   ],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "art[n][i]",
+   "meaning": "Line i of face n"
+  },
+  {
+   "code": "for line in range(5):\\n    for die in dice:",
+   "meaning": "Side-by-side printing"
+  },
+  {
+   "code": "\"\\u25CF\"",
+   "meaning": "Unicode escape for ●"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Using the loop counter as the die value.",
+   "fix": "In `for die in range(num_of_dice)` die is 0,1,2…, not the rolled value — index dice[die] or loop over dice directly.",
+   "code": null
+  },
+  {
+   "mistake": "Forgetting end=\"\" in the horizontal printer.",
+   "fix": "Each fragment then lands on its own line.",
+   "code": null
+  }
+ ],
+ "accuracy": [],
+ "guided": [
+  {
+   "prompt": "Print two 3-line 'faces' side by side.",
+   "starter": "faces = {1: (\"+-+\", \"|1|\", \"+-+\"), 2: (\"+-+\", \"|2|\", \"+-+\")}\nrolls = [1, 2]\nfor line in range(___):\n    for r in rolls:\n        print(faces[r][___], end=\"\")\n    print()",
+   "solution": "faces = {1: (\"+-+\", \"|1|\", \"+-+\"), 2: (\"+-+\", \"|2|\", \"+-+\")}\nrolls = [1, 2]\nfor line in range(3):\n    for r in rolls:\n        print(faces[r][line], end=\"\")\n    print()",
+   "hint": "Outer loop over line numbers, inner over dice.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "+-++-+\n|1||2|\n+-++-+",
+   "code": "faces = {1: (\"+-+\", \"|1|\", \"+-+\"), 2: (\"+-+\", \"|2|\", \"+-+\")}\nfor line in range(3):\n    for r in [1, 2]:\n        print(faces[r][line], end=\"\")\n    print()"
+  },
+  {
+   "kind": "concept",
+   "question": "Why does horizontal printing need the line loop on the OUTSIDE?",
+   "answer": "The console prints top to bottom; you must finish line 0 for every die before you can print line 1.",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "Store art as data (dict → tuple of lines).",
+  "Swap loop nesting to change the layout.",
+  "Unicode characters are just strings."
+ ],
+ "cards": [
+  {
+   "kind": "concept",
+   "front": "To print dice side by side, which loop is outer: dice or lines?",
+   "back": "Lines — print line 0 of every die, newline, then line 1 of every die, and so on.",
+   "code": null,
+   "id": "py030-c1"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "ab\ncd",
+   "code": "art = {1: (\"a\", \"c\"), 2: (\"b\", \"d\")}\nfor i in range(2):\n    for k in (1, 2):\n        print(art[k][i], end=\"\")\n    print()",
+   "id": "py030-c2"
+  },
+  {
+   "kind": "syntax",
+   "front": "Get line 2 of the face for the value 5 from dice_art.",
+   "back": "dice_art[5][2]  (or dice_art.get(5)[2])",
+   "code": null,
+   "id": "py030-c3"
+  },
+  {
+   "kind": "apply",
+   "front": "How would you total the dice without a manual loop?",
+   "back": "sum(dice)",
+   "code": null,
+   "id": "py030-c4"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Roll and total",
+   "objective": "Roll several dice into a list and total them.",
+   "prompt": "Ask how many dice. Roll each with random.randint(1, 6), print the list of rolls and `Total: <sum>`.",
+   "example_in": "3",
+   "example_out": "[4, 1, 6]\nTotal: 11",
+   "starter": "import random",
+   "hints": [
+    "dice = [] then append in a for loop.",
+    "Add them with a loop (or sum()).",
+    "print(dice)"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "3"
+     ],
+     "expect": [
+      "[4, 1, 6]",
+      "Total: 11"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": {
+      "randint": [
+       4,
+       1,
+       6
+      ]
+     }
+    },
+    {
+     "stdin": [
+      "1"
+     ],
+     "expect": [
+      "[2]",
+      "Total: 2"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": {
+      "randint": [
+       2
+      ]
+     }
+    }
+   ],
+   "solution": "import random\nn = int(input(\"How many dice?: \"))\ndice = []\nfor i in range(n):\n    dice.append(random.randint(1, 6))\ntotal = 0\nfor die in dice:\n    total += die\nprint(dice)\nprint(f\"Total: {total}\")",
+   "explain": "Collect first, then summarise — the same shape as the shopping cart.",
+   "id": "py030-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Text dice, side by side",
+   "objective": "Print stored art horizontally.",
+   "prompt": "Use faces = {1: (\"[ ]\", \"[1]\", \"[ ]\"), 2: (\"[ ]\", \"[2]\", \"[ ]\"), 3: (\"[ ]\", \"[3]\", \"[ ]\"),\n4: (\"[ ]\", \"[4]\", \"[ ]\"), 5: (\"[ ]\", \"[5]\", \"[ ]\"), 6: (\"[ ]\", \"[6]\", \"[ ]\")}.\nRoll n dice and print their 3 lines side by side (no separator), then `Total: <sum>`.",
+   "example_in": "2",
+   "example_out": "[ ][ ]\n[3][5]\n[ ][ ]\nTotal: 8",
+   "starter": "import random\nfaces = {n: (\"[ ]\", f\"[{n}]\", \"[ ]\") for n in range(1, 7)}",
+   "hints": [
+    "Outer loop: for line in range(3)",
+    "Inner loop: for die in dice",
+    "print(faces[die][line], end=\"\")"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "2"
+     ],
+     "expect": [
+      "[ ][ ]\n[3][5]\n[ ][ ]\n",
+      "Total: 8"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": {
+      "randint": [
+       3,
+       5
+      ]
+     }
+    }
+   ],
+   "solution": "import random\nfaces = {n: (\"[ ]\", f\"[{n}]\", \"[ ]\") for n in range(1, 7)}\nn = int(input(\"Dice: \"))\ndice = []\nfor i in range(n):\n    dice.append(random.randint(1, 6))\nfor line in range(3):\n    for die in dice:\n        print(faces[die][line], end=\"\")\n    print()\nprint(f\"Total: {sum(dice)}\")",
+   "explain": "The outer loop walks the art's lines; the inner loop places each die's fragment of that line next to the others.",
+   "id": "py030-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Roll statistics",
+   "objective": "Count outcomes with a dictionary.",
+   "prompt": "Ask for n, roll one die n times and count each face in a dict. Print `<face>: <count>`\nfor faces 1–6 in order (0 if never rolled).",
+   "example_in": "5",
+   "example_out": "1: 0\n2: 2\n3: 0\n4: 0\n5: 1\n6: 2",
+   "starter": "import random",
+   "hints": [
+    "counts = {1: 0, 2: 0, ...} or use get(face, 0).",
+    "for face in range(1, 7): print(...)",
+    "counts[roll] += 1"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "5"
+     ],
+     "expect": [
+      "1: 0",
+      "2: 2",
+      "3: 0",
+      "4: 0",
+      "5: 1",
+      "6: 2"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": {
+      "randint": [
+       2,
+       6,
+       5,
+       2,
+       6
+      ]
+     }
+    },
+    {
+     "stdin": [
+      "600"
+     ],
+     "expect": [],
+     "absent": [],
+     "check": "sum(counts.values()) == 600",
+     "name": "counts add up to n (dict named counts)",
+     "rand": null
+    }
+   ],
+   "solution": "import random\nn = int(input(\"Rolls: \"))\ncounts = {}\nfor face in range(1, 7):\n    counts[face] = 0\nfor i in range(n):\n    counts[random.randint(1, 6)] += 1\nfor face in range(1, 7):\n    print(f\"{face}: {counts[face]}\")",
+   "explain": "Pre-filling the dict with zeros guarantees every face prints, even unrolled ones. Over many rolls each face approaches n/6 — the law of large numbers.",
+   "id": "py030-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Yahtzee check",
+   "objective": "Analyse a roll for patterns.",
+   "prompt": "Roll 5 dice. Print the list, then exactly one of: `Yahtzee!` (all five equal),\n`Four of a kind`, `Three of a kind`, or `Nothing special`.",
+   "example_in": "(no input)",
+   "example_out": "[3, 3, 5, 3, 1]\nThree of a kind",
+   "starter": "import random",
+   "hints": [
+    "Count each value (dict or list.count).",
+    "Find the highest count.",
+    "max(dice.count(v) for v in dice) — or a loop keeping the best count."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "[3, 3, 5, 3, 1]",
+      "Three of a kind"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": {
+      "randint": [
+       3,
+       3,
+       5,
+       3,
+       1
+      ]
+     }
+    },
+    {
+     "stdin": [],
+     "expect": [
+      "Yahtzee!"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": {
+      "randint": [
+       6
+      ]
+     }
+    },
+    {
+     "stdin": [],
+     "expect": [
+      "Four of a kind"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": {
+      "randint": [
+       2,
+       2,
+       2,
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "stdin": [],
+     "expect": [
+      "Nothing special"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": {
+      "randint": [
+       1,
+       2,
+       3,
+       4,
+       6
+      ]
+     }
+    }
+   ],
+   "solution": "import random\ndice = []\nfor i in range(5):\n    dice.append(random.randint(1, 6))\nprint(dice)\nbest = 0\nfor value in dice:\n    if dice.count(value) > best:\n        best = dice.count(value)\nif best == 5:\n    print(\"Yahtzee!\")\nelif best == 4:\n    print(\"Four of a kind\")\nelif best == 3:\n    print(\"Three of a kind\")\nelse:\n    print(\"Nothing special\")",
+   "explain": "Reducing the roll to one number — the largest group size — turns several pattern checks into a simple if/elif chain.",
+   "id": "py030-e4"
+  }
+ ],
+ "video": {
+  "number": 30,
+  "id": "x-Ag2_bJ40Y",
+  "duration": 606,
+  "title": "Code a dice roller program in 10 minutes!",
+  "url": "https://www.youtube.com/watch?v=x-Ag2_bJ40Y&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "030_code-a-dice-roller-program",
+ "notebook": "notebooks/python/030_code-a-dice-roller-program.ipynb",
+ "phase": "p1",
+ "module": "p1m3",
+ "module_title": "Collections & games"
+}

@@ -1,0 +1,382 @@
+{
+ "number": 68,
+ "summary": "File detection is the first step of a mini-series on file handling. Import the `os` (operating\nsystem) module, which lets Python interact with the operating system. With a `file_path` string you\ncan use a relative path (relative to your Python file: \"test.txt\", or \"stuff/test.txt\" if the file is\ninside a stuff folder) or an absolute path (the full location, e.g. on the desktop).\n`os.path.exists(file_path)` returns True or False; the file extension must be correct (test.pdf\ndoesn't exist if the file is test.txt). In absolute Windows paths a backslash starts an escape\nsequence, so use double backslashes or forward slashes. `os.path.isfile()` checks that the location is\na file, and `os.path.isdir()` checks that it is a directory (folder).",
+ "objectives": [
+  "Import os and check whether a path exists with os.path.exists",
+  "Tell relative and absolute file paths apart",
+  "Distinguish files from directories with isfile and isdir",
+  "Avoid backslash escape problems in Windows paths"
+ ],
+ "why": "Before reading or writing a file you should know whether it's there. Scripts that process\ndownloads, logs or configs check paths all the time.",
+ "terms": [
+  "os module",
+  "file path",
+  "relative path",
+  "absolute path",
+  "os.path.exists",
+  "os.path.isfile",
+  "os.path.isdir",
+  "escape sequence"
+ ],
+ "concepts": [
+  {
+   "term": "os module",
+   "text": "`import os` gives access to operating-system features. os.path contains functions for working with paths."
+  },
+  {
+   "term": "Relative path",
+   "text": "A path starting from the folder your program runs in: 'test.txt' (right next to it) or 'stuff/test.txt' (inside a stuff folder)."
+  },
+  {
+   "term": "Absolute path",
+   "text": "The full location from the top of the drive, e.g. 'C:/Users/you/Desktop/test.txt'."
+  },
+  {
+   "term": "exists / isfile / isdir",
+   "text": "os.path.exists(p) is True if anything is at p. isfile(p) is True only for files; isdir(p) only for directories (folders)."
+  },
+  {
+   "term": "Backslashes",
+   "text": "In a normal string '\\t' is a tab and '\\n' a newline. In Windows paths use '\\\\' (double backslash) or forward slashes '/'."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Does it exist?",
+   "code": "import os\n\nopen(\"test.txt\", \"w\").close()   # setup: creates an empty file (writing files is the next lesson)\n\nfile_path = \"test.txt\"\nif os.path.exists(file_path):\n    print(f\"The location '{file_path}' exists\")\nelse:\n    print(\"That location doesn't exist\")\n\nprint(os.path.exists(\"test.pdf\"))",
+   "explain": "The extension matters: test.pdf is a different (missing) file.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "File or directory?",
+   "code": "import os\n\nos.makedirs(\"stuff\", exist_ok=True)        # setup: a folder\nopen(\"stuff/test.txt\", \"w\").close()       # setup: a file inside it\n\nfor file_path in [\"stuff/test.txt\", \"stuff\", \"stuff/nothing.txt\"]:\n    if os.path.exists(file_path):\n        print(f\"The location '{file_path}' exists\")\n        if os.path.isfile(file_path):\n            print(\"That is a file\")\n        elif os.path.isdir(file_path):\n            print(\"That is a directory\")\n    else:\n        print(f\"'{file_path}' doesn't exist\")",
+   "explain": "A nested if checks what kind of thing is at the path.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "The backslash trap",
+   "code": "bad = \"C:\\new\\test.txt\"\nprint(bad)                         # \\n and \\t became a newline and a tab!\nprint(\"C:\\\\new\\\\test.txt\")         # double backslashes\nprint(\"C:/new/test.txt\")           # forward slashes also work",
+   "explain": "Escape sequences change the string. Double the backslashes or use forward slashes.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "import os",
+   "meaning": "Import the operating-system module"
+  },
+  {
+   "code": "os.path.exists(path)",
+   "meaning": "True if anything is at path"
+  },
+  {
+   "code": "os.path.isfile(path)",
+   "meaning": "True if path is a file"
+  },
+  {
+   "code": "os.path.isdir(path)",
+   "meaning": "True if path is a directory"
+  },
+  {
+   "code": "\"stuff/test.txt\"",
+   "meaning": "Relative path into a folder"
+  },
+  {
+   "code": "\"C:\\\\Users\\\\you\\\\Desktop\\\\test.txt\"",
+   "meaning": "Absolute Windows path with escaped backslashes"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Getting the extension wrong.",
+   "fix": "test.pdf and test.txt are different files. Check the real extension (Properties on Windows).",
+   "code": null
+  },
+  {
+   "mistake": "Forgetting the folder in a relative path.",
+   "fix": "If test.txt moved into stuff/, the path must be 'stuff/test.txt'.",
+   "code": null
+  },
+  {
+   "mistake": "Single backslashes in a Windows path.",
+   "fix": "'\\t' becomes a tab. Use '\\\\' or '/'.",
+   "code": "file_path = \"C:\\Desktop\\test.txt\""
+  },
+  {
+   "mistake": "Using exists() when you need a file.",
+   "fix": "exists() is True for folders too. Use isfile() before treating the path as a file.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "Relative paths are relative to the current working directory, which is usually (not always) the folder of your Python file. In an IDE it's normally the project folder.",
+  "A path like \"C:\\Users\\...\" is actually a SyntaxError in Python 3, because \\U starts a unicode escape. Raw strings (r\"C:\\Users\\test.txt\") are another common fix."
+ ],
+ "guided": [
+  {
+   "prompt": "Complete the check so the program prints `The location 'test.txt' exists`.",
+   "starter": "import os\n\nopen(\"test.txt\", \"w\").close()   # setup\n\nfile_path = \"test.txt\"\nif os.path.___(file_path):\n    print(f\"The location '{file_path}' exists\")\nelse:\n    print(\"That location doesn't exist\")",
+   "solution": "import os\n\nopen(\"test.txt\", \"w\").close()   # setup\n\nfile_path = \"test.txt\"\nif os.path.exists(file_path):\n    print(f\"The location '{file_path}' exists\")\nelse:\n    print(\"That location doesn't exist\")",
+   "hint": "The method's name says whether the location is there.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "False",
+   "code": "import os\nprint(os.path.exists(\"definitely_missing_file.pdf\"))"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed? (\".\" means the current folder.)",
+   "answer": "True\nFalse",
+   "code": "import os\nprint(os.path.isdir(\".\"))\nprint(os.path.isfile(\".\"))"
+  },
+  {
+   "kind": "concept",
+   "question": "What's the difference between a relative and an absolute file path?",
+   "answer": "A relative path starts from the current folder (e.g. stuff/test.txt); an absolute path is the full location from the root of the drive (e.g. C:/Users/you/Desktop/test.txt).",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "import os, then use os.path.exists / isfile / isdir.",
+  "Relative paths start from your program's folder; absolute paths are complete.",
+  "Extensions matter.",
+  "In Windows paths, use \\\\ or / instead of single backslashes."
+ ],
+ "cards": [
+  {
+   "kind": "concept",
+   "front": "What does os.path.exists(path) return?",
+   "back": "True if a file or directory exists at path, otherwise False.",
+   "code": null,
+   "id": "py068-c1"
+  },
+  {
+   "kind": "syntax",
+   "front": "Check whether path is a directory.",
+   "back": "os.path.isdir(path)",
+   "code": null,
+   "id": "py068-c2"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "10",
+   "code": "print(len(\"C:\\test.txt\"))",
+   "id": "py068-c3"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "False",
+   "code": "import os\nprint(os.path.isfile(\"no_such_folder/test.txt\"))",
+   "id": "py068-c4"
+  },
+  {
+   "kind": "debug",
+   "front": "This path is meant to point at test.txt on the desktop. What's wrong?",
+   "back": "\\t is a tab escape sequence (and \\U is an error). Use double backslashes or forward slashes.",
+   "code": "file_path = \"C:\\Desktop\\test.txt\"",
+   "id": "py068-c5"
+  },
+  {
+   "kind": "explain",
+   "front": "test.txt was moved into a folder called stuff. Why does os.path.exists('test.txt') now return False?",
+   "back": "The relative path is checked from the program's folder, where the file no longer is. Use 'stuff/test.txt'.",
+   "code": null,
+   "id": "py068-c6"
+  },
+  {
+   "kind": "apply",
+   "front": "Print 'That is a file' only if path exists and is a file.",
+   "back": "if os.path.isfile(path):\n    print(\"That is a file\")",
+   "code": null,
+   "id": "py068-c7"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Is test.txt there?",
+   "objective": "Use os.path.exists with an if/else.",
+   "prompt": "The setup line creates test.txt. Write an if/else that prints `The location 'test.txt' exists`\nif the path exists, otherwise `That location doesn't exist`.",
+   "example_in": "(no input)",
+   "example_out": "The location 'test.txt' exists",
+   "starter": "import os\n\nopen(\"test.txt\", \"w\").close()   # setup: creates an empty file\n\nfile_path = \"test.txt\"\n# write the if/else here",
+   "hints": [
+    "if os.path.exists(file_path):",
+    "print(f\"The location '{file_path}' exists\")"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "The location 'test.txt' exists"
+     ],
+     "absent": [
+      "doesn't exist"
+     ],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "import os\n\nopen(\"test.txt\", \"w\").close()   # setup: creates an empty file\n\nfile_path = \"test.txt\"\nif os.path.exists(file_path):\n    print(f\"The location '{file_path}' exists\")\nelse:\n    print(\"That location doesn't exist\")",
+   "explain": "exists() returns a boolean, so it can go straight into the if statement.",
+   "id": "py068-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "It moved into a folder",
+   "objective": "Write a relative path into a subfolder.",
+   "prompt": "The setup puts notes.txt inside a folder called stuff. The program says it doesn't exist. Fix\n`file_path` so it prints `The location 'stuff/notes.txt' exists`.",
+   "example_in": "(no input)",
+   "example_out": "The location 'stuff/notes.txt' exists",
+   "starter": "import os\n\nos.makedirs(\"stuff\", exist_ok=True)      # setup: a folder\nopen(\"stuff/notes.txt\", \"w\").close()    # setup: a file inside it\n\nfile_path = \"notes.txt\"\nif os.path.exists(file_path):\n    print(f\"The location '{file_path}' exists\")\nelse:\n    print(\"That location doesn't exist\")",
+   "hints": [
+    "The path has to go through the folder first.",
+    "file_path = \"stuff/notes.txt\""
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "The location 'stuff/notes.txt' exists"
+     ],
+     "absent": [
+      "doesn't exist"
+     ],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "import os\n\nos.makedirs(\"stuff\", exist_ok=True)      # setup: a folder\nopen(\"stuff/notes.txt\", \"w\").close()    # setup: a file inside it\n\nfile_path = \"stuff/notes.txt\"\nif os.path.exists(file_path):\n    print(f\"The location '{file_path}' exists\")\nelse:\n    print(\"That location doesn't exist\")",
+   "explain": "A relative path starts in the current folder, so it must include the stuff/ folder.",
+   "id": "py068-e2"
+  },
+  {
+   "level": "problem",
+   "title": "File, folder or nothing?",
+   "objective": "Combine exists, isfile and isdir.",
+   "prompt": "Write `describe(path)` that returns `\"That is a file\"`, `\"That is a directory\"` or\n`\"That location doesn't exist\"`.",
+   "example_in": "describe(\"reports\")",
+   "example_out": "'That is a directory'",
+   "starter": "import os\n\nos.makedirs(\"reports\", exist_ok=True)      # setup\nopen(\"reports/jan.txt\", \"w\").close()      # setup\n\n\ndef describe(path):\n    if os.path.exists(path):\n        return \"That is a file\"\n    return \"That location doesn't exist\"\n\n\nprint(describe(\"reports/jan.txt\"))\nprint(describe(\"reports\"))\nprint(describe(\"reports/feb.txt\"))",
+   "hints": [
+    "Check isfile first, then isdir.",
+    "Anything else doesn't exist (for files and folders)."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "describe('reports/jan.txt') == 'That is a file'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "describe('reports') == 'That is a directory'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "describe('reports/feb.txt') == \"That location doesn't exist\"",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [
+      "That is a file",
+      "That is a directory",
+      "That location doesn't exist"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "import os\n\nos.makedirs(\"reports\", exist_ok=True)      # setup\nopen(\"reports/jan.txt\", \"w\").close()      # setup\n\n\ndef describe(path):\n    if os.path.isfile(path):\n        return \"That is a file\"\n    elif os.path.isdir(path):\n        return \"That is a directory\"\n    return \"That location doesn't exist\"\n\n\nprint(describe(\"reports/jan.txt\"))\nprint(describe(\"reports\"))\nprint(describe(\"reports/feb.txt\"))",
+   "explain": "exists() can't tell files from folders. isfile and isdir can, and both are False for a missing path.",
+   "id": "py068-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Find the config file",
+   "objective": "Search candidate paths and count what kinds of locations they are.",
+   "prompt": "Write:\n- `find_first_file(paths)`: the first path in the list that is a **file**, or None\n- `count_kinds(paths)`: a dict `{\"files\": ..., \"dirs\": ..., \"missing\": ...}`",
+   "example_in": "find_first_file([\"settings\", \"settings/app.cfg\"])",
+   "example_out": "'settings/app.cfg'",
+   "starter": "import os\n\nos.makedirs(\"settings\", exist_ok=True)       # setup\nopen(\"settings/app.cfg\", \"w\").close()       # setup\nopen(\"backup.cfg\", \"w\").close()             # setup\n\n\ndef find_first_file(paths):\n    pass\n\n\ndef count_kinds(paths):\n    pass\n\n\ncandidates = [\"app.cfg\", \"settings\", \"settings/app.cfg\", \"backup.cfg\"]\nprint(find_first_file(candidates))\nprint(count_kinds(candidates))",
+   "hints": [
+    "Loop over paths and return the first one where os.path.isfile(path) is True; return None after the loop.",
+    "Start counts at {\"files\": 0, \"dirs\": 0, \"missing\": 0} and add 1 to the right key."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "find_first_file(['app.cfg', 'settings', 'settings/app.cfg', 'backup.cfg']) == 'settings/app.cfg'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "find_first_file(['settings', 'nope.cfg']) is None",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "count_kinds(['app.cfg', 'settings', 'settings/app.cfg', 'backup.cfg']) == {'files': 2, 'dirs': 1, 'missing': 1}",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "count_kinds([]) == {'files': 0, 'dirs': 0, 'missing': 0}",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "import os\n\nos.makedirs(\"settings\", exist_ok=True)       # setup\nopen(\"settings/app.cfg\", \"w\").close()       # setup\nopen(\"backup.cfg\", \"w\").close()             # setup\n\n\ndef find_first_file(paths):\n    for path in paths:\n        if os.path.isfile(path):\n            return path\n    return None\n\n\ndef count_kinds(paths):\n    counts = {\"files\": 0, \"dirs\": 0, \"missing\": 0}\n    for path in paths:\n        if os.path.isfile(path):\n            counts[\"files\"] += 1\n        elif os.path.isdir(path):\n            counts[\"dirs\"] += 1\n        else:\n            counts[\"missing\"] += 1\n    return counts\n\n\ncandidates = [\"app.cfg\", \"settings\", \"settings/app.cfg\", \"backup.cfg\"]\nprint(find_first_file(candidates))\nprint(count_kinds(candidates))",
+   "explain": "The folder 'settings' exists but isn't a file, so find_first_file skips it. That's why isfile beats exists here.",
+   "id": "py068-e4"
+  }
+ ],
+ "video": {
+  "number": 68,
+  "id": "EReeJSaU0Og",
+  "duration": 422,
+  "title": "File detection in Python is easy!",
+  "url": "https://www.youtube.com/watch?v=EReeJSaU0Og&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "068_file-detection-in-python-is-easy",
+ "notebook": "notebooks/python/068_file-detection-in-python-is-easy.ipynb",
+ "phase": "p1",
+ "module": "p1m6",
+ "module_title": "Advanced Python & libraries"
+}

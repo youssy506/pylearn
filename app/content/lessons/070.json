@@ -1,0 +1,374 @@
+{
+ "number": 70,
+ "summary": "Reading files: plain text, JSON and CSV (the input files created in the previous video). With a\nrelative or absolute file_path (double backslashes or forward slashes), use `with open(file_path,\n\"r\") as file:` and `content = file.read()`, which returns one long string. Dangerous code goes in a\ntry block: a wrong path or extension raises FileNotFoundError (\"That file was not found\") and a file\nyou may not read raises PermissionError (\"You do not have permission to read that file\"). For JSON,\n`import json` and `content = json.load(file)` gives a dictionary, so content[\"name\"] is \"SpongeBob\".\nFor CSV, `import csv` and `content = csv.reader(file)` gives a reader object (printing it shows a\nmemory address); loop over it to get each line as a list, and use an index such as line[0] to get\none column.",
+ "objectives": [
+  "Read a whole text file with read()",
+  "Handle FileNotFoundError and PermissionError",
+  "Load a JSON file into a dictionary with json.load",
+  "Read a CSV file line by line and pick a column by index"
+ ],
+ "why": "Programs read configuration, datasets, logs and saved progress all the time. Reading safely (without\ncrashing on a missing file) is part of doing it right.",
+ "terms": [
+  "read mode",
+  "read()",
+  "FileNotFoundError",
+  "PermissionError",
+  "json.load",
+  "csv.reader",
+  "column"
+ ],
+ "concepts": [
+  {
+   "term": "Reading text",
+   "text": "with open(path, \"r\") as file: content = file.read() gives the whole file as one string. \"r\" is also the default mode."
+  },
+  {
+   "term": "FileNotFoundError",
+   "text": "Raised when the path (or extension) is wrong. Catch it to print a friendly message instead of crashing."
+  },
+  {
+   "term": "PermissionError",
+   "text": "Raised when the operating system won't let you read the file."
+  },
+  {
+   "term": "json.load",
+   "text": "Reads a JSON file and returns Python data (a dictionary for key-value JSON). Access values by key."
+  },
+  {
+   "term": "csv.reader",
+   "text": "Returns a reader you iterate over. Each line is a list of strings, so line[0] is the first column."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Read a text file safely",
+   "code": "with open(\"input.txt\", \"w\") as file:          # setup (lesson 69)\n    file.write(\"I like pizza!\\nIt's really good!\")\n\nfor file_path in [\"input.txt\", \"input.pdf\"]:\n    try:\n        with open(file_path, \"r\") as file:\n            content = file.read()\n            print(content)\n    except FileNotFoundError:\n        print(\"That file was not found\")\n    except PermissionError:\n        print(\"You do not have permission to read that file\")",
+   "explain": "input.pdf doesn't exist, so the except block runs instead of crashing.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "JSON and CSV",
+   "code": "import json\nimport csv\n\nwith open(\"input.json\", \"w\") as file:          # setup\n    json.dump({\"name\": \"SpongeBob\", \"age\": 30, \"job\": \"cook\"}, file)\nwith open(\"input.csv\", \"w\", newline=\"\") as file:   # setup\n    csv.writer(file).writerows([[\"Name\", \"Age\", \"Job\"], [\"SpongeBob\", 30, \"Cook\"],\n                                [\"Patrick\", 35, \"Unemployed\"], [\"Sandy\", 27, \"Scientist\"]])\n\nwith open(\"input.json\", \"r\") as file:\n    content = json.load(file)\n    print(content)\n    print(content[\"name\"])\n\nwith open(\"input.csv\", \"r\") as file:\n    content = csv.reader(file)\n    for line in content:\n        print(line)",
+   "explain": "json.load gives a dictionary; csv.reader gives one list per line.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "One CSV column",
+   "code": "import csv\n\nwith open(\"input.csv\", \"w\", newline=\"\") as file:   # setup\n    csv.writer(file).writerows([[\"Name\", \"Age\", \"Job\"], [\"SpongeBob\", 30, \"Cook\"],\n                                [\"Patrick\", 35, \"Unemployed\"], [\"Sandy\", 27, \"Scientist\"]])\n\nwith open(\"input.csv\", \"r\") as file:\n    for line in csv.reader(file):\n        print(line[0])",
+   "explain": "Index 0 is the name column; index 1 would be the ages, index 2 the jobs.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "with open(path, \"r\") as file:",
+   "meaning": "Open for reading"
+  },
+  {
+   "code": "content = file.read()",
+   "meaning": "The whole file as one string"
+  },
+  {
+   "code": "except FileNotFoundError:",
+   "meaning": "Missing file"
+  },
+  {
+   "code": "except PermissionError:",
+   "meaning": "Not allowed to read"
+  },
+  {
+   "code": "json.load(file)",
+   "meaning": "JSON file -> Python data"
+  },
+  {
+   "code": "for line in csv.reader(file):",
+   "meaning": "CSV file line by line"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Printing csv.reader(file) directly.",
+   "fix": "You get <_csv.reader object at ...>. Loop over it.",
+   "code": null
+  },
+  {
+   "mistake": "Reading the CSV after the with block ends.",
+   "fix": "The file is closed then. Loop over the reader inside the with block.",
+   "code": null
+  },
+  {
+   "mistake": "Forgetting that CSV values are strings.",
+   "fix": "'30' isn't 30. Convert with int() before doing maths.",
+   "code": null
+  },
+  {
+   "mistake": "Using json.dump to read.",
+   "fix": "dump writes, load reads.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "csv.reader returns every row including the header row (Name, Age, Job). Skip it if you only want data.",
+  "file.read() loads the whole file into memory; for huge files reading line by line (for line in file) is better, which is where generators come in (lesson 75)."
+ ],
+ "guided": [
+  {
+   "prompt": "Read the JSON file and print SpongeBob's job. Expected output: `cook`.",
+   "starter": "import json\n\nwith open(\"employee.json\", \"w\") as file:   # setup\n    json.dump({\"name\": \"SpongeBob\", \"age\": 30, \"job\": \"cook\"}, file)\n\nwith open(\"employee.json\", \"r\") as file:\n    content = json.___(file)\n\nprint(content[\"job\"])",
+   "solution": "import json\n\nwith open(\"employee.json\", \"w\") as file:   # setup\n    json.dump({\"name\": \"SpongeBob\", \"age\": 30, \"job\": \"cook\"}, file)\n\nwith open(\"employee.json\", \"r\") as file:\n    content = json.load(file)\n\nprint(content[\"job\"])",
+   "hint": "dump writes; which method reads?",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "That file was not found",
+   "code": "try:\n    with open(\"no_such_file_123.txt\") as file:\n        print(file.read())\nexcept FileNotFoundError:\n    print(\"That file was not found\")"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "['Name', 'Age']\n['Sandy', '27']",
+   "code": "import csv\nwith open(\"mini.csv\", \"w\", newline=\"\") as file:\n    csv.writer(file).writerows([[\"Name\", \"Age\"], [\"Sandy\", 27]])\nwith open(\"mini.csv\") as file:\n    for line in csv.reader(file):\n        print(line)"
+  },
+  {
+   "kind": "concept",
+   "question": "What type of value does json.load return for a file containing {\"name\": \"SpongeBob\", \"age\": 30}?",
+   "answer": "A dictionary, so you can access values by key, e.g. content[\"name\"].",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "file.read() returns the whole file as a string.",
+  "Wrap reading in try and catch FileNotFoundError / PermissionError.",
+  "json.load gives a dictionary.",
+  "csv.reader gives a list per line; index it to get a column."
+ ],
+ "cards": [
+  {
+   "kind": "concept",
+   "front": "What does file.read() return?",
+   "back": "The entire content of the file as one string.",
+   "code": null,
+   "id": "py070-c1"
+  },
+  {
+   "kind": "syntax",
+   "front": "Read a JSON file into content (file is open).",
+   "back": "content = json.load(file)",
+   "code": null,
+   "id": "py070-c2"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "<class 'str'>",
+   "code": "import csv\nwith open(\"ages.csv\", \"w\", newline=\"\") as file:\n    csv.writer(file).writerow([\"Sandy\", 27])\nwith open(\"ages.csv\") as file:\n    for line in csv.reader(file):\n        print(type(line[1]))",
+   "id": "py070-c3"
+  },
+  {
+   "kind": "debug",
+   "front": "This prints <_csv.reader object at 0x...>. Fix it.",
+   "back": "Loop over the reader: for line in content: print(line)",
+   "code": "with open(\"input.csv\") as file:\n    content = csv.reader(file)\n    print(content)",
+   "id": "py070-c4"
+  },
+  {
+   "kind": "explain",
+   "front": "Why wrap file reading in try/except?",
+   "back": "The file might not exist or you might not have permission. Catching FileNotFoundError / PermissionError keeps the program running with a clear message.",
+   "code": null,
+   "id": "py070-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "Print only the second column (ages) of a CSV file.",
+   "back": "for line in csv.reader(file):\n    print(line[1])",
+   "code": null,
+   "id": "py070-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Read the whole file",
+   "objective": "Read a text file with read().",
+   "prompt": "The setup creates input.txt. Read it into a variable `content` and print it.",
+   "example_in": "(no input)",
+   "example_out": "I like pizza!\nIt's really good!",
+   "starter": "with open(\"input.txt\", \"w\") as file:   # setup\n    file.write(\"I like pizza!\\nIt's really good!\")\n\nfile_path = \"input.txt\"\ncontent = \"\"\n# read the file here\n\nprint(content)",
+   "hints": [
+    "with open(file_path, \"r\") as file:",
+    "content = file.read()"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "I like pizza!",
+      "It's really good!"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "content == \"I like pizza!\\nIt's really good!\"",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "with open(\"input.txt\", \"w\") as file:   # setup\n    file.write(\"I like pizza!\\nIt's really good!\")\n\nfile_path = \"input.txt\"\nwith open(file_path, \"r\") as file:\n    content = file.read()\n\nprint(content)",
+   "explain": "read() returns everything in the file as a single string, newlines included.",
+   "id": "py070-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Missing file? No crash.",
+   "objective": "Handle FileNotFoundError while reading.",
+   "prompt": "Write `read_text(path)` that returns the file's content, or `\"That file was not found\"` if the\nfile doesn't exist.",
+   "example_in": "read_text(\"missing.txt\")",
+   "example_out": "'That file was not found'",
+   "starter": "with open(\"menu.txt\", \"w\") as file:   # setup\n    file.write(\"Krabby Patty\")\n\n\ndef read_text(path):\n    with open(path, \"r\") as file:\n        return file.read()\n\n\nprint(read_text(\"menu.txt\"))\nprint(read_text(\"menu.pdf\"))",
+   "hints": [
+    "Put the with block inside try:",
+    "except FileNotFoundError: return \"That file was not found\""
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Krabby Patty",
+      "That file was not found"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "read_text('nowhere/nothing.txt') == 'That file was not found'",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "with open(\"menu.txt\", \"w\") as file:   # setup\n    file.write(\"Krabby Patty\")\n\n\ndef read_text(path):\n    try:\n        with open(path, \"r\") as file:\n            return file.read()\n    except FileNotFoundError:\n        return \"That file was not found\"\n\n\nprint(read_text(\"menu.txt\"))\nprint(read_text(\"menu.pdf\"))",
+   "explain": "open() raises FileNotFoundError for a missing file; the except block turns it into a friendly message.",
+   "id": "py070-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Read the employee JSON",
+   "objective": "Load JSON into a dictionary and use its keys.",
+   "prompt": "Load employee.json into `content` and print `SpongeBob is 30 and works as a cook`.",
+   "example_in": "(no input)",
+   "example_out": "SpongeBob is 30 and works as a cook",
+   "starter": "import json\n\nwith open(\"employee.json\", \"w\") as file:   # setup\n    json.dump({\"name\": \"SpongeBob\", \"age\": 30, \"job\": \"cook\"}, file)\n\nwith open(\"employee.json\", \"r\") as file:\n    content = file.read()\n\nprint(content)",
+   "hints": [
+    "content = json.load(file) gives a dictionary.",
+    "print(f\"{content['name']} is {content['age']} and works as a {content['job']}\")"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "SpongeBob is 30 and works as a cook"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "isinstance(content, dict) and content['age'] == 30",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "import json\n\nwith open(\"employee.json\", \"w\") as file:   # setup\n    json.dump({\"name\": \"SpongeBob\", \"age\": 30, \"job\": \"cook\"}, file)\n\nwith open(\"employee.json\", \"r\") as file:\n    content = json.load(file)\n\nprint(f\"{content['name']} is {content['age']} and works as a {content['job']}\")",
+   "explain": "read() would give a string; json.load turns the JSON text into a dictionary you can index by key.",
+   "id": "py070-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "CSV columns and averages",
+   "objective": "Read CSV data, skip the header and convert values.",
+   "prompt": "Write:\n- `column(path, index)`: the values of that column as a list, **without** the header row\n- `average_age(path)`: the average of the Age column (index 1) as a float",
+   "example_in": "column(\"employees.csv\", 0)",
+   "example_out": "['SpongeBob', 'Patrick', 'Sandy']",
+   "starter": "import csv\n\nwith open(\"employees.csv\", \"w\", newline=\"\") as file:   # setup\n    csv.writer(file).writerows([[\"Name\", \"Age\", \"Job\"], [\"SpongeBob\", 30, \"Cook\"],\n                                [\"Patrick\", 35, \"Unemployed\"], [\"Sandy\", 27, \"Scientist\"]])\n\n\ndef column(path, index):\n    pass\n\n\ndef average_age(path):\n    pass\n\n\nprint(column(\"employees.csv\", 0))\nprint(average_age(\"employees.csv\"))",
+   "hints": [
+    "Loop over csv.reader(file) and append line[index] to a list.",
+    "Skip the header: return values[1:] (or skip the first line).",
+    "CSV values are strings: convert the ages with int() before summing."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "column('employees.csv', 0) == ['SpongeBob', 'Patrick', 'Sandy']",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "column('employees.csv', 2) == ['Cook', 'Unemployed', 'Scientist']",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "abs(average_age('employees.csv') - 30.666666) < 0.001",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [
+      "['SpongeBob', 'Patrick', 'Sandy']",
+      "30.66"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "import csv\n\nwith open(\"employees.csv\", \"w\", newline=\"\") as file:   # setup\n    csv.writer(file).writerows([[\"Name\", \"Age\", \"Job\"], [\"SpongeBob\", 30, \"Cook\"],\n                                [\"Patrick\", 35, \"Unemployed\"], [\"Sandy\", 27, \"Scientist\"]])\n\n\ndef column(path, index):\n    values = []\n    with open(path, \"r\") as file:\n        for line in csv.reader(file):\n            values.append(line[index])\n    return values[1:]\n\n\ndef average_age(path):\n    ages = [int(age) for age in column(path, 1)]\n    return sum(ages) / len(ages)\n\n\nprint(column(\"employees.csv\", 0))\nprint(average_age(\"employees.csv\"))",
+   "explain": "Each CSV line is a list of strings. Skipping the header and converting with int() turns the column into numbers you can average.",
+   "id": "py070-e4"
+  }
+ ],
+ "video": {
+  "number": 70,
+  "id": "GWBWQnWNWBI",
+  "duration": 416,
+  "title": "Read files using Python!",
+  "url": "https://www.youtube.com/watch?v=GWBWQnWNWBI&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "070_read-files-using-python",
+ "notebook": "notebooks/python/070_read-files-using-python.ipynb",
+ "phase": "p1",
+ "module": "p1m6",
+ "module_title": "Advanced Python & libraries"
+}

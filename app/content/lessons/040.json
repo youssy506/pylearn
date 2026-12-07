@@ -1,0 +1,386 @@
+{
+ "number": 40,
+ "summary": "A module is just a Python file containing code you want to include in your program; you include it\nwith import. help(\"modules\") lists the standard library (math, string, time, pickle…) and help(math)\nlists a module's contents. Three import styles: `import math` (then math.pi), `import math as m`\n(an alias), and `from math import pi`. The video warns that from-imports can cause name conflicts:\nafter `from math import e`, creating your own variable e silently replaces it. Finally it creates its\nown module, example.py, with pi, square, cube, circumference and area, and uses it with `import example`.",
+ "objectives": [
+  "Explain what a module is and why programs are split into files",
+  "Use `import x`, `import x as y` and `from x import name`",
+  "Avoid name conflicts by prefixing names with the module",
+  "Create and import your own module",
+  "Discover what a module contains with help() and dir()"
+ ],
+ "why": "Nobody writes everything from scratch: modules give you tested tools (math, random, datetime) and let you\nsplit your own program into files that are easier to understand and reuse.",
+ "terms": [
+  "module",
+  "import",
+  "alias",
+  "namespace",
+  "standard library"
+ ],
+ "concepts": [
+  {
+   "term": "Module",
+   "text": "A .py file. Its variables and functions become available after you import it."
+  },
+  {
+   "term": "import math",
+   "text": "Gives you the name math; reach inside with a dot: math.pi, math.sqrt(16)."
+  },
+  {
+   "term": "import math as m",
+   "text": "Same module under a shorter alias: m.pi."
+  },
+  {
+   "term": "from math import pi",
+   "text": "Copies just pi into your program's names. Shorter, but a variable of your own called pi would replace it (a name conflict)."
+  },
+  {
+   "term": "Your own module",
+   "text": "Save functions in example.py next to main.py and write `import example` to use example.square(3)."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Three ways to import",
+   "code": "import math\nprint(math.pi)\n\nimport math as m\nprint(m.sqrt(16))\n\nfrom math import pi\nprint(pi)",
+   "explain": "All three work. The module prefix (math. or m.) makes it obvious where a name comes from.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "The name-conflict trap",
+   "code": "from math import e\n\na = 1\nprint(e ** a)\n\ne = 5          # oops: replaces math's e\nprint(e ** a)",
+   "explain": "The second print uses 5, not 2.718… Writing `import math` and `math.e` avoids this kind of silent bug.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "A 'module' of your own",
+   "code": "# imagine this part is in a file called example.py\npi = 3.14159\n\ndef square(x):\n    return x ** 2\n\ndef circumference(radius):\n    return 2 * pi * radius\n\n# and this part is in main.py after `import example`\nprint(square(3))\nprint(round(circumference(3), 1))",
+   "explain": "In a real project the functions live in example.py and main.py calls example.square(3). In the notebook and this runner everything is one file, so you call them directly.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "import math",
+   "meaning": "Import a whole module"
+  },
+  {
+   "code": "import math as m",
+   "meaning": "Import with an alias"
+  },
+  {
+   "code": "from math import pi",
+   "meaning": "Import one name"
+  },
+  {
+   "code": "math.pi / m.sqrt(x)",
+   "meaning": "Use something from a module"
+  },
+  {
+   "code": "help(\"modules\")",
+   "meaning": "List available modules"
+  },
+  {
+   "code": "help(math) / dir(math)",
+   "meaning": "See what a module contains"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Naming your own file math.py or random.py.",
+   "fix": "Your file shadows the real module and imports break mysteriously. Pick unique names like my_math.py.",
+   "code": null
+  },
+  {
+   "mistake": "Using a name without its module prefix.",
+   "fix": "After `import math` you must write math.sqrt, not sqrt.",
+   "code": "import math\nprint(sqrt(9))   # NameError"
+  },
+  {
+   "mistake": "Overwriting a from-imported name.",
+   "fix": "Prefer `import math` + math.e so your own variables can't clash.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "`from module import *` imports everything into your namespace; it makes name conflicts even more likely and is discouraged outside quick experiments.",
+  "A module's top-level code runs the first time it's imported. Lesson 42 (`if __name__ == '__main__'`) shows how to stop code from running on import."
+ ],
+ "guided": [
+  {
+   "prompt": "Import math with the alias m and print the square root of 49 and the value of pi rounded to 3 decimals.",
+   "starter": "import math as ___\n\nprint(___.sqrt(49))\nprint(round(___.pi, 3))",
+   "solution": "import math as m\n\nprint(m.sqrt(49))\nprint(round(m.pi, 3))",
+   "hint": "After `as m`, the module is called m.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "5.0",
+   "code": "import math as m\nprint(m.sqrt(25))"
+  },
+  {
+   "kind": "debug",
+   "question": "Why does this fail?",
+   "answer": "Only the name math was imported. Use math.sqrt(9), or `from math import sqrt`.",
+   "code": "import math\nprint(sqrt(9))"
+  },
+  {
+   "kind": "concept",
+   "question": "Why does the video prefer `import math` over `from math import e`?",
+   "answer": "With the prefix, a variable you name e can't silently replace math.e; the code also shows where each name comes from.",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "A module is a .py file; import it to use its code.",
+  "import x / import x as y / from x import name.",
+  "Prefixing with the module name avoids conflicts.",
+  "Your own files can be modules too."
+ ],
+ "cards": [
+  {
+   "kind": "syntax",
+   "front": "Import the random module under the alias r.",
+   "back": "import random as r",
+   "code": null,
+   "id": "py040-c1"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "3.14",
+   "code": "from math import pi\nprint(round(pi, 2))",
+   "id": "py040-c2"
+  },
+  {
+   "kind": "debug",
+   "front": "Why do the results change after line 3?",
+   "back": "e = 5 replaced the e imported from math. Use import math and math.e.",
+   "code": "from math import e\nprint(e ** 1)\ne = 5\nprint(e ** 1)",
+   "id": "py040-c3"
+  },
+  {
+   "kind": "concept",
+   "front": "What is a module?",
+   "back": "A Python file containing code (variables, functions, classes) that you can include in another program with import.",
+   "code": null,
+   "id": "py040-c4"
+  },
+  {
+   "kind": "explain",
+   "front": "Why split a large program into several modules?",
+   "back": "Smaller files are easier to read and test, and functions in a module can be reused by other programs.",
+   "code": null,
+   "id": "py040-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "How do you see the list of functions in the math module?",
+   "back": "help(math) (or dir(math)) after import math.",
+   "code": null,
+   "id": "py040-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Use the math module",
+   "objective": "Import a module and use names from it.",
+   "prompt": "Import math, then print:\n\n    3.14\n    4.0\n\n(pi rounded to 2 decimals, and the square root of 16 using math.sqrt).",
+   "example_in": "(no input)",
+   "example_out": "3.14\n4.0",
+   "starter": "print(round(pi, 2))\nprint(sqrt(16))",
+   "hints": [
+    "The starter has no import, so pi and sqrt are unknown names.",
+    "Add `import math` and prefix: math.pi, math.sqrt(16)."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "3.14\n",
+      "4.0"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "'math' in dir()",
+     "name": "math was imported",
+     "rand": null
+    }
+   ],
+   "solution": "import math\n\nprint(round(math.pi, 2))\nprint(math.sqrt(16))",
+   "explain": "`import math` creates the name math; everything inside is reached with a dot. sqrt returns a float, hence 4.0.",
+   "id": "py040-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Circle area with an alias",
+   "objective": "Import with `as` and use it in a calculation.",
+   "prompt": "Import math as `m`. Ask for a radius and print the circle's area (pi · r²) rounded to 2 decimals.",
+   "example_in": "3",
+   "example_out": "28.27",
+   "starter": "radius = float(input(\"Enter the radius: \"))",
+   "hints": [
+    "import math as m",
+    "area = m.pi * radius ** 2",
+    "print(round(area, 2))"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "3"
+     ],
+     "expect": [
+      "28.27"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "1"
+     ],
+     "expect": [
+      "3.14"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "1"
+     ],
+     "expect": [],
+     "absent": [],
+     "check": "'m' in dir()",
+     "name": "alias m exists",
+     "rand": null
+    }
+   ],
+   "solution": "import math as m\n\nradius = float(input(\"Enter the radius: \"))\narea = m.pi * radius ** 2\nprint(round(area, 2))",
+   "explain": "The alias is just a shorter name for the same module object; m.pi is math.pi.",
+   "id": "py040-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Write the example module",
+   "objective": "Create the functions a module would export.",
+   "prompt": "Recreate the video's example module in this file: a variable `pi = 3.14159` and functions\n`square(x)`, `cube(x)`, `circumference(radius)` (2·pi·r) and `area(radius)` (pi·r²) that **return**\ntheir results, using your pi.",
+   "example_in": "square(3), cube(3), circumference(3), area(3)",
+   "example_out": "9, 27, 18.84954, 28.27431",
+   "starter": "pi = 3.14159",
+   "hints": [
+    "Each function is two lines: def … and return ….",
+    "Use ** for powers: x ** 2, x ** 3.",
+    "def area(radius):\n    return pi * radius ** 2"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "square(3) == 9 and cube(3) == 27",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "round(circumference(3), 5) == 18.84954",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "round(area(3), 5) == 28.27431",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "pi == 3.14159",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "pi = 3.14159\n\ndef square(x):\n    return x ** 2\n\ndef cube(x):\n    return x ** 3\n\ndef circumference(radius):\n    return 2 * pi * radius\n\ndef area(radius):\n    return pi * radius ** 2",
+   "explain": "Saved as example.py, another file could `import example` and call example.area(3). Functions use the module-level pi because there's no local pi inside them (scope, next lesson).",
+   "id": "py040-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Fix the name conflict",
+   "objective": "Spot and fix a from-import name clash.",
+   "prompt": "The starter should print math.e raised to the powers a, b, c, d, and finally math.e to the power of\nthe variable e (5). But it prints 5, 25, 125… Fix it so the output is:\n\n    2.72\n    7.39\n    20.09\n    54.6\n    148.41",
+   "example_in": "(no input)",
+   "example_out": "2.72\n7.39\n20.09\n54.6\n148.41",
+   "starter": "from math import e\n\na, b, c, d = 1, 2, 3, 4\ne = 5\n\nprint(round(e ** a, 2))\nprint(round(e ** b, 2))\nprint(round(e ** c, 2))\nprint(round(e ** d, 2))\nprint(round(e ** e, 2))",
+   "hints": [
+    "`e = 5` replaces the e you imported.",
+    "Use `import math` and write math.e wherever you mean the constant.",
+    "The last line becomes math.e ** e."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "2.72\n",
+      "7.39\n",
+      "20.09\n",
+      "54.6\n",
+      "148.41"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "e == 5",
+     "name": "variable e is still 5",
+     "rand": null
+    }
+   ],
+   "solution": "import math\n\na, b, c, d = 1, 2, 3, 4\ne = 5\n\nprint(round(math.e ** a, 2))\nprint(round(math.e ** b, 2))\nprint(round(math.e ** c, 2))\nprint(round(math.e ** d, 2))\nprint(round(math.e ** e, 2))",
+   "explain": "With `import math` the constant lives at math.e, a different name from your variable e, so the two no longer collide. This is exactly why the video prefers the prefixed style.",
+   "id": "py040-e4"
+  }
+ ],
+ "video": {
+  "number": 40,
+  "id": "XcfxkHrHTVE",
+  "duration": 396,
+  "title": "What are Python modules?",
+  "url": "https://www.youtube.com/watch?v=XcfxkHrHTVE&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "040_what-are-python-modules",
+ "notebook": "notebooks/python/040_what-are-python-modules.ipynb",
+ "phase": "p1",
+ "module": "p1m4",
+ "module_title": "Functions, scope & modules"
+}

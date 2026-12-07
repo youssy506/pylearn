@@ -1,0 +1,207 @@
+# 002 Learn Python VARIABLES in 10 minutes! (https://youtu.be/7IoQ5BGkTJo)
+[00:00] all right everybody we are moving on to
+[00:02] variables a variable is a container for
+[00:05] a value there's four different data
+[00:07] types we'll discuss strings integers
+[00:09] floats and booleans yes I know that's a
+[00:12] silly name a variable behaves as if it
+[00:16] was the value it contains each variable
+[00:18] should have a unique name let's say we
+[00:21] have a variable uh first name to assign
+[00:24] a variable you use the assignment
+[00:26] operator of equals for text a string is
+[00:29] a series of text this can be double
+[00:32] quotes or single quotes my own
+[00:34] preference is double quotes why don't
+[00:37] you type in your first
+[00:39] name this variable a first name will
+[00:42] behave as if it was this value the
+[00:44] series of characters so to demonstrate
+[00:47] this I'm going to print my first name
+[00:52] variable so place it within a print
+[00:54] statement without quotes that will print
+[00:57] your first name now you don't want this
+[01:00] within
+[01:02] quotes because then you're literally
+[01:04] printing the word first
+[01:07] name you could use your variable along
+[01:10] with some text by using what is called
+[01:12] an F string that's the easiest way to
+[01:15] display a variable so you type f then a
+[01:18] set of quotes the f means
+[01:21] format so let's say the word hello then
+[01:24] we will add our variable we will insert
+[01:27] our variable into this text when using
+[01:29] an F string to do that you need a set of
+[01:32] curly braces then insert your
+[01:35] variable so the result is hello whatever
+[01:39] your first name is in my case bro let's
+[01:42] create another
+[01:44] variable let's say we have a variable of
+[01:47] food food equals think of your favorite
+[01:50] food for me I will type
+[01:53] Pizza let's print the
+[01:57] following you like a placeholder again
+[02:01] I'm using an FST
+[02:02] string our variable of food hello bro
+[02:07] you like
+[02:08] pizza let's create an
+[02:11] email use your own email or make up one
+[02:14] let's say my email is bro1
+[02:17] 123
+[02:21] fake.com then let's print our
+[02:25] email your email is add a placeholder
+[02:30] display our email
+[02:32] variable your email is bro1 123
+[02:38] fake.com so these are strings I'm going
+[02:41] to add a comment that these are strings
+[02:45] a string is a series of characters they
+[02:48] can include numbers but we treat them as
+[02:51] characters now we have
+[02:53] integers an integer is a whole number an
+[02:56] example of this could be somebody's age
+[02:59] how old old are they according to my
+[03:01] YouTube statistics many of you are
+[03:03] between the ages of 18 through 24 let's
+[03:06] say that I'm
+[03:07] 25 let me zoom in a little your integer
+[03:11] should not be within quotes because it
+[03:13] would be a string then
+[03:15] technically if I would like to work with
+[03:17] this variable again I'll use an F string
+[03:21] let's say you are at a placeholder
+[03:25] display our age
+[03:26] variable years old
+[03:30] you are 25 years
+[03:33] old another example of an integer could
+[03:35] be a
+[03:37] quantity you are buying a certain amount
+[03:40] of something maybe I am buying three
+[03:43] items I wouldn't have half an item this
+[03:46] would be a float technically rather than
+[03:48] an integer we are buying three of
+[03:51] something so let's print the
+[03:54] following you are
+[03:57] buying at a placeholder
+[04:00] display our
+[04:02] quantity
+[04:04] items you are 25 years old you are
+[04:08] buying three
+[04:10] items another example of an integer
+[04:12] could be an amount of people let's say
+[04:15] num of students like a
+[04:19] classroom there are 30 students in our
+[04:22] class then we will
+[04:25] print your class has at a placeholder
+[04:31] students we will display the number of
+[04:34] students num of
+[04:36] students your class has 30
+[04:41] students those are integers they're
+[04:43] whole numbers and again make sure
+[04:45] they're not within quotes because then
+[04:48] technically they would be a
+[04:49] string integers we can use in arithmetic
+[04:52] Expressions if they were strings we
+[04:56] couldn't then we have floats float means
+[04:59] floating Point
+[05:01] number a float is a number but it
+[05:04] contains a decimal portion an example
+[05:06] would be a price what is the price of
+[05:09] something
+[05:10] $10.99 let's print our price print I'll
+[05:14] use an FST string the price is at a
+[05:18] placeholder display our
+[05:21] price the price is
+[05:23] $10.99 let's pre our placeholder with a
+[05:26] unit of currency I'll pick American
+[05:28] dollars but feel free to to pick
+[05:30] something
+[05:30] else the price is
+[05:33] $10.99 so floats contain a decimal
+[05:36] portion what about a grade point average
+[05:40] GPA let's say my GPA is
+[05:46] 3.2 then I will print your GPA
+[05:53] is display our
+[05:57] GPA your GPA is is
+[06:01] 3.2 what about a distance a distance can
+[06:04] contain a decimal portion
+[06:07] 5.5 kilm
+[06:11] maybe then I will print
+[06:15] youan add a placeholder display our
+[06:18] distance then I'll add km for kilomet or
+[06:21] you could add Mi for miles but I'll
+[06:24] stick with
+[06:25] kilometers you ran 5.5 kilm
+[06:30] okay then we have booleans a Boolean is
+[06:33] either true or
+[06:38] false let's say we're a student is
+[06:42] student equals if we are a student we
+[06:45] could say that this is true true starts
+[06:48] with a capital T if we weren't a student
+[06:51] let's say we graduate we could say that
+[06:54] this is false again the first letter is
+[06:57] capital booleans only have two options
+[07:00] true or false so let's say that I am a
+[07:03] student then I will
+[07:06] print are you a
+[07:09] student then we will display our Boolean
+[07:12] value of a
+[07:14] student are you a student that is
+[07:17] true with Boolean values we really don't
+[07:20] output them directly you're more likely
+[07:23] to see them used internally within a
+[07:25] program such as when working with if
+[07:27] statements this is a topic we'll disc
+[07:29] discuss in the future so don't worry you
+[07:31] may see if is student if this variable
+[07:36] is true then we will print the
+[07:40] following now we don't need to use an F
+[07:42] string we're not going to insert any
+[07:44] variables you are a student If This Were
+[07:48] false we can add an else
+[07:51] Clause where we will
+[07:53] print you are not a
+[07:57] student our variable of a student is
+[08:00] true we will print the if statement you
+[08:04] are a student If This Were false we will
+[08:07] print whatever is within
+[08:09] else you are not a student let's think
+[08:13] of a few more examples is something for
+[08:16] sale like a car or a product of some
+[08:20] sort let's say that is true I'll write
+[08:23] another if statement if for sale if this
+[08:27] variable contains true we will do the
+[08:30] following let's
+[08:33] print that item is for
+[08:37] sale else if it's false we will print
+[08:40] something
+[08:43] else that item is not
+[08:49] available for sale is set to
+[08:52] true this variable is true we will print
+[08:55] that item is for sale else if it were
+[08:58] false
+[09:00] we print that item is not
+[09:03] available one more example let's say we
+[09:06] have a Boolean variable of is online is
+[09:09] somebody online I will set that to
+[09:13] true if is online if that's true we will
+[09:18] print you are
+[09:21] online else we will
+[09:23] print you are
+[09:26] offline is online is set to tr true we
+[09:30] will print you are online else if it
+[09:33] were false we print your
+[09:36] offline all right everybody so those are
+[09:39] variables a variable is a reusable
+[09:42] container for a value there's four basic
+[09:44] data types for beginners a string which
+[09:47] is a series of text integers which are
+[09:50] whole numbers floats which are numbers
+[09:53] but they contain a decimal portion and
+[09:56] booleans which are either true or false
+[09:59] they're binary your assignment in the
+[10:01] comment section is to post four
+[10:04] variables post a string an integer a
+[10:07] float and a Boolean try and think of a
+[10:10] unique example if you can and well
+[10:12] everybody those are variables in Python

@@ -1,0 +1,376 @@
+{
+ "number": 42,
+ "summary": "`if __name__ == \"__main__\":` means a script can be run directly or imported. Every module has a special\nvariable __name__ (dunder name): it is the string \"__main__\" in the file you run, and the module's own\nname (e.g. \"script2\") when it's imported. Using two scripts, the video shows that without the check,\nimporting script1 also runs its main code (prints \"This is script one\", \"Goodbye\"). With the check,\nscript2 can borrow favorite_food() from script1 without running it. The driving code goes in a main()\nfunction called from the if statement. It's good practice: more modular, more readable, no stray\nglobals, no unintended execution.",
+ "objectives": [
+  "Explain what __name__ contains when a file is run vs imported",
+  "Write the `if __name__ == \"__main__\":` guard with a main() function",
+  "Make functions reusable without their file's main code running"
+ ],
+ "why": "As soon as you split code into modules (lesson 40), you want to reuse functions from a file without\nrunning that file's whole program. The __main__ guard is the standard way to do that.",
+ "terms": [
+  "__name__",
+  "dunder",
+  "__main__",
+  "main()",
+  "entry point"
+ ],
+ "concepts": [
+  {
+   "term": "__name__",
+   "text": "A variable Python sets in every module. Run the file directly → \"__main__\". Import it → the module's name, e.g. \"script1\"."
+  },
+  {
+   "term": "The guard",
+   "text": "`if __name__ == \"__main__\": main()` runs main() only when the file is the one being run."
+  },
+  {
+   "term": "main()",
+   "text": "By convention, the code that drives the program lives in a function called main, so nothing runs just by importing."
+  },
+  {
+   "term": "Run vs import",
+   "text": "Importing a module executes its top-level code once. Anything not inside a function or the guard runs on import."
+  }
+ ],
+ "examples": [
+  {
+   "title": "What's in __name__?",
+   "code": "print(__name__)",
+   "explain": "Run directly, this prints __main__. If another file imported this one, it would print the module's name instead.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Script one with a guard",
+   "code": "def favorite_food(food):\n    print(f\"Your favorite food is {food}\")\n\ndef main():\n    print(\"This is script one\")\n    favorite_food(\"pizza\")\n    print(\"Goodbye\")\n\nif __name__ == \"__main__\":\n    main()",
+   "explain": "Run directly: all three lines print. If script2 does `from script1 import *`, nothing prints, but script2 can still call favorite_food(\"sushi\").",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "if __name__ == \"__main__\":",
+   "meaning": "True only when this file is run directly"
+  },
+  {
+   "code": "def main():",
+   "meaning": "Conventional home of the program's driving code"
+  },
+  {
+   "code": "from script1 import favorite_food",
+   "meaning": "Borrow a function without running script1's main"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Misspelling the guard.",
+   "fix": "Two underscores on each side, and \"__main__\" is a string: `if __name__ == \"__main__\":`.",
+   "code": "if name == \"main\":   # NameError: name is not defined"
+  },
+  {
+   "mistake": "Calling main() outside the guard as well.",
+   "fix": "Then it runs on import anyway. Call main() only inside the if.",
+   "code": null
+  },
+  {
+   "mistake": "Leaving input() at the top level.",
+   "fix": "Code that asks for input runs on import and blocks the importing program. Move it into main().",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "The video sets up separate PyCharm run configurations for script1 and script2. In VS Code or a terminal you simply run `python script1.py` or `python script2.py`.",
+  "In this app's checker, your code runs as __main__. The tests also call `imported_output()`, which re-runs your code as if it were imported and returns what it printed."
+ ],
+ "guided": [
+  {
+   "prompt": "Add the guard so main() only runs when the file is run directly.",
+   "starter": "def main():\n    print(\"Hello from main\")\n\nif ___ == ___:\n    main()",
+   "solution": "def main():\n    print(\"Hello from main\")\n\nif __name__ == \"__main__\":\n    main()",
+   "hint": "Compare the special variable __name__ with the string \"__main__\".",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "If you run this file directly, what is printed?",
+   "answer": "__main__",
+   "code": "print(__name__)"
+  },
+  {
+   "kind": "concept",
+   "question": "script2 imports script1. What is __name__ inside script1 at that moment?",
+   "answer": "\"script1\", the module's name, so script1's guarded main code does not run.",
+   "code": null
+  },
+  {
+   "kind": "debug",
+   "question": "Importing this module prints 'Starting…'. How do you stop that?",
+   "answer": "Move the print (and the main() call) inside `if __name__ == \"__main__\":`.",
+   "code": "def helper():\n    return 42\n\nprint(\"Starting…\")"
+  }
+ ],
+ "takeaways": [
+  "__name__ is \"__main__\" when the file is run directly.",
+  "When imported, __name__ is the module's name.",
+  "Put driving code in main() and call it under the guard.",
+  "Guarded files can be run AND imported safely."
+ ],
+ "cards": [
+  {
+   "kind": "syntax",
+   "front": "Write the standard guard that calls main().",
+   "back": "if __name__ == \"__main__\":\n    main()",
+   "code": null,
+   "id": "py042-c1"
+  },
+  {
+   "kind": "concept",
+   "front": "What is __name__ when a file is imported?",
+   "back": "The module's own name (the file name without .py).",
+   "code": null,
+   "id": "py042-c2"
+  },
+  {
+   "kind": "predict",
+   "front": "This file is run directly. What is printed?",
+   "back": "True",
+   "code": "print(__name__ == \"__main__\")",
+   "id": "py042-c3"
+  },
+  {
+   "kind": "explain",
+   "front": "Why might a library show a help page only when run directly?",
+   "back": "Users who import it want its functions, not text printed into their program. The guard runs the help page only for direct runs.",
+   "code": null,
+   "id": "py042-c4"
+  },
+  {
+   "kind": "debug",
+   "front": "Why does importing this module still print 'Goodbye'?",
+   "back": "main() is called at the top level, outside the guard.",
+   "code": "def main():\n    print(\"Goodbye\")\n\nmain()",
+   "id": "py042-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "You want to reuse calculate_tax() from billing.py without running billing's menu. What must billing.py contain?",
+   "back": "Its menu code inside main(), called only under if __name__ == \"__main__\":; then `from billing import calculate_tax`.",
+   "code": null,
+   "id": "py042-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Your first guard",
+   "objective": "Wrap driving code in main() and the guard.",
+   "prompt": "Write `main()` that prints `This is script one`, and call it only when the file is run directly.\n(The test also imports your code and expects it to print nothing then.)",
+   "example_in": "(run directly)",
+   "example_out": "This is script one",
+   "starter": "print(\"This is script one\")",
+   "hints": [
+    "Move the print into def main():",
+    "if __name__ == \"__main__\":\n    main()"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "This is script one"
+     ],
+     "absent": [],
+     "check": null,
+     "name": "runs when run directly",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "imported_output() == ''",
+     "name": "prints nothing when imported",
+     "rand": null
+    }
+   ],
+   "solution": "def main():\n    print(\"This is script one\")\n\nif __name__ == \"__main__\":\n    main()",
+   "explain": "Run directly, __name__ is \"__main__\" so main() runs. Imported, __name__ is the module name, the condition is False, and nothing prints.",
+   "id": "py042-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Reusable favourite food",
+   "objective": "Keep a helper function importable.",
+   "prompt": "Write `favorite_food(food)` that prints `Your favorite food is <food>`. In `main()`, print\n`This is script one`, call favorite_food(\"pizza\"), then print `Goodbye`. Guard the call to main().",
+   "example_in": "(run directly)",
+   "example_out": "This is script one\nYour favorite food is pizza\nGoodbye",
+   "starter": "def favorite_food(food):\n    print(f\"Your favorite food is {food}\")\n\nprint(\"This is script one\")\nfavorite_food(\"pizza\")\nprint(\"Goodbye\")",
+   "hints": [
+    "The three top-level lines belong inside main().",
+    "Then add the guard at the bottom."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "This is script one\n",
+      "Your favorite food is pizza\n",
+      "Goodbye"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "imported_output() == ''",
+     "name": "nothing runs on import",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "callable(favorite_food)",
+     "name": "favorite_food is still importable",
+     "rand": null
+    }
+   ],
+   "solution": "def favorite_food(food):\n    print(f\"Your favorite food is {food}\")\n\ndef main():\n    print(\"This is script one\")\n    favorite_food(\"pizza\")\n    print(\"Goodbye\")\n\nif __name__ == \"__main__\":\n    main()",
+   "explain": "Another script can now `from script1 import favorite_food` and call favorite_food(\"sushi\") without script1's messages appearing.",
+   "id": "py042-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Library with a help page",
+   "objective": "Show help only when run directly.",
+   "prompt": "Write a tiny conversion library:\n\n- `c_to_f(c)` returns c × 9/5 + 32\n- `f_to_c(f)` returns (f − 32) × 5/9\n\nWhen run directly, print a help page that starts with `Usage:` (anything after that is up to you).\nWhen imported, print nothing.",
+   "example_in": "(run directly)",
+   "example_out": "Usage: from temps import c_to_f, f_to_c",
+   "starter": "def c_to_f(c):\n    pass\n\ndef f_to_c(f):\n    pass",
+   "hints": [
+    "Both functions are one-line returns.",
+    "Put the help print inside main() and add the guard."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Usage:"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "c_to_f(100) == 212 and c_to_f(0) == 32",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "round(f_to_c(212), 6) == 100",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "imported_output() == ''",
+     "name": "silent when imported",
+     "rand": null
+    }
+   ],
+   "solution": "def c_to_f(c):\n    return c * 9 / 5 + 32\n\ndef f_to_c(f):\n    return (f - 32) * 5 / 9\n\ndef main():\n    print(\"Usage: from temps import c_to_f, f_to_c\")\n    print(\"c_to_f(100) ->\", c_to_f(100))\n\nif __name__ == \"__main__\":\n    main()",
+   "explain": "This is the video's 'Python library' scenario: importing gives you the functions, running the file directly shows how to use them.",
+   "id": "py042-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Make it importable",
+   "objective": "Refactor a script that asks for input at import time.",
+   "prompt": "The starter asks for a number and prints its square, but all at the top level, so importing it would\nblock waiting for input. Refactor it:\n\n- a function `square(n)` that returns n²\n- a `main()` that asks for the number and prints the square\n- the guard\n\nRunning it with input `4` must still print `16`.",
+   "example_in": "4",
+   "example_out": "16",
+   "starter": "number = int(input(\"Enter a number: \"))\nprint(number * number)",
+   "hints": [
+    "Separate the calculation (square) from the input/output (main).",
+    "main(): number = int(input(...)); print(square(number))",
+    "Nothing may run at the top level except definitions and the guard."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "4"
+     ],
+     "expect": [
+      "16"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "-3"
+     ],
+     "expect": [
+      "9"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "1"
+     ],
+     "expect": [],
+     "absent": [],
+     "check": "square(5) == 25",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "1"
+     ],
+     "expect": [],
+     "absent": [],
+     "check": "imported_output() == ''",
+     "name": "no input() on import",
+     "rand": null
+    }
+   ],
+   "solution": "def square(n):\n    return n * n\n\ndef main():\n    number = int(input(\"Enter a number: \"))\n    print(square(number))\n\nif __name__ == \"__main__\":\n    main()",
+   "explain": "Separating pure logic (square) from input/output (main) is the key design move. The logic becomes reusable and testable, and the program still works the same when run.",
+   "id": "py042-e4"
+  }
+ ],
+ "video": {
+  "number": 42,
+  "id": "8A0E1dSyjFM",
+  "duration": 553,
+  "title": "if __name__ == '__main__' for Python beginners",
+  "url": "https://www.youtube.com/watch?v=8A0E1dSyjFM&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "042_if-name-main-for-python-beginners",
+ "notebook": "notebooks/python/042_if-name-main-for-python-beginners.ipynb",
+ "phase": "p1",
+ "module": "p1m4",
+ "module_title": "Functions, scope & modules"
+}

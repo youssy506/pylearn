@@ -1,0 +1,362 @@
+{
+ "number": 25,
+ "summary": "Dictionaries: collections of key:value pairs, ordered and changeable with no duplicate\nkeys. Using capitals = {\"USA\": \"Washington D.C.\", ...}: dir()/help(), .get() (returns\nNone when a key is missing, so it works in an if), .update() to add or change a pair,\n.pop(key), .popitem() (last inserted), .clear(), .keys(), .values(), and .items() to loop\nover key, value pairs.",
+ "objectives": [
+  "Create a dictionary and look values up by key",
+  "Use get() safely for keys that might not exist",
+  "Add, change and remove pairs (update, pop, popitem, clear)",
+  "Iterate over keys(), values() and items()"
+ ],
+ "why": "Many things are naturally 'lookups': a word and its definition, a product and its price, a\nusername and a password hash. Dictionaries find a value by its key directly instead of\nsearching a list.",
+ "terms": [],
+ "concepts": [
+  {
+   "term": "key: value",
+   "text": "Each entry maps a unique key to a value: {\"USA\": \"Washington D.C.\"}."
+  },
+  {
+   "term": "d[key] vs d.get(key)",
+   "text": "d[key] raises KeyError if missing; d.get(key) returns None (or a default: d.get(key, 0))."
+  },
+  {
+   "term": "update()",
+   "text": "Adds new pairs or overwrites values of existing keys."
+  },
+  {
+   "term": "pop / popitem / clear",
+   "text": "Remove a given key / remove the last inserted pair / remove everything."
+  },
+  {
+   "term": "keys / values / items",
+   "text": "Views of the keys, the values, and (key, value) pairs — all iterable."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Capitals",
+   "code": "capitals = {\"USA\": \"Washington D.C.\",\n            \"India\": \"New Delhi\",\n            \"China\": \"Beijing\",\n            \"Russia\": \"Moscow\"}\nprint(capitals.get(\"India\"))\nprint(capitals.get(\"Japan\"))\nif capitals.get(\"Russia\"):\n    print(\"That capital exists\")\ncapitals.update({\"Germany\": \"Berlin\"})\ncapitals.update({\"USA\": \"Detroit\"})\ncapitals.pop(\"China\")\nfor key, value in capitals.items():\n    print(f\"{key}: {value}\")",
+   "explain": "get('Japan') prints None instead of crashing.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Keys and values",
+   "code": "capitals = {\"USA\": \"Washington D.C.\", \"India\": \"New Delhi\"}\nfor key in capitals.keys():\n    print(key)\nfor value in capitals.values():\n    print(value)",
+   "explain": "Looping over a dict directly (for key in capitals) also gives keys.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "d = {\"k\": v}",
+   "meaning": "Create"
+  },
+  {
+   "code": "d[key] / d.get(key, default)",
+   "meaning": "Look up"
+  },
+  {
+   "code": "d[key] = v  /  d.update({k: v})",
+   "meaning": "Add or change"
+  },
+  {
+   "code": "d.pop(key)  d.popitem()  d.clear()",
+   "meaning": "Remove"
+  },
+  {
+   "code": "for k, v in d.items():",
+   "meaning": "Loop over pairs"
+  },
+  {
+   "code": "key in d",
+   "meaning": "Does the key exist?"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Using d[key] for a key that may be missing.",
+   "fix": "KeyError. Use d.get(key) or check `key in d` first.",
+   "code": null
+  },
+  {
+   "mistake": "Expecting duplicate keys to coexist.",
+   "fix": "Assigning an existing key replaces its value.",
+   "code": null
+  },
+  {
+   "mistake": "Looping `for k, v in d:`.",
+   "fix": "Iterating a dict yields keys only. Use d.items() for pairs.",
+   "code": null
+  },
+  {
+   "mistake": "Relying on `if d.get(key):` when a value could be 0 or \"\".",
+   "fix": "Those are falsy. Use `if key in d:` or `if d.get(key) is not None:`.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "'No duplicates' applies to KEYS. Different keys can have the same value.",
+  "Dicts keep insertion order (guaranteed since Python 3.7), which is why popitem() removes the last inserted pair."
+ ],
+ "guided": [
+  {
+   "prompt": "Add a price for \"tea\" (1.5), then print every item and price.",
+   "starter": "menu = {\"coffee\": 2.5}\nmenu[___] = ___\nfor item, price in menu.___():\n    print(item, price)",
+   "solution": "menu = {\"coffee\": 2.5}\nmenu[\"tea\"] = 1.5\nfor item, price in menu.items():\n    print(item, price)",
+   "hint": "Assigning to a new key adds it; items() yields pairs.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "None 0",
+   "code": "d = {\"a\": 1}\nprint(d.get(\"b\"), d.get(\"b\", 0))"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "{'a': 3}",
+   "code": "d = {\"a\": 1}\nd[\"a\"] = 3\nprint(d)"
+  },
+  {
+   "kind": "concept",
+   "question": "Why is a dictionary better than two parallel lists for product prices?",
+   "answer": "The key and value stay together, lookups by name are direct (no index searching), and nothing can get out of sync.",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "Dicts map unique keys to values.",
+  "get() is the safe lookup; in checks for a key.",
+  "update/pop/popitem/clear modify; keys/values/items iterate."
+ ],
+ "cards": [
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "None",
+   "code": "capitals = {\"USA\": \"Washington D.C.\"}\nprint(capitals.get(\"Japan\"))",
+   "id": "py025-c1"
+  },
+  {
+   "kind": "debug",
+   "front": "Why KeyError, and two ways to fix it?",
+   "back": "\"Japan\" isn't a key. Use capitals.get(\"Japan\") or check `\"Japan\" in capitals` first.",
+   "code": "capitals = {\"USA\": \"Washington D.C.\"}\nprint(capitals[\"Japan\"])",
+   "id": "py025-c2"
+  },
+  {
+   "kind": "syntax",
+   "front": "Loop over keys and values of d together.",
+   "back": "for key, value in d.items():",
+   "code": null,
+   "id": "py025-c3"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "2",
+   "code": "d = {\"x\": 1, \"y\": 1}\nprint(len(d))",
+   "id": "py025-c4"
+  },
+  {
+   "kind": "concept",
+   "front": "What does update() do with a key that already exists?",
+   "back": "Overwrites its value.",
+   "code": null,
+   "id": "py025-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "Count how many times each word appears in a list of words.",
+   "back": "counts = {} ; for w in words: counts[w] = counts.get(w, 0) + 1",
+   "code": null,
+   "id": "py025-c6"
+  },
+  {
+   "kind": "explain",
+   "front": "Why can `if d.get(k):` give the wrong answer?",
+   "back": "If the stored value is falsy (0, \"\", False), the condition is False even though the key exists.",
+   "code": null,
+   "id": "py025-c7"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Capital lookup",
+   "objective": "Look up values safely with get().",
+   "prompt": "capitals = {\"USA\": \"Washington D.C.\", \"India\": \"New Delhi\", \"China\": \"Beijing\", \"Russia\": \"Moscow\"}.\nAsk for a country and print `The capital is <capital>` or `Unknown country`.",
+   "example_in": "India",
+   "example_out": "The capital is New Delhi",
+   "starter": "capitals = {\"USA\": \"Washington D.C.\", \"India\": \"New Delhi\", \"China\": \"Beijing\", \"Russia\": \"Moscow\"}",
+   "hints": [
+    "capitals.get(country)",
+    "get returns None when missing.",
+    "if capital is None: ..."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "India"
+     ],
+     "expect": [
+      "The capital is New Delhi"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "Japan"
+     ],
+     "expect": [
+      "Unknown country"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "capitals = {\"USA\": \"Washington D.C.\", \"India\": \"New Delhi\", \"China\": \"Beijing\", \"Russia\": \"Moscow\"}\ncountry = input(\"Country: \")\ncapital = capitals.get(country)\nif capital is None:\n    print(\"Unknown country\")\nelse:\n    print(f\"The capital is {capital}\")",
+   "explain": "get() never raises for a missing key, so the program handles unknown countries gracefully.",
+   "id": "py025-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Phone book",
+   "objective": "Add and update entries from user input.",
+   "prompt": "Start with an empty dict. Repeatedly ask for a name (q to quit) and a number; store\nit (a repeated name overwrites). Then print every entry as `<name>: <number>` in\ninsertion order, and `<n> contacts`.",
+   "example_in": "Ann\n111\nBob\n222\nAnn\n333\nq",
+   "example_out": "Ann: 333\nBob: 222\n2 contacts",
+   "starter": "book = {}",
+   "hints": [
+    "book[name] = number adds or overwrites.",
+    "for name, number in book.items():",
+    "len(book)"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "Ann",
+      "111",
+      "Bob",
+      "222",
+      "Ann",
+      "333",
+      "q"
+     ],
+     "expect": [
+      "Ann: 333",
+      "Bob: 222",
+      "2 contacts"
+     ],
+     "absent": [
+      "111"
+     ],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "book = {}\nwhile True:\n    name = input(\"Name (q to quit): \")\n    if name == \"q\":\n        break\n    book[name] = input(\"Number: \")\nfor name, number in book.items():\n    print(f\"{name}: {number}\")\nprint(f\"{len(book)} contacts\")",
+   "explain": "Keys are unique, so storing Ann again replaces her number rather than adding a second entry.",
+   "id": "py025-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Word counter",
+   "objective": "Use a dict as a counter.",
+   "prompt": "Ask for a sentence. Count how many times each (lowercase) word appears and print\n`<word>: <count>` for each word in order of first appearance.\nWords are separated by single spaces — use sentence.split() to get a list of words.",
+   "example_in": "the cat and the hat",
+   "example_out": "the: 2\ncat: 1\nand: 1\nhat: 1",
+   "starter": "",
+   "hints": [
+    "words = sentence.lower().split()",
+    "counts[word] = counts.get(word, 0) + 1",
+    "Loop over counts.items() to print."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "the cat and the hat"
+     ],
+     "expect": [
+      "the: 2",
+      "cat: 1",
+      "and: 1",
+      "hat: 1"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "Go go GO"
+     ],
+     "expect": [
+      "go: 3"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "sentence = input(\"Sentence: \")\ncounts = {}\nfor word in sentence.lower().split():\n    counts[word] = counts.get(word, 0) + 1\nfor word, count in counts.items():\n    print(f\"{word}: {count}\")",
+   "explain": "get(word, 0) supplies 0 for unseen words, so one line handles both the first and later occurrences. Counting with dicts is everywhere — from word frequencies to tokenizers in NLP.",
+   "id": "py025-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Invert a dictionary",
+   "objective": "Build a new dict with keys and values swapped, handling collisions.",
+   "prompt": "grades = {\"Ann\": \"A\", \"Bob\": \"B\", \"Cid\": \"A\", \"Dee\": \"C\", \"Eve\": \"B\"}.\nBuild a dict mapping each grade to a LIST of students, then print\n`<grade>: <names joined by ', '>` in order of first appearance.",
+   "example_in": "(no input)",
+   "example_out": "A: Ann, Cid\nB: Bob, Eve\nC: Dee",
+   "starter": "grades = {\"Ann\": \"A\", \"Bob\": \"B\", \"Cid\": \"A\", \"Dee\": \"C\", \"Eve\": \"B\"}",
+   "hints": [
+    "The new values are lists because several students share a grade.",
+    "if grade not in by_grade: by_grade[grade] = []",
+    "\", \".join(names) turns a list into one string."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "A: Ann, Cid",
+      "B: Bob, Eve",
+      "C: Dee"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "grades = {\"Ann\": \"A\", \"Bob\": \"B\", \"Cid\": \"A\", \"Dee\": \"C\", \"Eve\": \"B\"}\nby_grade = {}\nfor name, grade in grades.items():\n    if grade not in by_grade:\n        by_grade[grade] = []\n    by_grade[grade].append(name)\nfor grade, names in by_grade.items():\n    print(f\"{grade}: {', '.join(names)}\")",
+   "explain": "Because values aren't unique, inverting needs a value that can hold several keys — a list. This 'group by' pattern appears constantly in data processing.",
+   "id": "py025-e4"
+  }
+ ],
+ "video": {
+  "number": 25,
+  "id": "MZZSMaEAC2g",
+  "duration": 486,
+  "title": "Python dictionaries are easy",
+  "url": "https://www.youtube.com/watch?v=MZZSMaEAC2g&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "025_python-dictionaries-are-easy",
+ "notebook": "notebooks/python/025_python-dictionaries-are-easy.ipynb",
+ "phase": "p1",
+ "module": "p1m3",
+ "module_title": "Collections & games"
+}

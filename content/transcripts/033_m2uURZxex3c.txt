@@ -1,0 +1,152 @@
+# 033 Python default arguments are awesome! (https://youtu.be/m2uURZxex3c)
+[00:00] Hey everybody, today I'm going to
+[00:01] explain default arguments. Default
+[00:04] arguments are a default value for
+[00:06] certain parameters. The default is used
+[00:09] when that argument is omitted when you
+[00:11] invoke a function. In the last topic, we
+[00:14] discussed positional arguments. Today,
+[00:16] we will be examining default arguments.
+[00:18] Then in future topics, we'll examine
+[00:20] keyword and arbitrary arguments. Let's
+[00:23] begin. Let's define a function to
+[00:25] calculate net price.
+[00:28] There will be three parameters, an
+[00:30] original list price,
+[00:33] a discount, if there is one,
+[00:36] and sales tax.
+[00:39] We will return a net price, and here's
+[00:42] the formula.
+[00:44] List price times
+[00:47] one minus our discount percentage
+[00:52] times
+[00:54] one plus our sales tax.
+[00:57] Maybe I'm buying a PlayStation 5 for
+[01:00] $500.
+[01:02] I will pass in 500 for the list price.
+[01:05] Well, I can't actually execute this
+[01:07] function without also passing in an
+[01:09] argument for discount and tax. Perhaps
+[01:12] the discount is zero, and the sales tax
+[01:14] is 5%, 0.05.
+[01:18] Well, this would work, and I should
+[01:19] probably put this within a print
+[01:20] statement so you can see it.
+[01:24] There we are. My total is $525.
+[01:27] The list price of 500, no discount, and
+[01:30] 5% sales tax. Now, suppose that maybe
+[01:33] 90% of the time when we're executing
+[01:36] this function, most of the time discount
+[01:38] is zero, and our sales tax is almost
+[01:40] always the same. What we could do to
+[01:43] make this function a little more
+[01:44] flexible is to set these two parameters
+[01:47] to have a default value. In place of
+[01:49] sending in three arguments, we can pass
+[01:52] in one, then set our discount and our
+[01:54] tax to have a default value. So, I will
+[01:57] set discount to be zero
+[02:00] and tax to be 0.05, meaning 5%. So, this
+[02:04] function would work. Our total is 525.
+[02:08] And that's assuming that our discount is
+[02:10] zero and our tax is 5%. The nice thing
+[02:13] about using default arguments is that,
+[02:16] let's say that somebody has a discount,
+[02:18] well, this function would also accept up
+[02:20] to two additional arguments.
+[02:22] So, let's print
+[02:25] our net price.
+[02:27] 500 and our customer has a coupon for
+[02:31] 10% off. I'll add a second argument of
+[02:33] 0.1.
+[02:37] If we're passing in an argument for our
+[02:39] discount, we'll use whatever is passed
+[02:41] in rather than the default. Our total
+[02:43] now is $472.50.
+[02:47] Or maybe this time
+[02:49] they are not paying sales tax. I will
+[02:51] set the sales tax to be zero.
+[02:55] Now, the customer's total is $450.
+[02:58] So, that's kind of the nice thing about
+[02:59] default arguments. It makes your
+[03:01] functions more flexible and it can
+[03:03] reduce the number of arguments,
+[03:04] especially if the arguments that you're
+[03:06] passing in tend to be consistent. Most
+[03:08] of the time people don't have a discount
+[03:10] and almost everybody is paying 5% sales
+[03:12] tax. Why pass in arguments we don't have
+[03:14] to?
+[03:15] Let's cover an exercise. We'll create a
+[03:18] count up timer.
+[03:20] We will import the time module. We will
+[03:23] define this function.
+[03:25] Define count.
+[03:27] There will be two arguments.
+[03:29] Start
+[03:30] and end.
+[03:34] For X in range
+[03:37] start
+[03:40] comma
+[03:41] end.
+[03:42] Within the range function, the second
+[03:44] argument is exclusive, so I'm going to
+[03:46] add one to the end of our time.
+[03:50] Then I will print
+[03:52] X.
+[03:53] To make this thread that's running the
+[03:54] program sleep, you can access the time
+[03:56] module's sleep method, pass in one for
+[04:00] one second.
+[04:01] Then outside of the for loop, let's
+[04:04] print the word done.
+[04:07] To invoke this function, I need to pass
+[04:09] in two arguments.
+[04:11] A start time and an end time. I'll set
+[04:14] the start time to be zero, the end time
+[04:16] to be 10, 10 seconds.
+[04:19] So we start at zero, then we will
+[04:21] increment by one every second.
+[04:23] I'll speed up the video. I think you get
+[04:25] the idea, but we'll stop at 10.
+[04:30] Let's assume that most of the time a
+[04:32] user would like to begin at zero. Well,
+[04:34] we don't necessarily need to pass that
+[04:36] in as an argument. Let's set our start
+[04:39] parameter to have a default value of
+[04:41] zero.
+[04:43] We only need to pass in one argument,
+[04:46] but we do have a problem.
+[04:47] Non-default arguments should follow
+[04:50] default arguments. So if you use any
+[04:53] default arguments,
+[04:54] you'll want to be sure that they're
+[04:56] after any positional arguments. So let's
+[04:59] reverse these.
+[05:01] And that should work.
+[05:03] So now when I run this program, it's
+[05:05] assuming we'd like to start at zero,
+[05:08] but we'll need to pass in an ending
+[05:10] amount of seconds. When do we want to
+[05:12] stop?
+[05:14] That works the same.
+[05:16] But now we do have the option of
+[05:17] starting at a different number. This
+[05:19] time, let's end at 30,
+[05:22] but we will begin at 15.
+[05:26] We're beginning at 15, then we will
+[05:29] count to 30.
+[05:30] I'll speed up the video.
+[05:36] There we are. All right, everybody. So
+[05:38] in conclusion, default arguments, they
+[05:41] are default values for certain
+[05:43] parameters. The default value is used
+[05:46] when an argument is omitted. They can
+[05:48] make your functions more flexible and
+[05:50] reduce the number of arguments you have
+[05:51] to pass in, especially if those
+[05:53] arguments are consistent most of the
+[05:55] time. So, those are default arguments,
+[05:57] and in the next topic, we will discuss
+[05:59] keyword arguments. And well, yeah, those
+[06:01] are default arguments in Python.

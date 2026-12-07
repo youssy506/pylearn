@@ -1,0 +1,304 @@
+{
+ "number": 34,
+ "summary": "Keyword arguments: arguments preceded by the parameter name (title=\"Mr.\", first=\"Spongebob\"),\nwhich improve readability and make order irrelevant. Positional arguments must come before\nkeyword ones. Built-ins use them too: print(..., end=\" \") and print(..., sep=\"-\").\nExercise: get_phone(country, area, first, last) returning \"1-123-456-7890\".",
+ "objectives": [
+  "Call functions with keyword arguments",
+  "Mix positional and keyword arguments in the right order",
+  "Use print's end and sep keyword arguments"
+ ],
+ "why": "When a function has several parameters of the same type, keyword arguments document intent\nat the call site and prevent mix-ups like first and last name being swapped.",
+ "terms": [],
+ "concepts": [
+  {
+   "term": "Keyword argument",
+   "text": "name=value in a call; matched by name, not position."
+  },
+  {
+   "term": "Order rule",
+   "text": "Positional arguments first, then keyword arguments: hello(\"Hello\", title=\"Mr.\", ...)."
+  },
+  {
+   "term": "sep and end",
+   "text": "print(1, 2, 3, sep=\"-\") → 1-2-3; end replaces the final newline."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Keyword arguments",
+   "code": "def hello(greeting, title, first, last):\n    print(f\"{greeting} {title}{first} {last}\")\n\nhello(\"Hello\", title=\"Mr.\", last=\"John\", first=\"James\")",
+   "explain": "Order of keyword arguments doesn't matter.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Built-in keywords",
+   "code": "for x in range(1, 6):\n    print(x, end=\" \")\nprint()\nprint(\"1\", \"2\", \"3\", \"4\", \"5\", sep=\"-\")",
+   "explain": "end and sep are keyword arguments of print.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Phone number",
+   "code": "def get_phone(country, area, first, last):\n    return f\"{country}-{area}-{first}-{last}\"\n\nphone_num = get_phone(country=1, area=123, first=456, last=7890)\nprint(phone_num)",
+   "explain": "Each value is labelled, so the call explains itself.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "f(a, key=value)",
+   "meaning": "Positional then keyword"
+  },
+  {
+   "code": "print(*items, sep=\", \")",
+   "meaning": "Custom separator"
+  },
+  {
+   "code": "print(x, end=\"\")",
+   "meaning": "No newline"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Positional after keyword: hello(title=\"Mr.\", \"Hello\").",
+   "fix": "SyntaxError: positional argument follows keyword argument.",
+   "code": null
+  },
+  {
+   "mistake": "Misspelling the parameter name.",
+   "fix": "TypeError: got an unexpected keyword argument 'frist'.",
+   "code": null
+  },
+  {
+   "mistake": "Giving the same parameter twice.",
+   "fix": "hello(\"Hi\", greeting=\"Yo\", ...) → TypeError: multiple values for argument 'greeting'.",
+   "code": null
+  }
+ ],
+ "accuracy": [],
+ "guided": [
+  {
+   "prompt": "Print 2026/12/05 using sep.",
+   "starter": "print(\"2026\", \"12\", \"05\", ___=\"/\")",
+   "solution": "print(\"2026\", \"12\", \"05\", sep=\"/\")",
+   "hint": "print's separator keyword is sep.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "a-b-c!",
+   "code": "print(\"a\", \"b\", \"c\", sep=\"-\", end=\"!\")"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "Hello Mr.James John",
+   "code": "def hello(greeting, title, first, last):\n    print(f\"{greeting} {title}{first} {last}\")\n\nhello(\"Hello\", title=\"Mr.\", last=\"John\", first=\"James\")"
+  }
+ ],
+ "takeaways": [
+  "Keyword arguments match by name — order-free and self-documenting.",
+  "Positional before keyword.",
+  "print has sep and end."
+ ],
+ "cards": [
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "1-2-3",
+   "code": "print(1, 2, 3, sep=\"-\")",
+   "id": "py034-c1"
+  },
+  {
+   "kind": "debug",
+   "front": "Why is this a SyntaxError?",
+   "back": "A positional argument can't follow a keyword argument. Put \"Hello\" first.",
+   "code": "hello(title=\"Mr.\", \"Hello\", first=\"A\", last=\"B\")",
+   "id": "py034-c2"
+  },
+  {
+   "kind": "concept",
+   "front": "Two benefits of keyword arguments?",
+   "back": "Readability (each value is labelled) and order independence.",
+   "code": null,
+   "id": "py034-c3"
+  },
+  {
+   "kind": "apply",
+   "front": "Call get_phone so nobody can confuse area code and country code.",
+   "back": "get_phone(country=1, area=123, first=456, last=7890)",
+   "code": null,
+   "id": "py034-c4"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Phone number",
+   "objective": "Write a function meant to be called with keywords.",
+   "prompt": "Write get_phone(country, area, first, last) returning \"country-area-first-last\".",
+   "example_in": "get_phone(country=1, area=123, first=456, last=7890)",
+   "example_out": "1-123-456-7890",
+   "starter": "",
+   "hints": [
+    "Return an f-string with dashes.",
+    "Parameters in the order country, area, first, last.",
+    "Keyword calls work automatically."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "get_phone(country=1, area=123, first=456, last=7890) == \"1-123-456-7890\"",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "get_phone(last=7890, first=456, area=123, country=44) == \"44-123-456-7890\"",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "def get_phone(country, area, first, last):\n    return f\"{country}-{area}-{first}-{last}\"",
+   "explain": "Any function can be called with keyword arguments; the second test passes them in reverse order and still works.",
+   "id": "py034-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Join with sep",
+   "objective": "Use print's sep and end.",
+   "prompt": "Ask for 3 words and print them on ONE line separated by \" | \" and ending with \" <END>\\n\" — using a single print call with sep and end.",
+   "example_in": "a\nb\nc",
+   "example_out": "a | b | c <END>",
+   "starter": "",
+   "hints": [
+    "Read three inputs.",
+    "print(w1, w2, w3, sep=\" | \", end=\" <END>\\n\")",
+    "One print call only."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "a",
+      "b",
+      "c"
+     ],
+     "expect": [
+      "a | b | c <END>\n"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "x",
+      "y",
+      "z"
+     ],
+     "expect": [
+      "x | y | z <END>"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "w1 = input(\"Word 1: \")\nw2 = input(\"Word 2: \")\nw3 = input(\"Word 3: \")\nprint(w1, w2, w3, sep=\" | \", end=\" <END>\\n\")",
+   "explain": "sep goes between the values; end goes once after the last one.",
+   "id": "py034-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Formal greeting",
+   "objective": "Mix positional and keyword arguments with a default.",
+   "prompt": "Write hello(greeting, first, last, title=\"\") that returns\n\"<greeting> <title> <first> <last>\" — but without a double space when title is empty.\nhello(\"Hi\", first=\"Ada\", last=\"Lovelace\", title=\"Dr.\") → \"Hi Dr. Ada Lovelace\";\nhello(\"Hi\", first=\"Ada\", last=\"Lovelace\") → \"Hi Ada Lovelace\".",
+   "example_in": "hello(\"Hi\", first=\"Ada\", last=\"Lovelace\", title=\"Dr.\")",
+   "example_out": "Hi Dr. Ada Lovelace",
+   "starter": "",
+   "hints": [
+    "Build the name part first.",
+    "if title: name = title + \" \" + first ...",
+    "Or put the parts in a list and join the non-empty ones."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "hello(\"Hi\", first=\"Ada\", last=\"Lovelace\", title=\"Dr.\") == \"Hi Dr. Ada Lovelace\"",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "hello(\"Hi\", first=\"Ada\", last=\"Lovelace\") == \"Hi Ada Lovelace\"",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "def hello(greeting, first, last, title=\"\"):\n    if title:\n        return f\"{greeting} {title} {first} {last}\"\n    return f\"{greeting} {first} {last}\"",
+   "explain": "An empty string is falsy, so `if title:` handles the optional part cleanly.",
+   "id": "py034-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Keyword-only parameters",
+   "objective": "Force callers to use keywords (an unfamiliar syntax).",
+   "prompt": "Write transfer(amount, *, source, target) that returns\n\"Moved <amount> from <source> to <target>\". The bare * means source and target\nMUST be passed by keyword. Verify that transfer(5, \"A\", \"B\") raises TypeError.",
+   "example_in": "transfer(5, source=\"A\", target=\"B\")",
+   "example_out": "Moved 5 from A to B",
+   "starter": "",
+   "hints": [
+    "Parameters after a lone * are keyword-only.",
+    "def transfer(amount, *, source, target):",
+    "The positional call raises TypeError automatically."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "transfer(5, source=\"A\", target=\"B\") == \"Moved 5 from A to B\"",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "raises(TypeError, transfer, 5, \"A\", \"B\")",
+     "name": "positional call raises TypeError",
+     "rand": null
+    }
+   ],
+   "solution": "def transfer(amount, *, source, target):\n    return f\"Moved {amount} from {source} to {target}\"",
+   "explain": "Keyword-only parameters prevent dangerous mix-ups (which account is the source?) by making the call site spell it out. The second test uses the checker's raises() helper to confirm a positional call fails.",
+   "id": "py034-e4"
+  }
+ ],
+ "video": {
+  "number": 34,
+  "id": "7QCHpAtlSMo",
+  "duration": 404,
+  "title": "Python keyword arguments are awesome!",
+  "url": "https://www.youtube.com/watch?v=7QCHpAtlSMo&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "034_python-keyword-arguments-are-awesome",
+ "notebook": "notebooks/python/034_python-keyword-arguments-are-awesome.ipynb",
+ "phase": "p1",
+ "module": "p1m4",
+ "module_title": "Functions, scope & modules"
+}

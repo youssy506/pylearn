@@ -1,0 +1,380 @@
+{
+ "number": 69,
+ "summary": "Writing (outputting) files: plain text, JSON and CSV. For text, choose a relative or absolute\nfile_path such as \"output.txt\" and write `with open(file_path, \"w\") as file: file.write(text_data)`.\nThe with statement closes the file for you when the block ends. Modes: \"w\" writes (overwriting),\n\"x\" writes only if the file doesn't exist yet (otherwise FileExistsError, which you can catch), \"a\"\nappends (add \"\\n\" to put new data on a new line) and \"r\" reads (next video). write() needs a string,\nso writing a list raises TypeError: loop over it and write each item, followed by \"\\n\" or a space.\nJSON (key-value pairs, e.g. an employee dictionary): `import json` and `json.dump(employee, file,\nindent=4)`. CSV (comma-separated values, like a spreadsheet): `import csv`, a 2D list of rows,\n`writer = csv.writer(file)` and `writer.writerow(row)` for each row; open the file with newline=\"\"\nto avoid blank lines between rows.",
+ "objectives": [
+  "Write text to a file with open() in a with block",
+  "Choose between the w, x and a modes and handle FileExistsError",
+  "Write the items of a list, one per line",
+  "Output a dictionary as JSON and a 2D list as CSV"
+ ],
+ "why": "Saving results, logs, settings and exported data are everyday programming jobs. Writing files is\nhow your programs remember things after they finish.",
+ "terms": [
+  "with statement",
+  "open()",
+  "file object",
+  "mode",
+  "w",
+  "x",
+  "a",
+  "FileExistsError",
+  "JSON",
+  "json.dump",
+  "CSV",
+  "csv.writer",
+  "writerow"
+ ],
+ "concepts": [
+  {
+   "term": "with open(...) as file",
+   "text": "open() returns a file object; `as file` names it. The with statement closes the file automatically when the block ends, even if an error happens."
+  },
+  {
+   "term": "Modes",
+   "text": "\"w\" write (creates or overwrites), \"x\" write only if the file doesn't exist (FileExistsError otherwise), \"a\" append to the end, \"r\" read."
+  },
+  {
+   "term": "write() takes a string",
+   "text": "file.write(text) writes exactly that text, with no newline added. Collections must be looped over; add \"\\n\" yourself for separate lines."
+  },
+  {
+   "term": "JSON",
+   "text": "A text format of key-value pairs, perfect for dictionaries. json.dump(data, file, indent=4) writes it neatly indented."
+  },
+  {
+   "term": "CSV",
+   "text": "Comma-separated values: rows and columns like a spreadsheet. csv.writer(file) creates a writer; writer.writerow(row) writes one list as one line. Use newline=\"\" in open()."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Write, then append",
+   "code": "text_data = \"I like pizza!\"\nfile_path = \"output.txt\"\n\nwith open(file_path, \"w\") as file:\n    file.write(text_data)\nprint(f\"Text file '{file_path}' was created\")\n\nwith open(file_path, \"a\") as file:\n    file.write(\"\\n\" + text_data)\n\nwith open(file_path, \"r\") as file:   # reading comes next lesson\n    print(file.read())",
+   "explain": "w creates (or overwrites) the file; a adds to the end. \\n puts the second sentence on a new line.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Mode x and FileExistsError",
+   "code": "file_path = \"output.txt\"\n\nwith open(file_path, \"w\") as file:\n    file.write(\"first version\")\n\ntry:\n    with open(file_path, \"x\") as file:\n        file.write(\"second version\")\n    print(f\"Text file '{file_path}' was created\")\nexcept FileExistsError:\n    print(\"That file already exists!\")",
+   "explain": "x refuses to overwrite an existing file, so we catch the exception.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "A list, a JSON file and a CSV file",
+   "code": "import json\nimport csv\n\nemployees = [\"Eugene\", \"Squidward\", \"SpongeBob\", \"Patrick\"]\nwith open(\"employees.txt\", \"w\") as file:\n    for employee in employees:\n        file.write(employee + \"\\n\")\n\nemployee = {\"name\": \"SpongeBob\", \"age\": 30, \"job\": \"cook\"}\nwith open(\"employee.json\", \"w\") as file:\n    json.dump(employee, file, indent=4)\nprint(\"Json file 'employee.json' was created\")\n\nrows = [[\"Name\", \"Age\", \"Job\"],\n        [\"SpongeBob\", 30, \"Cook\"],\n        [\"Patrick\", 37, \"Unemployed\"],\n        [\"Sandy\", 27, \"Scientist\"]]\nwith open(\"employees.csv\", \"w\", newline=\"\") as file:\n    writer = csv.writer(file)\n    for row in rows:\n        writer.writerow(row)\nprint(\"CSV file 'employees.csv' was created\")",
+   "explain": "Loop to write a list; json.dump for dictionaries; csv.writer + writerow for tables.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "with open(path, \"w\") as file:",
+   "meaning": "Open for writing (overwrites)"
+  },
+  {
+   "code": "file.write(text)",
+   "meaning": "Write a string"
+  },
+  {
+   "code": "open(path, \"x\")",
+   "meaning": "Write only if the file doesn't exist"
+  },
+  {
+   "code": "open(path, \"a\")",
+   "meaning": "Append to the end"
+  },
+  {
+   "code": "json.dump(data, file, indent=4)",
+   "meaning": "Write a dictionary as JSON"
+  },
+  {
+   "code": "csv.writer(file).writerow(row)",
+   "meaning": "Write one CSV row"
+  },
+  {
+   "code": "open(path, \"w\", newline=\"\")",
+   "meaning": "Open a CSV file without extra blank lines"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Writing a list directly.",
+   "fix": "write() argument must be str, not list (TypeError). Loop and write each item.",
+   "code": "with open(\"out.txt\", \"w\") as file:\n    file.write([\"Eugene\", \"Squidward\"])"
+  },
+  {
+   "mistake": "Expecting write() to add a newline.",
+   "fix": "It doesn't. Add \"\\n\" before or after each piece of text.",
+   "code": null
+  },
+  {
+   "mistake": "Using w when you meant a.",
+   "fix": "w erases the old content first. Use a to add to the end.",
+   "code": null
+  },
+  {
+   "mistake": "Single backslashes in absolute Windows paths.",
+   "fix": "Use double backslashes or forward slashes.",
+   "code": null
+  },
+  {
+   "mistake": "Opening a CSV file without newline=\"\".",
+   "fix": "On Windows you get a blank line between rows.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "A file opened without with must be closed yourself with file.close(); otherwise data may not be written yet.",
+  "write() also works with numbers only after converting them: file.write(str(42)).",
+  "The video's JSON keys are lowercase strings; JSON keys are always strings."
+ ],
+ "guided": [
+  {
+   "prompt": "Open the file in append mode so each run adds a line. Expected file content after the program: two lines, `I like pizza!` twice.",
+   "starter": "with open(\"pizza.txt\", \"w\") as file:\n    file.write(\"I like pizza!\")\n\nwith open(\"pizza.txt\", \"___\") as file:\n    file.write(\"\\nI like pizza!\")\n\nwith open(\"pizza.txt\") as file:\n    print(file.read())",
+   "solution": "with open(\"pizza.txt\", \"w\") as file:\n    file.write(\"I like pizza!\")\n\nwith open(\"pizza.txt\", \"a\") as file:\n    file.write(\"\\nI like pizza!\")\n\nwith open(\"pizza.txt\") as file:\n    print(file.read())",
+   "hint": "Which one-letter mode adds to the end instead of overwriting?",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "I like pizza!I like pizza!",
+   "code": "with open(\"demo.txt\", \"w\") as file:\n    file.write(\"I like pizza!\")\nwith open(\"demo.txt\", \"a\") as file:\n    file.write(\"I like pizza!\")\nwith open(\"demo.txt\") as file:\n    print(file.read())"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "That file already exists!",
+   "code": "with open(\"exists.txt\", \"w\") as file:\n    file.write(\"hi\")\ntry:\n    with open(\"exists.txt\", \"x\") as file:\n        file.write(\"hi again\")\nexcept FileExistsError:\n    print(\"That file already exists!\")"
+  },
+  {
+   "kind": "concept",
+   "question": "What does the with statement do for you when working with files?",
+   "answer": "It closes the file automatically when the block ends (even if an exception happens), so you don't have to call close().",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "with open(path, mode) as file: ... closes the file for you.",
+  "w overwrites, x refuses to overwrite, a appends.",
+  "write() needs a string: loop over lists and add \\n yourself.",
+  "json.dump for dictionaries, csv.writer + writerow for tables."
+ ],
+ "cards": [
+  {
+   "kind": "concept",
+   "front": "Difference between the w, x and a modes?",
+   "back": "w writes and overwrites; x writes only if the file doesn't exist (FileExistsError otherwise); a appends to the end.",
+   "code": null,
+   "id": "py069-c1"
+  },
+  {
+   "kind": "syntax",
+   "front": "Write the dictionary employee to the open file as indented JSON.",
+   "back": "json.dump(employee, file, indent=4)",
+   "code": null,
+   "id": "py069-c2"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "3",
+   "code": "with open(\"names.txt\", \"w\") as file:\n    for name in [\"Eugene\", \"SpongeBob\", \"Patrick\"]:\n        file.write(name + \"\\n\")\nwith open(\"names.txt\") as file:\n    print(len(file.read().splitlines()))",
+   "id": "py069-c3"
+  },
+  {
+   "kind": "debug",
+   "front": "Why does this raise TypeError?",
+   "back": "write() only accepts a string. Loop over the list and write each item (plus \"\\n\").",
+   "code": "with open(\"out.txt\", \"w\") as file:\n    file.write([\"Eugene\", \"Squidward\"])",
+   "id": "py069-c4"
+  },
+  {
+   "kind": "explain",
+   "front": "Why is a dictionary a great candidate for a JSON file?",
+   "back": "JSON is made of key-value pairs, exactly like a dictionary, so json.dump can write it directly.",
+   "code": null,
+   "id": "py069-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "Write the 2D list rows to data.csv.",
+   "back": "with open(\"data.csv\", \"w\", newline=\"\") as file:\n    writer = csv.writer(file)\n    for row in rows:\n        writer.writerow(row)",
+   "code": null,
+   "id": "py069-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Save a sentence",
+   "objective": "Write text to a file with a with block.",
+   "prompt": "Write `text_data` to `output.txt` (mode \"w\") and then print `Text file 'output.txt' was created`.",
+   "example_in": "(no input)",
+   "example_out": "Text file 'output.txt' was created",
+   "starter": "import os\n\ntext_data = \"I like pizza!\"\nfile_path = \"output.txt\"\nif os.path.exists(file_path):   # setup: start fresh every run\n    os.remove(file_path)\n\n# write text_data to the file here\n\nprint(f\"Text file '{file_path}' was created\")",
+   "hints": [
+    "with open(file_path, \"w\") as file:",
+    "Inside the block: file.write(text_data)"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Text file 'output.txt' was created"
+     ],
+     "absent": [],
+     "check": "open('output.txt').read() == 'I like pizza!'",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "import os\n\ntext_data = \"I like pizza!\"\nfile_path = \"output.txt\"\nif os.path.exists(file_path):   # setup: start fresh every run\n    os.remove(file_path)\n\nwith open(file_path, \"w\") as file:\n    file.write(text_data)\n\nprint(f\"Text file '{file_path}' was created\")",
+   "explain": "open() in w mode creates the file (or empties it), write() puts the text in, and with closes it.",
+   "id": "py069-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "One employee per line",
+   "objective": "Write each item of a list on its own line.",
+   "prompt": "The starter crashes with TypeError. Write each employee to `employees.txt`, one per line (each\nfollowed by a newline).",
+   "example_in": "(no input)",
+   "example_out": "employees.txt:\nEugene\nSquidward\nSpongeBob\nPatrick",
+   "starter": "employees = [\"Eugene\", \"Squidward\", \"SpongeBob\", \"Patrick\"]\n\nwith open(\"employees.txt\", \"w\") as file:\n    file.write(employees)",
+   "hints": [
+    "for employee in employees:",
+    "file.write(employee + \"\\n\")"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "open('employees.txt').read() == 'Eugene\\nSquidward\\nSpongeBob\\nPatrick\\n'",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "employees = [\"Eugene\", \"Squidward\", \"SpongeBob\", \"Patrick\"]\n\nwith open(\"employees.txt\", \"w\") as file:\n    for employee in employees:\n        file.write(employee + \"\\n\")",
+   "explain": "write() takes one string at a time, so the loop writes each name followed by a newline character.",
+   "id": "py069-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Notes that never overwrite",
+   "objective": "Use the x and a modes and handle FileExistsError.",
+   "prompt": "Write two functions:\n- `save_note(path, text)`: create the file with mode \"x\" and return `Text file '<path>' was created`;\n  if it already exists return `That file already exists` (and don't change it)\n- `add_line(path, text)`: append text followed by a newline",
+   "example_in": "save_note(\"notes/todo.txt\", \"Buy milk\")",
+   "example_out": "\"Text file 'notes/todo.txt' was created\"",
+   "starter": "import os\n\n# setup: start with an empty notes folder every run\nos.makedirs(\"notes\", exist_ok=True)\nfor name in os.listdir(\"notes\"):\n    os.remove(os.path.join(\"notes\", name))\n\n\ndef save_note(path, text):\n    with open(path, \"w\") as file:\n        file.write(text)\n    return f\"Text file '{path}' was created\"\n\n\ndef add_line(path, text):\n    pass\n\n\nprint(save_note(\"notes/todo.txt\", \"Buy milk\\n\"))\nprint(save_note(\"notes/todo.txt\", \"Oops\\n\"))\nadd_line(\"notes/todo.txt\", \"Feed Gary\")",
+   "hints": [
+    "Use open(path, \"x\") inside try:",
+    "except FileExistsError: return \"That file already exists\"",
+    "add_line: open(path, \"a\") and write(text + \"\\n\")"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Text file 'notes/todo.txt' was created",
+      "That file already exists"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "open('notes/todo.txt').read() == 'Buy milk\\nFeed Gary\\n'",
+     "name": "original kept, line appended",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "save_note('notes/a.txt', 'one') == \"Text file 'notes/a.txt' was created\" and save_note('notes/a.txt', 'two') == 'That file already exists' and open('notes/a.txt').read() == 'one'",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "import os\n\n# setup: start with an empty notes folder every run\nos.makedirs(\"notes\", exist_ok=True)\nfor name in os.listdir(\"notes\"):\n    os.remove(os.path.join(\"notes\", name))\n\n\ndef save_note(path, text):\n    try:\n        with open(path, \"x\") as file:\n            file.write(text)\n        return f\"Text file '{path}' was created\"\n    except FileExistsError:\n        return \"That file already exists\"\n\n\ndef add_line(path, text):\n    with open(path, \"a\") as file:\n        file.write(text + \"\\n\")\n\n\nprint(save_note(\"notes/todo.txt\", \"Buy milk\\n\"))\nprint(save_note(\"notes/todo.txt\", \"Oops\\n\"))\nadd_line(\"notes/todo.txt\", \"Feed Gary\")",
+   "explain": "Mode x protects existing files by raising FileExistsError; a adds to the end without touching what's there.",
+   "id": "py069-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Export JSON and CSV",
+   "objective": "Write a dictionary as JSON and a table as CSV.",
+   "prompt": "Write:\n- `save_json(data, path)`: write data as JSON indented by 4 spaces\n- `save_csv(rows, path)`: write a 2D list as CSV (remember newline=\"\")\nBoth return the path. The program at the bottom must work.",
+   "example_in": "save_json({\"name\": \"SpongeBob\"}, \"employee.json\")",
+   "example_out": "'employee.json'",
+   "starter": "import json\nimport csv\n\n\ndef save_json(data, path):\n    pass\n\n\ndef save_csv(rows, path):\n    pass\n\n\nemployee = {\"name\": \"SpongeBob\", \"age\": 30, \"job\": \"cook\"}\nrows = [[\"Name\", \"Age\", \"Job\"], [\"SpongeBob\", 30, \"Cook\"], [\"Sandy\", 27, \"Scientist\"]]\nprint(f\"Json file '{save_json(employee, 'employee.json')}' was created\")\nprint(f\"CSV file '{save_csv(rows, 'employees.csv')}' was created\")",
+   "hints": [
+    "with open(path, \"w\") as file: json.dump(data, file, indent=4)",
+    "with open(path, \"w\", newline=\"\") as file: writer = csv.writer(file) and writerow each row",
+    "Return path at the end of each function."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Json file 'employee.json' was created",
+      "CSV file 'employees.csv' was created"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "json.load(open('employee.json')) == {'name': 'SpongeBob', 'age': 30, 'job': 'cook'}",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "'\\n    \"name\": \"SpongeBob\"' in open('employee.json').read()",
+     "name": "indented by 4 spaces",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "open('employees.csv').read() == 'Name,Age,Job\\nSpongeBob,30,Cook\\nSandy,27,Scientist\\n'",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "import json\nimport csv\n\n\ndef save_json(data, path):\n    with open(path, \"w\") as file:\n        json.dump(data, file, indent=4)\n    return path\n\n\ndef save_csv(rows, path):\n    with open(path, \"w\", newline=\"\") as file:\n        writer = csv.writer(file)\n        for row in rows:\n            writer.writerow(row)\n    return path\n\n\nemployee = {\"name\": \"SpongeBob\", \"age\": 30, \"job\": \"cook\"}\nrows = [[\"Name\", \"Age\", \"Job\"], [\"SpongeBob\", 30, \"Cook\"], [\"Sandy\", 27, \"Scientist\"]]\nprint(f\"Json file '{save_json(employee, 'employee.json')}' was created\")\nprint(f\"CSV file '{save_csv(rows, 'employees.csv')}' was created\")",
+   "explain": "json.dump converts the dictionary to JSON text; the csv writer joins each row's values with commas.",
+   "id": "py069-e4"
+  }
+ ],
+ "video": {
+  "number": 69,
+  "id": "1IYrmTTKOoI",
+  "duration": 827,
+  "title": "Write files using Python!",
+  "url": "https://www.youtube.com/watch?v=1IYrmTTKOoI&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "069_write-files-using-python",
+ "notebook": "notebooks/python/069_write-files-using-python.ipynb",
+ "phase": "p1",
+ "module": "p1m6",
+ "module_title": "Advanced Python & libraries"
+}

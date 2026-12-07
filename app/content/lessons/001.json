@@ -1,0 +1,302 @@
+{
+ "number": 1,
+ "summary": "The video installs the Python interpreter (ticking \"Add python.exe to PATH\" on Windows),\ninstalls an IDE (PyCharm Community, or VS Code with the Python extension), creates a\nproject with a main.py file, prints \"I like pizza\" and a second line with print(), and\nintroduces comments written with #.",
+ "objectives": [
+  "Explain what the Python interpreter and an IDE each do",
+  "Create a .py file and run it",
+  "Use print() to display text, one call per line of output",
+  "Write comments with # and know the interpreter ignores them"
+ ],
+ "why": "A computer only runs machine code. The **interpreter** reads your Python source and\nexecutes it for you; the **IDE** is just a comfortable place to write and run that source.\n`print()` is the first way your program can *show* you what it is doing, which is why\nyou will use it constantly to check your understanding.",
+ "terms": [],
+ "concepts": [
+  {
+   "term": "Interpreter",
+   "text": "The program (python.exe) that reads your .py file and executes it line by line, top to bottom."
+  },
+  {
+   "term": "IDE",
+   "text": "Integrated Development Environment: an editor with a Run button, error highlighting and a console (PyCharm, VS Code)."
+  },
+  {
+   "term": "print()",
+   "text": "A built-in function that writes text to the console. Each call ends with a new line by default."
+  },
+  {
+   "term": "String",
+   "text": "Text between quotes: \"I like pizza\" or 'I like pizza'. Without quotes, Python thinks the word is a name of something."
+  },
+  {
+   "term": "Comment",
+   "text": "Everything after # on a line. Notes for humans; the interpreter skips them."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Your first program",
+   "code": "# This is my first Python program\nprint(\"I like pizza\")\nprint(\"It's really good\")",
+   "explain": "Two print() calls produce two lines. The comment line produces nothing.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Comments can sit at the end of a line",
+   "code": "print(\"Hello\")  # this note is ignored\n# print(\"This line is switched off\")\nprint(\"Bye\")",
+   "explain": "Putting # in front of code is a quick way to *disable* it while experimenting.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "print(\"text\")",
+   "meaning": "Display text and move to a new line"
+  },
+  {
+   "code": "# note",
+   "meaning": "A comment; ignored by Python"
+  },
+  {
+   "code": "\"double\" or 'single'",
+   "meaning": "Both kinds of quotes make a string"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Forgetting the quotes around text.",
+   "fix": "Text must be inside quotes, otherwise Python looks for a variable with that name.",
+   "code": "print(I like pizza)   # SyntaxError"
+  },
+  {
+   "mistake": "Mismatched quotes.",
+   "fix": "Start and end the string with the same kind of quote.",
+   "code": "print(\"I like pizza')"
+  },
+  {
+   "mistake": "Not ticking 'Add python.exe to PATH' on Windows.",
+   "fix": "Re-run the installer and choose Modify, or use the `py` launcher in the terminal.",
+   "code": null
+  },
+  {
+   "mistake": "Capital P: Print(...)",
+   "fix": "Python is case-sensitive. The function is print, all lowercase.",
+   "code": "Print(\"hi\")   # NameError"
+  }
+ ],
+ "accuracy": [],
+ "guided": [
+  {
+   "prompt": "Complete the program so it prints two lines: `Python is fun` and `I am learning`.",
+   "starter": "print(___)\nprint(___)",
+   "solution": "print(\"Python is fun\")\nprint(\"I am learning\")",
+   "hint": "Each line needs its own print() and the text must be in quotes.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What does this print?",
+   "answer": "A\nC\n(the commented line is skipped)",
+   "code": "print(\"A\")\n# print(\"B\")\nprint(\"C\")"
+  },
+  {
+   "kind": "concept",
+   "question": "Why do we need an interpreter at all?",
+   "answer": "The CPU only understands machine code. The interpreter reads Python source and carries out each instruction.",
+   "code": null
+  },
+  {
+   "kind": "debug",
+   "question": "Why does this fail and how do you fix it?",
+   "answer": "Python is case-sensitive: use print, not Print.",
+   "code": "Print(\"Hello\")"
+  }
+ ],
+ "takeaways": [
+  "The interpreter runs your code; the IDE is where you write it.",
+  "print() shows output; each call prints on its own line.",
+  "Text must be in matching quotes.",
+  "# starts a comment that Python ignores."
+ ],
+ "cards": [
+  {
+   "kind": "concept",
+   "front": "What is the difference between the Python interpreter and an IDE?",
+   "back": "The interpreter actually executes Python code. The IDE is an editor that helps you write and run it (it calls the interpreter for you).",
+   "code": null,
+   "id": "py001-c1"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "Pizza\nTacos",
+   "code": "print(\"Pizza\")\n# print(\"Burgers\")\nprint(\"Tacos\")",
+   "id": "py001-c2"
+  },
+  {
+   "kind": "debug",
+   "front": "Find and fix the bug.",
+   "back": "Missing quotes: print(\"Hello world\")",
+   "code": "print(Hello world)",
+   "id": "py001-c3"
+  },
+  {
+   "kind": "syntax",
+   "front": "How do you write a comment in Python?",
+   "back": "Start it with #. Everything after # on that line is ignored.",
+   "code": null,
+   "id": "py001-c4"
+  },
+  {
+   "kind": "explain",
+   "front": "Why might you 'comment out' a line of code instead of deleting it?",
+   "back": "To switch it off temporarily while testing, so you can easily turn it back on.",
+   "code": null,
+   "id": "py001-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "You want to print the sentence: It's raining. Which quotes should surround it and why?",
+   "back": "Use double quotes: \"It's raining\". The apostrophe is a single quote, so single quotes would end the string early.",
+   "code": null,
+   "id": "py001-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Three-line introduction",
+   "objective": "Use several print() calls to produce exact output.",
+   "prompt": "Print exactly these three lines:\n\n    I like pizza\n    It's really good\n    This is my first Python program",
+   "example_in": "(no input)",
+   "example_out": "I like pizza\nIt's really good\nThis is my first Python program",
+   "starter": "# Write three print() calls below",
+   "hints": [
+    "You need one print() per line.",
+    "The second line contains an apostrophe, so wrap it in double quotes.",
+    "print(\"It's really good\")"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "I like pizza\n",
+      "It's really good\n",
+      "This is my first Python program\n"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "print(\"I like pizza\")\nprint(\"It's really good\")\nprint(\"This is my first Python program\")",
+   "explain": "Each print() call writes its text followed by a newline, so three calls give three lines. Double quotes let the apostrophe in It's be part of the text.",
+   "id": "py001-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Fix the broken program",
+   "objective": "Read error messages and repair simple syntax mistakes.",
+   "prompt": "The starter code has two bugs. Fix them so the program prints:\n\n    Hello\n    Goodbye",
+   "example_in": "(no input)",
+   "example_out": "Hello\nGoodbye",
+   "starter": "Print(\"Hello\")\n# print(\"Ignore me\")\nprint(Goodbye)",
+   "hints": [
+    "Run it and read the first error. Which name does Python not recognise?",
+    "Python is case-sensitive, and text needs quotes.",
+    "Print -> print, and Goodbye needs quotes. The commented line is NOT a bug: leave it as a comment."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Hello\n",
+      "Goodbye"
+     ],
+     "absent": [
+      "Ignore me"
+     ],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "print(\"Hello\")\n# print(\"Ignore me\")\nprint(\"Goodbye\")",
+   "explain": "`Print` is not a known name (NameError) and `Goodbye` without quotes is treated as a variable. The commented line is intentionally left as a comment, so it must not print.",
+   "id": "py001-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Receipt banner",
+   "objective": "Plan output line by line, including blank lines.",
+   "prompt": "Print this receipt header exactly (the 3rd line is empty):\n\n    ==========\n    PIZZA SHOP\n\n    Thank you!\n    ==========\n\nHint: print() with nothing inside prints an empty line.",
+   "example_in": "(no input)",
+   "example_out": "==========\nPIZZA SHOP\n\nThank you!\n==========",
+   "starter": "",
+   "hints": [
+    "Count the lines: there are five, one of them empty.",
+    "An empty print() prints just a newline.",
+    "print(\"==========\")\nprint(\"PIZZA SHOP\")\nprint()\n..."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "==========\nPIZZA SHOP\n\nThank you!\n==========\n"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "print(\"==========\")\nprint(\"PIZZA SHOP\")\nprint()\nprint(\"Thank you!\")\nprint(\"==========\")",
+   "explain": "Breaking the target output into lines first, then writing one print() per line, is how you plan any output. print() with no arguments outputs only the newline.",
+   "id": "py001-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Quotes inside quotes",
+   "objective": "Choose quote styles so text containing quotes still works.",
+   "prompt": "Print these two lines exactly:\n\n    She said \"hi\"\n    It's Bro's code\n\nThe first contains double quotes; the second contains apostrophes.",
+   "example_in": "(no input)",
+   "example_out": "She said \"hi\"\nIt's Bro's code",
+   "starter": "",
+   "hints": [
+    "A string can contain the *other* kind of quote freely.",
+    "Wrap the first line in single quotes, the second in double quotes.",
+    "print('She said \"hi\"')"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "She said \"hi\"\n",
+      "It's Bro's code"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "print('She said \"hi\"')\nprint(\"It's Bro's code\")",
+   "explain": "Python ends a string at the next matching quote. Using the opposite quote style for the outside lets the inner quotes be ordinary characters.",
+   "id": "py001-e4"
+  }
+ ],
+ "video": {
+  "number": 1,
+  "id": "Sg4GMVMdOPo",
+  "duration": 350,
+  "title": "Start coding with PYTHON in 5 minutes!",
+  "url": "https://www.youtube.com/watch?v=Sg4GMVMdOPo&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "001_start-coding-with-python",
+ "notebook": "notebooks/python/001_start-coding-with-python.ipynb",
+ "phase": "p1",
+ "module": "p1m1",
+ "module_title": "First programs & decisions"
+}

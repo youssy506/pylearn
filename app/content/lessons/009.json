@@ -1,0 +1,410 @@
+{
+ "number": 9,
+ "summary": "Temperature converter: input a unit (C or F) and a temperature, convert Celsius to\nFahrenheit with 9 * temp / 5 + 32 and Fahrenheit to Celsius with (temp - 32) * 5 / 9,\nround to one decimal, and print an error for an invalid unit (tested first with K).",
+ "objectives": [
+  "Translate the C↔F formulas into Python with correct precedence",
+  "Test the error branch first, then each conversion",
+  "Round results for display"
+ ],
+ "why": "Formulas are where operator precedence bites. (temp - 32) * 5 / 9 is not the same as\ntemp - 32 * 5 / 9. This exercise trains you to use parentheses deliberately.",
+ "terms": [],
+ "concepts": [
+  {
+   "term": "Operator precedence",
+   "text": "** before * / % before + -. Parentheses override everything."
+  },
+  {
+   "term": "C → F",
+   "text": "F = 9 * C / 5 + 32"
+  },
+  {
+   "term": "F → C",
+   "text": "C = (F - 32) * 5 / 9 — the parentheses are essential."
+  },
+  {
+   "term": "Test each branch",
+   "text": "Deliberately enter invalid input to make sure the else branch works too."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Temperature converter",
+   "code": "unit = input(\"Is this temperature in Celsius or Fahrenheit (C/F): \")\ntemp = float(input(\"Enter the temperature: \"))\n\nif unit == \"C\":\n    temp = round((9 * temp) / 5 + 32, 1)\n    print(f\"The temperature in Fahrenheit is: {temp}°F\")\nelif unit == \"F\":\n    temp = round((temp - 32) * 5 / 9, 1)\n    print(f\"The temperature in Celsius is: {temp}°C\")\nelse:\n    print(f\"{unit} is an invalid unit of measurement\")",
+   "explain": "33 C -> 91.4°F, 91.4 F -> 33.0°C.",
+   "stdin": [
+    "C",
+    "33"
+   ],
+   "desktop": null
+  },
+  {
+   "title": "Precedence matters",
+   "code": "f = 212\nprint((f - 32) * 5 / 9)   # 100.0  correct\nprint(f - 32 * 5 / 9)     # 194.22…  wrong!",
+   "explain": "Without parentheses, 32 * 5 / 9 is computed first.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "(a - b) * c",
+   "meaning": "Parentheses force evaluation order"
+  },
+  {
+   "code": "round(x, 1)",
+   "meaning": "One decimal"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Missing parentheses in (F - 32) * 5 / 9.",
+   "fix": "Multiplication happens before subtraction, giving a wrong answer.",
+   "code": null
+  },
+  {
+   "mistake": "Not testing the invalid branch.",
+   "fix": "Type a bad unit on purpose (e.g. K) to check your error message.",
+   "code": null
+  }
+ ],
+ "accuracy": [],
+ "guided": [
+  {
+   "prompt": "Fix the formula so 212°F prints 100.0.",
+   "starter": "f = 212\nc = f - 32 * 5 / 9\nprint(c)",
+   "solution": "f = 212\nc = (f - 32) * 5 / 9\nprint(c)",
+   "hint": "Which operation should happen first?",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "14",
+   "code": "print(2 + 3 * 4)"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "20",
+   "code": "print((2 + 3) * 4)"
+  },
+  {
+   "kind": "concept",
+   "question": "Why test with an invalid unit like K before testing real conversions?",
+   "answer": "To confirm the error branch works; untested branches hide bugs.",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "Use parentheses to make formula order explicit.",
+  "C→F: 9*C/5+32. F→C: (F-32)*5/9.",
+  "Test every branch, including errors."
+ ],
+ "cards": [
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "100.0",
+   "code": "print((212 - 32) * 5 / 9)",
+   "id": "py009-c1"
+  },
+  {
+   "kind": "debug",
+   "front": "Why is this conversion wrong?",
+   "back": "Precedence: 32 * 5 / 9 is computed first. Write (f - 32) * 5 / 9.",
+   "code": "c = f - 32 * 5 / 9",
+   "id": "py009-c2"
+  },
+  {
+   "kind": "concept",
+   "front": "In Python, which happens first: + or *?",
+   "back": "* (and /, %, //) before + and -. ** before all of them.",
+   "code": null,
+   "id": "py009-c3"
+  },
+  {
+   "kind": "apply",
+   "front": "How would you add Kelvin input? (K = C + 273.15)",
+   "back": "Add elif unit == \"K\": convert to Celsius with temp - 273.15, then to Fahrenheit if needed.",
+   "code": null,
+   "id": "py009-c4"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "C to F and back",
+   "objective": "Implement both formulas with correct precedence.",
+   "prompt": "Ask for a unit (C/F) then a temperature. Print, rounded to 1 decimal:\n`<t>°F` when converting from C, `<t>°C` when converting from F,\nor `<unit> is an invalid unit` otherwise.",
+   "example_in": "C\n33",
+   "example_out": "91.4°F",
+   "starter": "",
+   "hints": [
+    "temp = float(input(...))",
+    "C→F: 9 * temp / 5 + 32",
+    "F→C: (temp - 32) * 5 / 9"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "C",
+      "33"
+     ],
+     "expect": [
+      "91.4°F"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "F",
+      "91.4"
+     ],
+     "expect": [
+      "33.0°C"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "K",
+      "100"
+     ],
+     "expect": [
+      "K is an invalid unit"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "unit = input(\"C or F: \")\ntemp = float(input(\"Temperature: \"))\nif unit == \"C\":\n    print(f\"{round(9 * temp / 5 + 32, 1)}°F\")\nelif unit == \"F\":\n    print(f\"{round((temp - 32) * 5 / 9, 1)}°C\")\nelse:\n    print(f\"{unit} is an invalid unit\")",
+   "explain": "The F→C formula needs parentheses so the subtraction happens before multiplying.",
+   "id": "py009-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Water state",
+   "objective": "Combine a conversion with a classification.",
+   "prompt": "Ask for a temperature in Fahrenheit. Convert to Celsius (rounded to 1) and print\n`<c>°C` and then `ice` (≤ 0), `water` (< 100) or `steam` (≥ 100).",
+   "example_in": "212",
+   "example_out": "100.0°C\nsteam",
+   "starter": "",
+   "hints": [
+    "Convert first, store in a variable.",
+    "Then an if/elif/else on the Celsius value.",
+    "if c <= 0: ... elif c < 100: ... else: ..."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "212"
+     ],
+     "expect": [
+      "100.0°C",
+      "steam"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "32"
+     ],
+     "expect": [
+      "0.0°C",
+      "ice"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "98.6"
+     ],
+     "expect": [
+      "37.0°C",
+      "water"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "f = float(input(\"°F: \"))\nc = round((f - 32) * 5 / 9, 1)\nprint(f\"{c}°C\")\nif c <= 0:\n    print(\"ice\")\nelif c < 100:\n    print(\"water\")\nelse:\n    print(\"steam\")",
+   "explain": "Computing a value once and then making decisions on it keeps the program readable.",
+   "id": "py009-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Kelvin too",
+   "objective": "Extend the converter with a third unit.",
+   "prompt": "Ask for a unit (C, F or K) and a temperature. Print the temperature in the\nother two units (each rounded to 1 decimal) on two lines, e.g. for C 0:\n`32.0°F` then `273.1K`. Invalid unit: `Invalid unit`.",
+   "example_in": "C\n0",
+   "example_out": "32.0°F\n273.1K",
+   "starter": "",
+   "hints": [
+    "K = C + 273.15",
+    "Convert the input to Celsius first, whatever its unit.",
+    "Then derive F and K from Celsius."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "C",
+      "0"
+     ],
+     "expect": [
+      "32.0°F",
+      "273.1K"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "F",
+      "212"
+     ],
+     "expect": [
+      "100.0°C",
+      "373.1K"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "K",
+      "0"
+     ],
+     "expect": [
+      "-273.1°C",
+      "-459.7°F"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "X",
+      "1"
+     ],
+     "expect": [
+      "Invalid unit"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "unit = input(\"C, F or K: \")\nt = float(input(\"Temperature: \"))\nif unit == \"C\":\n    print(f\"{round(9 * t / 5 + 32, 1)}°F\")\n    print(f\"{round(t + 273.15, 1)}K\")\nelif unit == \"F\":\n    c = (t - 32) * 5 / 9\n    print(f\"{round(c, 1)}°C\")\n    print(f\"{round(c + 273.15, 1)}K\")\nelif unit == \"K\":\n    c = t - 273.15\n    print(f\"{round(c, 1)}°C\")\n    print(f\"{round(9 * c / 5 + 32, 1)}°F\")\nelse:\n    print(\"Invalid unit\")",
+   "explain": "Same hub idea as the 3-unit weight converter: get to Celsius, then everything else is one formula away. Round only at output time to avoid compounding rounding errors.",
+   "id": "py009-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Comfort check",
+   "objective": "Use a converted value inside a multi-branch decision with ranges.",
+   "prompt": "Ask for a temperature in Celsius. Print the Fahrenheit value rounded to 1 (`<f>°F`),\nthen a comment: below 10°C `Cold`, 10–24.9 `Comfortable`, 25 or more `Hot`.",
+   "example_in": "18",
+   "example_out": "64.4°F\nComfortable",
+   "starter": "",
+   "hints": [
+    "Decide on the Celsius value, not the rounded Fahrenheit.",
+    "Boundaries: 10 is Comfortable, 25 is Hot.",
+    "if c < 10: ... elif c < 25: ... else: ..."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "18"
+     ],
+     "expect": [
+      "64.4°F",
+      "Comfortable"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "10"
+     ],
+     "expect": [
+      "50.0°F",
+      "Comfortable"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "25"
+     ],
+     "expect": [
+      "77.0°F",
+      "Hot"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "-3"
+     ],
+     "expect": [
+      "26.6°F",
+      "Cold"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "c = float(input(\"°C: \"))\nprint(f\"{round(9 * c / 5 + 32, 1)}°F\")\nif c < 10:\n    print(\"Cold\")\nelif c < 25:\n    print(\"Comfortable\")\nelse:\n    print(\"Hot\")",
+   "explain": "Boundary tests (exactly 10 and 25) check that you used < rather than <= where needed.",
+   "id": "py009-e4"
+  }
+ ],
+ "video": {
+  "number": 9,
+  "id": "fy5QsDJmctQ",
+  "duration": 239,
+  "title": "Python temperature conversion program",
+  "url": "https://www.youtube.com/watch?v=fy5QsDJmctQ&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "009_python-temperature-conversion-program",
+ "notebook": "notebooks/python/009_python-temperature-conversion-program.ipynb",
+ "phase": "p1",
+ "module": "p1m1",
+ "module_title": "First programs & decisions"
+}

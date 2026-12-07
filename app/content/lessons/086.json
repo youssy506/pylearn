@@ -1,0 +1,385 @@
+{
+ "number": 86,
+ "summary": "Radio buttons in PyQt5: QRadioButton and QButtonGroup from QtWidgets. Three payment-type buttons,\n`self.radio1 = QRadioButton(\"Visa\", self)`, \"MasterCard\" and \"Gift Card\", positioned in initUI with\nsetGeometry(0, 0, 300, 50), then y 50 and 100. Instead of styling each widget, style a whole group with a\nselector on the window: `self.setStyleSheet(\"QRadioButton{font-size: 40px; font-family: Arial; padding:\n10px;}\")`. Only one radio button in a group can be selected, and by default all radio buttons in the\nwindow are in the same group, so adding \"In Store\" and \"Online\" (payment method) deselects Visa. Fix it\nwith `self.button_group1 = QButtonGroup(self)` and `button_group2`, then `button_group1.addButton(...)`\nfor radio1-3 and `button_group2` for radio4-5: one choice per group. Connect each button's toggled signal\nto radio_button_changed, which gets the sending widget with `radio_button = self.sender()` and, if\n`radio_button.isChecked()`, prints f\"{radio_button.text()} is selected\".",
+ "objectives": [
+  "Create radio buttons and style them all with one selector",
+  "Explain the default one-group behaviour",
+  "Separate choices with QButtonGroup",
+  "Find out which button emitted a signal with self.sender()"
+ ],
+ "why": "Radio buttons are for 'pick exactly one' questions: payment type, size, difficulty. Grouping them correctly\nand knowing which one fired are everyday GUI tasks.",
+ "terms": [
+  "QRadioButton",
+  "QButtonGroup",
+  "exclusive",
+  "selector",
+  "addButton",
+  "toggled",
+  "sender()",
+  "isChecked()"
+ ],
+ "concepts": [
+  {
+   "term": "Radio buttons",
+   "text": "Only one radio button in a group can be selected at a time."
+  },
+  {
+   "term": "Default group",
+   "text": "Radio buttons with the same parent are one group unless you say otherwise, so unrelated questions interfere."
+  },
+  {
+   "term": "QButtonGroup",
+   "text": "QButtonGroup(self) + addButton(...) makes separate groups: one selection per group."
+  },
+  {
+   "term": "Class selector",
+   "text": "self.setStyleSheet(\"QRadioButton{...}\") styles every radio button in the window at once."
+  },
+  {
+   "term": "toggled and sender()",
+   "text": "toggled is emitted when a radio button is selected or deselected. In the slot, self.sender() returns the widget that emitted the signal."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Two independent groups",
+   "code": "import sys\nfrom PyQt5.QtWidgets import QApplication, QMainWindow, QRadioButton, QButtonGroup\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.setGeometry(700, 300, 500, 500)\n        self.radio1 = QRadioButton(\"Visa\", self)\n        self.radio2 = QRadioButton(\"MasterCard\", self)\n        self.radio3 = QRadioButton(\"Gift Card\", self)\n        self.radio4 = QRadioButton(\"In Store\", self)\n        self.radio5 = QRadioButton(\"Online\", self)\n        self.button_group1 = QButtonGroup(self)\n        self.button_group2 = QButtonGroup(self)\n        self.initUI()\n\n    def initUI(self):\n        self.radio1.setGeometry(0, 0, 300, 50)\n        self.radio2.setGeometry(0, 50, 300, 50)\n        self.radio3.setGeometry(0, 100, 300, 50)\n        self.radio4.setGeometry(0, 150, 300, 50)\n        self.radio5.setGeometry(0, 200, 300, 50)\n\n        self.setStyleSheet(\"QRadioButton{\"\n                           \"font-size: 40px;\"\n                           \"font-family: Arial;\"\n                           \"padding: 10px;\"\n                           \"}\")\n\n        self.button_group1.addButton(self.radio1)\n        self.button_group1.addButton(self.radio2)\n        self.button_group1.addButton(self.radio3)\n        self.button_group2.addButton(self.radio4)\n        self.button_group2.addButton(self.radio5)\n\n        for radio in (self.radio1, self.radio2, self.radio3, self.radio4, self.radio5):\n            radio.toggled.connect(self.radio_button_changed)\n\n    def radio_button_changed(self):\n        radio_button = self.sender()\n        if radio_button.isChecked():\n            print(f\"{radio_button.text()} is selected\")\n\n\ndef main():\n    app = QApplication(sys.argv)\n    window = MainWindow()\n    window.show()\n    sys.exit(app.exec_())\n\n\nif __name__ == \"__main__\":\n    main()",
+   "explain": "Remove the addButton lines to see the default behaviour: selecting In Store deselects Visa.",
+   "stdin": [],
+   "desktop": "PyQt5"
+  },
+  {
+   "title": "Default group vs button groups (runs here)",
+   "code": "from qtsim import QMainWindow, QRadioButton, QButtonGroup\n\nwindow = QMainWindow()\nvisa = QRadioButton(\"Visa\", window)\nin_store = QRadioButton(\"In Store\", window)\nvisa.click()\nin_store.click()\nprint(\"same group:\", visa.isChecked(), in_store.isChecked())\n\ngroup1, group2 = QButtonGroup(window), QButtonGroup(window)\ngroup1.addButton(visa)\ngroup2.addButton(in_store)\nvisa.click()\nin_store.click()\nprint(\"two groups:\", visa.isChecked(), in_store.isChecked())\nprint(group1.checkedButton().text(), group2.checkedButton().text())",
+   "explain": "Without groups the second choice cancels the first; with groups each question keeps its answer. PyQt5 can't open windows inside the browser, so the runnable examples and exercises import the same class names from `qtsim`, a small stand-in that ships with PyLearn. Your code is identical to real PyQt5 code except for the import line; on your computer use `from PyQt5.QtWidgets import ...` (and QtGui / QtCore) instead. qtsim doesn't draw anything: tests simulate clicks with `button.click()`.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "self.radio1 = QRadioButton(\"Visa\", self)",
+   "meaning": "Create"
+  },
+  {
+   "code": "self.setStyleSheet(\"QRadioButton{font-size: 40px;}\")",
+   "meaning": "Style all radio buttons"
+  },
+  {
+   "code": "self.button_group1 = QButtonGroup(self)",
+   "meaning": "A group"
+  },
+  {
+   "code": "self.button_group1.addButton(self.radio1)",
+   "meaning": "Put a button in it"
+  },
+  {
+   "code": "self.radio1.toggled.connect(self.radio_button_changed)",
+   "meaning": "React"
+  },
+  {
+   "code": "radio_button = self.sender()",
+   "meaning": "Which widget sent the signal?"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Expecting independent questions to work without groups.",
+   "fix": "All radio buttons with the same parent share one group by default. Use QButtonGroup.",
+   "code": null
+  },
+  {
+   "mistake": "Printing in the slot without checking isChecked().",
+   "fix": "toggled fires for the button being deselected too, so you'd print two messages per click.",
+   "code": null
+  },
+  {
+   "mistake": "Using self instead of self.sender().",
+   "fix": "self is the window; sender() is the radio button that emitted the signal.",
+   "code": null
+  },
+  {
+   "mistake": "Forgetting the braces in a selector.",
+   "fix": "QRadioButton{ ... } needs the curly braces around the properties.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "button_group.checkedButton() (beyond the video) returns the selected button of a group, or None.",
+  "self.sender() only makes sense inside a slot called by a signal.",
+  "PyQt5 can't open windows inside the browser, so the runnable examples and exercises import the same class names from `qtsim`, a small stand-in that ships with PyLearn. Your code is identical to real PyQt5 code except for the import line; on your computer use `from PyQt5.QtWidgets import ...` (and QtGui / QtCore) instead. qtsim doesn't draw anything: tests simulate clicks with `button.click()`."
+ ],
+ "guided": [
+  {
+   "prompt": "Print which radio button was selected. Expected output: `MasterCard is selected`.",
+   "starter": "from qtsim import QMainWindow, QRadioButton\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.radio1 = QRadioButton(\"Visa\", self)\n        self.radio2 = QRadioButton(\"MasterCard\", self)\n        self.radio1.toggled.connect(self.radio_button_changed)\n        self.radio2.toggled.connect(self.radio_button_changed)\n\n    def radio_button_changed(self):\n        radio_button = self.___()\n        if radio_button.isChecked():\n            print(f\"{radio_button.text()} is selected\")\n\n\nwindow = MainWindow()\nwindow.radio2.click()",
+   "solution": "from qtsim import QMainWindow, QRadioButton\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.radio1 = QRadioButton(\"Visa\", self)\n        self.radio2 = QRadioButton(\"MasterCard\", self)\n        self.radio1.toggled.connect(self.radio_button_changed)\n        self.radio2.toggled.connect(self.radio_button_changed)\n\n    def radio_button_changed(self):\n        radio_button = self.sender()\n        if radio_button.isChecked():\n            print(f\"{radio_button.text()} is selected\")\n\n\nwindow = MainWindow()\nwindow.radio2.click()",
+   "hint": "Which method returns the widget that emitted the signal?",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "False True",
+   "code": "from qtsim import QMainWindow, QRadioButton\nw = QMainWindow()\na = QRadioButton('Visa', w)\nb = QRadioButton('Online', w)\na.click()\nb.click()\nprint(a.isChecked(), b.isChecked())"
+  },
+  {
+   "kind": "concept",
+   "question": "Why did selecting In Store deselect Visa in the video?",
+   "answer": "By default all radio buttons in the window belong to the same group, and only one per group can be selected.",
+   "code": null
+  },
+  {
+   "kind": "concept",
+   "question": "Why check radio_button.isChecked() in the slot?",
+   "answer": "toggled is emitted both when a button is selected and when it's deselected; the check keeps only the newly selected one.",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "One selection per radio-button group.",
+  "Same parent = same group, unless you use QButtonGroup.",
+  "Style every radio button with a QRadioButton{...} selector.",
+  "toggled + self.sender() + isChecked() tells you what was picked."
+ ],
+ "cards": [
+  {
+   "kind": "syntax",
+   "front": "Put radio4 and radio5 in their own group.",
+   "back": "self.button_group2 = QButtonGroup(self)\nself.button_group2.addButton(self.radio4)\nself.button_group2.addButton(self.radio5)",
+   "code": null,
+   "id": "py086-c1"
+  },
+  {
+   "kind": "concept",
+   "front": "What does self.sender() return inside a slot?",
+   "back": "The widget that emitted the signal (e.g. the radio button that was toggled).",
+   "code": null,
+   "id": "py086-c2"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "True True",
+   "code": "from qtsim import QMainWindow, QRadioButton, QButtonGroup\nw = QMainWindow()\na, b = QRadioButton('Visa', w), QRadioButton('Online', w)\ng1, g2 = QButtonGroup(w), QButtonGroup(w)\ng1.addButton(a)\ng2.addButton(b)\na.click()\nb.click()\nprint(a.isChecked(), b.isChecked())",
+   "id": "py086-c3"
+  },
+  {
+   "kind": "debug",
+   "front": "Each click prints two lines: the new and the old choice. Fix?",
+   "back": "Only print when the sender is checked: if radio_button.isChecked(): ...",
+   "code": "def radio_button_changed(self):\n    print(f\"{self.sender().text()} is selected\")",
+   "id": "py086-c4"
+  },
+  {
+   "kind": "explain",
+   "front": "Why style through self.setStyleSheet(\"QRadioButton{...}\")?",
+   "back": "One rule applies to every radio button in the window, instead of repeating setStyleSheet for each.",
+   "code": null,
+   "id": "py086-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "Which radio button of button_group1 is selected?",
+   "back": "self.button_group1.checkedButton()  # None if nothing is selected",
+   "code": null,
+   "id": "py086-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Payment types",
+   "objective": "Create radio buttons and a group style sheet.",
+   "prompt": "Create `self.radio1`, `self.radio2`, `self.radio3` with the texts Visa, MasterCard and Gift Card (parent:\nthe window) at y = 0, 50 and 100 (x 0, width 300, height 50), and style all radio buttons with\n`QRadioButton{font-size: 40px; font-family: Arial; padding: 10px;}` on the window.",
+   "example_in": "MainWindow()",
+   "example_out": "3 radio buttons; window style sheet starts with QRadioButton{",
+   "starter": "from qtsim import QMainWindow, QRadioButton\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.initUI()\n\n    def initUI(self):\n        pass",
+   "hints": [
+    "self.radio1 = QRadioButton(\"Visa\", self) etc. and setGeometry(0, 50, 300, 50) for the second",
+    "self.setStyleSheet(\"QRadioButton{font-size: 40px; font-family: Arial; padding: 10px;}\")"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda w: [(r.text(), r.y()) for r in (w.radio1, w.radio2, w.radio3)])(MainWindow()) == [('Visa', 0), ('MasterCard', 50), ('Gift Card', 100)]",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "MainWindow().styleSheet().replace(' ', '') == 'QRadioButton{font-size:40px;font-family:Arial;padding:10px;}'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda w: (w.radio1.click(), w.radio3.click(), [r.isChecked() for r in (w.radio1, w.radio2, w.radio3)])[2])(MainWindow()) == [False, False, True]",
+     "name": "only one selected",
+     "rand": null
+    }
+   ],
+   "solution": "from qtsim import QMainWindow, QRadioButton\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.radio1 = QRadioButton(\"Visa\", self)\n        self.radio2 = QRadioButton(\"MasterCard\", self)\n        self.radio3 = QRadioButton(\"Gift Card\", self)\n        self.initUI()\n\n    def initUI(self):\n        self.radio1.setGeometry(0, 0, 300, 50)\n        self.radio2.setGeometry(0, 50, 300, 50)\n        self.radio3.setGeometry(0, 100, 300, 50)\n        self.setStyleSheet(\"QRadioButton{font-size: 40px; font-family: Arial; padding: 10px;}\")",
+   "explain": "The selector QRadioButton{...} styles all three at once; they're automatically one exclusive group.",
+   "id": "py086-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Type and method",
+   "objective": "Split radio buttons into two QButtonGroups.",
+   "prompt": "Add the radio buttons to two groups: `self.button_group1` (Visa, MasterCard, Gift Card) and\n`self.button_group2` (In Store, Online), so one of each can be selected.",
+   "example_in": "click Visa, then In Store",
+   "example_out": "both stay selected",
+   "starter": "from qtsim import QMainWindow, QRadioButton, QButtonGroup\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.radios = [QRadioButton(t, self) for t in [\"Visa\", \"MasterCard\", \"Gift Card\", \"In Store\", \"Online\"]]\n\n\nwindow = MainWindow()\nwindow.radios[0].click()\nwindow.radios[3].click()\nprint(window.radios[0].isChecked(), window.radios[3].isChecked())",
+   "hints": [
+    "self.button_group1 = QButtonGroup(self) and self.button_group2 = QButtonGroup(self)",
+    "for radio in self.radios[:3]: self.button_group1.addButton(radio) and the rest go to group 2"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "True True"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "[b.text() for b in MainWindow().button_group1.buttons()] == ['Visa', 'MasterCard', 'Gift Card']",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "[b.text() for b in MainWindow().button_group2.buttons()] == ['In Store', 'Online']",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda w: (w.radios[0].click(), w.radios[1].click(), w.radios[0].isChecked())[2])(MainWindow()) is False",
+     "name": "still one per group",
+     "rand": null
+    }
+   ],
+   "solution": "from qtsim import QMainWindow, QRadioButton, QButtonGroup\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.radios = [QRadioButton(t, self) for t in [\"Visa\", \"MasterCard\", \"Gift Card\", \"In Store\", \"Online\"]]\n        self.button_group1 = QButtonGroup(self)\n        self.button_group2 = QButtonGroup(self)\n        for radio in self.radios[:3]:\n            self.button_group1.addButton(radio)\n        for radio in self.radios[3:]:\n            self.button_group2.addButton(radio)\n\n\nwindow = MainWindow()\nwindow.radios[0].click()\nwindow.radios[3].click()\nprint(window.radios[0].isChecked(), window.radios[3].isChecked())",
+   "explain": "Groups make exclusivity per question instead of per window.",
+   "id": "py086-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Who sent it?",
+   "objective": "Use toggled, self.sender() and isChecked().",
+   "prompt": "Connect every radio button's toggled signal to radio_button_changed, which prints\n`<text> is selected` for the newly selected button only.",
+   "example_in": "click Visa, then MasterCard",
+   "example_out": "Visa is selected\nMasterCard is selected",
+   "starter": "from qtsim import QMainWindow, QRadioButton\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.radios = [QRadioButton(t, self) for t in [\"Visa\", \"MasterCard\", \"Gift Card\"]]\n        for radio in self.radios:\n            radio.toggled.connect(self.radio_button_changed)\n\n    def radio_button_changed(self):\n        print(\"You selected something\")\n\n\nwindow = MainWindow()\nwindow.radios[0].click()\nwindow.radios[1].click()",
+   "hints": [
+    "radio_button = self.sender()",
+    "if radio_button.isChecked(): print(f\"{radio_button.text()} is selected\")"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Visa is selected",
+      "MasterCard is selected"
+     ],
+     "absent": [
+      "You selected something",
+      "Gift Card"
+     ],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "True",
+     "name": "(and no extra lines)",
+     "rand": null
+    }
+   ],
+   "solution": "from qtsim import QMainWindow, QRadioButton\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.radios = [QRadioButton(t, self) for t in [\"Visa\", \"MasterCard\", \"Gift Card\"]]\n        for radio in self.radios:\n            radio.toggled.connect(self.radio_button_changed)\n\n    def radio_button_changed(self):\n        radio_button = self.sender()\n        if radio_button.isChecked():\n            print(f\"{radio_button.text()} is selected\")\n\n\nwindow = MainWindow()\nwindow.radios[0].click()\nwindow.radios[1].click()",
+   "explain": "Clicking MasterCard toggles Visa off and MasterCard on; isChecked() filters out the 'off' signal.",
+   "id": "py086-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Order summary",
+   "objective": "Read the selection of two groups with checkedButton().",
+   "prompt": "Write `summary(self)` returning `Pay with <type> <method>` (e.g. `Pay with Visa in store`, method in\nlowercase), or `Choose a payment type` / `Choose a payment method` if a group has no selection\n(check the type first).",
+   "example_in": "Visa + In Store",
+   "example_out": "Pay with Visa in store",
+   "starter": "from qtsim import QMainWindow, QRadioButton, QButtonGroup\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.types = [QRadioButton(t, self) for t in [\"Visa\", \"MasterCard\", \"Gift Card\"]]\n        self.methods = [QRadioButton(t, self) for t in [\"In Store\", \"Online\"]]\n        self.type_group = QButtonGroup(self)\n        self.method_group = QButtonGroup(self)\n        for b in self.types:\n            self.type_group.addButton(b)\n        for b in self.methods:\n            self.method_group.addButton(b)\n\n    def summary(self):\n        return \"Pay with Visa in store\"\n\n\nwindow = MainWindow()\nprint(window.summary())\nwindow.types[2].click()\nwindow.methods[1].click()\nprint(window.summary())",
+   "hints": [
+    "chosen_type = self.type_group.checkedButton() (None when nothing is selected)",
+    "if chosen_type is None: return \"Choose a payment type\"",
+    "return f\"Pay with {chosen_type.text()} {chosen_method.text().lower()}\""
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Choose a payment type",
+      "Pay with Gift Card online"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda w: (w.types[0].click(), w.summary())[1])(MainWindow()) == 'Choose a payment method'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda w: (w.types[1].click(), w.methods[0].click(), w.summary())[2])(MainWindow()) == 'Pay with MasterCard in store'",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "from qtsim import QMainWindow, QRadioButton, QButtonGroup\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.types = [QRadioButton(t, self) for t in [\"Visa\", \"MasterCard\", \"Gift Card\"]]\n        self.methods = [QRadioButton(t, self) for t in [\"In Store\", \"Online\"]]\n        self.type_group = QButtonGroup(self)\n        self.method_group = QButtonGroup(self)\n        for b in self.types:\n            self.type_group.addButton(b)\n        for b in self.methods:\n            self.method_group.addButton(b)\n\n    def summary(self):\n        chosen_type = self.type_group.checkedButton()\n        chosen_method = self.method_group.checkedButton()\n        if chosen_type is None:\n            return \"Choose a payment type\"\n        if chosen_method is None:\n            return \"Choose a payment method\"\n        return f\"Pay with {chosen_type.text()} {chosen_method.text().lower()}\"\n\n\nwindow = MainWindow()\nprint(window.summary())\nwindow.types[2].click()\nwindow.methods[1].click()\nprint(window.summary())",
+   "explain": "Each group knows its own selection, so the summary never mixes up the two questions.",
+   "id": "py086-e4"
+  }
+ ],
+ "video": {
+  "number": 86,
+  "id": "DZ3-ij_JHE0",
+  "duration": 553,
+  "title": "Python PyQt5 RADIO BUTTONS are easy!",
+  "url": "https://www.youtube.com/watch?v=DZ3-ij_JHE0&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "086_python-pyqt5-radio-buttons-are-easy",
+ "notebook": "notebooks/python/086_python-pyqt5-radio-buttons-are-easy.ipynb",
+ "phase": "p2",
+ "module": "p2m6",
+ "module_title": "GUI applications (playlist)"
+}

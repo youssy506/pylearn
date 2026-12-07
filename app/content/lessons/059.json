@@ -1,0 +1,346 @@
+{
+ "number": 59,
+ "summary": "A class method allows operations related to the class itself. It's marked with `@classmethod` and\ntakes `cls` (the class) as its first parameter, where instance methods take self (an object). The\nvideo's Student class has class variables `count` and `total_gpa`, updated in the constructor through\n`Student.`. The class method `get_count(cls)` returns \"Total # of students\" with cls.count (0 before\nany student, then 3 after SpongeBob 3.2, Patrick 2.0 and Sandy 4.0), and `get_average_gpa(cls)` returns\n0 if there are no students (avoiding division by zero) and otherwise total_gpa / count formatted with\n:.2f (3.07). Summary: instance methods for operations on objects, static methods for general utilities,\nclass methods for class-level data.",
+ "objectives": [
+  "Write a class method with @classmethod and cls",
+  "Read and update class variables through cls",
+  "Guard against division by zero when no objects exist yet",
+  "Compare instance, static and class methods"
+ ],
+ "why": "Class-level questions ('how many students?', 'what's the average?') don't belong to any single\nobject. Class methods answer them and, as you'll see in the exercises, are also the standard way to\nwrite alternative constructors.",
+ "terms": [
+  "class method",
+  "@classmethod",
+  "cls",
+  "class variable",
+  "alternative constructor"
+ ],
+ "concepts": [
+  {
+   "term": "cls",
+   "text": "The first parameter of a class method is the class itself (by convention named cls), just as self is the object for instance methods."
+  },
+  {
+   "term": "Working with class data",
+   "text": "Inside a class method, cls.count reads the shared class variable, no object needed. Call it as Student.get_count()."
+  },
+  {
+   "term": "Three kinds of methods",
+   "text": "Instance: operations on one object (self). Static: utilities that need neither. Class: class-level data or the class itself (cls)."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Counting and averaging students",
+   "code": "class Student:\n    count = 0\n    total_gpa = 0\n\n    def __init__(self, name, gpa):\n        self.name = name\n        self.gpa = gpa\n        Student.count += 1\n        Student.total_gpa += gpa\n\n    # instance method\n    def get_info(self):\n        return f\"{self.name} {self.gpa}\"\n\n    @classmethod\n    def get_count(cls):\n        return f\"Total # of students: {cls.count}\"\n\n    @classmethod\n    def get_average_gpa(cls):\n        if cls.count == 0:\n            return 0\n        else:\n            return f\"Average GPA: {cls.total_gpa / cls.count:.2f}\"\n\n\nprint(Student.get_count())\n\nstudent1 = Student(\"SpongeBob\", 3.2)\nstudent2 = Student(\"Patrick\", 2.0)\nstudent3 = Student(\"Sandy\", 4.0)\n\nprint(Student.get_count())\nprint(Student.get_average_gpa())",
+   "explain": "The class methods summarise all students through the class variables.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "@classmethod\ndef get_count(cls):",
+   "meaning": "Define a class method"
+  },
+  {
+   "code": "cls.count",
+   "meaning": "Read a class variable through cls"
+  },
+  {
+   "code": "Student.get_count()",
+   "meaning": "Call it on the class"
+  },
+  {
+   "code": "return cls(name, gpa)",
+   "meaning": "Create an object from a class method"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Forgetting @classmethod.",
+   "fix": "Then Student.get_count() complains that cls is missing: TypeError.",
+   "code": null
+  },
+  {
+   "mistake": "Dividing without checking count.",
+   "fix": "With no students, total_gpa / count raises ZeroDivisionError. Check `if cls.count == 0` first.",
+   "code": null
+  },
+  {
+   "mistake": "Updating the counter with self in __init__.",
+   "fix": "self.count += 1 creates an instance variable (lesson 48). Use Student.count (or type(self).count).",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "The video's get_average_gpa returns the number 0 in one case and a string in the other. Returning the same type in every case is usually cleaner (e.g. always a string, or always a number).",
+  "A common use of class methods is the alternative constructor: `@classmethod def from_string(cls, text): ... return cls(name, gpa)`. Using cls (not Student) means subclasses get objects of their own type."
+ ],
+ "guided": [
+  {
+   "prompt": "Make total a class method so the program prints `2`.",
+   "starter": "class Order:\n    count = 0\n\n    def __init__(self):\n        Order.count += 1\n\n    ___\n    def total(___):\n        return cls.count\n\n\nOrder()\nOrder()\nprint(Order.total())",
+   "solution": "class Order:\n    count = 0\n\n    def __init__(self):\n        Order.count += 1\n\n    @classmethod\n    def total(cls):\n        return cls.count\n\n\nOrder()\nOrder()\nprint(Order.total())",
+   "hint": "Use the class-method decorator, and name the first parameter for the class.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "Total # of students: 0",
+   "code": "class Student:\n    count = 0\n    total_gpa = 0\n\n    def __init__(self, name, gpa):\n        self.name = name\n        self.gpa = gpa\n        Student.count += 1\n        Student.total_gpa += gpa\n\n    # instance method\n    def get_info(self):\n        return f\"{self.name} {self.gpa}\"\n\n    @classmethod\n    def get_count(cls):\n        return f\"Total # of students: {cls.count}\"\n\n    @classmethod\n    def get_average_gpa(cls):\n        if cls.count == 0:\n            return 0\n        else:\n            return f\"Average GPA: {cls.total_gpa / cls.count:.2f}\"\n\nprint(Student.get_count())"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "Average GPA: 3.07",
+   "code": "class Student:\n    count = 0\n    total_gpa = 0\n\n    def __init__(self, name, gpa):\n        self.name = name\n        self.gpa = gpa\n        Student.count += 1\n        Student.total_gpa += gpa\n\n    # instance method\n    def get_info(self):\n        return f\"{self.name} {self.gpa}\"\n\n    @classmethod\n    def get_count(cls):\n        return f\"Total # of students: {cls.count}\"\n\n    @classmethod\n    def get_average_gpa(cls):\n        if cls.count == 0:\n            return 0\n        else:\n            return f\"Average GPA: {cls.total_gpa / cls.count:.2f}\"\n\nStudent(\"SpongeBob\", 3.2)\nStudent(\"Patrick\", 2.0)\nStudent(\"Sandy\", 4.0)\nprint(Student.get_average_gpa())"
+  },
+  {
+   "kind": "concept",
+   "question": "Which kind of method (instance, static, class) fits each: a student's info, validating a GPA value, the number of students?",
+   "answer": "Student info: instance (needs self). Validating a value: static (needs nothing). Number of students: class method (needs class data via cls).",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "Class methods take cls and are marked @classmethod.",
+  "Use them for class-level data such as counters and totals.",
+  "Call them on the class: Student.get_count().",
+  "Instance → object, static → utility, class → the class."
+ ],
+ "cards": [
+  {
+   "kind": "concept",
+   "front": "What does cls refer to in a class method?",
+   "back": "The class itself (e.g. Student), so the method can read or change class variables via cls.",
+   "code": null,
+   "id": "py059-c1"
+  },
+  {
+   "kind": "syntax",
+   "front": "Declare a class method get_count that returns the class variable count.",
+   "back": "@classmethod\ndef get_count(cls):\n    return cls.count",
+   "code": null,
+   "id": "py059-c2"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "3",
+   "code": "class Dog:\n    count = 0\n    def __init__(self):\n        Dog.count += 1\n    @classmethod\n    def total(cls):\n        return cls.count\n\nDog(); Dog(); Dog()\nprint(Dog.total())",
+   "id": "py059-c3"
+  },
+  {
+   "kind": "debug",
+   "front": "Why does Student.get_average_gpa() crash with ZeroDivisionError?",
+   "back": "No students were created yet, so count is 0. Check `if cls.count == 0: return 0` before dividing.",
+   "code": "@classmethod\ndef get_average_gpa(cls):\n    return cls.total_gpa / cls.count",
+   "id": "py059-c4"
+  },
+  {
+   "kind": "explain",
+   "front": "Why is a class method better than an instance method for get_count?",
+   "back": "The count belongs to the class, not to any student. A class method can be called before any student exists.",
+   "code": null,
+   "id": "py059-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "You want Student.from_string(\"Sandy,4.0\") to create a student. Which method type and what does it return?",
+   "back": "A class method: split the text and return cls(name, float(gpa)).",
+   "code": null,
+   "id": "py059-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Count the students",
+   "objective": "Declare a class method.",
+   "prompt": "Fix get_count so `Student.get_count()` works. Expected output:\n\n    Total # of students: 0\n    Total # of students: 2",
+   "example_in": "(no input)",
+   "example_out": "Total # of students: 0\nTotal # of students: 2",
+   "starter": "class Student:\n    count = 0\n\n    def __init__(self, name, gpa):\n        self.name = name\n        self.gpa = gpa\n        Student.count += 1\n\n    def get_count(cls):\n        return f\"Total # of students: {cls.count}\"\n\n\nprint(Student.get_count())\nStudent(\"SpongeBob\", 3.2)\nStudent(\"Patrick\", 2.0)\nprint(Student.get_count())",
+   "hints": [
+    "The method is missing its decorator.",
+    "@classmethod"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Total # of students: 0",
+      "Total # of students: 2"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "isinstance(vars(Student)['get_count'], classmethod)",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "class Student:\n    count = 0\n\n    def __init__(self, name, gpa):\n        self.name = name\n        self.gpa = gpa\n        Student.count += 1\n\n    @classmethod\n    def get_count(cls):\n        return f\"Total # of students: {cls.count}\"\n\n\nprint(Student.get_count())\nStudent(\"SpongeBob\", 3.2)\nStudent(\"Patrick\", 2.0)\nprint(Student.get_count())",
+   "explain": "@classmethod makes Python pass the class as cls automatically, so the call needs no arguments.",
+   "id": "py059-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Average GPA",
+   "objective": "Accumulate a class total and average it safely.",
+   "prompt": "Add a class variable `total_gpa`, add each student's GPA to it in the constructor, and write the\nclass method `get_average_gpa()` returning 0 when there are no students, otherwise\n`\"Average GPA: 3.07\"` (2 decimals).",
+   "example_in": "3.2, 2.0, 4.0",
+   "example_out": "Average GPA: 3.07",
+   "starter": "class Student:\n    count = 0\n\n    def __init__(self, name, gpa):\n        self.name = name\n        self.gpa = gpa\n        Student.count += 1\n\n\nempty = Student.get_average_gpa()\nStudent(\"SpongeBob\", 3.2)\nStudent(\"Patrick\", 2.0)\nStudent(\"Sandy\", 4.0)\naverage = Student.get_average_gpa()",
+   "hints": [
+    "total_gpa = 0 in the class body; Student.total_gpa += gpa in __init__.",
+    "if cls.count == 0: return 0",
+    "return f\"Average GPA: {cls.total_gpa / cls.count:.2f}\""
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "empty == 0",
+     "name": "no students → 0",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "average == 'Average GPA: 3.07'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "abs(Student.total_gpa - 9.2) < 1e-9",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "class Student:\n    count = 0\n    total_gpa = 0\n\n    def __init__(self, name, gpa):\n        self.name = name\n        self.gpa = gpa\n        Student.count += 1\n        Student.total_gpa += gpa\n\n    # instance method\n    def get_info(self):\n        return f\"{self.name} {self.gpa}\"\n\n    @classmethod\n    def get_count(cls):\n        return f\"Total # of students: {cls.count}\"\n\n    @classmethod\n    def get_average_gpa(cls):\n        if cls.count == 0:\n            return 0\n        else:\n            return f\"Average GPA: {cls.total_gpa / cls.count:.2f}\"\n\n\nempty = Student.get_average_gpa()\nStudent(\"SpongeBob\", 3.2)\nStudent(\"Patrick\", 2.0)\nStudent(\"Sandy\", 4.0)\naverage = Student.get_average_gpa()",
+   "explain": "The constructor keeps two running class totals; the class method combines them. The zero check prevents ZeroDivisionError.",
+   "id": "py059-e2"
+  },
+  {
+   "level": "problem",
+   "title": "An alternative constructor",
+   "objective": "Use cls to create objects from a class method.",
+   "prompt": "Add a class method `from_string(text)` that turns `\"Sandy,4.0\"` into a Student object\n(name `\"Sandy\"`, gpa `4.0` as a float) by calling `cls(...)`.",
+   "example_in": "Student.from_string(\"Sandy,4.0\").gpa",
+   "example_out": "4.0",
+   "starter": "class Student:\n    count = 0\n\n    def __init__(self, name, gpa):\n        self.name = name\n        self.gpa = gpa\n        Student.count += 1\n\n\nsandy = Student.from_string(\"Sandy,4.0\")",
+   "hints": [
+    "name, gpa = text.split(\",\")",
+    "return cls(name.strip(), float(gpa))"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "isinstance(sandy, Student) and sandy.name == 'Sandy' and sandy.gpa == 4.0",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "Student.from_string('Patrick, 2.5').name == 'Patrick'",
+     "name": "strips spaces",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "Student.count >= 1",
+     "name": "goes through the normal constructor",
+     "rand": null
+    }
+   ],
+   "solution": "class Student:\n    count = 0\n\n    def __init__(self, name, gpa):\n        self.name = name\n        self.gpa = gpa\n        Student.count += 1\n\n    @classmethod\n    def from_string(cls, text):\n        name, gpa = text.split(\",\")\n        return cls(name.strip(), float(gpa))\n\n\nsandy = Student.from_string(\"Sandy,4.0\")",
+   "explain": "cls(...) calls the normal constructor, so counting still happens. This 'alternative constructor' pattern is the most common real-world use of class methods.",
+   "id": "py059-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "All three method types",
+   "objective": "Pick the right kind of method for each job.",
+   "prompt": "Write `Pizza(size)` with:\n- class variable `orders = 0`, incremented for every pizza created\n- instance method `price()`: small 8, medium 10, large 12\n- static method `is_valid_size(size)`: True for \"small\", \"medium\", \"large\"\n- class method `large()`: returns a new large Pizza\n- class method `total_orders()`: returns the number of orders",
+   "example_in": "Pizza.large().price()",
+   "example_out": "12",
+   "starter": "class Pizza:\n    pass",
+   "hints": [
+    "Use a dictionary for prices: {\"small\": 8, \"medium\": 10, \"large\": 12}[self.size].",
+    "large: return cls(\"large\")",
+    "Check the decorators: one @staticmethod, two @classmethod."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "Pizza('small').price() == 8 and Pizza.large().price() == 12",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "Pizza.is_valid_size('medium') and not Pizza.is_valid_size('huge')",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda before: (Pizza('medium'), Pizza.large(), Pizza.total_orders() - before)[2])(Pizza.total_orders()) == 2",
+     "name": "orders are counted",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "isinstance(vars(Pizza)['is_valid_size'], staticmethod) and isinstance(vars(Pizza)['large'], classmethod) and isinstance(vars(Pizza)['total_orders'], classmethod)",
+     "name": "right decorators",
+     "rand": null
+    }
+   ],
+   "solution": "class Pizza:\n    orders = 0\n\n    def __init__(self, size):\n        self.size = size\n        Pizza.orders += 1\n\n    def price(self):\n        return {\"small\": 8, \"medium\": 10, \"large\": 12}[self.size]\n\n    @staticmethod\n    def is_valid_size(size):\n        return size in [\"small\", \"medium\", \"large\"]\n\n    @classmethod\n    def large(cls):\n        return cls(\"large\")\n\n    @classmethod\n    def total_orders(cls):\n        return cls.orders",
+   "explain": "price needs one pizza (instance); is_valid_size needs nothing (static); large and total_orders work with the class itself (class methods).",
+   "id": "py059-e4"
+  }
+ ],
+ "video": {
+  "number": 59,
+  "id": "g-qRKZD3FgE",
+  "duration": 406,
+  "title": "Learn Python CLASS METHODS in 6 minutes!",
+  "url": "https://www.youtube.com/watch?v=g-qRKZD3FgE&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "059_class-methods",
+ "notebook": "notebooks/python/059_class-methods.ipynb",
+ "phase": "p1",
+ "module": "p1m5",
+ "module_title": "Object-oriented programming"
+}

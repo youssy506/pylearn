@@ -1,0 +1,497 @@
+{
+ "number": 45,
+ "summary": "A project video: a slot machine. It is planned as functions (spin_row, print_row, get_payout) plus\na main() run under the __name__ guard, and uses emojis as symbols. main() starts the balance at\n$100 and loops `while balance > 0`. The bet is validated with `not bet.isdigit()` and `continue`,\nthen cast to int and checked against the balance and against zero before it's subtracted.\nspin_row first builds the result with a loop and append(random.choice(symbols)), then replaces that\nwith a list comprehension, using `_` as the name of the unused loop variable. print_row joins the\nsymbols with \" | \". get_payout checks that all three symbols match and pays 3× (cherry), 4×\n(watermelon), 5× (lemon), 10× (bell) or 20× (star), otherwise 0. After each spin the player is asked\nwhether to play again, with `.upper()` so that \"y\" also works, and the game ends with the final balance.",
+ "objectives": [
+  "Validate numeric input with isdigit() and skip bad input with continue",
+  "Generate random results with random.choice inside a list comprehension",
+  "Use `_` for a loop variable you don't need",
+  "Join a list into one string with str.join()",
+  "Write a payout function that checks whether three values are equal"
+ ],
+ "why": "Games combine everything so far: loops, input validation, functions with return values,\nlists and randomness. Writing the spin, display and payout as separate functions also makes each\npiece easy to test on its own, which is how the exercises below check your code.",
+ "terms": [
+  "isdigit()",
+  "continue",
+  "random.choice",
+  "list comprehension",
+  "_ (throwaway variable)",
+  "str.join()"
+ ],
+ "concepts": [
+  {
+   "term": "Validate before converting",
+   "text": "`int(\"pizza\")` crashes. `bet.isdigit()` is True only if every character is 0–9, so check it first; `continue` jumps back to the top of the loop to ask again."
+  },
+  {
+   "term": "Order of the checks",
+   "text": "isdigit() → int() → more than the balance? → zero or less? Only after all checks pass is the bet subtracted."
+  },
+  {
+   "term": "Spinning with a comprehension",
+   "text": "`[random.choice(symbols) for _ in range(3)]` calls random.choice three times. The loop variable isn't used, so `_` signals 'I don't need this'."
+  },
+  {
+   "term": "join()",
+   "text": "`\" | \".join(row)` glues the strings of a list together with \" | \" between them: `🍒 | 🍋 | ⭐`. Every item must be a string."
+  },
+  {
+   "term": "Three of a kind",
+   "text": "`row[0] == row[1] == row[2]` is a chained comparison: True only if all three are equal. Then checking row[0] is enough to know which symbol it is."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Spinning and joining",
+   "code": "import random\n\nsymbols = [\"🍒\", \"🍉\", \"🍋\", \"🔔\", \"⭐\"]\nrow = [random.choice(symbols) for _ in range(3)]\n\nprint(row)\nprint(\" | \".join(row))",
+   "explain": "Run it a few times: each run builds a new random row. print(row) shows the list itself; join gives a clean display.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Rejecting bad bets",
+   "code": "balance = 100\n\nwhile True:\n    bet = input(\"Place your bet amount: \")\n    if not bet.isdigit():\n        print(\"Please enter a valid number\")\n        continue\n    bet = int(bet)\n    if bet > balance:\n        print(\"Insufficient funds\")\n        continue\n    if bet <= 0:\n        print(\"Bet must be greater than 0\")\n        continue\n    break\n\nprint(f\"Bet accepted: ${bet}\")",
+   "explain": "Each `continue` skips the rest of the loop and asks again; `break` leaves once a bet passes every check.",
+   "stdin": [
+    "pizza",
+    "500",
+    "0",
+    "10"
+   ],
+   "desktop": null
+  },
+  {
+   "title": "The complete slot machine",
+   "code": "import random\n\n\ndef spin_row():\n    symbols = [\"🍒\", \"🍉\", \"🍋\", \"🔔\", \"⭐\"]\n    return [random.choice(symbols) for _ in range(3)]\n\n\ndef print_row(row):\n    print(\"*************\")\n    print(\" | \".join(row))\n    print(\"*************\")\n\n\ndef get_payout(row, bet):\n    if row[0] == row[1] == row[2]:\n        if row[0] == \"🍒\":\n            return bet * 3\n        elif row[0] == \"🍉\":\n            return bet * 4\n        elif row[0] == \"🍋\":\n            return bet * 5\n        elif row[0] == \"🔔\":\n            return bet * 10\n        elif row[0] == \"⭐\":\n            return bet * 20\n    return 0\n\n\ndef main():\n    balance = 100\n\n    print(\"*************************\")\n    print(\"Welcome to Python Slots \")\n    print(\"Symbols: 🍒 🍉 🍋 🔔 ⭐\")\n    print(\"*************************\")\n\n    while balance > 0:\n        print(f\"Current balance: ${balance}\")\n\n        bet = input(\"Place your bet amount: \")\n\n        if not bet.isdigit():\n            print(\"Please enter a valid number\")\n            continue\n\n        bet = int(bet)\n\n        if bet > balance:\n            print(\"Insufficient funds\")\n            continue\n\n        if bet <= 0:\n            print(\"Bet must be greater than 0\")\n            continue\n\n        balance -= bet\n\n        row = spin_row()\n        print(\"Spinning...\\n\")\n        print_row(row)\n\n        payout = get_payout(row, bet)\n\n        if payout > 0:\n            print(f\"You won ${payout}\")\n        else:\n            print(\"Sorry you lost this round\")\n\n        balance += payout\n\n        play_again = input(\"Do you want to spin again? (Y/N): \").upper()\n\n        if play_again != \"Y\":\n            break\n\n    print(\"*******************************************\")\n    print(f\"Game over! Your final balance is ${balance}\")\n    print(\"*******************************************\")\n\n\nif __name__ == \"__main__\":\n    main()",
+   "explain": "With the sample input you bet $10 once and then stop. Run it yourself for real randomness.",
+   "stdin": [
+    "10",
+    "N"
+   ],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "if not bet.isdigit():",
+   "meaning": "Is the text NOT a whole number?"
+  },
+  {
+   "code": "continue",
+   "meaning": "Skip to the next loop iteration"
+  },
+  {
+   "code": "random.choice(seq)",
+   "meaning": "Pick one random item"
+  },
+  {
+   "code": "[expr for _ in range(3)]",
+   "meaning": "Build a list of 3 results"
+  },
+  {
+   "code": "\" | \".join(row)",
+   "meaning": "Join strings with a separator"
+  },
+  {
+   "code": "a == b == c",
+   "meaning": "True if all three are equal"
+  },
+  {
+   "code": "input(...).upper()",
+   "meaning": "Accept y and Y alike"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Converting with int() before validating.",
+   "fix": "int(\"pizza\") raises ValueError. Check isdigit() first.",
+   "code": null
+  },
+  {
+   "mistake": "Subtracting the bet before checking it.",
+   "fix": "Validate everything first, then `balance -= bet`. Otherwise an invalid bet still costs money.",
+   "code": null
+  },
+  {
+   "mistake": "Comparing play_again to \"Y\" without .upper().",
+   "fix": "\"y\" != \"Y\". Normalise the input with .upper() (or .lower()).",
+   "code": null
+  },
+  {
+   "mistake": "Checking only two symbols.",
+   "fix": "`row[0] == row[1]` pays out for two of a kind. Chain all three: row[0] == row[1] == row[2].",
+   "code": null
+  },
+  {
+   "mistake": "Joining a list that contains numbers.",
+   "fix": "join() needs strings. Convert first: \" \".join(str(n) for n in numbers).",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "isdigit() rejects negative numbers (\"-5\" has a minus sign), so in the video's order they get 'Please enter a valid number' and the `bet <= 0` check only ever catches 0.",
+  "Emojis are ordinary Unicode characters in Python strings. Some terminals can't display them; if you see boxes or an encoding error, swap them for letters like \"C\", \"W\", \"L\".",
+  "In a real casino every outcome's probability is set so the house wins on average. Here the chance of three matching symbols is 5 / 125 = 1 in 25, so on average you lose money, as the video's last run shows."
+ ],
+ "guided": [
+  {
+   "prompt": "Complete get_payout so three bells pay 10× the bet and anything else pays 0. Expected output: `100` then `0`.",
+   "starter": "def get_payout(row, bet):\n    if row[0] == row[1] ___ row[2]:\n        if row[0] == \"🔔\":\n            return bet * ___\n    return ___\n\nprint(get_payout([\"🔔\", \"🔔\", \"🔔\"], 10))\nprint(get_payout([\"🔔\", \"🍒\", \"🔔\"], 10))",
+   "solution": "def get_payout(row, bet):\n    if row[0] == row[1] == row[2]:\n        if row[0] == \"🔔\":\n            return bet * 10\n    return 0\n\nprint(get_payout([\"🔔\", \"🔔\", \"🔔\"], 10))\nprint(get_payout([\"🔔\", \"🍒\", \"🔔\"], 10))",
+   "hint": "Chain the comparison to cover all three symbols; the final return handles every losing row.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "A | B | C",
+   "code": "print(\" | \".join([\"A\", \"B\", \"C\"]))"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "True\nFalse\nFalse",
+   "code": "print(\"25\".isdigit())\nprint(\"-5\".isdigit())\nprint(\"pizza\".isdigit())"
+  },
+  {
+   "kind": "debug",
+   "question": "Typing a lowercase y ends the game. Why?",
+   "answer": "\"y\" != \"Y\". Use input(...).upper() so both work.",
+   "code": "play_again = input(\"Spin again? (Y/N): \")\nif play_again != \"Y\":\n    print(\"Bye\")"
+  }
+ ],
+ "takeaways": [
+  "Validate input before converting it; use continue to ask again.",
+  "List comprehension + random.choice builds a random row in one line; `_` marks an unused variable.",
+  "join() turns a list of strings into one display string.",
+  "Small functions (spin, print, payout) make a game easy to test."
+ ],
+ "cards": [
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "🍒-🍒",
+   "code": "print(\"-\".join([\"🍒\", \"🍒\"]))",
+   "id": "py045-c1"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "True",
+   "code": "row = [\"⭐\", \"⭐\", \"⭐\"]\nprint(row[0] == row[1] == row[2])",
+   "id": "py045-c2"
+  },
+  {
+   "kind": "syntax",
+   "front": "Build a list of 3 random items from `symbols` in one line.",
+   "back": "[random.choice(symbols) for _ in range(3)]",
+   "code": null,
+   "id": "py045-c3"
+  },
+  {
+   "kind": "debug",
+   "front": "This crashes when the user types 'pizza'. Fix it.",
+   "back": "Check `bet.isdigit()` before calling int(), and ask again (continue) if it's False.",
+   "code": "bet = int(input(\"Bet: \"))",
+   "id": "py045-c4"
+  },
+  {
+   "kind": "explain",
+   "front": "Why does the loop use `_` in `for _ in range(3)`?",
+   "back": "The loop only needs to run 3 times; the counter itself isn't used. `_` is the convention for a throwaway variable.",
+   "code": null,
+   "id": "py045-c5"
+  },
+  {
+   "kind": "concept",
+   "front": "What does `continue` do inside a while loop?",
+   "back": "It skips the rest of the current iteration and jumps back to the loop condition.",
+   "code": null,
+   "id": "py045-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Display the row",
+   "objective": "Use str.join() with a separator.",
+   "prompt": "Change `print_row(row)` so it prints the symbols separated by ` | `:\n\n    🍒 | 🍋 | ⭐",
+   "example_in": "print_row([\"A\", \"B\", \"C\"])",
+   "example_out": "A | B | C",
+   "starter": "def print_row(row):\n    print(row)\n\n\nprint_row([\"🍒\", \"🍋\", \"⭐\"])\nprint_row([\"A\", \"B\", \"C\"])",
+   "hints": [
+    "Strings have a join() method; call it on the separator.",
+    "print(\" | \".join(row))"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "🍒 | 🍋 | ⭐",
+      "A | B | C"
+     ],
+     "absent": [
+      "["
+     ],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "def print_row(row):\n    print(\" | \".join(row))\n\n\nprint_row([\"🍒\", \"🍋\", \"⭐\"])\nprint_row([\"A\", \"B\", \"C\"])",
+   "explain": "The separator string's join() method puts \" | \" between every pair of items and returns one string, so no list brackets appear.",
+   "id": "py045-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Payout table",
+   "objective": "Check for three of a kind and return the right multiple.",
+   "prompt": "Write `get_payout(row, bet)`. If all three symbols match, return the bet times:\n🍒 3, 🍉 4, 🍋 5, 🔔 10, ⭐ 20. Otherwise return 0.",
+   "example_in": "get_payout([\"⭐\", \"⭐\", \"⭐\"], 2)",
+   "example_out": "40",
+   "starter": "def get_payout(row, bet):\n    return 0",
+   "hints": [
+    "First `if row[0] == row[1] == row[2]:`.",
+    "Inside it, if/elif on row[0] for each symbol.",
+    "Put `return 0` at the end, outside the if, for every losing row."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "get_payout([\"🍒\", \"🍒\", \"🍒\"], 10) == 30",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "get_payout([\"🍉\", \"🍉\", \"🍉\"], 10) == 40",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "get_payout([\"🍋\", \"🍋\", \"🍋\"], 1) == 5",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "get_payout([\"🔔\", \"🔔\", \"🔔\"], 3) == 30",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "get_payout([\"⭐\", \"⭐\", \"⭐\"], 2) == 40",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "get_payout([\"⭐\", \"⭐\", \"🍒\"], 10) == 0",
+     "name": "two of a kind pays nothing",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "get_payout([\"🍒\", \"⭐\", \"⭐\"], 10) == 0",
+     "name": "first symbol differs",
+     "rand": null
+    }
+   ],
+   "solution": "def get_payout(row, bet):\n    if row[0] == row[1] == row[2]:\n        if row[0] == \"🍒\":\n            return bet * 3\n        elif row[0] == \"🍉\":\n            return bet * 4\n        elif row[0] == \"🍋\":\n            return bet * 5\n        elif row[0] == \"🔔\":\n            return bet * 10\n        elif row[0] == \"⭐\":\n            return bet * 20\n    return 0",
+   "explain": "Once all three are equal, row[0] tells you which symbol it is. Any row that isn't three of a kind falls through to `return 0`. (A dictionary like {\"🍒\": 3, ...} would shorten this; you've seen dictionaries in an earlier lesson.)",
+   "id": "py045-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Bet validation loop",
+   "objective": "Keep asking until the input passes every check.",
+   "prompt": "The balance is 100. Keep asking `Place your bet amount: ` until the bet is valid, printing:\n- `Please enter a valid number` if it isn't a whole number\n- `Insufficient funds` if it's more than the balance\n- `Bet must be greater than 0` if it's 0\n\nThen print `Bet accepted: $10` (with the real bet).",
+   "example_in": "pizza, 500, 0, 10",
+   "example_out": "Please enter a valid number\nInsufficient funds\nBet must be greater than 0\nBet accepted: $10",
+   "starter": "balance = 100\n\nbet = int(input(\"Place your bet amount: \"))\nprint(f\"Bet accepted: ${bet}\")",
+   "hints": [
+    "Wrap the input in `while True:` and `break` when the bet is good.",
+    "Check `not bet.isdigit()` BEFORE converting with int().",
+    "Each failed check prints its message and uses `continue`."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "pizza",
+      "500",
+      "0",
+      "10"
+     ],
+     "expect": [
+      "Please enter a valid number",
+      "Insufficient funds",
+      "Bet must be greater than 0",
+      "Bet accepted: $10"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "100"
+     ],
+     "expect": [
+      "Bet accepted: $100"
+     ],
+     "absent": [
+      "Insufficient"
+     ],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "-5",
+      "3.5",
+      "7"
+     ],
+     "expect": [
+      "Please enter a valid number",
+      "Please enter a valid number",
+      "Bet accepted: $7"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "balance = 100\n\nwhile True:\n    bet = input(\"Place your bet amount: \")\n    if not bet.isdigit():\n        print(\"Please enter a valid number\")\n        continue\n    bet = int(bet)\n    if bet > balance:\n        print(\"Insufficient funds\")\n        continue\n    if bet <= 0:\n        print(\"Bet must be greater than 0\")\n        continue\n    break\n\nprint(f\"Bet accepted: ${bet}\")",
+   "explain": "isdigit() guards int(): \"pizza\", \"-5\" and \"3.5\" all contain a non-digit. After converting, the range checks run in order. `continue` restarts the loop and `break` exits once nothing failed.",
+   "id": "py045-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "The whole slot machine",
+   "objective": "Combine the functions into the full game.",
+   "prompt": "Write the complete game from the video:\n\n- `spin_row()` returns a list of 3 random symbols from 🍒 🍉 🍋 🔔 ⭐ (use random.choice)\n- main(): start at $100, loop while the balance is above 0, validate the bet as in the problem\n  exercise, subtract it, spin, print the row, then print `You won $100` or\n  `Sorry you lost this round` and add the payout\n- ask `Do you want to spin again? (Y/N): ` and stop unless the answer is y or Y\n- finish with `Game over! Your final balance is $190`\n\nThe tests fix random.choice so the spins are predictable.",
+   "example_in": "10, N  (with three bells)",
+   "example_out": "You won $100\nGame over! Your final balance is $190",
+   "starter": "import random\n\n\ndef spin_row():\n    pass\n\n\ndef print_row(row):\n    print(\" | \".join(row))\n\n\ndef get_payout(row, bet):\n    if row[0] == row[1] == row[2]:\n        return bet * {\"🍒\": 3, \"🍉\": 4, \"🍋\": 5, \"🔔\": 10, \"⭐\": 20}[row[0]]\n    return 0\n\n\ndef main():\n    balance = 100\n    # your game loop here\n\n\nif __name__ == \"__main__\":\n    main()",
+   "hints": [
+    "spin_row: `return [random.choice(symbols) for _ in range(3)]`.",
+    "Loop: `while balance > 0:` → bet checks (continue) → `balance -= bet` → row = spin_row() → print_row(row) → payout.",
+    "play_again = input(...).upper(); `if play_again != \"Y\": break`. After the loop print the final balance."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "10",
+      "N"
+     ],
+     "expect": [
+      "You won $100",
+      "Game over! Your final balance is $190"
+     ],
+     "absent": [],
+     "check": null,
+     "name": "three bells pay 10x",
+     "rand": {
+      "choice": [
+       "🔔"
+      ]
+     }
+    },
+    {
+     "stdin": [
+      "10",
+      "y",
+      "20",
+      "n"
+     ],
+     "expect": [
+      "Sorry you lost this round",
+      "Sorry you lost this round",
+      "Game over! Your final balance is $70"
+     ],
+     "absent": [],
+     "check": null,
+     "name": "two losing spins, lowercase y continues",
+     "rand": {
+      "choice": [
+       "🍒",
+       "🍋",
+       "⭐"
+      ]
+     }
+    },
+    {
+     "stdin": [
+      "pizza",
+      "100",
+      "n"
+     ],
+     "expect": [
+      "Please enter a valid number",
+      "Game over! Your final balance is $0"
+     ],
+     "absent": [],
+     "check": null,
+     "name": "invalid bet, then all-in",
+     "rand": {
+      "choice": [
+       "🍒",
+       "🍋",
+       "⭐"
+      ]
+     }
+    },
+    {
+     "stdin": [
+      "1",
+      "n"
+     ],
+     "expect": [],
+     "absent": [],
+     "check": "spin_row() == [\"⭐\", \"⭐\", \"⭐\"]",
+     "name": "spin_row uses random.choice 3 times",
+     "rand": {
+      "choice": [
+       "⭐"
+      ]
+     }
+    }
+   ],
+   "solution": "import random\n\n\ndef spin_row():\n    symbols = [\"🍒\", \"🍉\", \"🍋\", \"🔔\", \"⭐\"]\n    return [random.choice(symbols) for _ in range(3)]\n\n\ndef print_row(row):\n    print(\"*************\")\n    print(\" | \".join(row))\n    print(\"*************\")\n\n\ndef get_payout(row, bet):\n    if row[0] == row[1] == row[2]:\n        if row[0] == \"🍒\":\n            return bet * 3\n        elif row[0] == \"🍉\":\n            return bet * 4\n        elif row[0] == \"🍋\":\n            return bet * 5\n        elif row[0] == \"🔔\":\n            return bet * 10\n        elif row[0] == \"⭐\":\n            return bet * 20\n    return 0\n\n\ndef main():\n    balance = 100\n\n    print(\"*************************\")\n    print(\"Welcome to Python Slots \")\n    print(\"Symbols: 🍒 🍉 🍋 🔔 ⭐\")\n    print(\"*************************\")\n\n    while balance > 0:\n        print(f\"Current balance: ${balance}\")\n\n        bet = input(\"Place your bet amount: \")\n\n        if not bet.isdigit():\n            print(\"Please enter a valid number\")\n            continue\n\n        bet = int(bet)\n\n        if bet > balance:\n            print(\"Insufficient funds\")\n            continue\n\n        if bet <= 0:\n            print(\"Bet must be greater than 0\")\n            continue\n\n        balance -= bet\n\n        row = spin_row()\n        print(\"Spinning...\\n\")\n        print_row(row)\n\n        payout = get_payout(row, bet)\n\n        if payout > 0:\n            print(f\"You won ${payout}\")\n        else:\n            print(\"Sorry you lost this round\")\n\n        balance += payout\n\n        play_again = input(\"Do you want to spin again? (Y/N): \").upper()\n\n        if play_again != \"Y\":\n            break\n\n    print(\"*******************************************\")\n    print(f\"Game over! Your final balance is ${balance}\")\n    print(\"*******************************************\")\n\n\nif __name__ == \"__main__\":\n    main()",
+   "explain": "Each function does one job, and main() is the game loop that connects them: validate → pay → spin → show → pay out → ask again. Because spin_row only calls random.choice, a test can control the outcome, which is why separating randomness from logic makes code testable.",
+   "id": "py045-e4"
+  }
+ ],
+ "video": {
+  "number": 45,
+  "id": "f5J3YiZ3XX8",
+  "duration": 1211,
+  "title": "Let's code a beginners Python SLOT MACHINE",
+  "url": "https://www.youtube.com/watch?v=f5J3YiZ3XX8&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "045_let-s-code-a-beginners-python-slot-machine",
+ "notebook": "notebooks/python/045_let-s-code-a-beginners-python-slot-machine.ipynb",
+ "phase": "p1",
+ "module": "p1m4",
+ "module_title": "Functions, scope & modules"
+}

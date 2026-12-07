@@ -1,0 +1,379 @@
+{
+ "number": 89,
+ "summary": "A digital clock widget with PyQt5. Imports: sys; from QtWidgets QApplication, QWidget (the clock is its own\nwidget, not a main window), QLabel and QVBoxLayout; from QtCore QTimer, QTime and Qt. class\nDigitalClock(QWidget) creates `self.time_label = QLabel(self)` and `self.timer = QTimer(self)` in __init__,\nthen calls initUI, which sets the title \"Digital Clock\", geometry (600, 400, 300, 100), a QVBoxLayout with\nthe label (`self.setLayout(vbox)` works directly on a QWidget), centre alignment, a style sheet for the label\n(font-size: 150px; color: hsl(111, 100%, 50%);) and a black background for the clock. update_time gets\n`current_time = QTime.currentTime().toString(\"hh:mm:ss AP\")` (AP adds AM/PM) and sets the label text. To\ntick every second: `self.timer.timeout.connect(self.update_time)` and `self.timer.start(1000)`; call\nupdate_time once at startup too. Bonus: a custom font file (DS-DIGIT.TTF): `font_id =\nQFontDatabase.addApplicationFont(\"DS-DIGIT.TTF\")`, `font_family =\nQFontDatabase.applicationFontFamilies(font_id)[0]`, `my_font = QFont(font_family, 150)` and\n`self.time_label.setFont(my_font)`.",
+ "objectives": [
+  "Build a custom widget by subclassing QWidget",
+  "Format the current time with QTime.currentTime().toString()",
+  "Drive updates with QTimer's timeout signal",
+  "Load a custom TrueType font with QFontDatabase"
+ ],
+ "why": "Timers are how GUIs do things repeatedly without freezing: clocks, animations, polling, autosave. This is\nalso your first complete small app built from the pieces of the previous lessons.",
+ "terms": [
+  "QWidget subclass",
+  "QTimer",
+  "timeout",
+  "start(ms)",
+  "QTime",
+  "currentTime()",
+  "toString",
+  "format string",
+  "AP",
+  "QFontDatabase",
+  "TTF"
+ ],
+ "concepts": [
+  {
+   "term": "Custom widget",
+   "text": "class DigitalClock(QWidget): a QWidget can be a window on its own and can call self.setLayout directly."
+  },
+  {
+   "term": "QTime.currentTime()",
+   "text": "Returns the current time; .toString(\"hh:mm:ss\") formats it (hh hours, mm minutes, ss seconds)."
+  },
+  {
+   "term": "AP",
+   "text": "Adding AP to the format shows AM/PM and switches the hours to a 12-hour clock."
+  },
+  {
+   "term": "QTimer",
+   "text": "Emits its timeout signal every interval: timer.timeout.connect(self.update_time); timer.start(1000) for every 1000 ms."
+  },
+  {
+   "term": "Custom fonts",
+   "text": "QFontDatabase.addApplicationFont(path) loads a .ttf file and returns an id (-1 on failure); applicationFontFamilies(id)[0] is the family name to use in QFont."
+  }
+ ],
+ "examples": [
+  {
+   "title": "The digital clock",
+   "code": "import sys\nfrom PyQt5.QtWidgets import QApplication, QWidget, QLabel, QVBoxLayout\nfrom PyQt5.QtCore import QTimer, QTime, Qt\nfrom PyQt5.QtGui import QFont, QFontDatabase\n\n\nclass DigitalClock(QWidget):\n    def __init__(self):\n        super().__init__()\n        self.time_label = QLabel(self)\n        self.timer = QTimer(self)\n        self.initUI()\n\n    def initUI(self):\n        self.setWindowTitle(\"Digital Clock\")\n        self.setGeometry(600, 400, 300, 100)\n\n        vbox = QVBoxLayout()\n        vbox.addWidget(self.time_label)\n        self.setLayout(vbox)\n\n        self.time_label.setAlignment(Qt.AlignCenter)\n        self.time_label.setStyleSheet(\"font-size: 150px;\"\n                                      \"color: hsl(111, 100%, 50%);\")\n        self.setStyleSheet(\"background-color: black;\")\n\n        font_id = QFontDatabase.addApplicationFont(\"DS-DIGIT.TTF\")\n        if font_id != -1:\n            font_family = QFontDatabase.applicationFontFamilies(font_id)[0]\n            my_font = QFont(font_family, 150)\n            self.time_label.setFont(my_font)\n\n        self.timer.timeout.connect(self.update_time)\n        self.timer.start(1000)\n        self.update_time()\n\n    def update_time(self):\n        current_time = QTime.currentTime().toString(\"hh:mm:ss AP\")\n        self.time_label.setText(current_time)\n\n\nif __name__ == \"__main__\":\n    app = QApplication(sys.argv)\n    clock = DigitalClock()\n    clock.show()\n    sys.exit(app.exec_())",
+   "explain": "Download a .ttf font (the video uses DS-Digital) into the project folder for the bonus part; the `if font_id != -1` check (beyond the video) keeps the default font if the file is missing.",
+   "stdin": [],
+   "desktop": "PyQt5"
+  },
+  {
+   "title": "Formatting times (runs here)",
+   "code": "from qtsim import QTime, QTimer\n\nfor t in [QTime(7, 45, 3), QTime(0, 5, 9), QTime(12, 0, 0), QTime(19, 30, 59)]:\n    print(t.toString(\"hh:mm:ss\"), \"|\", t.toString(\"hh:mm:ss AP\"))\n\nticks = []\ntimer = QTimer()\ntimer.timeout.connect(lambda: ticks.append(\"tick\"))\ntimer.start(1000)\nfor _ in range(3):\n    timer.timeout.emit()      # pretend three seconds passed\nprint(timer.interval(), timer.isActive(), ticks)",
+   "explain": "With AP, 00:05 becomes 12:05:09 AM and 19:30 becomes 07:30:59 PM. The simulator's timer doesn't tick by itself, so we emit timeout manually. PyQt5 can't open windows inside the browser, so the runnable examples and exercises import the same class names from `qtsim`, a small stand-in that ships with PyLearn. Your code is identical to real PyQt5 code except for the import line; on your computer use `from PyQt5.QtWidgets import ...` (and QtGui / QtCore) instead. qtsim doesn't draw anything: tests simulate clicks with `button.click()`.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "class DigitalClock(QWidget):",
+   "meaning": "A custom widget"
+  },
+  {
+   "code": "self.timer = QTimer(self)",
+   "meaning": "Create a timer"
+  },
+  {
+   "code": "QTime.currentTime().toString(\"hh:mm:ss AP\")",
+   "meaning": "Current time as text"
+  },
+  {
+   "code": "self.timer.timeout.connect(self.update_time)",
+   "meaning": "What to do on each tick"
+  },
+  {
+   "code": "self.timer.start(1000)",
+   "meaning": "Tick every 1000 ms"
+  },
+  {
+   "code": "font_id = QFontDatabase.addApplicationFont(\"DS-DIGIT.TTF\")",
+   "meaning": "Load a font file"
+  },
+  {
+   "code": "QFontDatabase.applicationFontFamilies(font_id)[0]",
+   "meaning": "Its family name"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Using time.sleep in a loop to update the clock.",
+   "fix": "That freezes the GUI (the event loop can't run). Use QTimer.",
+   "code": null
+  },
+  {
+   "mistake": "Forgetting timer.start(1000).",
+   "fix": "Connecting timeout isn't enough; the timer must be started.",
+   "code": null
+  },
+  {
+   "mistake": "Not calling update_time() once at startup.",
+   "fix": "The label is empty for the first second.",
+   "code": null
+  },
+  {
+   "mistake": "Copying hsl values with the degree symbol.",
+   "fix": "Remove the °: hsl(111, 100%, 50%).",
+   "code": null
+  },
+  {
+   "mistake": "Using the font file name as the family name.",
+   "fix": "The family name comes from applicationFontFamilies(font_id)[0]; it often differs from the file name.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "addApplicationFont returns -1 if the file can't be loaded; then applicationFontFamilies(-1) is empty and [0] raises IndexError, so check the id (the video assumes the file is there).",
+  "QTimer intervals are in milliseconds and aren't perfectly precise; for a clock that's fine because each tick reads the real current time.",
+  "PyQt5 can't open windows inside the browser, so the runnable examples and exercises import the same class names from `qtsim`, a small stand-in that ships with PyLearn. Your code is identical to real PyQt5 code except for the import line; on your computer use `from PyQt5.QtWidgets import ...` (and QtGui / QtCore) instead. qtsim doesn't draw anything: tests simulate clicks with `button.click()`."
+ ],
+ "guided": [
+  {
+   "prompt": "Format the time with AM/PM. Expected output: `07:05:09 PM`.",
+   "starter": "from qtsim import QTime\n\nt = QTime(19, 5, 9)\nprint(t.toString(\"hh:mm:ss ___\"))",
+   "solution": "from qtsim import QTime\n\nt = QTime(19, 5, 9)\nprint(t.toString(\"hh:mm:ss AP\"))",
+   "hint": "Two capital letters that stand for ante/post meridiem.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "12:00:00 PM",
+   "code": "from qtsim import QTime\nprint(QTime(12, 0, 0).toString(\"hh:mm:ss AP\"))"
+  },
+  {
+   "kind": "concept",
+   "question": "Why use QTimer instead of a while loop with time.sleep(1)?",
+   "answer": "A sleep loop blocks the event loop and freezes the window; QTimer emits timeout from the event loop, so the GUI stays responsive.",
+   "code": null
+  },
+  {
+   "kind": "concept",
+   "question": "What does timer.start(1000) do?",
+   "answer": "Starts the timer so it emits its timeout signal every 1000 milliseconds (every second).",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "Subclass QWidget for a standalone widget; setLayout works directly.",
+  "QTime.currentTime().toString(\"hh:mm:ss AP\").",
+  "timer.timeout.connect(slot) + timer.start(ms).",
+  "Custom fonts: addApplicationFont -> applicationFontFamilies -> QFont."
+ ],
+ "cards": [
+  {
+   "kind": "syntax",
+   "front": "Update self.update_time every second.",
+   "back": "self.timer.timeout.connect(self.update_time)\nself.timer.start(1000)",
+   "code": null,
+   "id": "py089-c1"
+  },
+  {
+   "kind": "concept",
+   "front": "What does the AP in \"hh:mm:ss AP\" do?",
+   "back": "Adds AM or PM and switches the hours to a 12-hour clock.",
+   "code": null,
+   "id": "py089-c2"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "00:05:09",
+   "code": "from qtsim import QTime\nprint(QTime(0, 5, 9).toString(\"hh:mm:ss\"))",
+   "id": "py089-c3"
+  },
+  {
+   "kind": "debug",
+   "front": "The clock shows the time once and never changes. What's missing?",
+   "back": "self.timer.start(1000) (and the timeout -> update_time connection).",
+   "code": null,
+   "id": "py089-c4"
+  },
+  {
+   "kind": "explain",
+   "front": "Why does DigitalClock inherit from QWidget rather than QMainWindow?",
+   "back": "It's a single self-contained widget; QWidget can be shown as a window and lets you call setLayout directly.",
+   "code": null,
+   "id": "py089-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "Load DS-DIGIT.TTF and use it at size 150 on the time label.",
+   "back": "font_id = QFontDatabase.addApplicationFont(\"DS-DIGIT.TTF\")\nfamily = QFontDatabase.applicationFontFamilies(font_id)[0]\nself.time_label.setFont(QFont(family, 150))",
+   "code": null,
+   "id": "py089-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Clock text",
+   "objective": "Format a QTime the way the clock does.",
+   "prompt": "Write `clock_text(time)` returning the time formatted as `hh:mm:ss AP`, and use it in update_time to\nset the label (update_time takes the time as a parameter here so it can be tested; the real clock\npasses QTime.currentTime()).",
+   "example_in": "clock_text(QTime(19, 5, 9))",
+   "example_out": "'07:05:09 PM'",
+   "starter": "from qtsim import QWidget, QLabel, QTime\n\n\ndef clock_text(time):\n    return \"\"\n\n\nclass DigitalClock(QWidget):\n    def __init__(self):\n        super().__init__()\n        self.time_label = QLabel(self)\n\n    def update_time(self, time):\n        pass\n\n\nclock = DigitalClock()\nclock.update_time(QTime(7, 45, 0))\nprint(clock.time_label.text())",
+   "hints": [
+    "return time.toString(\"hh:mm:ss AP\")",
+    "self.time_label.setText(clock_text(time))"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "07:45:00 AM"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "clock_text(QTime(19, 5, 9)) == '07:05:09 PM' and clock_text(QTime(0, 0, 1)) == '12:00:01 AM'",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "from qtsim import QWidget, QLabel, QTime\n\n\ndef clock_text(time):\n    return time.toString(\"hh:mm:ss AP\")\n\n\nclass DigitalClock(QWidget):\n    def __init__(self):\n        super().__init__()\n        self.time_label = QLabel(self)\n\n    def update_time(self, time):\n        self.time_label.setText(clock_text(time))\n\n\nclock = DigitalClock()\nclock.update_time(QTime(7, 45, 0))\nprint(clock.time_label.text())",
+   "explain": "toString does the formatting, including the 12-hour conversion when AP is present.",
+   "id": "py089-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Make it tick",
+   "objective": "Connect and start a QTimer.",
+   "prompt": "In initUI connect the timer's timeout signal to update_time, start it with a 1000 ms interval, and call\nupdate_time once immediately. (Here update_time counts calls in self.ticks so it can be tested.)",
+   "example_in": "DigitalClock(); timeout emitted twice",
+   "example_out": "ticks == 3 (1 at startup + 2)",
+   "starter": "from qtsim import QWidget, QLabel, QTimer, QTime\n\n\nclass DigitalClock(QWidget):\n    def __init__(self):\n        super().__init__()\n        self.time_label = QLabel(self)\n        self.timer = QTimer(self)\n        self.ticks = 0\n        self.initUI()\n\n    def initUI(self):\n        self.setWindowTitle(\"Digital Clock\")\n\n    def update_time(self):\n        self.ticks += 1\n        self.time_label.setText(QTime.currentTime().toString(\"hh:mm:ss AP\"))\n\n\nclock = DigitalClock()\nclock.timer.timeout.emit()\nclock.timer.timeout.emit()\nprint(clock.ticks)",
+   "hints": [
+    "self.timer.timeout.connect(self.update_time)",
+    "self.timer.start(1000) and then self.update_time()"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "3"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "DigitalClock().timer.isActive() and DigitalClock().timer.interval() == 1000",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "len(DigitalClock().time_label.text()) == 11",
+     "name": "label filled at startup",
+     "rand": null
+    }
+   ],
+   "solution": "from qtsim import QWidget, QLabel, QTimer, QTime\n\n\nclass DigitalClock(QWidget):\n    def __init__(self):\n        super().__init__()\n        self.time_label = QLabel(self)\n        self.timer = QTimer(self)\n        self.ticks = 0\n        self.initUI()\n\n    def initUI(self):\n        self.setWindowTitle(\"Digital Clock\")\n        self.timer.timeout.connect(self.update_time)\n        self.timer.start(1000)\n        self.update_time()\n\n    def update_time(self):\n        self.ticks += 1\n        self.time_label.setText(QTime.currentTime().toString(\"hh:mm:ss AP\"))\n\n\nclock = DigitalClock()\nclock.timer.timeout.emit()\nclock.timer.timeout.emit()\nprint(clock.ticks)",
+   "explain": "Every timeout calls update_time; the extra call at startup avoids an empty label for the first second.",
+   "id": "py089-e2"
+  },
+  {
+   "level": "problem",
+   "title": "12-hour clock by hand",
+   "objective": "Implement the AM/PM conversion yourself.",
+   "prompt": "Without toString, write `to_12_hour(h, m, s)` returning `hh:mm:ss AM/PM` with two-digit fields.\nHour 0 is 12 AM, 12 is 12 PM, 13 is 01 PM.",
+   "example_in": "to_12_hour(19, 5, 9)",
+   "example_out": "'07:05:09 PM'",
+   "starter": "def to_12_hour(h, m, s):\n    return f\"{h}:{m}:{s}\"\n\n\nprint(to_12_hour(19, 5, 9))",
+   "hints": [
+    "period = \"AM\" if h < 12 else \"PM\"",
+    "hour = h % 12, and if that's 0 use 12 (h % 12 or 12)",
+    "f\"{hour:02}:{m:02}:{s:02} {period}\""
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "07:05:09 PM"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "to_12_hour(0, 0, 0) == '12:00:00 AM' and to_12_hour(12, 30, 0) == '12:30:00 PM' and to_12_hour(11, 59, 59) == '11:59:59 AM'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "all(to_12_hour(h, m, s) == __import__('qtsim').QTime(h, m, s).toString('hh:mm:ss AP') for h in range(24) for m in (0, 7) for s in (0, 59))",
+     "name": "matches QTime for every hour",
+     "rand": null
+    }
+   ],
+   "solution": "def to_12_hour(h, m, s):\n    period = \"AM\" if h < 12 else \"PM\"\n    hour = h % 12 or 12\n    return f\"{hour:02}:{m:02}:{s:02} {period}\"\n\n\nprint(to_12_hour(19, 5, 9))",
+   "explain": "% 12 maps 13-23 to 1-11 and 0/12 to 0; `or 12` turns that 0 into 12. :02 adds the leading zeros.",
+   "id": "py089-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Custom font with a fallback",
+   "objective": "Use QFontDatabase safely.",
+   "prompt": "Write `load_font(path, size)` that loads a .ttf file with QFontDatabase.addApplicationFont. If it\nfails (id -1) return QFont(\"Arial\", size); otherwise return QFont(<first family>, size).",
+   "example_in": "load_font(\"DS-DIGIT.TTF\", 150)",
+   "example_out": "QFont family 'DS-DIGIT', size 150",
+   "starter": "from qtsim import QFont, QFontDatabase\n\nwith open(\"DS-DIGIT.TTF\", \"w\") as f:    # setup: a pretend font file\n    f.write(\"pretend font data\")\n\n\ndef load_font(path, size):\n    font_id = QFontDatabase.addApplicationFont(path)\n    font_family = QFontDatabase.applicationFontFamilies(font_id)[0]\n    return QFont(font_family, size)\n\n\nprint(load_font(\"DS-DIGIT.TTF\", 150).family())\nprint(load_font(\"missing.ttf\", 150).family())",
+   "hints": [
+    "if font_id == -1: return QFont(\"Arial\", size)",
+    "Only call applicationFontFamilies(font_id)[0] when the id is valid."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "DS-DIGIT",
+      "Arial"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "load_font('nope.ttf', 42).pointSize() == 42 and load_font('DS-DIGIT.TTF', 99).pointSize() == 99",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "from qtsim import QFont, QFontDatabase\n\nwith open(\"DS-DIGIT.TTF\", \"w\") as f:    # setup: a pretend font file\n    f.write(\"pretend font data\")\n\n\ndef load_font(path, size):\n    font_id = QFontDatabase.addApplicationFont(path)\n    if font_id == -1:\n        return QFont(\"Arial\", size)\n    font_family = QFontDatabase.applicationFontFamilies(font_id)[0]\n    return QFont(font_family, size)\n\n\nprint(load_font(\"DS-DIGIT.TTF\", 150).family())\nprint(load_font(\"missing.ttf\", 150).family())",
+   "explain": "The video's code crashes with IndexError if the font file is missing; checking for -1 keeps the clock working with a default font.",
+   "id": "py089-e4"
+  }
+ ],
+ "video": {
+  "number": 89,
+  "id": "543g1CurFFo",
+  "duration": 985,
+  "title": "Let's code a digital clock with Python!",
+  "url": "https://www.youtube.com/watch?v=543g1CurFFo&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "089_let-s-code-a-digital-clock-with-python",
+ "notebook": "notebooks/python/089_let-s-code-a-digital-clock-with-python.ipynb",
+ "phase": "p2",
+ "module": "p2m6",
+ "module_title": "GUI applications (playlist)"
+}

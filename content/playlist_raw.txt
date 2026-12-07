@@ -1,0 +1,93 @@
+01|Sg4GMVMdOPo|350|Start coding with PYTHON in 5 minutes! 
+02|7IoQ5BGkTJo|616|Learn Python VARIABLES in 10 minutes! 
+03|Qtq83lAoogM|457|Learn type casting in 7 minutes! 
+04|nMCOB8KElwo|784|User input in Python is easy + exercises 
+05|jc7TBgMS_kw|831|Math in Python is easy! 
+06|FvMPfrgGeKs|501|If statements in Python are easy (if, elif, else) 
+07|yUrYouDQZL8|352|Let's code a simple python calculator! 
+08|80kjCBRjkmU|241|Python weight conversion exercise 
+09|fy5QsDJmctQ|239|Python temperature conversion program 
+10|W7luvtXeQTA|304|Logical operators in Python are easy 
+11|TYyKQBC4bwE|333|Learn conditional expressions in 5 minutes! 
+12|tb6EYiHtcXU|726|String methods in Python are easy! 
+13|7pXf1DUuaIo|448|String indexing in Python is easy 
+14|6MAufQ6vGtI|226|Python email slicer program 
+15|FrvBwdAU2dQ|321|Learn Python format specifiers in 5 minutes! 
+16|rRTjPnVooxE|418|While loops in Python are easy! 
+17|aM5dttidg4Q|456|Code an interest calculator in 7 minutes! 
+18|KWgYha0clzw|306|Learn Python for loops in 5 minutes! 
+19|APWy6Pc83gE|335|Nested loops in Python are easy 
+20|KseiSR0MCTI|356|Countdown timer program in Python 
+21|gOMW_n2-2Mw|906|Python lists, sets, and tuples explained 
+22|kbyHLU9JqjE|434|Python shopping cart program 
+23|Xy6qeQWQwFw|519|Python 2D collections are easy! 
+24|zehwgTB0vV8|569|Create a QUIZ GAME with Python 
+25|MZZSMaEAC2g|486|Python dictionaries are easy 
+26|PbkIzW_70EI|490|Python concession stand program 
+27|piJc18hcH0Y|483|Generate random numbers in Python 
+28|jcKe13D6bao|500|Let's code a Python NUMBER GUESSING GAME! 
+29|fn68QNcatfo|569|ROCK PAPER SCISSORS game in Python 
+30|x-Ag2_bJ40Y|606|Code a dice roller program in 10 minutes! 
+31|vsLBErLWBhA|521|Encryption program in Python 
+32|89cGQjB5R4M|638|Functions in Python are easy 
+33|m2uURZxex3c|367|Python default arguments are awesome! 
+34|7QCHpAtlSMo|404|Python keyword arguments are awesome! 
+35|Vh__2V2tXUM|894|Python *ARGS & **KWARGS are awesome! 
+36|VL_g3LjsFqs|390|Learn Python iterables in 6 minutes! 
+37|OJ5E7VLsZQM|530|Learn Python MEMBERSHIP OPERATORS in 8 minutes! 
+38|YlY2g2xrl6Q|620|Learn Python LIST COMPREHENSIONS in 10 minutes! 
+39|L7tT0NZF-Ag|355|Learn Python MATCH-CASE STATEMENTS in 5 minutes! 
+40|XcfxkHrHTVE|396|What are Python modules? 
+41|XN83IECAscM|334|What is Python scope resolution? 
+42|8A0E1dSyjFM|553|if __name__ == '__main__' for Python beginners 
+43|LqXIJjcRmGI|534|Credit card validator in Python 
+44|8aW3tkIul-8|901|Let's code a beginners Python BANKING PROGRAM 
+45|f5J3YiZ3XX8|1211|Let's code a beginners Python SLOT MACHINE 
+46|ag8NtD1e0Kc|1507|Let's code a HANGMAN GAME in Python! 
+47|1XE-_s4ZBT8|738|Learn Python Object Oriented Programming! 
+48|bytvWg4fPB0|496|Learn class variables in 8 minutes! 
+49|u1be7Vele5o|417|Python INHERITANCE in 6 minutes! 
+50|Q8YlYHjksLo|483|Learn Python multiple inheritance in 8 minutes! 
+51|97V7ICVeTJc|422|Learn Python ABSTRACT CLASSES in 7 minutes! 
+52|HzyhmZqiaE8|786|SUPER() in Python explained! 
+53|tHN8I_4FIt8|486|Learn polymorphism in 8 minutes! 
+54|Qe03kCuTMoU|260|Learn Python DUCK TYPING in 4 minutes! 
+55|caXOUnQkD1o|398|Learn Python AGGREGATION in 6 minutes! 
+56|TPUdUkFHD5I|442|Learn Python COMPOSITION in 7 minutes! 
+57|zxPODCF4KEw|589|Learn Python NESTED CLASSES in 9 minutes! 
+58|GZYWTm7JoWs|357|Learn Python STATIC METHODS in 5 minutes! 
+59|g-qRKZD3FgE|406|Learn Python CLASS METHODS in 6 minutes! 
+60|NwjSP1_WEfE|816|Python MAGIC METHODS are easy! 
+61|U-G-mSd4KAE|442|Learn Python DECORATORS in 7 minutes! 
+62|HkbQ_NaH0Lc|463|Learn Python @property in 7 minutes! 
+63|IljPHDyBRog|410|Learn Python LAMBDA in 6 minutes! 
+64|cd-vtiO5chk|748|Python SORTING is easy (sort of) 
+65|5WK3j2erJW4|201|Learn Python zip() in 3 minutes! 
+66|ivl5-snqul8|359|Learn RECURSION in 5 minutes! 
+67|V_NXT2-QIlE|349|Learn Python EXCEPTION HANDLING in 5 minutes! 
+68|EReeJSaU0Og|422|File detection in Python is easy! 
+69|1IYrmTTKOoI|827|Write files using Python! 
+70|GWBWQnWNWBI|416|Read files using Python! 
+71|FblABqaKz_U|181|How to measure EXECUTION TIME in Python 
+72|DwBDHsdX6XQ|378|Learn Python DATES & TIMES in 6 minutes! 
+73|uf8DvQlWm7M|633|Code an alarm clock using Python! 
+74|k0D3MQwLn7A|432|Learn Python iterators in 7 minutes! 
+75|G1lJeEIl05o|482|Learn Python generators in 8 minutes! 
+76|ZBlxaXMN_hU|548|Learn Python generator expressions in 9 minutes! 
+77|Gsfsq2epdr8|449|You'll love Python data classes! 
+78|STEOavXqXkQ|523|Learn Python multithreading in 8 minutes! 
+79|JVQNywo4AbU|514|Request API data using Python in 8 minutes! 
+80|Uvqmv3PGiXM|549|Python PyQt5 setup a basic GUI Application! 
+81|nFLADhwXjW4|536|Create LABELS with Python in 8 minutes! 
+82|7v5NQeIBYes|366|Python PyQt5 IMAGES are easy! 
+83|ml-mBl77h6Q|400|Layout managers in Python are easy! 
+84|9pl55MxZlG4|425|Create Python buttons in 7 minutes! 
+85|VgnUB_vzR9I|391|Create Python checkboxes in 5 minutes! 
+86|DZ3-ij_JHE0|553|Python PyQt5 RADIO BUTTONS are easy! 
+87|4IUWg_wQNSc|361|Python PyQt5 LINE EDITS are easy! 
+88|YJM9d0F3n-o|653|Add CSS to Python in 10 minutes! 
+89|543g1CurFFo|985|Let's code a digital clock with Python! 
+90|UKs0xhxSOg0|1078|Code a stopwatch using Python! 
+91|Q4377DH5Jso|3268|Create a weather app with Python! 
+92|pJdTyvufOdg|251|Create QR codes with Python in 4 minutes! 
+93|xf71dRBRP6o|1316|Build a music player with Python! 

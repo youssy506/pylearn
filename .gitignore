@@ -1,0 +1,12 @@
+data/
+__pycache__/
+*.pyc
+notebooks/python/my_work/
+.ipynb_checkpoints/
+
+.claude/
+*.db
+*.db-shm
+*.db-wal
+.DS_Store
+Thumbs.db

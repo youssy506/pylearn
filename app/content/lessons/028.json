@@ -1,0 +1,440 @@
+{
+ "number": 28,
+ "summary": "Number guessing game project: lowest_num = 1, highest_num = 100, answer =\nrandom.randint(lowest_num, highest_num), guesses = 0, is_running = True. While running:\nread a guess; if guess.isdigit() convert it and count it; reject out-of-range numbers;\nprint 'Too low! Try again!' / 'Too high! Try again!'; when correct print the answer and\nnumber of guesses and set is_running = False. Non-digits print 'Invalid guess'.",
+ "objectives": [
+  "Validate that input is numeric before converting (isdigit)",
+  "Control a game loop with a boolean flag",
+  "Handle out-of-range values separately from wrong guesses"
+ ],
+ "why": "A complete small game is the first time several concepts — input validation, random,\nloops, conditionals, counters — must work together. That integration is the real skill.",
+ "terms": [],
+ "concepts": [
+  {
+   "term": "isdigit() before int()",
+   "text": "int(\"pizza\") crashes; checking guess.isdigit() first lets you reject it politely."
+  },
+  {
+   "term": "Boolean game flag",
+   "text": "while is_running: … is_running = False ends the game — easy to find, unlike a buried break."
+  },
+  {
+   "term": "Validation layers",
+   "text": "1) is it a number? 2) is it in range? 3) is it right?"
+  }
+ ],
+ "examples": [
+  {
+   "title": "Number guessing game",
+   "code": "import random\n\nlowest_num = 1\nhighest_num = 100\nanswer = random.randint(lowest_num, highest_num)\nguesses = 0\nis_running = True\n\nprint(\"Python Number Guessing Game\")\nprint(f\"Select a number between {lowest_num} and {highest_num}\")\n\nwhile is_running:\n    guess = input(\"Enter your guess: \")\n    if guess.isdigit():\n        guess = int(guess)\n        guesses += 1\n        if guess < lowest_num or guess > highest_num:\n            print(\"That number is out of range\")\n        elif guess < answer:\n            print(\"Too low! Try again!\")\n        elif guess > answer:\n            print(\"Too high! Try again!\")\n        else:\n            print(f\"CORRECT! The answer was {answer}\")\n            print(f\"Number of guesses: {guesses}\")\n            is_running = False\n    else:\n        print(\"Invalid guess\")\n        print(f\"Please select a number between {lowest_num} and {highest_num}\")",
+   "explain": "Type 'pizza' and 1000 to see the validation.",
+   "stdin": [
+    "pizza",
+    "1000",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30",
+    "31",
+    "32",
+    "33",
+    "34",
+    "35",
+    "36",
+    "37",
+    "38",
+    "39",
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45",
+    "46",
+    "47",
+    "48",
+    "49",
+    "50",
+    "51",
+    "52",
+    "53",
+    "54",
+    "55",
+    "56",
+    "57",
+    "58",
+    "59",
+    "60",
+    "61",
+    "62",
+    "63",
+    "64",
+    "65",
+    "66",
+    "67",
+    "68",
+    "69",
+    "70",
+    "71",
+    "72",
+    "73",
+    "74",
+    "75",
+    "76",
+    "77",
+    "78",
+    "79",
+    "80",
+    "81",
+    "82",
+    "83",
+    "84",
+    "85",
+    "86",
+    "87",
+    "88",
+    "89",
+    "90",
+    "91",
+    "92",
+    "93",
+    "94",
+    "95",
+    "96",
+    "97",
+    "98",
+    "99",
+    "100"
+   ],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "if s.isdigit(): n = int(s)",
+   "meaning": "Convert only if numeric"
+  },
+  {
+   "code": "while is_running: ... is_running = False",
+   "meaning": "Flag-controlled loop"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Calling int() before checking.",
+   "fix": "int(\"pizza\") raises ValueError. Check isdigit() first.",
+   "code": null
+  },
+  {
+   "mistake": "Counting invalid input as a guess.",
+   "fix": "Increment guesses only after the input is a valid number (decide whether out-of-range counts).",
+   "code": null
+  },
+  {
+   "mistake": "isdigit() rejects negatives.",
+   "fix": "\"-5\".isdigit() is False — fine here because the range starts at 1.",
+   "code": null
+  }
+ ],
+ "accuracy": [],
+ "guided": [
+  {
+   "prompt": "Only convert s to int if it's all digits; otherwise print `not a number`.",
+   "starter": "s = \"42\"\nif s.___():\n    print(int(s) + 1)\nelse:\n    print(\"not a number\")",
+   "solution": "s = \"42\"\nif s.isdigit():\n    print(int(s) + 1)\nelse:\n    print(\"not a number\")",
+   "hint": "Which string method checks for digits?",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "True False False",
+   "code": "print(\"42\".isdigit(), \"4.2\".isdigit(), \"-4\".isdigit())"
+  },
+  {
+   "kind": "concept",
+   "question": "Why might a boolean flag be clearer than while True + break in a long game loop?",
+   "answer": "The exit condition has a name, and you can search for every place it's set.",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "Validate before converting.",
+  "Flags make loop exits visible.",
+  "Layer validation: type → range → logic."
+ ],
+ "cards": [
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "False",
+   "code": "print(\"3.5\".isdigit())",
+   "id": "py028-c1"
+  },
+  {
+   "kind": "debug",
+   "front": "This crashes when the user types 'abc'. Fix it.",
+   "back": "Check guess.isdigit() before int(guess).",
+   "code": "guess = int(input(\"Guess: \"))",
+   "id": "py028-c2"
+  },
+  {
+   "kind": "concept",
+   "front": "Why use is_running = False instead of break?",
+   "back": "Readability: the loop condition documents what keeps it going, and every exit is easy to find.",
+   "code": null,
+   "id": "py028-c3"
+  },
+  {
+   "kind": "apply",
+   "front": "What's the maximum number of guesses needed for 1–100 with optimal play, and why?",
+   "back": "7 — each guess halves the remaining range (2^7 = 128 ≥ 100). This is binary search.",
+   "code": null,
+   "id": "py028-c4"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Validated guessing game",
+   "objective": "Rebuild the game with validation.",
+   "prompt": "Secret = random.randint(1, 100). Loop with a boolean flag. For each input:\nnon-digits → `Invalid guess`; outside 1–100 → `Out of range`; otherwise\n`Too low!`, `Too high!` or `CORRECT! The answer was <n>` then\n`Number of guesses: <count of valid in-range guesses>`.",
+   "example_in": "pizza\n500\n50\n75\n60",
+   "example_out": "Invalid guess\nOut of range\nToo low!\nToo high!\nCORRECT! The answer was 60\nNumber of guesses: 3",
+   "starter": "import random",
+   "hints": [
+    "if guess.isdigit(): ... else: print(\"Invalid guess\")",
+    "Range check before comparing to the answer.",
+    "Only count guesses that are in range."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "pizza",
+      "500",
+      "50",
+      "75",
+      "60"
+     ],
+     "expect": [
+      "Invalid guess",
+      "Out of range",
+      "Too low!",
+      "Too high!",
+      "CORRECT! The answer was 60",
+      "Number of guesses: 3"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": {
+      "randint": [
+       60
+      ]
+     }
+    }
+   ],
+   "solution": "import random\nanswer = random.randint(1, 100)\nguesses = 0\nis_running = True\nwhile is_running:\n    guess = input(\"Guess: \")\n    if not guess.isdigit():\n        print(\"Invalid guess\")\n        continue\n    guess = int(guess)\n    if guess < 1 or guess > 100:\n        print(\"Out of range\")\n        continue\n    guesses += 1\n    if guess < answer:\n        print(\"Too low!\")\n    elif guess > answer:\n        print(\"Too high!\")\n    else:\n        print(f\"CORRECT! The answer was {answer}\")\n        print(f\"Number of guesses: {guesses}\")\n        is_running = False",
+   "explain": "continue skips the rest of the iteration for invalid input, keeping the happy path un-nested.",
+   "id": "py028-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Limited attempts",
+   "objective": "Add a second exit condition to the game loop.",
+   "prompt": "Same game (1–100) but the player has at most 5 valid guesses. After 5 wrong guesses print `Out of guesses! The answer was <n>`.",
+   "example_in": "10\n20\n30\n40\n50",
+   "example_out": "Too low!\nToo low!\nToo low!\nToo low!\nToo low!\nOut of guesses! The answer was 77",
+   "starter": "import random",
+   "hints": [
+    "Loop condition: while guesses < 5 and not won (or similar).",
+    "After the loop, check whether the player won.",
+    "Keep a `won` boolean."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "10",
+      "20",
+      "30",
+      "40",
+      "50"
+     ],
+     "expect": [
+      "Too low!",
+      "Out of guesses! The answer was 77"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": {
+      "randint": [
+       77
+      ]
+     }
+    },
+    {
+     "stdin": [
+      "90",
+      "77"
+     ],
+     "expect": [
+      "Too high!",
+      "CORRECT! The answer was 77"
+     ],
+     "absent": [
+      "Out of guesses"
+     ],
+     "check": null,
+     "name": null,
+     "rand": {
+      "randint": [
+       77
+      ]
+     }
+    }
+   ],
+   "solution": "import random\nanswer = random.randint(1, 100)\nguesses = 0\nwon = False\nwhile guesses < 5 and not won:\n    guess = input(\"Guess: \")\n    if not guess.isdigit():\n        print(\"Invalid guess\")\n        continue\n    guess = int(guess)\n    guesses += 1\n    if guess < answer:\n        print(\"Too low!\")\n    elif guess > answer:\n        print(\"Too high!\")\n    else:\n        print(f\"CORRECT! The answer was {answer}\")\n        won = True\nif not won:\n    print(f\"Out of guesses! The answer was {answer}\")",
+   "explain": "Two exit reasons (win or run out) are combined in the loop condition; a flag records which one happened.",
+   "id": "py028-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Computer guesses YOUR number",
+   "objective": "Invert the game: implement binary search.",
+   "prompt": "Think of a number 1–100. The computer guesses the middle of the remaining range\n(int((low + high) / 2)) and prints `Is it <g>?`. You answer `h` (too high),\n`l` (too low) or `c` (correct). On correct print `Got it in <n> guesses`.",
+   "example_in": "h\nl\nc",
+   "example_out": "Is it 50?\nIs it 25?\nIs it 37?\nGot it in 3 guesses",
+   "starter": "",
+   "hints": [
+    "Keep low = 1, high = 100.",
+    "Too high → high = guess - 1. Too low → low = guess + 1.",
+    "guess = int((low + high) / 2)"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "h",
+      "l",
+      "c"
+     ],
+     "expect": [
+      "Is it 50?",
+      "Is it 25?",
+      "Is it 37?",
+      "Got it in 3 guesses"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "l",
+      "l",
+      "l",
+      "l",
+      "l",
+      "l",
+      "c"
+     ],
+     "expect": [
+      "Is it 75?",
+      "Is it 100?",
+      "Got it in 7 guesses"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "low = 1\nhigh = 100\nguesses = 0\nwhile True:\n    guess = int((low + high) / 2)\n    guesses += 1\n    print(f\"Is it {guess}?\")\n    answer = input(\"h/l/c: \")\n    if answer == \"h\":\n        high = guess - 1\n    elif answer == \"l\":\n        low = guess + 1\n    else:\n        print(f\"Got it in {guesses} guesses\")\n        break",
+   "explain": "Each answer throws away half the remaining range. This is binary search, a core algorithm in the CS phase: O(log n) guesses instead of up to n.",
+   "id": "py028-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Hot and cold",
+   "objective": "Track state across iterations (previous guess).",
+   "prompt": "Secret 1–100. After the first guess print `Too low!`/`Too high!` as usual. From the\nsecond guess on, ALSO print `Warmer` if this guess is closer to the secret than the\nprevious one, else `Colder`. On correct print `CORRECT!`.",
+   "example_in": "10\n50\n90\n70",
+   "example_out": "Too low!\nToo low!\nWarmer\nToo high!\nColder\nCORRECT!",
+   "starter": "import random",
+   "hints": [
+    "Distance = abs(guess - secret).",
+    "Remember the previous distance in a variable (None before the first guess).",
+    "Compare only when previous is not None."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "10",
+      "50",
+      "90",
+      "70"
+     ],
+     "expect": [
+      "Too low!",
+      "Too low!",
+      "Warmer",
+      "Too high!",
+      "Colder",
+      "CORRECT!"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": {
+      "randint": [
+       70
+      ]
+     }
+    }
+   ],
+   "solution": "import random\nsecret = random.randint(1, 100)\nprevious = None\nwhile True:\n    guess = int(input(\"Guess: \"))\n    if guess == secret:\n        print(\"CORRECT!\")\n        break\n    print(\"Too low!\" if guess < secret else \"Too high!\")\n    distance = abs(guess - secret)\n    if previous is not None:\n        print(\"Warmer\" if distance < previous else \"Colder\")\n    previous = distance",
+   "explain": "Comparing with the previous iteration requires remembering it in a variable updated at the end of each loop. None marks 'no previous value yet'.",
+   "id": "py028-e4"
+  }
+ ],
+ "video": {
+  "number": 28,
+  "id": "jcKe13D6bao",
+  "duration": 500,
+  "title": "Let's code a Python NUMBER GUESSING GAME!",
+  "url": "https://www.youtube.com/watch?v=jcKe13D6bao&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "028_let-s-code-a-python-number-guessing-game",
+ "notebook": "notebooks/python/028_let-s-code-a-python-number-guessing-game.ipynb",
+ "phase": "p1",
+ "module": "p1m3",
+ "module_title": "Collections & games"
+}

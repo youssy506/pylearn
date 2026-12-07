@@ -1,0 +1,372 @@
+{
+ "number": 82,
+ "summary": "Images in PyQt5: the most common approach is to put an image on a label. Import QLabel and, from\nPyQt5.QtGui, QPixmap (loads, manipulates and displays images). Create `label = QLabel(self)` (the window\nis the parent), `label.setGeometry(0, 0, 250, 250)`, then `pixmap = QPixmap(\"profile_pic.jpg\")` (relative\nor absolute path) and `label.setPixmap(pixmap)`. `label.setScaledContents(True)` scales the image to the\nlabel's size. Positioning tricks use the window's and label's current sizes instead of hard-coded\nnumbers: `self.width() - label.width()` moves it to the right edge, `self.height() - label.height()` to\nthe bottom, 0 for the left/top; the centre is `(self.width() - label.width()) // 2` and the same for the\nheight, using integer division because pixels must be whole numbers.",
+ "objectives": [
+  "Display an image on a label with QPixmap and setPixmap",
+  "Scale the image to the label with setScaledContents",
+  "Position a label in any corner using width() and height()",
+  "Centre a label with integer division"
+ ],
+ "why": "Logos, avatars, icons and previews are everywhere in real interfaces. Positioning relative to the window\nsize (instead of magic numbers) keeps layouts correct when sizes change.",
+ "terms": [
+  "QPixmap",
+  "setPixmap",
+  "setScaledContents",
+  "width()",
+  "height()",
+  "integer division",
+  "relative path"
+ ],
+ "concepts": [
+  {
+   "term": "QPixmap",
+   "text": "From PyQt5.QtGui. QPixmap(\"profile_pic.jpg\") loads an image file."
+  },
+  {
+   "term": "Image on a label",
+   "text": "label.setPixmap(pixmap) shows the image on the label; nothing appears until you do this."
+  },
+  {
+   "term": "setScaledContents(True)",
+   "text": "Stretches the image to the label's width and height."
+  },
+  {
+   "term": "Relative positioning",
+   "text": "self.width() and self.height() are the window's size; label.width() and label.height() the label's. Subtract to reach the right or bottom edge."
+  },
+  {
+   "term": "Centring",
+   "text": "(self.width() - label.width()) // 2: half the leftover space; // keeps it a whole number of pixels."
+  }
+ ],
+ "examples": [
+  {
+   "title": "An image in the centre of the window",
+   "code": "import sys\nfrom PyQt5.QtWidgets import QApplication, QMainWindow, QLabel\nfrom PyQt5.QtGui import QPixmap\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.setGeometry(700, 300, 500, 500)\n\n        label = QLabel(self)\n        label.setGeometry(0, 0, 250, 250)\n\n        pixmap = QPixmap(\"profile_pic.jpg\")\n        label.setPixmap(pixmap)\n        label.setScaledContents(True)\n\n        label.setGeometry((self.width() - label.width()) // 2,\n                          (self.height() - label.height()) // 2,\n                          label.width(),\n                          label.height())\n\n\ndef main():\n    app = QApplication(sys.argv)\n    window = MainWindow()\n    window.show()\n    sys.exit(app.exec_())\n\n\nif __name__ == \"__main__\":\n    main()",
+   "explain": "Use your own image file next to main.py.",
+   "stdin": [],
+   "desktop": "PyQt5"
+  },
+  {
+   "title": "Corner positions (runs here)",
+   "code": "from qtsim import QMainWindow, QLabel, QPixmap\n\nwindow = QMainWindow()\nwindow.setGeometry(700, 300, 500, 500)\nlabel = QLabel(window)\nlabel.setGeometry(0, 0, 250, 250)\nlabel.setPixmap(QPixmap(\"profile_pic.jpg\"))\nlabel.setScaledContents(True)\n\ncorners = {\n    \"top right\": (window.width() - label.width(), 0),\n    \"bottom right\": (window.width() - label.width(), window.height() - label.height()),\n    \"bottom left\": (0, window.height() - label.height()),\n    \"center\": ((window.width() - label.width()) // 2, (window.height() - label.height()) // 2),\n}\nfor name, (x, y) in corners.items():\n    label.setGeometry(x, y, label.width(), label.height())\n    print(f\"{name}: x={label.x()}, y={label.y()}\")",
+   "explain": "Every position comes from the sizes, so it stays right if you resize the window or label. PyQt5 can't open windows inside the browser, so the runnable examples and exercises import the same class names from `qtsim`, a small stand-in that ships with PyLearn. Your code is identical to real PyQt5 code except for the import line; on your computer use `from PyQt5.QtWidgets import ...` (and QtGui / QtCore) instead. qtsim doesn't draw anything: tests simulate clicks with `button.click()`.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "from PyQt5.QtGui import QPixmap",
+   "meaning": "Import"
+  },
+  {
+   "code": "pixmap = QPixmap(\"profile_pic.jpg\")",
+   "meaning": "Load an image"
+  },
+  {
+   "code": "label.setPixmap(pixmap)",
+   "meaning": "Show it on a label"
+  },
+  {
+   "code": "label.setScaledContents(True)",
+   "meaning": "Scale to the label size"
+  },
+  {
+   "code": "self.width() - label.width()",
+   "meaning": "x for the right edge"
+  },
+  {
+   "code": "(self.height() - label.height()) // 2",
+   "meaning": "y for the vertical centre"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Creating the QPixmap but never calling setPixmap.",
+   "fix": "The label stays empty.",
+   "code": null
+  },
+  {
+   "mistake": "Using / instead of //.",
+   "fix": "setGeometry needs whole numbers; / gives a float such as 125.0, which raises TypeError.",
+   "code": null
+  },
+  {
+   "mistake": "Hard-coding the label size twice.",
+   "fix": "If you change one, the other is wrong. Use label.width() and label.height().",
+   "code": null
+  },
+  {
+   "mistake": "Forgetting setScaledContents(True).",
+   "fix": "A big picture is cropped to the label instead of shrinking to fit.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "A wrong image path doesn't raise an error; you just see nothing. QPixmap(path).isNull() is True when loading failed.",
+  "setScaledContents stretches the image to the label even if that changes its proportions.",
+  "PyQt5 can't open windows inside the browser, so the runnable examples and exercises import the same class names from `qtsim`, a small stand-in that ships with PyLearn. Your code is identical to real PyQt5 code except for the import line; on your computer use `from PyQt5.QtWidgets import ...` (and QtGui / QtCore) instead. qtsim doesn't draw anything: tests simulate clicks with `button.click()`."
+ ],
+ "guided": [
+  {
+   "prompt": "Put the 250 x 250 label in the bottom-right corner of the 500 x 500 window. Expected output: `250 250`.",
+   "starter": "from qtsim import QMainWindow, QLabel\n\nwindow = QMainWindow()\nwindow.setGeometry(700, 300, 500, 500)\nlabel = QLabel(window)\nlabel.setGeometry(0, 0, 250, 250)\n\nlabel.setGeometry(window.width() - label.width(), ___, label.width(), label.height())\nprint(label.x(), label.y())",
+   "solution": "from qtsim import QMainWindow, QLabel\n\nwindow = QMainWindow()\nwindow.setGeometry(700, 300, 500, 500)\nlabel = QLabel(window)\nlabel.setGeometry(0, 0, 250, 250)\n\nlabel.setGeometry(window.width() - label.width(), window.height() - label.height(), label.width(), label.height())\nprint(label.x(), label.y())",
+   "hint": "Same idea as the x value, but with the heights.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "125 125",
+   "code": "window_w, window_h = 500, 500\nlabel_w, label_h = 250, 250\nprint((window_w - label_w) // 2, (window_h - label_h) // 2)"
+  },
+  {
+   "kind": "concept",
+   "question": "You created pixmap = QPixmap(\"pic.jpg\") but the label is empty. What's missing?",
+   "answer": "label.setPixmap(pixmap): the pixmap must be added to the label.",
+   "code": null
+  },
+  {
+   "kind": "concept",
+   "question": "Why use // when centring the label?",
+   "answer": "Pixel coordinates must be whole numbers (ints); // does integer division.",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "QPixmap loads an image; label.setPixmap shows it.",
+  "setScaledContents(True) fits it to the label.",
+  "Use self.width()/height() and label.width()/height() to position.",
+  "Centre with (window - label) // 2."
+ ],
+ "cards": [
+  {
+   "kind": "syntax",
+   "front": "Show image.png on label, scaled to fit.",
+   "back": "label.setPixmap(QPixmap(\"image.png\"))\nlabel.setScaledContents(True)",
+   "code": null,
+   "id": "py082-c1"
+  },
+  {
+   "kind": "concept",
+   "front": "What does the QPixmap class do?",
+   "back": "Handles images: it loads, manipulates and displays them (e.g. on a label).",
+   "code": null,
+   "id": "py082-c2"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "300",
+   "code": "window_w, label_w = 800, 500\nprint(window_w - label_w)",
+   "id": "py082-c3"
+  },
+  {
+   "kind": "debug",
+   "front": "TypeError: setGeometry() needs whole numbers. Why?",
+   "back": "The / operator produced a float. Use // for pixel positions.",
+   "code": "label.setGeometry((self.width() - label.width()) / 2, 0, 250, 250)",
+   "id": "py082-c4"
+  },
+  {
+   "kind": "explain",
+   "front": "Why compute positions from self.width() instead of typing 250?",
+   "back": "It stays correct when the window or label size changes; there's only one place to edit.",
+   "code": null,
+   "id": "py082-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "Place the label in the bottom-left corner.",
+   "back": "label.setGeometry(0, self.height() - label.height(), label.width(), label.height())",
+   "code": null,
+   "id": "py082-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Show a picture",
+   "objective": "Put an image on a label and scale it.",
+   "prompt": "Create `self.label` (parent: the window) with geometry (0, 0, 250, 250), load `profile_pic.jpg` into a\nQPixmap, set it on the label and turn on scaled contents.",
+   "example_in": "MainWindow().label",
+   "example_out": "250 x 250 label showing profile_pic.jpg, scaled",
+   "starter": "from qtsim import QMainWindow, QLabel, QPixmap\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.setGeometry(700, 300, 500, 500)\n        self.label = QLabel(self)",
+   "hints": [
+    "self.label.setGeometry(0, 0, 250, 250) and pixmap = QPixmap(\"profile_pic.jpg\")",
+    "self.label.setPixmap(pixmap) and self.label.setScaledContents(True)"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "MainWindow().label.pixmap() is not None and MainWindow().label.pixmap().path() == 'profile_pic.jpg'",
+     "name": "image set",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "MainWindow().label.hasScaledContents()",
+     "name": "scaled",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda l: (l.width(), l.height()))(MainWindow().label) == (250, 250)",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "from qtsim import QMainWindow, QLabel, QPixmap\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.setGeometry(700, 300, 500, 500)\n        self.label = QLabel(self)\n        self.label.setGeometry(0, 0, 250, 250)\n        pixmap = QPixmap(\"profile_pic.jpg\")\n        self.label.setPixmap(pixmap)\n        self.label.setScaledContents(True)",
+   "explain": "The pixmap holds the image; the label displays it; scaled contents fits it to the 250 x 250 box.",
+   "id": "py082-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Corner calculator",
+   "objective": "Compute positions from window and label sizes.",
+   "prompt": "Write `corner_position(corner, win_w, win_h, label_w, label_h)` returning (x, y) for \"top left\",\n\"top right\", \"bottom left\", \"bottom right\" and \"center\".",
+   "example_in": "corner_position(\"bottom right\", 500, 500, 250, 250)",
+   "example_out": "(250, 250)",
+   "starter": "def corner_position(corner, win_w, win_h, label_w, label_h):\n    return (0, 0)\n\n\nprint(corner_position(\"bottom right\", 500, 500, 250, 250))",
+   "hints": [
+    "right edge: win_w - label_w; bottom edge: win_h - label_h",
+    "center: ((win_w - label_w) // 2, (win_h - label_h) // 2)"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "(250, 250)"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "corner_position('top left', 500, 400, 100, 50) == (0, 0) and corner_position('top right', 500, 400, 100, 50) == (400, 0)",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "corner_position('bottom left', 500, 400, 100, 50) == (0, 350) and corner_position('center', 500, 400, 101, 51) == (199, 174)",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "def corner_position(corner, win_w, win_h, label_w, label_h):\n    right = win_w - label_w\n    bottom = win_h - label_h\n    positions = {\n        \"top left\": (0, 0),\n        \"top right\": (right, 0),\n        \"bottom left\": (0, bottom),\n        \"bottom right\": (right, bottom),\n        \"center\": (right // 2, bottom // 2),\n    }\n    return positions[corner]\n\n\nprint(corner_position(\"bottom right\", 500, 500, 250, 250))",
+   "explain": "The leftover space (window minus label) is all you need: all of it for right/bottom, half of it for the centre.",
+   "id": "py082-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Centre the picture",
+   "objective": "Use self.width(), label.width() and // inside a window class.",
+   "prompt": "After creating the 250 x 250 label, move it to the exact centre of the window using self.width(),\nself.height(), label.width() and label.height() (no hard-coded 125s). The window size is a parameter.",
+   "example_in": "MainWindow(500, 500).label",
+   "example_out": "x=125, y=125",
+   "starter": "from qtsim import QMainWindow, QLabel, QPixmap\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self, w, h):\n        super().__init__()\n        self.setGeometry(700, 300, w, h)\n        self.label = QLabel(self)\n        self.label.setGeometry(0, 0, 250, 250)\n        self.label.setPixmap(QPixmap(\"profile_pic.jpg\"))\n        self.label.setScaledContents(True)\n\n\nwindow = MainWindow(500, 500)\nprint(window.label.x(), window.label.y())",
+   "hints": [
+    "x = (self.width() - self.label.width()) // 2",
+    "self.label.setGeometry(x, y, self.label.width(), self.label.height())"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "125 125"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda w: (w.label.x(), w.label.y(), w.label.width()))(MainWindow(801, 600)) == (275, 175, 250)",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "from qtsim import QMainWindow, QLabel, QPixmap\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self, w, h):\n        super().__init__()\n        self.setGeometry(700, 300, w, h)\n        self.label = QLabel(self)\n        self.label.setGeometry(0, 0, 250, 250)\n        self.label.setPixmap(QPixmap(\"profile_pic.jpg\"))\n        self.label.setScaledContents(True)\n\n        x = (self.width() - self.label.width()) // 2\n        y = (self.height() - self.label.height()) // 2\n        self.label.setGeometry(x, y, self.label.width(), self.label.height())\n\n\nwindow = MainWindow(500, 500)\nprint(window.label.x(), window.label.y())",
+   "explain": "Because the position is computed, the same code centres the picture in a 500 x 500 or an 801 x 600 window.",
+   "id": "py082-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Fit without stretching",
+   "objective": "Keep an image's proportions when it must fit in a box.",
+   "prompt": "setScaledContents stretches images. Write `fit(img_w, img_h, box_w, box_h)` returning the largest\n(w, h) with the image's proportions that fits inside the box (whole pixels, rounded down), then\n`centered_box(img_w, img_h, box_w, box_h)` returning (x, y, w, h) that centres the fitted image in\nthe box.",
+   "example_in": "fit(1000, 500, 250, 250)",
+   "example_out": "(250, 125)",
+   "starter": "def fit(img_w, img_h, box_w, box_h):\n    return (box_w, box_h)\n\n\ndef centered_box(img_w, img_h, box_w, box_h):\n    return (0, 0, box_w, box_h)\n\n\nprint(fit(1000, 500, 250, 250))\nprint(centered_box(1000, 500, 250, 250))",
+   "hints": [
+    "scale = min(box_w / img_w, box_h / img_h)",
+    "w = int(img_w * scale), h = int(img_h * scale)",
+    "x = (box_w - w) // 2, y = (box_h - h) // 2"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "(250, 125)",
+      "(0, 62, 250, 125)"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "fit(300, 600, 250, 250) == (125, 250) and fit(100, 100, 250, 400) == (250, 250)",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "centered_box(300, 600, 250, 250) == (62, 0, 125, 250)",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "def fit(img_w, img_h, box_w, box_h):\n    scale = min(box_w / img_w, box_h / img_h)\n    return (int(img_w * scale), int(img_h * scale))\n\n\ndef centered_box(img_w, img_h, box_w, box_h):\n    w, h = fit(img_w, img_h, box_w, box_h)\n    return ((box_w - w) // 2, (box_h - h) // 2, w, h)\n\n\nprint(fit(1000, 500, 250, 250))\nprint(centered_box(1000, 500, 250, 250))",
+   "explain": "The smaller of the two scale factors is the one that makes the image fit; the centring formula is the same one used for the label in the video.",
+   "id": "py082-e4"
+  }
+ ],
+ "video": {
+  "number": 82,
+  "id": "7v5NQeIBYes",
+  "duration": 366,
+  "title": "Python PyQt5 IMAGES are easy!",
+  "url": "https://www.youtube.com/watch?v=7v5NQeIBYes&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "082_python-pyqt5-images-are-easy",
+ "notebook": "notebooks/python/082_python-pyqt5-images-are-easy.ipynb",
+ "phase": "p2",
+ "module": "p2m6",
+ "module_title": "GUI applications (playlist)"
+}

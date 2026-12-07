@@ -1,0 +1,465 @@
+{
+ "number": 44,
+ "summary": "A project video: a simple banking program, built to practise functions. It starts by declaring\nthe functions it needs (show_balance, deposit, withdraw) with `pass` as a placeholder, then writes\na `while is_running:` loop that prints a menu and compares the user's choice to the *strings*\n\"1\" to \"4\". show_balance prints the balance with the format specifier `:.2f`. deposit converts the\ninput to float, rejects negative amounts, and must return 0 in that branch: returning nothing gave\n`None` and a TypeError when it was added to the balance. withdraw rejects amounts larger than the\nbalance or below zero. Finally all the main code moves into a main() function called under\n`if __name__ == \"__main__\":`, so balance becomes a local variable that has to be passed to\nshow_balance and withdraw as an argument.",
+ "objectives": [
+  "Plan a program as a set of functions before writing their bodies (with `pass` placeholders)",
+  "Drive a menu with a `while is_running:` loop and string comparisons",
+  "Make every branch of a function return a value",
+  "Validate money amounts and format them with :.2f",
+  "Move global code into main() and pass state to functions as arguments"
+ ],
+ "why": "Menu-driven loops are the skeleton of countless real programs: ATMs, command-line tools,\ngame menus. This project also shows the most common function bug for beginners (a branch that\nreturns nothing) and the habit of keeping state out of global variables.",
+ "terms": [
+  "placeholder (pass)",
+  "menu loop",
+  "return value",
+  "None",
+  "format specifier",
+  "main()",
+  "local scope"
+ ],
+ "concepts": [
+  {
+   "term": "Plan with placeholders",
+   "text": "Write `def deposit():` with `pass` as the body first. The program runs, and you fill in one function at a time."
+  },
+  {
+   "term": "Menu loop",
+   "text": "`while is_running:` repeats the menu. Choosing Exit sets `is_running = False`, so the loop ends and the goodbye message prints."
+  },
+  {
+   "term": "Input is a string",
+   "text": "`input()` returns text, so the menu compares with `choice == \"1\"`, not `choice == 1`. Amounts go through `float()` for dollars and cents."
+  },
+  {
+   "term": "Every path returns",
+   "text": "A function that reaches its end without `return` gives `None`. `balance += None` raises TypeError, so the invalid branches `return 0`."
+  },
+  {
+   "term": "From globals to main()",
+   "text": "Inside main(), balance is a local variable. Other functions can't see it, so it's passed in: `show_balance(balance)`, `withdraw(balance)`."
+  }
+ ],
+ "examples": [
+  {
+   "title": "The finished banking program",
+   "code": "def show_balance(balance):\n    print(\"*********************\")\n    print(f\"Your balance is ${balance:.2f}\")\n    print(\"*********************\")\n\n\ndef deposit():\n    print(\"*********************\")\n    amount = float(input(\"Enter an amount to be deposited: \"))\n    print(\"*********************\")\n    if amount < 0:\n        print(\"That's not a valid amount\")\n        return 0\n    else:\n        return amount\n\n\ndef withdraw(balance):\n    print(\"*********************\")\n    amount = float(input(\"Enter amount to be withdrawn: \"))\n    print(\"*********************\")\n    if amount > balance:\n        print(\"Insufficient funds\")\n        return 0\n    elif amount < 0:\n        print(\"Amount must be greater than 0\")\n        return 0\n    else:\n        return amount\n\n\ndef main():\n    balance = 0\n    is_running = True\n\n    while is_running:\n        print(\"*********************\")\n        print(\"   Banking Program   \")\n        print(\"*********************\")\n        print(\"1. Show Balance\")\n        print(\"2. Deposit\")\n        print(\"3. Withdraw\")\n        print(\"4. Exit\")\n        print(\"*********************\")\n        choice = input(\"Enter your choice (1-4): \")\n\n        if choice == \"1\":\n            show_balance(balance)\n        elif choice == \"2\":\n            balance += deposit()\n        elif choice == \"3\":\n            balance -= withdraw(balance)\n        elif choice == \"4\":\n            is_running = False\n        else:\n            print(\"That is not a valid choice\")\n\n    print(\"Thank you! Have a nice day!\")\n\n\nif __name__ == \"__main__\":\n    main()",
+   "explain": "The sample input shows the balance, deposits 100, withdraws 49.99, shows the balance again and exits.",
+   "stdin": [
+    "1",
+    "2",
+    "100",
+    "3",
+    "49.99",
+    "1",
+    "4"
+   ],
+   "desktop": null
+  },
+  {
+   "title": "Why every branch needs a return",
+   "code": "def deposit(amount):\n    if amount < 0:\n        print(\"That's not a valid amount\")\n    else:\n        return amount\n\nresult = deposit(-5)\nprint(result)",
+   "explain": "The invalid branch prints a message but returns nothing, so the function gives None. Adding None to a number is exactly the TypeError from the video.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "def name():\n    pass",
+   "meaning": "A placeholder function you fill in later"
+  },
+  {
+   "code": "while is_running:",
+   "meaning": "Loop until the flag becomes False"
+  },
+  {
+   "code": "if choice == \"1\":",
+   "meaning": "Compare menu input as a string"
+  },
+  {
+   "code": "f\"${balance:.2f}\"",
+   "meaning": "Show money with two decimal places"
+  },
+  {
+   "code": "balance += deposit()",
+   "meaning": "Use a function's return value"
+  },
+  {
+   "code": "if __name__ == \"__main__\":\n    main()",
+   "meaning": "Run main() only when the file is executed directly"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Comparing input to an int: `if choice == 1:`.",
+   "fix": "input() returns a string. Compare to \"1\" or convert with int() first.",
+   "code": null
+  },
+  {
+   "mistake": "A branch that doesn't return anything.",
+   "fix": "It returns None and `balance += None` crashes. Return 0 for rejected amounts.",
+   "code": "def deposit():\n    amount = float(input())\n    if amount < 0:\n        print(\"That's not a valid amount\")\n    else:\n        return amount"
+  },
+  {
+   "mistake": "Using balance inside functions after moving it into main().",
+   "fix": "balance is now local to main(). Pass it as an argument: `def withdraw(balance):`.",
+   "code": null
+  },
+  {
+   "mistake": "Allowing withdrawals larger than the balance.",
+   "fix": "Check `amount > balance` before returning the amount.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "Real banking software never stores money in floats: 0.1 + 0.2 isn't exactly 0.3 in binary. It uses whole cents (integers) or the decimal module. For a practice program float is fine.",
+  "`float(input())` crashes with ValueError on text like \"abc\". Exception handling, covered in a later lesson, fixes that.",
+  "The video's deposit check is `amount < 0`, so depositing 0 is accepted (it changes nothing)."
+ ],
+ "guided": [
+  {
+   "prompt": "Make the menu loop stop when the user types 4 (expected output ends with `Goodbye`).",
+   "starter": "is_running = True\n\nwhile is_running:\n    choice = input(\"Enter your choice (1-4): \")\n    if choice == \"4\":\n        is_running = ___\n    else:\n        print(\"You chose\", choice)\n\nprint(\"Goodbye\")",
+   "solution": "is_running = True\n\nwhile is_running:\n    choice = input(\"Enter your choice (1-4): \")\n    if choice == \"4\":\n        is_running = False\n    else:\n        print(\"You chose\", choice)\n\nprint(\"Goodbye\")",
+   "hint": "The while condition is checked before each pass. What value makes it stop?",
+   "stdin": [
+    "1",
+    "4"
+   ]
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "None",
+   "code": "def f(x):\n    if x > 0:\n        return x\n\nprint(f(-1))"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "$5.50",
+   "code": "balance = 5.5\nprint(f\"${balance:.2f}\")"
+  },
+  {
+   "kind": "concept",
+   "question": "Why does the finished program pass balance into withdraw() instead of reading it as a global?",
+   "answer": "balance now lives inside main(), so it's local there. Passing it as an argument makes the function's inputs explicit and lets the function be tested on its own.",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "Sketch the functions first (with pass), then fill them in one by one.",
+  "A menu is a while loop + input + if/elif/else.",
+  "Every path through a function that returns a value must return something.",
+  "Keep state in main() and pass it to the functions that need it."
+ ],
+ "cards": [
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "None",
+   "code": "def deposit(amount):\n    if amount > 0:\n        return amount\n\nprint(deposit(0))",
+   "id": "py044-c1"
+  },
+  {
+   "kind": "debug",
+   "front": "Choosing option 1 never shows the balance. Why?",
+   "back": "input() returns a string, so choice == 1 is never True. Compare with \"1\".",
+   "code": "choice = input(\"Enter your choice: \")\nif choice == 1:\n    print(\"Balance\")",
+   "id": "py044-c2"
+  },
+  {
+   "kind": "syntax",
+   "front": "Print the float `balance` as money with two decimals, e.g. $100.00.",
+   "back": "print(f\"${balance:.2f}\")",
+   "code": null,
+   "id": "py044-c3"
+  },
+  {
+   "kind": "explain",
+   "front": "Why does `balance += deposit()` crash if deposit has no return in its error branch?",
+   "back": "That branch returns None, and None can't be added to a number (TypeError). Return 0 instead.",
+   "code": null,
+   "id": "py044-c4"
+  },
+  {
+   "kind": "concept",
+   "front": "What does `pass` do in `def withdraw(): pass`?",
+   "back": "Nothing. It's a placeholder so the function is syntactically complete and the program runs before you write the body.",
+   "code": null,
+   "id": "py044-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "How do you make a menu loop end when the user picks Exit?",
+   "back": "Use a flag: `while is_running:` and set `is_running = False` in the Exit branch.",
+   "code": null,
+   "id": "py044-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Show the balance",
+   "objective": "Format money with a format specifier.",
+   "prompt": "Fix `show_balance(balance)` so it always shows two decimal places:\n`Your balance is $100.00`, `Your balance is $49.50`.",
+   "example_in": "49.5",
+   "example_out": "Your balance is $49.50",
+   "starter": "def show_balance(balance):\n    print(f\"Your balance is ${balance}\")\n\n\nbalance = float(input(\"Enter a balance: \"))\nshow_balance(balance)",
+   "hints": [
+    "Add a format specifier after the variable inside the braces.",
+    "`:.2f` means a float with 2 decimal places.",
+    "print(f\"Your balance is ${balance:.2f}\")"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "100"
+     ],
+     "expect": [
+      "Your balance is $100.00"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "49.5"
+     ],
+     "expect": [
+      "Your balance is $49.50"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "def show_balance(balance):\n    print(f\"Your balance is ${balance:.2f}\")\n\n\nbalance = float(input(\"Enter a balance: \"))\nshow_balance(balance)",
+   "explain": "Without a specifier, 100.0 prints as 100.0. `:.2f` rounds to exactly two decimals, which is how money is shown.",
+   "id": "py044-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Fix the deposit crash",
+   "objective": "Make every branch of a function return a value.",
+   "prompt": "This is the bug from the video: a negative deposit crashes the program with TypeError.\nFix `deposit()` so that an invalid amount (0 or less) prints `That's not a valid amount`\nand adds nothing to the balance. Don't change the code below the function.",
+   "example_in": "100, then -5",
+   "example_out": "That's not a valid amount\nBalance: $100.00",
+   "starter": "def deposit():\n    amount = float(input(\"Enter an amount to be deposited: \"))\n    if amount <= 0:\n        print(\"That's not a valid amount\")\n    else:\n        return amount\n\n\nbalance = 0\nbalance += deposit()\nbalance += deposit()\nprint(f\"Balance: ${balance:.2f}\")",
+   "hints": [
+    "What does the function return when amount <= 0?",
+    "It returns None, and `0 + None` is a TypeError.",
+    "Add `return 0` after the print in the if branch."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "100",
+      "-5"
+     ],
+     "expect": [
+      "That's not a valid amount",
+      "Balance: $100.00"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "0",
+      "50"
+     ],
+     "expect": [
+      "That's not a valid amount",
+      "Balance: $50.00"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "20",
+      "30.5"
+     ],
+     "expect": [
+      "Balance: $50.50"
+     ],
+     "absent": [
+      "not a valid"
+     ],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "def deposit():\n    amount = float(input(\"Enter an amount to be deposited: \"))\n    if amount <= 0:\n        print(\"That's not a valid amount\")\n        return 0\n    else:\n        return amount\n\n\nbalance = 0\nbalance += deposit()\nbalance += deposit()\nprint(f\"Balance: ${balance:.2f}\")",
+   "explain": "A function without a return statement on some path returns None there. Returning 0 means 'deposit nothing', which can safely be added to the balance.",
+   "id": "py044-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Withdraw with checks",
+   "objective": "Validate against a value passed in as an argument.",
+   "prompt": "Write `withdraw(balance)`. It asks for an amount (float) and:\n- prints `Insufficient funds` and returns 0 if the amount is more than the balance\n- prints `Amount must be greater than 0` and returns 0 if the amount is 0 or less\n- otherwise returns the amount\n\nThe code below the function tries three withdrawals from $100.",
+   "example_in": "1000, -5, 49.99",
+   "example_out": "Insufficient funds\nAmount must be greater than 0\nBalance: $50.01",
+   "starter": "def withdraw(balance):\n    amount = float(input(\"Enter amount to be withdrawn: \"))\n\n\nbalance = 100\nfor attempt in range(3):\n    balance -= withdraw(balance)\nprint(f\"Balance: ${balance:.2f}\")",
+   "hints": [
+    "Use if / elif / else on amount.",
+    "Check `amount > balance` first, then `amount <= 0`.",
+    "Every branch ends with return: 0, 0, amount."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "1000",
+      "-5",
+      "49.99"
+     ],
+     "expect": [
+      "Insufficient funds",
+      "Amount must be greater than 0",
+      "Balance: $50.01"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "100",
+      "1",
+      "1"
+     ],
+     "expect": [
+      "Insufficient funds",
+      "Insufficient funds",
+      "Balance: $0.00"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "10",
+      "20",
+      "0"
+     ],
+     "expect": [
+      "Amount must be greater than 0",
+      "Balance: $70.00"
+     ],
+     "absent": [
+      "Insufficient"
+     ],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "def withdraw(balance):\n    amount = float(input(\"Enter amount to be withdrawn: \"))\n    if amount > balance:\n        print(\"Insufficient funds\")\n        return 0\n    elif amount <= 0:\n        print(\"Amount must be greater than 0\")\n        return 0\n    else:\n        return amount\n\n\nbalance = 100\nfor attempt in range(3):\n    balance -= withdraw(balance)\nprint(f\"Balance: ${balance:.2f}\")",
+   "explain": "The function gets the current balance as a parameter, so it always compares against the up-to-date value. Returning 0 for rejected amounts keeps `balance -= ...` safe.",
+   "id": "py044-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "No more globals",
+   "objective": "Refactor a working program into main() without changing its behaviour.",
+   "prompt": "The starter works, but balance and is_running are global variables. Refactor it like the\nend of the video:\n\n- put the variables and the loop inside `main()`\n- pass `balance` to `show_balance` and `withdraw` as a parameter\n- call main() under `if __name__ == \"__main__\":`\n\nThe menu text and messages must stay the same. The tests also check that importing your file\nruns nothing and that there are no global `balance` / `is_running` variables.",
+   "example_in": "1, 2, 100, 3, 30, 1, 4",
+   "example_out": "Your balance is $0.00\nYour balance is $70.00\nThank you! Have a nice day!",
+   "starter": "def show_balance():\n    print(f\"Your balance is ${balance:.2f}\")\n\n\ndef deposit():\n    amount = float(input(\"Enter an amount to be deposited: \"))\n    if amount < 0:\n        print(\"That's not a valid amount\")\n        return 0\n    return amount\n\n\ndef withdraw():\n    amount = float(input(\"Enter amount to be withdrawn: \"))\n    if amount > balance:\n        print(\"Insufficient funds\")\n        return 0\n    elif amount < 0:\n        print(\"Amount must be greater than 0\")\n        return 0\n    return amount\n\n\nbalance = 0\nis_running = True\n\nwhile is_running:\n    print(\"1. Show Balance  2. Deposit  3. Withdraw  4. Exit\")\n    choice = input(\"Enter your choice (1-4): \")\n    if choice == \"1\":\n        show_balance()\n    elif choice == \"2\":\n        balance += deposit()\n    elif choice == \"3\":\n        balance -= withdraw()\n    elif choice == \"4\":\n        is_running = False\n    else:\n        print(\"That is not a valid choice\")\n\nprint(\"Thank you! Have a nice day!\")",
+   "hints": [
+    "Indent everything from `balance = 0` to the final print into `def main():`.",
+    "Python will now complain inside show_balance and withdraw: add a `balance` parameter and pass it in the calls.",
+    "At the bottom:\nif __name__ == \"__main__\":\n    main()"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "1",
+      "2",
+      "100",
+      "3",
+      "30",
+      "1",
+      "4"
+     ],
+     "expect": [
+      "Your balance is $0.00",
+      "Your balance is $70.00",
+      "Thank you! Have a nice day!"
+     ],
+     "absent": [],
+     "check": null,
+     "name": "deposit, withdraw and show balance",
+     "rand": null
+    },
+    {
+     "stdin": [
+      "5",
+      "3",
+      "10",
+      "4"
+     ],
+     "expect": [
+      "That is not a valid choice",
+      "Insufficient funds",
+      "Thank you! Have a nice day!"
+     ],
+     "absent": [],
+     "check": null,
+     "name": "invalid choice and insufficient funds",
+     "rand": null
+    },
+    {
+     "stdin": [
+      "4"
+     ],
+     "expect": [],
+     "absent": [],
+     "check": "'balance' not in globals() and 'is_running' not in globals()",
+     "name": "no global balance / is_running",
+     "rand": null
+    },
+    {
+     "stdin": [
+      "4"
+     ],
+     "expect": [],
+     "absent": [],
+     "check": "imported_output() == ''",
+     "name": "importing the file runs nothing",
+     "rand": null
+    }
+   ],
+   "solution": "def show_balance(balance):\n    print(\"*********************\")\n    print(f\"Your balance is ${balance:.2f}\")\n    print(\"*********************\")\n\n\ndef deposit():\n    print(\"*********************\")\n    amount = float(input(\"Enter an amount to be deposited: \"))\n    print(\"*********************\")\n    if amount < 0:\n        print(\"That's not a valid amount\")\n        return 0\n    else:\n        return amount\n\n\ndef withdraw(balance):\n    print(\"*********************\")\n    amount = float(input(\"Enter amount to be withdrawn: \"))\n    print(\"*********************\")\n    if amount > balance:\n        print(\"Insufficient funds\")\n        return 0\n    elif amount < 0:\n        print(\"Amount must be greater than 0\")\n        return 0\n    else:\n        return amount\n\n\ndef main():\n    balance = 0\n    is_running = True\n\n    while is_running:\n        print(\"*********************\")\n        print(\"   Banking Program   \")\n        print(\"*********************\")\n        print(\"1. Show Balance\")\n        print(\"2. Deposit\")\n        print(\"3. Withdraw\")\n        print(\"4. Exit\")\n        print(\"*********************\")\n        choice = input(\"Enter your choice (1-4): \")\n\n        if choice == \"1\":\n            show_balance(balance)\n        elif choice == \"2\":\n            balance += deposit()\n        elif choice == \"3\":\n            balance -= withdraw(balance)\n        elif choice == \"4\":\n            is_running = False\n        else:\n            print(\"That is not a valid choice\")\n\n    print(\"Thank you! Have a nice day!\")\n\n\nif __name__ == \"__main__\":\n    main()",
+   "explain": "Inside main(), balance and is_running are local, so nothing outside can change them by accident. Functions get exactly what they need through parameters and hand results back with return; main() combines them. The __name__ guard means another file can import these functions without starting the menu.",
+   "id": "py044-e4"
+  }
+ ],
+ "video": {
+  "number": 44,
+  "id": "8aW3tkIul-8",
+  "duration": 901,
+  "title": "Let's code a beginners Python BANKING PROGRAM",
+  "url": "https://www.youtube.com/watch?v=8aW3tkIul-8&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "044_let-s-code-a-beginners-python-banking-program",
+ "notebook": "notebooks/python/044_let-s-code-a-beginners-python-banking-program.ipynb",
+ "phase": "p1",
+ "module": "p1m4",
+ "module_title": "Functions, scope & modules"
+}

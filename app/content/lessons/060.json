@@ -1,0 +1,363 @@
+{
+ "number": 60,
+ "summary": "Magic methods, also called dunder (double underscore) methods, are called automatically by Python's\nbuilt-in operations, so you can define how your objects behave with them. __init__ is one. With a\n`Book(title, author, num_pages)` class (The Hobbit 310, Harry Potter and the Philosopher's Stone 223,\nThe Lion, the Witch and the Wardrobe 172) the video adds: `__str__` so print shows \"'The Hobbit' by\nJ.R.R. Tolkien\" instead of a memory address; `__eq__(self, other)` comparing title and author;\n`__lt__` and `__gt__` comparing page counts; `__add__` returning the total pages (\"395 pages\");\n`__contains__(self, keyword)` so `\"Lion\" in book3` searches the title and author; and\n`__getitem__(self, key)` so `book1[\"title\"]` returns an attribute, or \"Key 'audio' was not found\".\nWithout these methods the same operations give a TypeError or (for ==) compare identity.",
+ "objectives": [
+  "Explain what dunder methods are and when Python calls them",
+  "Give objects a readable print form with __str__",
+  "Define equality and ordering with __eq__, __lt__, __gt__",
+  "Support +, in and [] with __add__, __contains__, __getitem__"
+ ],
+ "why": "Magic methods make your classes feel like built-in types: they print nicely, compare with ==,\nsort with sorted(), and work with in and []. That makes code using them shorter and more natural.",
+ "terms": [
+  "magic method",
+  "dunder method",
+  "__str__",
+  "__eq__",
+  "__lt__",
+  "__add__",
+  "__contains__",
+  "__getitem__",
+  "operator overloading"
+ ],
+ "concepts": [
+  {
+   "term": "Automatic calls",
+   "text": "print(book) calls book.__str__(); book1 == book2 calls book1.__eq__(book2); book2 + book3 calls book2.__add__(book3)."
+  },
+  {
+   "term": "self and other",
+   "text": "Comparison and arithmetic dunders receive the second object as other: `return self.num_pages < other.num_pages`."
+  },
+  {
+   "term": "Default behaviour",
+   "text": "Without __str__ you see a memory address; without __eq__, == only checks if both are the same object; without __lt__ or __add__ you get TypeError."
+  },
+  {
+   "term": "in and []",
+   "text": "`keyword in book` calls __contains__(keyword). `book[\"title\"]` calls __getitem__(\"title\")."
+  }
+ ],
+ "examples": [
+  {
+   "title": "A book that behaves like a built-in",
+   "code": "class Book:\n    def __init__(self, title, author, num_pages):\n        self.title = title\n        self.author = author\n        self.num_pages = num_pages\n\n    def __str__(self):\n        return f\"'{self.title}' by {self.author}\"\n\n    def __eq__(self, other):\n        return self.title == other.title and self.author == other.author\n\n    def __lt__(self, other):\n        return self.num_pages < other.num_pages\n\n    def __gt__(self, other):\n        return self.num_pages > other.num_pages\n\n    def __add__(self, other):\n        return f\"{self.num_pages + other.num_pages} pages\"\n\n    def __contains__(self, keyword):\n        return keyword in self.title or keyword in self.author\n\n    def __getitem__(self, key):\n        if key == \"title\":\n            return self.title\n        elif key == \"author\":\n            return self.author\n        elif key == \"num_pages\":\n            return self.num_pages\n        else:\n            return f\"Key '{key}' was not found\"\n\n\nbook1 = Book(\"The Hobbit\", \"J.R.R. Tolkien\", 310)\nbook2 = Book(\"Harry Potter and The Philosopher's Stone\", \"J.K. Rowling\", 223)\nbook3 = Book(\"The Lion, the Witch and the Wardrobe\", \"C.S. Lewis\", 172)\n\nprint(book1)\nprint(book1 == book2)\nprint(book2 < book3)\nprint(book2 > book3)\nprint(book2 + book3)\nprint(\"Lion\" in book3)\nprint(\"Rowling\" in book2)\nprint(book1[\"title\"])\nprint(book3[\"audio\"])",
+   "explain": "Each line triggers a different magic method.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "def __str__(self):",
+   "meaning": "What print() / str() show"
+  },
+  {
+   "code": "def __eq__(self, other):",
+   "meaning": "Behaviour of =="
+  },
+  {
+   "code": "def __lt__(self, other):",
+   "meaning": "Behaviour of < (sorted() uses it)"
+  },
+  {
+   "code": "def __add__(self, other):",
+   "meaning": "Behaviour of +"
+  },
+  {
+   "code": "def __contains__(self, item):",
+   "meaning": "Behaviour of in"
+  },
+  {
+   "code": "def __getitem__(self, key):",
+   "meaning": "Behaviour of obj[key]"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Printing inside __str__ instead of returning.",
+   "fix": "__str__ must return a string; print(book) does the printing.",
+   "code": null
+  },
+  {
+   "mistake": "Misspelling the name (e.g. __str or _eq_).",
+   "fix": "Python only calls the exact dunder names, with two underscores on each side.",
+   "code": null
+  },
+  {
+   "mistake": "Expecting == to compare contents by default.",
+   "fix": "Without __eq__, two separate Book objects with the same data are not equal.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "Defining __eq__ makes instances unhashable unless you also define __hash__, so they can't go in sets or be dict keys. That's fine for this example.",
+  "There's also __repr__ (the 'developer' representation shown in lists and the REPL). Lists of books use __repr__, not __str__."
+ ],
+ "guided": [
+  {
+   "prompt": "Make print(point) show `(3, 4)`.",
+   "starter": "class Point:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def ___(self):\n        return f\"({self.x}, {self.y})\"\n\n\npoint = Point(3, 4)\nprint(point)",
+   "solution": "class Point:\n    def __init__(self, x, y):\n        self.x = x\n        self.y = y\n\n    def __str__(self):\n        return f\"({self.x}, {self.y})\"\n\n\npoint = Point(3, 4)\nprint(point)",
+   "hint": "Which dunder method does print() call?",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "True",
+   "code": "class Book:\n    def __init__(self, title, author, num_pages):\n        self.title = title\n        self.author = author\n        self.num_pages = num_pages\n\n    def __str__(self):\n        return f\"'{self.title}' by {self.author}\"\n\n    def __eq__(self, other):\n        return self.title == other.title and self.author == other.author\n\n    def __lt__(self, other):\n        return self.num_pages < other.num_pages\n\n    def __gt__(self, other):\n        return self.num_pages > other.num_pages\n\n    def __add__(self, other):\n        return f\"{self.num_pages + other.num_pages} pages\"\n\n    def __contains__(self, keyword):\n        return keyword in self.title or keyword in self.author\n\n    def __getitem__(self, key):\n        if key == \"title\":\n            return self.title\n        elif key == \"author\":\n            return self.author\n        elif key == \"num_pages\":\n            return self.num_pages\n        else:\n            return f\"Key '{key}' was not found\"\n\nprint(Book(\"The Hobbit\", \"Tolkien\", 310) == Book(\"The Hobbit\", \"Tolkien\", 290))"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "395 pages",
+   "code": "class Book:\n    def __init__(self, title, author, num_pages):\n        self.title = title\n        self.author = author\n        self.num_pages = num_pages\n\n    def __str__(self):\n        return f\"'{self.title}' by {self.author}\"\n\n    def __eq__(self, other):\n        return self.title == other.title and self.author == other.author\n\n    def __lt__(self, other):\n        return self.num_pages < other.num_pages\n\n    def __gt__(self, other):\n        return self.num_pages > other.num_pages\n\n    def __add__(self, other):\n        return f\"{self.num_pages + other.num_pages} pages\"\n\n    def __contains__(self, keyword):\n        return keyword in self.title or keyword in self.author\n\n    def __getitem__(self, key):\n        if key == \"title\":\n            return self.title\n        elif key == \"author\":\n            return self.author\n        elif key == \"num_pages\":\n            return self.num_pages\n        else:\n            return f\"Key '{key}' was not found\"\n\nprint(Book(\"A\", \"X\", 223) + Book(\"B\", \"Y\", 172))"
+  },
+  {
+   "kind": "debug",
+   "question": "This raises TypeError: '<' not supported between instances of 'Book' and 'Book'. Fix it.",
+   "answer": "Define __lt__(self, other) in Book, e.g. return self.num_pages < other.num_pages.",
+   "code": "class Book:\n    def __init__(self, num_pages):\n        self.num_pages = num_pages\n\nprint(Book(1) < Book(2))"
+  }
+ ],
+ "takeaways": [
+  "Dunder methods are called by Python's built-in operations.",
+  "__str__ returns the text print() shows.",
+  "__eq__, __lt__, __gt__ define comparisons; __add__ defines +.",
+  "__contains__ powers `in`; __getitem__ powers obj[key]."
+ ],
+ "cards": [
+  {
+   "kind": "concept",
+   "front": "What is a magic (dunder) method?",
+   "back": "A method with double underscores on both sides (e.g. __str__) that Python calls automatically for built-in operations like print, ==, + or in.",
+   "code": null,
+   "id": "py060-c1"
+  },
+  {
+   "kind": "syntax",
+   "front": "Which method do you define so `a + b` works for your objects?",
+   "back": "def __add__(self, other):",
+   "code": null,
+   "id": "py060-c2"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "Hello, Ann",
+   "code": "class Greeter:\n    def __init__(self, name):\n        self.name = name\n    def __str__(self):\n        return f\"Hello, {self.name}\"\n\nprint(Greeter(\"Ann\"))",
+   "id": "py060-c3"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "False",
+   "code": "class Box:\n    def __init__(self, size):\n        self.size = size\n\nprint(Box(1) == Box(1))",
+   "id": "py060-c4"
+  },
+  {
+   "kind": "debug",
+   "front": "print(book) still shows a memory address. Why?",
+   "back": "The method is named __string__; Python only calls __str__.",
+   "code": "class Book:\n    def __string__(self):\n        return \"A book\"",
+   "id": "py060-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "You want `\"Lewis\" in book` to search the author. What do you write?",
+   "back": "def __contains__(self, keyword):\n    return keyword in self.author",
+   "code": null,
+   "id": "py060-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Readable books",
+   "objective": "Define __str__.",
+   "prompt": "Make `print(book1)` show `'The Hobbit' by J.R.R. Tolkien` (the title in single quotes).",
+   "example_in": "(no input)",
+   "example_out": "'The Hobbit' by J.R.R. Tolkien",
+   "starter": "class Book:\n    def __init__(self, title, author, num_pages):\n        self.title = title\n        self.author = author\n        self.num_pages = num_pages\n\n\nbook1 = Book(\"The Hobbit\", \"J.R.R. Tolkien\", 310)\nprint(book1)",
+   "hints": [
+    "def __str__(self): must return a string.",
+    "return f\"'{self.title}' by {self.author}\""
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "'The Hobbit' by J.R.R. Tolkien"
+     ],
+     "absent": [
+      "object at"
+     ],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "str(Book('Dune', 'Frank Herbert', 412)) == \"'Dune' by Frank Herbert\"",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "class Book:\n    def __init__(self, title, author, num_pages):\n        self.title = title\n        self.author = author\n        self.num_pages = num_pages\n\n    def __str__(self):\n        return f\"'{self.title}' by {self.author}\"\n\n\nbook1 = Book(\"The Hobbit\", \"J.R.R. Tolkien\", 310)\nprint(book1)",
+   "explain": "print() calls str() on the object, which calls __str__. Return the text; don't print it.",
+   "id": "py060-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Same book, different edition",
+   "objective": "Define equality with __eq__.",
+   "prompt": "Two books are equal if their title **and** author match (page counts may differ between\neditions). Write `__eq__`.",
+   "example_in": "Book(\"The Hobbit\", \"Tolkien\", 310) == Book(\"The Hobbit\", \"Tolkien\", 290)",
+   "example_out": "True",
+   "starter": "class Book:\n    def __init__(self, title, author, num_pages):\n        self.title = title\n        self.author = author\n        self.num_pages = num_pages",
+   "hints": [
+    "def __eq__(self, other):",
+    "return self.title == other.title and self.author == other.author"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "Book('The Hobbit', 'Tolkien', 310) == Book('The Hobbit', 'Tolkien', 290)",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "not (Book('The Hobbit', 'Tolkien', 310) == Book('The Hobbit', 'Someone', 310))",
+     "name": "different author",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "Book('A', 'X', 1) != Book('B', 'X', 1)",
+     "name": "different title",
+     "rand": null
+    }
+   ],
+   "solution": "class Book:\n    def __init__(self, title, author, num_pages):\n        self.title = title\n        self.author = author\n        self.num_pages = num_pages\n\n    def __eq__(self, other):\n        return self.title == other.title and self.author == other.author",
+   "explain": "== calls __eq__, and Python derives != from it automatically. You decide which attributes define 'the same book'.",
+   "id": "py060-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Compare and add",
+   "objective": "Define ordering and addition.",
+   "prompt": "Add `__lt__` and `__gt__` (compare page counts) and `__add__` (return e.g. `\"395 pages\"`).\nThen `sorted(books)` will order books from fewest to most pages.",
+   "example_in": "book2 + book3",
+   "example_out": "395 pages",
+   "starter": "class Book:\n    def __init__(self, title, author, num_pages):\n        self.title = title\n        self.author = author\n        self.num_pages = num_pages\n\n\nbook1 = Book(\"The Hobbit\", \"J.R.R. Tolkien\", 310)\nbook2 = Book(\"Harry Potter\", \"J.K. Rowling\", 223)\nbook3 = Book(\"The Lion, the Witch and the Wardrobe\", \"C.S. Lewis\", 172)\nbooks = [book1, book2, book3]",
+   "hints": [
+    "def __lt__(self, other): return self.num_pages < other.num_pages",
+    "__gt__ is the same with >.",
+    "def __add__(self, other): return f\"{self.num_pages + other.num_pages} pages\""
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "book3 < book2 and not (book2 < book3) and book1 > book2",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "book2 + book3 == '395 pages'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "[b.num_pages for b in sorted(books)] == [172, 223, 310]",
+     "name": "sorted() uses __lt__",
+     "rand": null
+    }
+   ],
+   "solution": "class Book:\n    def __init__(self, title, author, num_pages):\n        self.title = title\n        self.author = author\n        self.num_pages = num_pages\n\n    def __lt__(self, other):\n        return self.num_pages < other.num_pages\n\n    def __gt__(self, other):\n        return self.num_pages > other.num_pages\n\n    def __add__(self, other):\n        return f\"{self.num_pages + other.num_pages} pages\"\n\n\nbook1 = Book(\"The Hobbit\", \"J.R.R. Tolkien\", 310)\nbook2 = Book(\"Harry Potter\", \"J.K. Rowling\", 223)\nbook3 = Book(\"The Lion, the Witch and the Wardrobe\", \"C.S. Lewis\", 172)\nbooks = [book1, book2, book3]",
+   "explain": "Once < is defined, built-ins like sorted(), min() and max() work on books without any extra code.",
+   "id": "py060-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Search and look up",
+   "objective": "Support `in` and `[]` on your own objects.",
+   "prompt": "Add:\n- `__contains__(keyword)`: True if the keyword is in the title or the author\n- `__getitem__(key)`: return the title, author or num_pages for those keys, otherwise\n  `\"Key 'audio' was not found\"` (with the key)\n- `__len__()`: return the number of pages, so `len(book)` works",
+   "example_in": "\"Lion\" in book3; book1[\"author\"]",
+   "example_out": "True\nJ.R.R. Tolkien",
+   "starter": "class Book:\n    def __init__(self, title, author, num_pages):\n        self.title = title\n        self.author = author\n        self.num_pages = num_pages\n\n\nbook1 = Book(\"The Hobbit\", \"J.R.R. Tolkien\", 310)\nbook3 = Book(\"The Lion, the Witch and the Wardrobe\", \"C.S. Lewis\", 172)",
+   "hints": [
+    "__contains__(self, keyword): return keyword in self.title or keyword in self.author",
+    "__getitem__(self, key): if/elif on the key, else the 'not found' message.",
+    "__len__(self): return self.num_pages"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "'Lion' in book3 and 'Lewis' in book3 and 'Lion' not in book1",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "book1['title'] == 'The Hobbit' and book1['author'] == 'J.R.R. Tolkien' and book3['num_pages'] == 172",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "book3['audio'] == \"Key 'audio' was not found\"",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "len(book1) == 310",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "class Book:\n    def __init__(self, title, author, num_pages):\n        self.title = title\n        self.author = author\n        self.num_pages = num_pages\n\n    def __contains__(self, keyword):\n        return keyword in self.title or keyword in self.author\n\n    def __getitem__(self, key):\n        if key == \"title\":\n            return self.title\n        elif key == \"author\":\n            return self.author\n        elif key == \"num_pages\":\n            return self.num_pages\n        else:\n            return f\"Key '{key}' was not found\"\n\n    def __len__(self):\n        return self.num_pages\n\n\nbook1 = Book(\"The Hobbit\", \"J.R.R. Tolkien\", 310)\nbook3 = Book(\"The Lion, the Witch and the Wardrobe\", \"C.S. Lewis\", 172)",
+   "explain": "in, [] and len() are just calls to __contains__, __getitem__ and __len__. Define them and your objects support that syntax.",
+   "id": "py060-e4"
+  }
+ ],
+ "video": {
+  "number": 60,
+  "id": "NwjSP1_WEfE",
+  "duration": 816,
+  "title": "Python MAGIC METHODS are easy!",
+  "url": "https://www.youtube.com/watch?v=NwjSP1_WEfE&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "060_python-magic-methods-are-easy",
+ "notebook": "notebooks/python/060_python-magic-methods-are-easy.ipynb",
+ "phase": "p1",
+ "module": "p1m5",
+ "module_title": "Object-oriented programming"
+}

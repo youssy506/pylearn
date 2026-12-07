@@ -1,0 +1,1377 @@
+{
+ "ciu_url": "https://github.com/jwasham/coding-interview-university",
+ "method": [
+  {
+   "title": "Active recall before re-reading",
+   "text": "Every lesson ends with retrieval: flashcards, predict-the-output questions and exercises you solve from memory. Re-watching is a last resort, not a study method.",
+   "source": "Learning science; CIU 'Use Flashcards'"
+  },
+  {
+   "title": "Spaced repetition (FSRS)",
+   "text": "Flashcards are scheduled by the FSRS algorithm so you review each one just before you'd forget it. A card isn't 'mastered' until its predicted memory stability reaches 21 days — one lucky answer isn't enough.",
+   "source": "CIU: 'see the same card and answer it several times correctly before you really know it'"
+  },
+  {
+   "title": "Implement it yourself",
+   "text": "CIU's daily plan is: pick the next topic, learn it, then write your own implementation. Here every lesson has four exercise levels, and the last two have no step-by-step walkthrough.",
+   "source": "CIU 'The Daily Plan'"
+  },
+  {
+   "title": "Practice problems while learning, not after",
+   "text": "Solve 2–3 problems right after a topic and come back to that topic's problems later. Mixed practice pulls exercises from earlier lessons for exactly this reason.",
+   "source": "CIU 'Do Coding Interview Questions While You're Learning'"
+  },
+  {
+   "title": "Interleaving",
+   "text": "Mixed practice deliberately shuffles exercises from different lessons, so you practise choosing the right tool, not just repeating the one you just watched.",
+   "source": "Learning science"
+  },
+  {
+   "title": "Feynman technique",
+   "text": "Each lesson asks you to explain the core idea in your own words. If you can't explain it simply, mark the lesson 'needs revision'.",
+   "source": "Learning science"
+  },
+  {
+   "title": "Few, meaningful cards",
+   "text": "CIU's author warns his 1,200+ flashcards were mostly trivia he didn't need. Cards here test understanding: predicting output, finding bugs, explaining why, applying ideas.",
+   "source": "CIU 'I DON'T RECOMMEND using my flashcards'"
+  },
+  {
+   "title": "Watched ≠ practised ≠ mastered",
+   "text": "The platform tracks three separate things: videos watched (exposure), exercises passed by automated tests (practice), and long-term card retention plus your own explanation (mastery).",
+   "source": "Your requirement"
+  }
+ ],
+ "phases": [
+  {
+   "id": "p1",
+   "number": 1,
+   "title": "Python Fundamentals",
+   "track": "python",
+   "summary": "From zero to writing complete programs: variables, control flow, collections, functions, modules, OOP, files, errors and external libraries — following the Bro Code playlist (lessons 1–79).",
+   "prerequisites": [
+    "None — start here."
+   ],
+   "objectives": [
+    "Write, run and debug Python scripts confidently",
+    "Choose between list, tuple, set and dict for a problem",
+    "Decompose programs into functions and classes",
+    "Read and write files, handle errors, use third-party packages"
+   ],
+   "modules": [
+    {
+     "id": "p1m1",
+     "title": "First programs & decisions",
+     "lessons": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "topics": [
+      "print, comments",
+      "variables & types",
+      "casting & input",
+      "arithmetic & math",
+      "if/elif/else",
+      "logical operators",
+      "conditional expressions"
+     ],
+     "objectives": [
+      "Build small interactive calculators and converters"
+     ],
+     "exercises": [],
+     "resources": [],
+     "track": null,
+     "ciu": false,
+     "lesson_titles": {
+      "1": "Start coding with PYTHON in 5 minutes!",
+      "2": "Learn Python VARIABLES in 10 minutes!",
+      "3": "Learn type casting in 7 minutes!",
+      "4": "User input in Python is easy + exercises",
+      "5": "Math in Python is easy!",
+      "6": "If statements in Python are easy (if, elif, else)",
+      "7": "Let's code a simple python calculator!",
+      "8": "Python weight conversion exercise",
+      "9": "Python temperature conversion program",
+      "10": "Logical operators in Python are easy",
+      "11": "Learn conditional expressions in 5 minutes!"
+     }
+    },
+    {
+     "id": "p1m2",
+     "title": "Strings & loops",
+     "lessons": [
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+     ],
+     "topics": [
+      "string methods",
+      "indexing & slicing",
+      "format specifiers",
+      "while loops",
+      "for loops",
+      "nested loops"
+     ],
+     "objectives": [
+      "Process text and repeat work with loops"
+     ],
+     "exercises": [],
+     "resources": [],
+     "track": null,
+     "ciu": false,
+     "lesson_titles": {
+      "12": "String methods in Python are easy!",
+      "13": "String indexing in Python is easy",
+      "14": "Python email slicer program",
+      "15": "Learn Python format specifiers in 5 minutes!",
+      "16": "While loops in Python are easy!",
+      "17": "Code an interest calculator in 7 minutes!",
+      "18": "Learn Python for loops in 5 minutes!",
+      "19": "Nested loops in Python are easy",
+      "20": "Countdown timer program in Python"
+     }
+    },
+    {
+     "id": "p1m3",
+     "title": "Collections & games",
+     "lessons": [
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+     ],
+     "topics": [
+      "lists, sets, tuples",
+      "2D collections",
+      "dictionaries",
+      "random",
+      "first games",
+      "substitution cipher"
+     ],
+     "objectives": [
+      "Model data with the right collection",
+      "Build complete small games"
+     ],
+     "exercises": [],
+     "resources": [],
+     "track": null,
+     "ciu": false,
+     "lesson_titles": {
+      "21": "Python lists, sets, and tuples explained",
+      "22": "Python shopping cart program",
+      "23": "Python 2D collections are easy!",
+      "24": "Create a QUIZ GAME with Python",
+      "25": "Python dictionaries are easy",
+      "26": "Python concession stand program",
+      "27": "Generate random numbers in Python",
+      "28": "Let's code a Python NUMBER GUESSING GAME!",
+      "29": "ROCK PAPER SCISSORS game in Python",
+      "30": "Code a dice roller program in 10 minutes!",
+      "31": "Encryption program in Python"
+     }
+    },
+    {
+     "id": "p1m4",
+     "title": "Functions, scope & modules",
+     "lessons": [
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46
+     ],
+     "topics": [
+      "functions & return",
+      "default/keyword/arbitrary args",
+      "iterables & membership",
+      "list comprehensions",
+      "match-case",
+      "modules & scope",
+      "__name__ == '__main__'",
+      "projects: banking, slot machine, hangman"
+     ],
+     "objectives": [
+      "Structure programs as reusable functions and modules"
+     ],
+     "exercises": [],
+     "resources": [],
+     "track": null,
+     "ciu": false,
+     "lesson_titles": {
+      "32": "Functions in Python are easy",
+      "33": "Python default arguments are awesome!",
+      "34": "Python keyword arguments are awesome!",
+      "35": "Python *ARGS & **KWARGS are awesome!",
+      "36": "Learn Python iterables in 6 minutes!",
+      "37": "Learn Python MEMBERSHIP OPERATORS in 8 minutes!",
+      "38": "Learn Python LIST COMPREHENSIONS in 10 minutes!",
+      "39": "Learn Python MATCH-CASE STATEMENTS in 5 minutes!",
+      "40": "What are Python modules?",
+      "41": "What is Python scope resolution?",
+      "42": "if __name__ == '__main__' for Python beginners",
+      "43": "Credit card validator in Python",
+      "44": "Let's code a beginners Python BANKING PROGRAM",
+      "45": "Let's code a beginners Python SLOT MACHINE",
+      "46": "Let's code a HANGMAN GAME in Python!"
+     }
+    },
+    {
+     "id": "p1m5",
+     "title": "Object-oriented programming",
+     "lessons": [
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62
+     ],
+     "topics": [
+      "classes & objects",
+      "class variables",
+      "inheritance & super()",
+      "abstract classes",
+      "polymorphism & duck typing",
+      "aggregation & composition",
+      "static/class methods",
+      "magic methods",
+      "decorators & @property"
+     ],
+     "objectives": [
+      "Design classes that model a problem domain"
+     ],
+     "exercises": [],
+     "resources": [],
+     "track": null,
+     "ciu": false,
+     "lesson_titles": {
+      "47": "Learn Python Object Oriented Programming!",
+      "48": "Learn class variables in 8 minutes!",
+      "49": "Python INHERITANCE in 6 minutes!",
+      "50": "Learn Python multiple inheritance in 8 minutes!",
+      "51": "Learn Python ABSTRACT CLASSES in 7 minutes!",
+      "52": "SUPER() in Python explained!",
+      "53": "Learn polymorphism in 8 minutes!",
+      "54": "Learn Python DUCK TYPING in 4 minutes!",
+      "55": "Learn Python AGGREGATION in 6 minutes!",
+      "56": "Learn Python COMPOSITION in 7 minutes!",
+      "57": "Learn Python NESTED CLASSES in 9 minutes!",
+      "58": "Learn Python STATIC METHODS in 5 minutes!",
+      "59": "Learn Python CLASS METHODS in 6 minutes!",
+      "60": "Python MAGIC METHODS are easy!",
+      "61": "Learn Python DECORATORS in 7 minutes!",
+      "62": "Learn Python @property in 7 minutes!"
+     }
+    },
+    {
+     "id": "p1m6",
+     "title": "Advanced Python & libraries",
+     "lessons": [
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      75,
+      76,
+      77,
+      78,
+      79
+     ],
+     "topics": [
+      "lambda, sorting, zip",
+      "recursion",
+      "exceptions",
+      "files",
+      "dates & time",
+      "iterators & generators",
+      "dataclasses",
+      "threading",
+      "requesting APIs"
+     ],
+     "objectives": [
+      "Handle errors and files",
+      "Use generators and external packages"
+     ],
+     "exercises": [],
+     "resources": [],
+     "track": null,
+     "ciu": false,
+     "lesson_titles": {
+      "63": "Learn Python LAMBDA in 6 minutes!",
+      "64": "Python SORTING is easy (sort of)",
+      "65": "Learn Python zip() in 3 minutes!",
+      "66": "Learn RECURSION in 5 minutes!",
+      "67": "Learn Python EXCEPTION HANDLING in 5 minutes!",
+      "68": "File detection in Python is easy!",
+      "69": "Write files using Python!",
+      "70": "Read files using Python!",
+      "71": "How to measure EXECUTION TIME in Python",
+      "72": "Learn Python DATES & TIMES in 6 minutes!",
+      "73": "Code an alarm clock using Python!",
+      "74": "Learn Python iterators in 7 minutes!",
+      "75": "Learn Python generators in 8 minutes!",
+      "76": "Learn Python generator expressions in 9 minutes!",
+      "77": "You'll love Python data classes!",
+      "78": "Learn Python multithreading in 8 minutes!",
+      "79": "Request API data using Python in 8 minutes!"
+     }
+    }
+   ],
+   "milestones": [
+    {
+     "id": "p1-practice",
+     "text": "Pass the problem-solving AND challenge exercises in at least 80% of Phase 1 lessons",
+     "auto": "practice_ratio",
+     "lessons": [
+      1,
+      79
+     ],
+     "threshold": 0.8
+    },
+    {
+     "id": "p1-retention",
+     "text": "At least 70% of Phase 1 flashcards you've studied have stability ≥ 7 days",
+     "auto": "retention_ratio",
+     "lessons": [
+      1,
+      79
+     ],
+     "threshold": 0.7
+    },
+    {
+     "id": "p1-rebuild",
+     "text": "Rebuild one playlist project (quiz, hangman or banking) from a blank file without the video",
+     "auto": null
+    },
+    {
+     "id": "p1-explain",
+     "text": "Explain in your journal: list vs tuple vs set vs dict, and when to use each",
+     "auto": null
+    }
+   ],
+   "projects": [
+    {
+     "id": "p1-proj-1",
+     "title": "Personal expense tracker (CLI)",
+     "skills": [
+      "dicts",
+      "loops",
+      "functions",
+      "files"
+     ],
+     "description": "Add expenses with category and amount, list them, show totals per category, save/load from a file."
+    },
+    {
+     "id": "p1-proj-2",
+     "title": "Flashcard quiz from a file",
+     "skills": [
+      "files",
+      "random",
+      "dicts"
+     ],
+     "description": "Load question/answer pairs from a text file, quiz yourself in random order, track your score."
+    },
+    {
+     "id": "p1-proj-3",
+     "title": "Text adventure game",
+     "skills": [
+      "classes",
+      "dicts",
+      "loops"
+     ],
+     "description": "Rooms as objects, an inventory, commands parsed from input."
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "number": 2,
+   "title": "Intermediate Python & Software Development",
+   "track": "software",
+   "summary": "Turn scripts into maintainable software: version control, debugging, testing, environments, APIs, JSON, databases, clean code — plus the playlist's PyQt5 GUI lessons (80–93).",
+   "prerequisites": [
+    "Phase 1 milestones",
+    "Comfortable writing functions and classes"
+   ],
+   "objectives": [
+    "Track work with Git and GitHub",
+    "Write automated tests with pytest",
+    "Call web APIs and store data in SQLite",
+    "Build a small GUI application"
+   ],
+   "modules": [
+    {
+     "id": "p2m1",
+     "title": "Git & GitHub",
+     "lessons": [],
+     "topics": [
+      "commits, branches, merges",
+      "remotes & pull requests",
+      ".gitignore"
+     ],
+     "objectives": [],
+     "exercises": [
+      "Put this learning platform's notebooks folder under git and commit your daily work"
+     ],
+     "resources": [
+      {
+       "title": "Pro Git (free book)",
+       "url": "https://git-scm.com/book/en/v2",
+       "kind": "reading"
+      },
+      {
+       "title": "The Missing Semester — version control",
+       "url": "https://missing.csail.mit.edu/",
+       "kind": "course"
+      }
+     ],
+     "track": null,
+     "ciu": false,
+     "lesson_titles": {}
+    },
+    {
+     "id": "p2m2",
+     "title": "Debugging & testing",
+     "lessons": [],
+     "topics": [
+      "reading tracebacks",
+      "breakpoints in VS Code",
+      "unit tests with pytest",
+      "test-driven thinking"
+     ],
+     "objectives": [],
+     "exercises": [
+      "Write pytest tests for three functions from Phase 1"
+     ],
+     "resources": [
+      {
+       "title": "pytest documentation",
+       "url": "https://docs.pytest.org/",
+       "kind": "reading"
+      }
+     ],
+     "track": null,
+     "ciu": false,
+     "lesson_titles": {}
+    },
+    {
+     "id": "p2m3",
+     "title": "Environments & packages",
+     "lessons": [],
+     "topics": [
+      "venv",
+      "pip & requirements.txt",
+      "project layout"
+     ],
+     "objectives": [],
+     "exercises": [],
+     "resources": [
+      {
+       "title": "venv — Python docs",
+       "url": "https://docs.python.org/3/library/venv.html",
+       "kind": "reading"
+      }
+     ],
+     "track": null,
+     "ciu": false,
+     "lesson_titles": {}
+    },
+    {
+     "id": "p2m4",
+     "title": "APIs, JSON & HTTP clients",
+     "lessons": [],
+     "topics": [
+      "HTTP methods & status codes",
+      "JSON",
+      "requests",
+      "API keys & rate limits"
+     ],
+     "objectives": [],
+     "exercises": [],
+     "resources": [
+      {
+       "title": "Requests documentation",
+       "url": "https://requests.readthedocs.io/",
+       "kind": "reading"
+      }
+     ],
+     "track": null,
+     "ciu": false,
+     "lesson_titles": {}
+    },
+    {
+     "id": "p2m5",
+     "title": "Databases",
+     "lessons": [],
+     "topics": [
+      "relational model",
+      "SQL: SELECT/INSERT/UPDATE/JOIN",
+      "sqlite3 module",
+      "SQL injection & parameters"
+     ],
+     "objectives": [],
+     "exercises": [],
+     "resources": [
+      {
+       "title": "sqlite3 — Python docs",
+       "url": "https://docs.python.org/3/library/sqlite3.html",
+       "kind": "reading"
+      }
+     ],
+     "track": null,
+     "ciu": false,
+     "lesson_titles": {}
+    },
+    {
+     "id": "p2m6",
+     "title": "GUI applications (playlist)",
+     "lessons": [
+      80,
+      81,
+      82,
+      83,
+      84,
+      85,
+      86,
+      87,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93
+     ],
+     "topics": [
+      "PyQt5 widgets & layouts",
+      "signals & slots",
+      "styling",
+      "projects: clock, stopwatch, weather app"
+     ],
+     "objectives": [],
+     "exercises": [],
+     "resources": [],
+     "track": null,
+     "ciu": false,
+     "lesson_titles": {
+      "80": "Python PyQt5 setup a basic GUI Application!",
+      "81": "Create LABELS with Python in 8 minutes!",
+      "82": "Python PyQt5 IMAGES are easy!",
+      "83": "Layout managers in Python are easy!",
+      "84": "Create Python buttons in 7 minutes!",
+      "85": "Create Python checkboxes in 5 minutes!",
+      "86": "Python PyQt5 RADIO BUTTONS are easy!",
+      "87": "Python PyQt5 LINE EDITS are easy!",
+      "88": "Add CSS to Python in 10 minutes!",
+      "89": "Let's code a digital clock with Python!",
+      "90": "Code a stopwatch using Python!",
+      "91": "Create a weather app with Python!",
+      "92": "Create QR codes with Python in 4 minutes!",
+      "93": "Build a music player with Python!"
+     }
+    },
+    {
+     "id": "p2m7",
+     "title": "Clean, maintainable code",
+     "lessons": [],
+     "topics": [
+      "naming",
+      "small functions",
+      "PEP 8",
+      "type hints",
+      "docstrings"
+     ],
+     "objectives": [],
+     "exercises": [],
+     "resources": [
+      {
+       "title": "PEP 8 style guide",
+       "url": "https://peps.python.org/pep-0008/",
+       "kind": "reading"
+      }
+     ],
+     "track": null,
+     "ciu": false,
+     "lesson_titles": {}
+    }
+   ],
+   "milestones": [
+    {
+     "id": "p2-git",
+     "text": "A public or private GitHub repo with at least 20 meaningful commits of your own code",
+     "auto": null
+    },
+    {
+     "id": "p2-tests",
+     "text": "A project with a pytest suite that passes",
+     "auto": null
+    },
+    {
+     "id": "p2-api",
+     "text": "A program that calls a real API, parses JSON and stores results in SQLite",
+     "auto": null
+    }
+   ],
+   "projects": [
+    {
+     "id": "p2-proj-1",
+     "title": "Weather dashboard with history",
+     "skills": [
+      "requests",
+      "JSON",
+      "sqlite3",
+      "PyQt5"
+     ],
+     "description": "Extend the playlist's weather app to store every lookup in SQLite and chart the history."
+    },
+    {
+     "id": "p2-proj-2",
+     "title": "CLI todo app with tests",
+     "skills": [
+      "argparse",
+      "sqlite3",
+      "pytest",
+      "git"
+     ],
+     "description": "Add/list/complete tasks, fully tested, developed with small commits."
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "number": 3,
+   "title": "Computer Science Fundamentals",
+   "track": "cs",
+   "summary": "How computers actually work, plus the data structures and algorithms core from Coding Interview University. Two tracks run side by side: general CS (systems) and interview-oriented DSA.",
+   "prerequisites": [
+    "Phase 1 milestones",
+    "Phase 2: git + testing (so you can test your data structure implementations)"
+   ],
+   "objectives": [
+    "Reason about time and space complexity",
+    "Implement core data structures from scratch",
+    "Explain memory, processes, threads and networking at a high level"
+   ],
+   "modules": [
+    {
+     "id": "p3m1",
+     "title": "Number systems & data representation",
+     "lessons": [],
+     "topics": [
+      "binary, hexadecimal",
+      "bitwise operations",
+      "floating point",
+      "Unicode & UTF-8",
+      "endianness"
+     ],
+     "objectives": [],
+     "exercises": [
+      "Write int → binary/hex converters without bin()/hex()",
+      "Explain why 0.1 + 0.2 != 0.3"
+     ],
+     "resources": [
+      {
+       "title": "CS50x",
+       "url": "https://cs50.harvard.edu/x/",
+       "kind": "course"
+      }
+     ],
+     "track": "cs",
+     "ciu": true,
+     "lesson_titles": {}
+    },
+    {
+     "id": "p3m2",
+     "title": "Computer architecture & memory",
+     "lessons": [],
+     "topics": [
+      "CPU, registers, instructions",
+      "memory hierarchy & caches",
+      "stack vs heap",
+      "how a program is executed"
+     ],
+     "objectives": [],
+     "exercises": [],
+     "resources": [
+      {
+       "title": "Nand2Tetris",
+       "url": "https://www.nand2tetris.org/",
+       "kind": "course"
+      }
+     ],
+     "track": "cs",
+     "ciu": true,
+     "lesson_titles": {}
+    },
+    {
+     "id": "p3m3",
+     "title": "Operating systems",
+     "lessons": [],
+     "topics": [
+      "processes & threads",
+      "scheduling",
+      "concurrency & locks",
+      "file systems",
+      "virtual memory"
+     ],
+     "objectives": [],
+     "exercises": [],
+     "resources": [
+      {
+       "title": "Operating Systems: Three Easy Pieces (free)",
+       "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+       "kind": "reading"
+      }
+     ],
+     "track": "cs",
+     "ciu": true,
+     "lesson_titles": {}
+    },
+    {
+     "id": "p3m4",
+     "title": "Networking fundamentals",
+     "lessons": [],
+     "topics": [
+      "OSI/TCP-IP layers",
+      "IP, TCP, UDP",
+      "DNS",
+      "HTTP",
+      "sockets in Python"
+     ],
+     "objectives": [],
+     "exercises": [],
+     "resources": [
+      {
+       "title": "Beej's Guide to Network Programming",
+       "url": "https://beej.us/guide/bgnet/",
+       "kind": "reading"
+      }
+     ],
+     "track": "cs",
+     "ciu": true,
+     "lesson_titles": {}
+    },
+    {
+     "id": "p3m5",
+     "title": "Complexity: Big-O",
+     "lessons": [],
+     "topics": [
+      "asymptotic analysis",
+      "best/average/worst case",
+      "amortised analysis"
+     ],
+     "objectives": [],
+     "exercises": [
+      "Classify 10 of your Phase 1 functions by Big-O"
+     ],
+     "resources": [],
+     "track": "dsa",
+     "ciu": true,
+     "lesson_titles": {}
+    },
+    {
+     "id": "p3m6",
+     "title": "Core data structures",
+     "lessons": [],
+     "topics": [
+      "arrays & dynamic arrays",
+      "linked lists",
+      "stacks & queues",
+      "hash tables"
+     ],
+     "objectives": [],
+     "exercises": [
+      "Implement each with tests; then solve 2–3 problems per structure (CIU)"
+     ],
+     "resources": [],
+     "track": "dsa",
+     "ciu": true,
+     "lesson_titles": {}
+    },
+    {
+     "id": "p3m7",
+     "title": "Searching, sorting & recursion",
+     "lessons": [],
+     "topics": [
+      "binary search",
+      "selection/insertion sort",
+      "merge sort, quicksort, heapsort",
+      "recursion & backtracking"
+     ],
+     "objectives": [],
+     "exercises": [],
+     "resources": [],
+     "track": "dsa",
+     "ciu": true,
+     "lesson_titles": {}
+    },
+    {
+     "id": "p3m8",
+     "title": "Trees & graphs",
+     "lessons": [],
+     "topics": [
+      "BST",
+      "heaps/priority queues",
+      "tries",
+      "traversals: pre/in/post-order, BFS, DFS",
+      "graph representations",
+      "shortest paths"
+     ],
+     "objectives": [],
+     "exercises": [],
+     "resources": [],
+     "track": "dsa",
+     "ciu": true,
+     "lesson_titles": {}
+    },
+    {
+     "id": "p3m9",
+     "title": "Dynamic programming & problem solving",
+     "lessons": [],
+     "topics": [
+      "memoisation vs tabulation",
+      "classic DP problems",
+      "problem-solving framework: clarify → examples → brute force → optimise → test"
+     ],
+     "objectives": [],
+     "exercises": [],
+     "resources": [
+      {
+       "title": "Coding Interview University",
+       "url": "https://github.com/jwasham/coding-interview-university",
+       "kind": "repo"
+      },
+      {
+       "title": "LeetCode practice",
+       "url": "https://leetcode.com/",
+       "kind": "practice"
+      }
+     ],
+     "track": "dsa",
+     "ciu": true,
+     "lesson_titles": {}
+    },
+    {
+     "id": "p3m10",
+     "title": "Databases & languages",
+     "lessons": [],
+     "topics": [
+      "indexes & B-trees",
+      "transactions",
+      "how interpreters & compilers work",
+      "tokenising & parsing"
+     ],
+     "objectives": [],
+     "exercises": [],
+     "resources": [
+      {
+       "title": "Crafting Interpreters (free)",
+       "url": "https://craftinginterpreters.com/",
+       "kind": "reading"
+      }
+     ],
+     "track": "cs",
+     "ciu": false,
+     "lesson_titles": {}
+    }
+   ],
+   "milestones": [
+    {
+     "id": "p3-ds",
+     "text": "Own tested implementations of: dynamic array, linked list, stack, queue, hash table, BST, heap",
+     "auto": null
+    },
+    {
+     "id": "p3-algos",
+     "text": "Implement binary search, merge sort, quicksort, BFS, DFS from memory",
+     "auto": null
+    },
+    {
+     "id": "p3-problems",
+     "text": "Solve 50 practice problems across topics (2–3 per topic, revisited later, CIU-style)",
+     "auto": null
+    },
+    {
+     "id": "p3-explain",
+     "text": "Explain in your journal what happens between typing a URL and seeing a page",
+     "auto": null
+    }
+   ],
+   "projects": [
+    {
+     "id": "p3-proj-1",
+     "title": "Tiny interpreter",
+     "skills": [
+      "tokenising",
+      "parsing",
+      "recursion"
+     ],
+     "description": "An arithmetic expression evaluator with variables — tokenizer, recursive-descent parser, evaluator."
+    },
+    {
+     "id": "p3-proj-2",
+     "title": "Multithreaded port checker for your own machine",
+     "skills": [
+      "sockets",
+      "threads"
+     ],
+     "description": "Check which ports are open on localhost only; measure the speed-up from threads."
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "number": 4,
+   "title": "Cybersecurity",
+   "track": "security",
+   "summary": "Linux and the command line, networking for security, cryptography, web application security (OWASP Top 10), vulnerability analysis and ethical hacking — practised only in legal, authorised labs.",
+   "prerequisites": [
+    "Phase 3 networking & OS modules",
+    "Comfortable with Python scripting and the command line"
+   ],
+   "objectives": [
+    "Operate fluently in a Linux shell",
+    "Explain how authentication and encryption protect data",
+    "Find and fix OWASP Top 10 issues in your own code",
+    "Work methodically in authorised lab environments"
+   ],
+   "modules": [
+    {
+     "id": "p4m1",
+     "title": "Linux & command line",
+     "lessons": [],
+     "topics": [
+      "filesystem & permissions",
+      "processes",
+      "bash scripting",
+      "ssh"
+     ],
+     "objectives": [],
+     "exercises": [],
+     "resources": [
+      {
+       "title": "OverTheWire: Bandit",
+       "url": "https://overthewire.org/wargames/bandit/",
+       "kind": "practice"
+      },
+      {
+       "title": "The Missing Semester",
+       "url": "https://missing.csail.mit.edu/",
+       "kind": "course"
+      }
+     ],
+     "track": null,
+     "ciu": false,
+     "lesson_titles": {}
+    },
+    {
+     "id": "p4m2",
+     "title": "Networking for security",
+     "lessons": [],
+     "topics": [
+      "TCP/IP deep dive",
+      "DNS, HTTP, HTTPS/TLS",
+      "packet capture with Wireshark",
+      "firewalls"
+     ],
+     "objectives": [],
+     "exercises": [],
+     "resources": [],
+     "track": null,
+     "ciu": false,
+     "lesson_titles": {}
+    },
+    {
+     "id": "p4m3",
+     "title": "Authentication & cryptography",
+     "lessons": [],
+     "topics": [
+      "hashing vs encryption",
+      "salting & password storage",
+      "symmetric (AES) vs asymmetric (RSA, ECC)",
+      "TLS",
+      "why lesson 31's cipher is weak"
+     ],
+     "objectives": [],
+     "exercises": [
+      "Break a substitution cipher with frequency analysis",
+      "Store passwords correctly with a slow hash"
+     ],
+     "resources": [
+      {
+       "title": "Cryptopals challenges",
+       "url": "https://cryptopals.com/",
+       "kind": "practice"
+      }
+     ],
+     "track": null,
+     "ciu": false,
+     "lesson_titles": {}
+    },
+    {
+     "id": "p4m4",
+     "title": "Web application security",
+     "lessons": [],
+     "topics": [
+      "OWASP Top 10",
+      "injection & SQLi",
+      "XSS, CSRF",
+      "authentication flaws",
+      "secure coding"
+     ],
+     "objectives": [],
+     "exercises": [],
+     "resources": [
+      {
+       "title": "OWASP Top 10",
+       "url": "https://owasp.org/www-project-top-ten/",
+       "kind": "reading"
+      },
+      {
+       "title": "PortSwigger Web Security Academy",
+       "url": "https://portswigger.net/web-security",
+       "kind": "practice"
+      }
+     ],
+     "track": null,
+     "ciu": false,
+     "lesson_titles": {}
+    },
+    {
+     "id": "p4m5",
+     "title": "Vulnerability analysis & ethical hacking",
+     "lessons": [],
+     "topics": [
+      "reconnaissance",
+      "scanning",
+      "exploitation basics",
+      "reporting",
+      "legal & ethical boundaries"
+     ],
+     "objectives": [],
+     "exercises": [],
+     "resources": [
+      {
+       "title": "TryHackMe (guided labs)",
+       "url": "https://tryhackme.com/",
+       "kind": "practice"
+      }
+     ],
+     "track": null,
+     "ciu": false,
+     "lesson_titles": {}
+    }
+   ],
+   "milestones": [
+    {
+     "id": "p4-bandit",
+     "text": "Complete OverTheWire Bandit levels 0–20",
+     "auto": null
+    },
+    {
+     "id": "p4-owasp",
+     "text": "Find and fix an injection flaw and an XSS flaw in an app YOU wrote",
+     "auto": null
+    },
+    {
+     "id": "p4-lab",
+     "text": "Complete a beginner path in an authorised lab platform and write up your methodology",
+     "auto": null
+    }
+   ],
+   "projects": [
+    {
+     "id": "p4-proj-1",
+     "title": "Password manager (learning project)",
+     "skills": [
+      "cryptography library",
+      "key derivation",
+      "threat modelling"
+     ],
+     "description": "Encrypt a vault with a key derived from a master password; document the threat model and limitations."
+    },
+    {
+     "id": "p4-proj-2",
+     "title": "Log analyser",
+     "skills": [
+      "regex",
+      "files",
+      "networking"
+     ],
+     "description": "Parse web server logs to flag brute-force attempts and suspicious requests."
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "number": 5,
+   "title": "Artificial Intelligence & LLMs",
+   "track": "ai",
+   "summary": "The maths and mechanics behind models like ChatGPT — from linear algebra and gradient descent to tokenisation, embeddings, attention and transformers — ending with your own small language model.",
+   "prerequisites": [
+    "Phase 1–3 (Python, data structures, Big-O)",
+    "High-school algebra (we build the rest)"
+   ],
+   "objectives": [
+    "Explain and implement gradient descent and backpropagation",
+    "Explain tokenisation, embeddings and self-attention",
+    "Train a small transformer language model from scratch",
+    "Understand fine-tuning, RAG, quantisation and evaluation"
+   ],
+   "modules": [
+    {
+     "id": "p5m1",
+     "title": "Linear algebra",
+     "lessons": [],
+     "topics": [
+      "vectors & dot products",
+      "matrices & matrix multiplication",
+      "transpose (see lesson 23!)",
+      "linear transformations"
+     ],
+     "objectives": [],
+     "exercises": [],
+     "resources": [
+      {
+       "title": "3Blue1Brown — Essence of linear algebra",
+       "url": "https://www.3blue1brown.com/topics/linear-algebra",
+       "kind": "video"
+      },
+      {
+       "title": "Khan Academy — Linear algebra",
+       "url": "https://www.khanacademy.org/math/linear-algebra",
+       "kind": "course"
+      }
+     ],
+     "track": null,
+     "ciu": false,
+     "lesson_titles": {}
+    },
+    {
+     "id": "p5m2",
+     "title": "Probability, statistics & calculus",
+     "lessons": [],
+     "topics": [
+      "distributions, expectation",
+      "softmax & cross-entropy",
+      "derivatives & the chain rule",
+      "partial derivatives & gradients"
+     ],
+     "objectives": [],
+     "exercises": [],
+     "resources": [],
+     "track": null,
+     "ciu": false,
+     "lesson_titles": {}
+    },
+    {
+     "id": "p5m3",
+     "title": "Machine learning basics",
+     "lessons": [],
+     "topics": [
+      "training vs test data",
+      "linear & logistic regression",
+      "loss functions",
+      "overfitting & regularisation",
+      "gradient descent"
+     ],
+     "objectives": [],
+     "exercises": [],
+     "resources": [],
+     "track": null,
+     "ciu": false,
+     "lesson_titles": {}
+    },
+    {
+     "id": "p5m4",
+     "title": "Neural networks",
+     "lessons": [],
+     "topics": [
+      "neurons & layers",
+      "activation functions",
+      "backpropagation",
+      "build an autograd engine"
+     ],
+     "objectives": [],
+     "exercises": [],
+     "resources": [
+      {
+       "title": "Karpathy — Neural Networks: Zero to Hero",
+       "url": "https://karpathy.ai/zero-to-hero.html",
+       "kind": "course"
+      },
+      {
+       "title": "3Blue1Brown — Neural networks",
+       "url": "https://www.3blue1brown.com/topics/neural-networks",
+       "kind": "video"
+      }
+     ],
+     "track": null,
+     "ciu": false,
+     "lesson_titles": {}
+    },
+    {
+     "id": "p5m5",
+     "title": "NLP: tokens & embeddings",
+     "lessons": [],
+     "topics": [
+      "tokenisation (BPE)",
+      "word embeddings",
+      "positional embeddings",
+      "language modelling objective"
+     ],
+     "objectives": [],
+     "exercises": [],
+     "resources": [],
+     "track": null,
+     "ciu": false,
+     "lesson_titles": {}
+    },
+    {
+     "id": "p5m6",
+     "title": "Transformers & attention",
+     "lessons": [],
+     "topics": [
+      "self-attention",
+      "multi-head attention",
+      "transformer blocks",
+      "training & inference (sampling, temperature)"
+     ],
+     "objectives": [],
+     "exercises": [],
+     "resources": [
+      {
+       "title": "Attention Is All You Need (paper)",
+       "url": "https://arxiv.org/abs/1706.03762",
+       "kind": "paper"
+      },
+      {
+       "title": "The Illustrated Transformer",
+       "url": "https://jalammar.github.io/illustrated-transformer/",
+       "kind": "reading"
+      },
+      {
+       "title": "nanoGPT",
+       "url": "https://github.com/karpathy/nanoGPT",
+       "kind": "repo"
+      }
+     ],
+     "track": null,
+     "ciu": false,
+     "lesson_titles": {}
+    },
+    {
+     "id": "p5m7",
+     "title": "LLM engineering",
+     "lessons": [],
+     "topics": [
+      "fine-tuning",
+      "retrieval-augmented generation (RAG)",
+      "quantisation",
+      "evaluation"
+     ],
+     "objectives": [],
+     "exercises": [],
+     "resources": [
+      {
+       "title": "Hugging Face LLM course",
+       "url": "https://huggingface.co/learn/llm-course",
+       "kind": "course"
+      }
+     ],
+     "track": null,
+     "ciu": false,
+     "lesson_titles": {}
+    }
+   ],
+   "milestones": [
+    {
+     "id": "p5-autograd",
+     "text": "Implement a tiny autograd engine and train an MLP with it",
+     "auto": null
+    },
+    {
+     "id": "p5-attention",
+     "text": "Implement scaled dot-product attention in NumPy and explain each matrix's shape",
+     "auto": null
+    },
+    {
+     "id": "p5-gpt",
+     "text": "Train a character-level transformer that generates text",
+     "auto": null
+    }
+   ],
+   "projects": [
+    {
+     "id": "p5-proj-1",
+     "title": "Build-your-own GPT",
+     "skills": [
+      "PyTorch",
+      "attention",
+      "training loops"
+     ],
+     "description": "A small transformer language model trained on text you choose, with a written explanation of every component."
+    },
+    {
+     "id": "p5-proj-2",
+     "title": "RAG over your learning journal",
+     "skills": [
+      "embeddings",
+      "vector search",
+      "LLM APIs"
+     ],
+     "description": "Ask questions about your own notes; evaluate answer quality."
+    }
+   ]
+  }
+ ]
+}

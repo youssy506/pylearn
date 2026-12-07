@@ -1,0 +1,398 @@
+{
+ "number": 78,
+ "summary": "Multithreading performs multiple tasks concurrently, like multitasking (studying, listening to music and\neating at once). It's good for I/O-bound tasks such as reading files or fetching data from an API, which\ntake an unknown amount of time. Example chores: walk_dog (time.sleep(8)), take_out_trash (2 s) and\nget_mail (4 s). Called one by one on the main thread they finish in order and take 14 seconds. With\n`import threading`, `chore1 = threading.Thread(target=walk_dog)` and `chore1.start()` (likewise for the\nother chores) all three run at the same time: the trash finishes first, then the mail, then the dog.\nA final print(\"All chores are complete\") appears too early unless you call `.join()` on each thread,\nwhich waits for it to finish. If the target takes parameters pass `args=` a tuple, e.g.\n`args=(\"Scooby\",)`; a single-item tuple needs the trailing comma. Two parameters: `args=(\"Scooby\",\n\"Doo\")`.",
+ "objectives": [
+  "Explain what multithreading is and why it suits I/O-bound tasks",
+  "Create and start threads with threading.Thread(target=...)",
+  "Wait for threads with join()",
+  "Pass arguments to a thread's function with args=(...,)"
+ ],
+ "why": "Programs often wait: for files, networks, APIs, users. Threads let those waits overlap so the total time\nis close to the longest task instead of the sum of all of them.",
+ "terms": [
+  "thread",
+  "main thread",
+  "concurrency",
+  "multithreading",
+  "I/O-bound",
+  "threading.Thread",
+  "target",
+  "start()",
+  "join()",
+  "args",
+  "tuple"
+ ],
+ "concepts": [
+  {
+   "term": "Thread",
+   "text": "An independent flow of execution inside your program. Your code normally runs on one: the main thread."
+  },
+  {
+   "term": "Concurrency",
+   "text": "Several tasks in progress at the same time. While one thread waits (sleep, network, disk), others keep going."
+  },
+  {
+   "term": "I/O-bound",
+   "text": "Tasks that mostly wait for input/output (files, APIs). Threads help a lot here. (Heavy number crunching is CPU-bound and gains little from threads in standard Python.)"
+  },
+  {
+   "term": "threading.Thread(target=f)",
+   "text": "Creates a thread that will run function f. Pass the function itself, without parentheses. Nothing happens until you call .start()."
+  },
+  {
+   "term": "join()",
+   "text": "thread.join() makes the current thread wait until that thread has finished. Use it before code that needs all the results."
+  },
+  {
+   "term": "args",
+   "text": "args=(a, b) passes arguments to the target. It must be a tuple: one argument needs a trailing comma, args=(\"Scooby\",)."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Chores one after another, then concurrently",
+   "code": "import threading\nimport time\n\n\ndef walk_dog(first, last):\n    time.sleep(0.8)\n    print(f\"You finish walking {first} {last}\")\n\n\ndef take_out_trash():\n    time.sleep(0.2)\n    print(\"You take out the trash\")\n\n\ndef get_mail():\n    time.sleep(0.4)\n    print(\"You get the mail\")\n\n\nstart = time.perf_counter()\nwalk_dog(\"Scooby\", \"Doo\")\ntake_out_trash()\nget_mail()\nprint(f\"One by one: {time.perf_counter() - start:.1f} s\\n\")\n\nstart = time.perf_counter()\nchore1 = threading.Thread(target=walk_dog, args=(\"Scooby\", \"Doo\"))\nchore1.start()\nchore2 = threading.Thread(target=take_out_trash)\nchore2.start()\nchore3 = threading.Thread(target=get_mail)\nchore3.start()\n\nchore1.join()\nchore2.join()\nchore3.join()\nprint(\"All chores are complete\")\nprint(f\"With threads: {time.perf_counter() - start:.1f} s\")",
+   "explain": "Sleeps are shortened to tenths of a second. In the notebook or on your computer the one-by-one version takes about 1.4 s, while the threaded one finishes trash, mail, dog in about 0.8 s (the longest chore). In this browser tab, sleeps are skipped and Python can't start real threads (PyLearn runs each thread's function when start() is called), so both timings show about 0.0 s and the order doesn't change.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Why join() matters",
+   "code": "import threading\n\nresults = []\n\n\ndef task(n):\n    results.append(n * n)\n\n\nthreads = [threading.Thread(target=task, args=(n,)) for n in range(5)]\nfor t in threads:\n    t.start()\nfor t in threads:\n    t.join()\n\nprint(sorted(results))\nprint(\"All tasks are complete\")",
+   "explain": "Without the join loop, the print could run before some threads have added their result. args=(n,) needs the comma.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "import threading",
+   "meaning": "Import the module"
+  },
+  {
+   "code": "t = threading.Thread(target=walk_dog)",
+   "meaning": "Create a thread (no parentheses after the function)"
+  },
+  {
+   "code": "t.start()",
+   "meaning": "Start running it"
+  },
+  {
+   "code": "t.join()",
+   "meaning": "Wait for it to finish"
+  },
+  {
+   "code": "threading.Thread(target=walk_dog, args=(\"Scooby\",))",
+   "meaning": "One argument: note the comma"
+  },
+  {
+   "code": "threading.Thread(target=walk_dog, args=(\"Scooby\", \"Doo\"))",
+   "meaning": "Several arguments"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Calling the function in target.",
+   "fix": "target=walk_dog() runs it immediately on the main thread and passes its return value (None). Use target=walk_dog.",
+   "code": "chore1 = threading.Thread(target=walk_dog())"
+  },
+  {
+   "mistake": "args=(\"Scooby\") without a comma.",
+   "fix": "That's just a string in parentheses, so each character becomes an argument and the thread crashes. Write args=(\"Scooby\",).",
+   "code": null
+  },
+  {
+   "mistake": "Forgetting start().",
+   "fix": "Creating the Thread object doesn't run anything.",
+   "code": null
+  },
+  {
+   "mistake": "Printing 'All chores are complete' without join().",
+   "fix": "The main thread doesn't wait, so the message appears before the chores finish.",
+   "code": null
+  },
+  {
+   "mistake": "Expecting threads to speed up heavy calculations.",
+   "fix": "Threads shine for waiting (I/O). For CPU-heavy work in standard Python, look at multiprocessing (beyond the video).",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "Threads finish in whatever order their work completes, not the order you started them.",
+  "When several threads change the same data at once you can get race conditions; a threading.Lock protects shared data (beyond the video).",
+  "Browser note: PyLearn runs Python in your browser with Pyodide, which can't start operating-system threads, so here start() runs the thread's function immediately. Everything works for real in the Jupyter notebook or on your computer."
+ ],
+ "guided": [
+  {
+   "prompt": "Start a thread that walks Scooby. Expected output: `You finish walking Scooby`.",
+   "starter": "import threading\n\n\ndef walk_dog(first):\n    print(f\"You finish walking {first}\")\n\n\nchore1 = threading.Thread(target=walk_dog, args=___)\nchore1.start()\nchore1.join()",
+   "solution": "import threading\n\n\ndef walk_dog(first):\n    print(f\"You finish walking {first}\")\n\n\nchore1 = threading.Thread(target=walk_dog, args=(\"Scooby\",))\nchore1.start()\nchore1.join()",
+   "hint": "args must be a tuple; a one-item tuple ends with a comma.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "<class 'str'>\n<class 'tuple'>",
+   "code": "print(type((\"Scooby\")))\nprint(type((\"Scooby\",)))"
+  },
+  {
+   "kind": "concept",
+   "question": "Three chores take 8, 2 and 4 seconds. Roughly how long do they take one by one, and with one thread each?",
+   "answer": "One by one about 14 seconds (the sum). With threads about 8 seconds (the longest one), because the waits overlap.",
+   "code": null
+  },
+  {
+   "kind": "concept",
+   "question": "What does thread.join() do?",
+   "answer": "It makes the calling thread (e.g. the main program) wait until that thread has finished before continuing.",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "Threads let I/O-bound tasks overlap.",
+  "threading.Thread(target=func, args=(...,)) then .start().",
+  ".join() waits for a thread to finish.",
+  "One-item tuples need a comma: (\"Scooby\",)."
+ ],
+ "cards": [
+  {
+   "kind": "concept",
+   "front": "What kind of tasks is multithreading good for?",
+   "back": "I/O-bound tasks that spend time waiting, such as reading files or fetching data from an API.",
+   "code": null,
+   "id": "py078-c1"
+  },
+  {
+   "kind": "syntax",
+   "front": "Create and start a thread that runs get_mail.",
+   "back": "chore = threading.Thread(target=get_mail)\nchore.start()",
+   "code": null,
+   "id": "py078-c2"
+  },
+  {
+   "kind": "syntax",
+   "front": "Pass the single argument \"Scooby\" to a thread's target.",
+   "back": "threading.Thread(target=walk_dog, args=(\"Scooby\",))",
+   "code": null,
+   "id": "py078-c3"
+  },
+  {
+   "kind": "debug",
+   "front": "This thread crashes with TypeError: walk_dog() takes 1 positional argument but 6 were given. Why?",
+   "back": "args=(\"Scooby\") is a string, not a tuple, so each letter becomes an argument. Add a comma: args=(\"Scooby\",).",
+   "code": "threading.Thread(target=walk_dog, args=(\"Scooby\"))",
+   "id": "py078-c4"
+  },
+  {
+   "kind": "explain",
+   "front": "Why did the threaded chores finish trash, mail, dog instead of dog, trash, mail?",
+   "back": "They ran at the same time, so each finished when its own wait ended: 2 s, then 4 s, then 8 s.",
+   "code": null,
+   "id": "py078-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "Make sure 'All chores are complete' prints only after chore1..chore3 are done.",
+   "back": "chore1.join()\nchore2.join()\nchore3.join()\nprint(\"All chores are complete\")",
+   "code": null,
+   "id": "py078-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Walk Scooby on a thread",
+   "objective": "Create, start and join a thread with an argument.",
+   "prompt": "The starter crashes because args isn't a tuple. Fix it so the thread `chore1` walks \"Scooby\",\nthen join it.",
+   "example_in": "(no input)",
+   "example_out": "You finish walking Scooby",
+   "starter": "import threading\nimport time\n\n\ndef walk_dog(first):\n    time.sleep(8)\n    print(f\"You finish walking {first}\")\n\n\nchore1 = threading.Thread(target=walk_dog, args=(\"Scooby\"))\nchore1.start()",
+   "hints": [
+    "A one-item tuple needs a trailing comma: (\"Scooby\",)",
+    "Call chore1.join() after start() so the program waits for it."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "You finish walking Scooby"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "isinstance(chore1, threading.Thread) and 'walk_dog' in chore1.name",
+     "name": "chore1 is a thread running walk_dog",
+     "rand": null
+    }
+   ],
+   "solution": "import threading\nimport time\n\n\ndef walk_dog(first):\n    time.sleep(8)\n    print(f\"You finish walking {first}\")\n\n\nchore1 = threading.Thread(target=walk_dog, args=(\"Scooby\",))\nchore1.start()\nchore1.join()",
+   "explain": "args must be a tuple; the comma turns (\"Scooby\",) into one. join() waits for the walk to finish. (time.sleep is skipped while testing.)",
+   "id": "py078-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "All chores at once",
+   "objective": "Run three functions on three threads and join them.",
+   "prompt": "Instead of calling the chores one by one, create threads `chore1`, `chore2`, `chore3` for walk_dog,\ntake_out_trash and get_mail, start them all, join them all, then print `All chores are complete`.",
+   "example_in": "(no input)",
+   "example_out": "You take out the trash\nYou get the mail\nYou finish walking the dog\nAll chores are complete",
+   "starter": "import threading\nimport time\n\n\ndef walk_dog():\n    time.sleep(8)\n    print(\"You finish walking the dog\")\n\n\ndef take_out_trash():\n    time.sleep(2)\n    print(\"You take out the trash\")\n\n\ndef get_mail():\n    time.sleep(4)\n    print(\"You get the mail\")\n\n\nwalk_dog()\ntake_out_trash()\nget_mail()\nprint(\"All chores are complete\")",
+   "hints": [
+    "chore1 = threading.Thread(target=walk_dog) and chore1.start(); same for the other two.",
+    "Call join() on all three threads before the final print."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "All chores are complete"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "all(isinstance(c, threading.Thread) for c in (chore1, chore2, chore3))",
+     "name": "three threads",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "['walk_dog' in chore1.name, 'take_out_trash' in chore2.name, 'get_mail' in chore3.name] == [True, True, True]",
+     "name": "right targets",
+     "rand": null
+    }
+   ],
+   "solution": "import threading\nimport time\n\n\ndef walk_dog():\n    time.sleep(8)\n    print(\"You finish walking the dog\")\n\n\ndef take_out_trash():\n    time.sleep(2)\n    print(\"You take out the trash\")\n\n\ndef get_mail():\n    time.sleep(4)\n    print(\"You get the mail\")\n\n\nchore1 = threading.Thread(target=walk_dog)\nchore1.start()\nchore2 = threading.Thread(target=take_out_trash)\nchore2.start()\nchore3 = threading.Thread(target=get_mail)\nchore3.start()\n\nchore1.join()\nchore2.join()\nchore3.join()\nprint(\"All chores are complete\")",
+   "explain": "All three start before any is waited on, so their sleeps overlap; join() holds the final message until they're done.",
+   "id": "py078-e2"
+  },
+  {
+   "level": "problem",
+   "title": "run_all(tasks)",
+   "objective": "Start a thread per task and wait for all of them.",
+   "prompt": "Write `run_all(tasks)`. `tasks` is a list of `(function, args_tuple)` pairs. Start one thread per\ntask, join them all, and return the list of threads.",
+   "example_in": "run_all([(walk_dog, (\"Scooby\", \"Doo\")), (get_mail, ())])",
+   "example_out": "(both chores print, then a list of 2 Thread objects is returned)",
+   "starter": "import threading\n\n\ndef walk_dog(first, last):\n    print(f\"You finish walking {first} {last}\")\n\n\ndef get_mail():\n    print(\"You get the mail\")\n\n\ndef run_all(tasks):\n    pass\n\n\nthreads = run_all([(walk_dog, (\"Scooby\", \"Doo\")), (get_mail, ())])\nprint(f\"{len(threads)} chores are complete\")",
+   "hints": [
+    "Loop: t = threading.Thread(target=func, args=args); t.start(); threads.append(t)",
+    "Then a second loop: for t in threads: t.join()",
+    "return threads"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "You finish walking Scooby Doo",
+      "2 chores are complete"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [
+      "You get the mail"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "len(run_all([])) == 0 and all(not t.is_alive() for t in run_all([(print, ('hi',)), (print, ())]))",
+     "name": "all joined",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "all(isinstance(t, threading.Thread) for t in threads)",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "import threading\n\n\ndef walk_dog(first, last):\n    print(f\"You finish walking {first} {last}\")\n\n\ndef get_mail():\n    print(\"You get the mail\")\n\n\ndef run_all(tasks):\n    threads = []\n    for func, args in tasks:\n        t = threading.Thread(target=func, args=args)\n        t.start()\n        threads.append(t)\n    for t in threads:\n        t.join()\n    return threads\n\n\nthreads = run_all([(walk_dog, (\"Scooby\", \"Doo\")), (get_mail, ())])\nprint(f\"{len(threads)} chores are complete\")",
+   "explain": "Starting all threads first and joining afterwards lets them overlap; joining inside the first loop would run them one by one.",
+   "id": "py078-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Concurrent downloads",
+   "objective": "Collect results from I/O-bound work done on threads.",
+   "prompt": "`fetch(url)` simulates a slow download (it sleeps, then returns text). Write `download_all(urls)`\nthat fetches every URL on its own thread and returns a dictionary `{url: text}`.\nThreads can't return values, so have each thread store its result in a shared dictionary.",
+   "example_in": "download_all([\"a.com\", \"b.com\"])",
+   "example_out": "{'a.com': 'data from a.com', 'b.com': 'data from b.com'}",
+   "starter": "import threading\nimport time\n\n\ndef fetch(url):\n    time.sleep(2)   # pretend this is a slow network request\n    return f\"data from {url}\"\n\n\ndef download_all(urls):\n    results = {}\n    for url in urls:\n        results[url] = fetch(url)\n    return results\n\n\nprint(download_all([\"pokeapi.co\", \"openweathermap.org\", \"youtube.com\"]))",
+   "hints": [
+    "Define a small worker inside download_all: def worker(url): results[url] = fetch(url)",
+    "Create threading.Thread(target=worker, args=(url,)) for each url and start it.",
+    "Join every thread before returning results."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "'pokeapi.co': 'data from pokeapi.co'"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "download_all(['x', 'y']) == {'x': 'data from x', 'y': 'data from y'} and download_all([]) == {}",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "'Thread' in download_all.__code__.co_names",
+     "name": "uses threads",
+     "rand": null
+    }
+   ],
+   "solution": "import threading\nimport time\n\n\ndef fetch(url):\n    time.sleep(2)   # pretend this is a slow network request\n    return f\"data from {url}\"\n\n\ndef download_all(urls):\n    results = {}\n\n    def worker(url):\n        results[url] = fetch(url)\n\n    threads = []\n    for url in urls:\n        t = threading.Thread(target=worker, args=(url,))\n        t.start()\n        threads.append(t)\n    for t in threads:\n        t.join()\n    return results\n\n\nprint(download_all([\"pokeapi.co\", \"openweathermap.org\", \"youtube.com\"]))",
+   "explain": "Three 2-second downloads take about 2 seconds instead of 6. Each thread writes to its own key in the shared dictionary, and join() makes sure all are in before returning.",
+   "id": "py078-e4"
+  }
+ ],
+ "video": {
+  "number": 78,
+  "id": "STEOavXqXkQ",
+  "duration": 523,
+  "title": "Learn Python multithreading in 8 minutes!",
+  "url": "https://www.youtube.com/watch?v=STEOavXqXkQ&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "078_multithreading",
+ "notebook": "notebooks/python/078_multithreading.ipynb",
+ "phase": "p1",
+ "module": "p1m6",
+ "module_title": "Advanced Python & libraries"
+}

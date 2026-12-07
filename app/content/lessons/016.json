@@ -1,0 +1,403 @@
+{
+ "number": 16,
+ "summary": "while loops execute code while a condition stays True. Examples: re-prompt while the name\nis empty (and an infinite loop when you forget to re-prompt), re-prompt while age < 0,\na 'food you like' loop that stops on q using `while not food == \"q\"`, and a number\nbetween 1 and 10 using `while num < 1 or num > 10`.",
+ "objectives": [
+  "Write a while loop with a condition",
+  "Avoid infinite loops by changing the condition inside the loop",
+  "Validate input by re-prompting",
+  "Use not and or in loop conditions"
+ ],
+ "why": "Sometimes you don't know how many times something must happen: keep asking until the input\nis valid, keep playing until the user quits. That's exactly what a while loop expresses.",
+ "terms": [],
+ "concepts": [
+  {
+   "term": "while",
+   "text": "Checks the condition; if True runs the body, then checks again. Stops when the condition is False."
+  },
+  {
+   "term": "Infinite loop",
+   "text": "If nothing in the body can make the condition False, the loop never ends (stop it with Ctrl+C / the stop button)."
+  },
+  {
+   "term": "Input validation loop",
+   "text": "Ask once before the loop; inside the loop, complain and ask again."
+  },
+  {
+   "term": "Sentinel value",
+   "text": "A special input such as q that means 'stop'."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Re-prompt until valid",
+   "code": "age = int(input(\"Enter your age: \"))\nwhile age < 0:\n    print(\"Age can't be negative\")\n    age = int(input(\"Enter your age: \"))\nprint(f\"You are {age} years old\")",
+   "explain": "The loop only ends once the user types a non-negative number.",
+   "stdin": [
+    "-1",
+    "-5",
+    "21"
+   ],
+   "desktop": null
+  },
+  {
+   "title": "Loop until q",
+   "code": "food = input(\"Enter a food you like (q to quit): \")\nwhile not food == \"q\":\n    print(f\"You like {food}\")\n    food = input(\"Enter another food you like (q to quit): \")\nprint(\"bye\")",
+   "explain": "`while food != \"q\"` means the same thing.",
+   "stdin": [
+    "pizza",
+    "sushi",
+    "q"
+   ],
+   "desktop": null
+  },
+  {
+   "title": "Range check with or",
+   "code": "num = int(input(\"Enter a # between 1 - 10: \"))\nwhile num < 1 or num > 10:\n    print(f\"{num} is not valid\")\n    num = int(input(\"Enter a # between 1 - 10: \"))\nprint(f\"Your number is {num}\")",
+   "explain": "Invalid if it's too small OR too large.",
+   "stdin": [
+    "0",
+    "100",
+    "5"
+   ],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "while condition:\\n    ...",
+   "meaning": "Repeat while condition is True"
+  },
+  {
+   "code": "while not x == \"q\":",
+   "meaning": "Repeat until x is q"
+  },
+  {
+   "code": "while n < 1 or n > 10:",
+   "meaning": "Repeat while out of range"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Not updating the variable inside the loop → infinite loop.",
+   "fix": "Re-prompt (or change the variable) inside the body.",
+   "code": "name = input(\"Name: \")\nwhile name == \"\":\n    print(\"You did not enter your name\")   # never asks again!"
+  },
+  {
+   "mistake": "Using and for an out-of-range check.",
+   "fix": "num < 1 and num > 10 can never be True. Use or.",
+   "code": null
+  },
+  {
+   "mistake": "Asking only inside the loop and using the variable before it exists.",
+   "fix": "Ask once before the loop so the condition has something to test (or use while True + break, lesson 17).",
+   "code": null
+  }
+ ],
+ "accuracy": [],
+ "guided": [
+  {
+   "prompt": "Keep asking for a password until it equals \"python\", then print `Access granted`.",
+   "starter": "password = input(\"Password: \")\nwhile password ___ \"python\":\n    print(\"Wrong\")\n    password = ___\nprint(\"Access granted\")",
+   "solution": "password = input(\"Password: \")\nwhile password != \"python\":\n    print(\"Wrong\")\n    password = input(\"Password: \")\nprint(\"Access granted\")",
+   "hint": "Loop while it's NOT equal, and ask again inside the loop.",
+   "stdin": [
+    "java",
+    "python"
+   ]
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "3\n2\n1\nLift off",
+   "code": "n = 3\nwhile n > 0:\n    print(n)\n    n -= 1\nprint(\"Lift off\")"
+  },
+  {
+   "kind": "debug",
+   "question": "Why does this run forever?",
+   "answer": "count never changes inside the loop. Add count += 1.",
+   "code": "count = 0\nwhile count < 3:\n    print(\"hi\")"
+  },
+  {
+   "kind": "concept",
+   "question": "When is a while loop a better choice than a for loop?",
+   "answer": "When you don't know in advance how many repetitions you need (e.g. until the user enters valid input).",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "while repeats as long as its condition is True.",
+  "Something inside the loop must eventually make it False.",
+  "Pattern: ask → while invalid: complain + ask again."
+ ],
+ "cards": [
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "1\n2\n3",
+   "code": "i = 1\nwhile i <= 3:\n    print(i)\n    i += 1",
+   "id": "py016-c1"
+  },
+  {
+   "kind": "debug",
+   "front": "Why is this an infinite loop?",
+   "back": "name is never re-assigned inside the loop, so the condition never changes.",
+   "code": "name = \"\"\nwhile name == \"\":\n    print(\"Enter your name!\")",
+   "id": "py016-c2"
+  },
+  {
+   "kind": "concept",
+   "front": "What is a sentinel value?",
+   "back": "A special input (like q) that tells a loop to stop.",
+   "code": null,
+   "id": "py016-c3"
+  },
+  {
+   "kind": "apply",
+   "front": "Write the loop condition for 'keep asking while the number is outside 1–10'.",
+   "back": "while num < 1 or num > 10:",
+   "code": null,
+   "id": "py016-c4"
+  },
+  {
+   "kind": "explain",
+   "front": "Why ask for input once BEFORE the validation loop?",
+   "back": "The loop condition needs a value to test. The first ask provides it; the loop only runs if that value is invalid.",
+   "code": null,
+   "id": "py016-c5"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Non-empty name",
+   "objective": "Re-prompt until valid input.",
+   "prompt": "Ask for a name. While it's empty, print `You did not enter your name` and ask again. Then print `Hello <name>`.",
+   "example_in": "Bro",
+   "example_out": "You did not enter your name\nYou did not enter your name\nHello Bro",
+   "starter": "name = input(\"Enter your name: \")",
+   "hints": [
+    "while name == \"\":",
+    "Ask again inside the loop.",
+    "print(f\"Hello {name}\") after the loop"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "",
+      "",
+      "Bro"
+     ],
+     "expect": [
+      "You did not enter your name",
+      "You did not enter your name",
+      "Hello Bro"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "Ada"
+     ],
+     "expect": [
+      "Hello Ada"
+     ],
+     "absent": [
+      "did not"
+     ],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "name = input(\"Enter your name: \")\nwhile name == \"\":\n    print(\"You did not enter your name\")\n    name = input(\"Enter your name: \")\nprint(f\"Hello {name}\")",
+   "explain": "If the first answer is valid, the loop body never runs. Each time it does run, it asks again so the condition can change.",
+   "id": "py016-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Number in range",
+   "objective": "Use or in a validation loop.",
+   "prompt": "Ask for a number between 1 and 10. While it's out of range print `<n> is not valid` and ask again. Then print `Your number is <n>`.",
+   "example_in": "0\n100\n5",
+   "example_out": "0 is not valid\n100 is not valid\nYour number is 5",
+   "starter": "",
+   "hints": [
+    "Out of range = too small OR too big.",
+    "while num < 1 or num > 10:",
+    "Convert each answer with int()."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "0",
+      "100",
+      "5"
+     ],
+     "expect": [
+      "0 is not valid",
+      "100 is not valid",
+      "Your number is 5"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "10"
+     ],
+     "expect": [
+      "Your number is 10"
+     ],
+     "absent": [
+      "not valid"
+     ],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "-3",
+      "1"
+     ],
+     "expect": [
+      "-3 is not valid",
+      "Your number is 1"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "num = int(input(\"Enter a # between 1 - 10: \"))\nwhile num < 1 or num > 10:\n    print(f\"{num} is not valid\")\n    num = int(input(\"Enter a # between 1 - 10: \"))\nprint(f\"Your number is {num}\")",
+   "explain": "Boundary tests (1 and 10) make sure valid edge values are accepted on the first try.",
+   "id": "py016-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Running total",
+   "objective": "Accumulate values until a sentinel.",
+   "prompt": "Ask for numbers one at a time until the user types `q`. Then print `Total: <sum>` and `Count: <how many numbers>`.",
+   "example_in": "5\n10\n2.5\nq",
+   "example_out": "Total: 17.5\nCount: 3",
+   "starter": "",
+   "hints": [
+    "Keep total = 0 and count = 0 before the loop.",
+    "Read as text first so you can compare with q, then float() it inside the loop.",
+    "while entry != \"q\": total += float(entry); count += 1; entry = input(...)"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "5",
+      "10",
+      "2.5",
+      "q"
+     ],
+     "expect": [
+      "Total: 17.5",
+      "Count: 3"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "q"
+     ],
+     "expect": [
+      "Total: 0",
+      "Count: 0"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "total = 0\ncount = 0\nentry = input(\"Number (q to quit): \")\nwhile entry != \"q\":\n    total += float(entry)\n    count += 1\n    entry = input(\"Number (q to quit): \")\nprint(f\"Total: {total}\")\nprint(f\"Count: {count}\")",
+   "explain": "The input stays a string until you know it isn't the sentinel; only then is it converted and added. Accumulator variables start at 0 before the loop.",
+   "id": "py016-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Doubling until a target",
+   "objective": "Use a while loop whose number of iterations is computed, not typed.",
+   "prompt": "Ask for a starting amount and a target (floats). Each year the amount doubles.\nPrint `Years: <n>` — how many doublings are needed to reach at least the target.\nIf start >= target, the answer is 0.",
+   "example_in": "100\n1000",
+   "example_out": "Years: 4",
+   "starter": "",
+   "hints": [
+    "Loop while amount < target.",
+    "Inside: amount *= 2 and years += 1.",
+    "100 → 200 → 400 → 800 → 1600: four doublings."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "100",
+      "1000"
+     ],
+     "expect": [
+      "Years: 4"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "5",
+      "5"
+     ],
+     "expect": [
+      "Years: 0"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "1",
+      "1024"
+     ],
+     "expect": [
+      "Years: 10"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "amount = float(input(\"Start: \"))\ntarget = float(input(\"Target: \"))\nyears = 0\nwhile amount < target:\n    amount *= 2\n    years += 1\nprint(f\"Years: {years}\")",
+   "explain": "The loop count isn't known in advance — it depends on the numbers — which is precisely when while beats for.",
+   "id": "py016-e4"
+  }
+ ],
+ "video": {
+  "number": 16,
+  "id": "rRTjPnVooxE",
+  "duration": 418,
+  "title": "While loops in Python are easy!",
+  "url": "https://www.youtube.com/watch?v=rRTjPnVooxE&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "016_while-loops-in-python-are-easy",
+ "notebook": "notebooks/python/016_while-loops-in-python-are-easy.ipynb",
+ "phase": "p1",
+ "module": "p1m2",
+ "module_title": "Strings & loops"
+}

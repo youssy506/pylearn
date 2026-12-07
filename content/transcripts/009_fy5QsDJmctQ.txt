@@ -1,0 +1,96 @@
+# 009 Python temperature conversion program (https://youtu.be/fy5QsDJmctQ)
+[00:00] Hey everybody. In this topic, we're
+[00:01] going to create a temperature conversion
+[00:03] program as an exercise. We'll begin by
+[00:05] asking what the current unit of
+[00:07] measurement is.
+[00:09] Unit equals
+[00:11] we'll accept some user input.
+[00:14] Is this
+[00:16] temperature
+[00:18] in
+[00:20] Celsius
+[00:23] or Fahrenheit
+[00:29] C/F
+[00:33] Then we will ask for the temperature.
+[00:35] I'll store the temperature in a variable
+[00:37] named temp, meaning temperature.
+[00:39] Temp equals input
+[00:43] enter the
+[00:46] temperature.
+[00:48] Then we should cast our user input as a
+[00:50] floating point number.
+[00:54] If unit is equal to C
+[01:01] I'll fill this in momentarily. I'm just
+[01:02] going to write pass as a placeholder.
+[01:06] Else if unit
+[01:09] is equal to F, we will do something
+[01:11] else.
+[01:15] Else, let's print something, just an
+[01:17] error message of some sort using an F
+[01:19] string.
+[01:21] Unit
+[01:24] is
+[01:25] an invalid unit of
+[01:29] measurement.
+[01:31] Let's test this else statement.
+[01:34] Is it the temperature in Celsius or
+[01:35] Fahrenheit? What if I were to type K for
+[01:38] Kelvin?
+[01:39] I'll make up some temperature like 100.
+[01:42] K is an invalid unit of measurement.
+[01:45] All right, we know the else statement
+[01:46] works.
+[01:47] Let's convert Fahrenheit to Celsius
+[01:48] using this formula.
+[01:50] We will take our temperature
+[01:53] equals
+[01:55] nine times our temp
+[01:59] divided five
+[02:02] plus 32.
+[02:04] I'll take all of this and use the round
+[02:06] function.
+[02:07] We'll round to one decimal place.
+[02:11] Then we will print the current
+[02:12] temperature in Fahrenheit.
+[02:15] I'll use an f-string.
+[02:18] The
+[02:19] temperature
+[02:21] in
+[02:23] Fahrenheit
+[02:24] is
+[02:26] our temp variable
+[02:28] degrees Fahrenheit.
+[02:31] Let's test this if statement.
+[02:35] Is the temperature in Celsius or
+[02:36] Fahrenheit? It is currently in Celsius.
+[02:39] What is 33 degrees in Celsius converted
+[02:42] to Fahrenheit?
+[02:45] The temperature in Fahrenheit is 91.4°
+[02:49] All right, so this section is working.
+[02:50] Let's work on the else statement.
+[02:53] Else, if our unit is currently in
+[02:55] Fahrenheit, we'll convert to Celsius.
+[02:59] That formula is temp equals
+[03:03] our temperature minus 32
+[03:06] times five
+[03:08] divided by nine.
+[03:10] Then I will round the result to one
+[03:13] decimal place.
+[03:18] Then we'll print the temperature in
+[03:20] Celsius.
+[03:22] The temperature in Celsius is temp
+[03:26] degrees
+[03:27] C for Celsius.
+[03:30] Is the temperature in Celsius or
+[03:32] Fahrenheit? It is currently in
+[03:34] Fahrenheit.
+[03:37] Enter the temperature 91.4
+[03:41] The temperature in Celsius is 33.0°
+[03:44] Celsius.
+[03:46] Well, everybody, that is a simple
+[03:48] temperature conversion program in
+[03:49] Python. I thought we could use some
+[03:51] practice with if statements, and in the
+[03:53] next video, we're going to create a
+[03:55] calculator program.

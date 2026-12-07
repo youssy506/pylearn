@@ -1,0 +1,429 @@
+{
+ "number": 91,
+ "summary": "A weather app that fetches real-time data from the OpenWeatherMap API (openweathermap.org; a free account\ngives you an API key, which may take a few minutes to become active). Imports: sys, requests, from\nQtWidgets QApplication, QWidget, QLabel, QLineEdit, QPushButton, QVBoxLayout, and Qt from QtCore. class\nWeatherApp(QWidget) creates a city label (\"Enter city name: \"), a line edit, a \"Get Weather\" button and\nlabels for the temperature, an emoji and a description; initUI sets the title, a QVBoxLayout, centre\nalignment, object names and one style sheet with #id selectors (city label 40px italic, temperature 75px,\nemoji 100px in the \"Segoe UI emoji\" font, description 50px). The button's clicked signal calls\nget_weather: build `url = f\"https://api.openweathermap.org/data/2.5/weather?q={city}&appid={api_key}\"`,\n`response = requests.get(url)`, `response.raise_for_status()` (raises HTTPError for 4xx/5xx) and `data =\nresponse.json()`; if data[\"cod\"] == 200, display_weather(data). except requests.exceptions.HTTPError uses\nmatch response.status_code with cases 400 Bad request, 401 Unauthorized (invalid API key), 403 Forbidden,\n404 Not found (city not found), 500, 502, 503, 504 and a wildcard; further except blocks handle\nConnectionError, Timeout, TooManyRedirects and RequestException. Errors go to display_error, which shows the\nmessage in the temperature label at 30px and clears the emoji and description. display_weather converts\ndata[\"main\"][\"temp\"] from Kelvin (Celsius = K - 273.15, Fahrenheit = K * 9/5 - 459.67), shows it with\n`:.0f` and a degree sign, resets the font size to 75px, reads data[\"weather\"][0][\"id\"] and\n[\"description\"], and picks an emoji with a static method get_weather_emoji(weather_id): 200-232\nthunderstorm, 300-321 drizzle, 500-531 rain, 600-622 snow, 701-741 mist/fog, 762 volcanic ash, 771 squall,\n781 tornado, 800 clear sky, 801-804 clouds, otherwise \"\".",
+ "objectives": [
+  "Request JSON from a real API with an API key",
+  "Handle HTTP errors with raise_for_status and match-case on status codes",
+  "Catch network exceptions (connection, timeout, redirects)",
+  "Extract nested values, convert units and map IDs to emojis in a PyQt5 app"
+ ],
+ "why": "This is a complete portfolio project: GUI, API, JSON, error handling and data conversion together. Robust\nerror handling is what separates a demo from an app other people can use.",
+ "terms": [
+  "API key",
+  "OpenWeatherMap",
+  "raise_for_status",
+  "HTTPError",
+  "status code",
+  "match-case",
+  "ConnectionError",
+  "Timeout",
+  "TooManyRedirects",
+  "RequestException",
+  "Kelvin",
+  "static method",
+  "weather ID"
+ ],
+ "concepts": [
+  {
+   "term": "API key",
+   "text": "A secret string identifying your account; it goes in the URL (appid=...). Keep it out of shared code."
+  },
+  {
+   "term": "raise_for_status()",
+   "text": "requests doesn't raise on 404/500 by itself; this method raises requests.exceptions.HTTPError for 4xx/5xx responses so your except block can handle them."
+  },
+  {
+   "term": "match-case on status codes",
+   "text": "case 400 / 401 / 403 / 404 / 500 / 502 / 503 / 504 each produce a specific message; case _ is the wildcard for everything else."
+  },
+  {
+   "term": "Network exceptions",
+   "text": "ConnectionError (no internet), Timeout, TooManyRedirects and the general RequestException, all in requests.exceptions."
+  },
+  {
+   "term": "Kelvin conversions",
+   "text": "The API returns Kelvin by default. Celsius = K - 273.15; Fahrenheit = K * 9/5 - 459.67."
+  },
+  {
+   "term": "Static method",
+   "text": "@staticmethod get_weather_emoji(weather_id) belongs to the class but needs no self: a utility that maps an ID range to an emoji."
+  }
+ ],
+ "examples": [
+  {
+   "title": "The weather app (shortened style sheet)",
+   "code": "import sys\nimport requests\nfrom PyQt5.QtWidgets import (QApplication, QWidget, QLabel, QLineEdit,\n                             QPushButton, QVBoxLayout)\nfrom PyQt5.QtCore import Qt\n\n\nclass WeatherApp(QWidget):\n    def __init__(self):\n        super().__init__()\n        self.city_label = QLabel(\"Enter city name: \", self)\n        self.city_input = QLineEdit(self)\n        self.get_weather_button = QPushButton(\"Get Weather\", self)\n        self.temperature_label = QLabel(self)\n        self.emoji_label = QLabel(self)\n        self.description_label = QLabel(self)\n        self.initUI()\n\n    def initUI(self):\n        self.setWindowTitle(\"Weather App\")\n        vbox = QVBoxLayout()\n        for widget in (self.city_label, self.city_input, self.get_weather_button,\n                       self.temperature_label, self.emoji_label, self.description_label):\n            vbox.addWidget(widget)\n        self.setLayout(vbox)\n\n        for widget in (self.city_label, self.city_input, self.temperature_label,\n                       self.emoji_label, self.description_label):\n            widget.setAlignment(Qt.AlignCenter)\n\n        self.city_label.setObjectName(\"city_label\")\n        self.city_input.setObjectName(\"city_input\")\n        self.get_weather_button.setObjectName(\"get_weather_button\")\n        self.temperature_label.setObjectName(\"temperature_label\")\n        self.emoji_label.setObjectName(\"emoji_label\")\n        self.description_label.setObjectName(\"description_label\")\n\n        self.setStyleSheet(\"\"\"\n            QLabel, QPushButton{ font-family: calibri; }\n            QLabel#city_label{ font-size: 40px; font-style: italic; }\n            QLineEdit#city_input{ font-size: 40px; }\n            QPushButton#get_weather_button{ font-size: 30px; font-weight: bold; }\n            QLabel#temperature_label{ font-size: 75px; }\n            QLabel#emoji_label{ font-size: 100px; font-family: Segoe UI emoji; }\n            QLabel#description_label{ font-size: 50px; }\n        \"\"\")\n\n        self.get_weather_button.clicked.connect(self.get_weather)\n\n    def get_weather(self):\n        api_key = \"YOUR_API_KEY\"          # paste your own key\n        city = self.city_input.text()\n        url = f\"https://api.openweathermap.org/data/2.5/weather?q={city}&appid={api_key}\"\n\n        try:\n            response = requests.get(url)\n            response.raise_for_status()\n            data = response.json()\n            if data[\"cod\"] == 200:\n                self.display_weather(data)\n        except requests.exceptions.HTTPError as http_error:\n            match response.status_code:\n                case 400:\n                    self.display_error(\"Bad request:\\nPlease check your input\")\n                case 401:\n                    self.display_error(\"Unauthorized:\\nInvalid API key\")\n                case 403:\n                    self.display_error(\"Forbidden:\\nAccess is denied\")\n                case 404:\n                    self.display_error(\"Not found:\\nCity not found\")\n                case 500:\n                    self.display_error(\"Internal Server Error:\\nPlease try again later\")\n                case 502:\n                    self.display_error(\"Bad Gateway:\\nInvalid response from the server\")\n                case 503:\n                    self.display_error(\"Service Unavailable:\\nServer is down\")\n                case 504:\n                    self.display_error(\"Gateway Timeout:\\nNo response from the server\")\n                case _:\n                    self.display_error(f\"HTTP error occurred:\\n{http_error}\")\n        except requests.exceptions.ConnectionError:\n            self.display_error(\"Connection Error:\\nCheck your internet connection\")\n        except requests.exceptions.Timeout:\n            self.display_error(\"Timeout Error:\\nThe request timed out\")\n        except requests.exceptions.TooManyRedirects:\n            self.display_error(\"Too many Redirects:\\nCheck the URL\")\n        except requests.exceptions.RequestException as req_error:\n            self.display_error(f\"Request Error:\\n{req_error}\")\n\n    def display_error(self, message):\n        self.temperature_label.setStyleSheet(\"font-size: 30px;\")\n        self.temperature_label.setText(message)\n        self.emoji_label.clear()\n        self.description_label.clear()\n\n    def display_weather(self, data):\n        self.temperature_label.setStyleSheet(\"font-size: 75px;\")\n        temperature_k = data[\"main\"][\"temp\"]\n        temperature_f = (temperature_k * 9 / 5) - 459.67\n        weather_id = data[\"weather\"][0][\"id\"]\n        weather_description = data[\"weather\"][0][\"description\"]\n\n        self.temperature_label.setText(f\"{temperature_f:.0f}°F\")\n        self.emoji_label.setText(self.get_weather_emoji(weather_id))\n        self.description_label.setText(weather_description)\n\n    @staticmethod\n    def get_weather_emoji(weather_id):\n        if 200 <= weather_id <= 232:\n            return \"⛈\"\n        elif 300 <= weather_id <= 321:\n            return \"🌦\"\n        elif 500 <= weather_id <= 531:\n            return \"🌧\"\n        elif 600 <= weather_id <= 622:\n            return \"❄\"\n        elif 701 <= weather_id <= 741:\n            return \"🌫\"\n        elif weather_id == 762:\n            return \"🌋\"\n        elif weather_id == 771:\n            return \"💨\"\n        elif weather_id == 781:\n            return \"🌪\"\n        elif weather_id == 800:\n            return \"☀\"\n        elif 801 <= weather_id <= 804:\n            return \"☁\"\n        else:\n            return \"\"\n\n\nif __name__ == \"__main__\":\n    app = QApplication(sys.argv)\n    weather_app = WeatherApp()\n    weather_app.show()\n    sys.exit(app.exec_())",
+   "explain": "Needs PyQt5, requests, internet and your own free API key. Python 3.10+ for match-case.",
+   "stdin": [],
+   "desktop": "PyQt5 requests"
+  },
+  {
+   "title": "The data part with a sample response (runs here)",
+   "code": "sample = {\n    \"weather\": [{\"id\": 803, \"main\": \"Clouds\", \"description\": \"broken clouds\"}],\n    \"main\": {\"temp\": 309.1, \"humidity\": 52},\n    \"name\": \"Houston\",\n    \"cod\": 200,\n}\n\ntemperature_k = sample[\"main\"][\"temp\"]\ntemperature_c = temperature_k - 273.15\ntemperature_f = (temperature_k * 9 / 5) - 459.67\nweather_id = sample[\"weather\"][0][\"id\"]\ndescription = sample[\"weather\"][0][\"description\"]\n\nprint(f\"{sample['name']}: {temperature_c:.1f}°C / {temperature_f:.0f}°F\")\nprint(weather_id, description)",
+   "explain": "This is the shape of a real OpenWeatherMap response (trimmed). Note the list in data[\"weather\"][0].",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "url = f\"https://api.openweathermap.org/data/2.5/weather?q={city}&appid={api_key}\"",
+   "meaning": "Build the request URL"
+  },
+  {
+   "code": "response.raise_for_status()",
+   "meaning": "Turn 4xx/5xx into an HTTPError"
+  },
+  {
+   "code": "except requests.exceptions.HTTPError as http_error:",
+   "meaning": "Handle HTTP errors"
+  },
+  {
+   "code": "match response.status_code:\n    case 404:\n        ...\n    case _:\n        ...",
+   "meaning": "Pick a message by code"
+  },
+  {
+   "code": "data[\"main\"][\"temp\"]",
+   "meaning": "Temperature in Kelvin"
+  },
+  {
+   "code": "data[\"weather\"][0][\"id\"]",
+   "meaning": "Weather condition ID"
+  },
+  {
+   "code": "@staticmethod\ndef get_weather_emoji(weather_id):",
+   "meaning": "Utility method without self"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Expecting a try block to catch 404s on its own.",
+   "fix": "requests returns 404 responses normally; call response.raise_for_status() to turn them into exceptions.",
+   "code": null
+  },
+  {
+   "mistake": "Using a brand-new API key immediately.",
+   "fix": "It can take a while to activate; until then you get 401 Unauthorized.",
+   "code": null
+  },
+  {
+   "mistake": "Putting RequestException first.",
+   "fix": "It's the parent of the others, so the specific except blocks would never run. List specific exceptions first.",
+   "code": null
+  },
+  {
+   "mistake": "Forgetting the [0] in data[\"weather\"][0].",
+   "fix": "data[\"weather\"] is a list (of one dictionary); index it before using a key.",
+   "code": null
+  },
+  {
+   "mistake": "Not resetting the font size after an error.",
+   "fix": "The 30px error style sticks, so the next temperature is tiny. Set 75px again in display_weather.",
+   "code": null
+  },
+  {
+   "mistake": "Committing your API key to a public repository.",
+   "fix": "Anyone can use it. Keep keys in an environment variable or a config file you don't share.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "The transcript doesn't capture the emoji characters themselves; the ones here are reasonable choices for each condition group.",
+  "Adding &units=metric (or imperial) to the URL makes the API return Celsius (or Fahrenheit) directly (beyond the video).",
+  "Passing timeout=... to requests.get makes the Timeout handler actually useful; without it, a request can wait a long time.",
+  "PyQt5 can't open windows inside the browser, so the runnable examples and exercises import the same class names from `qtsim`, a small stand-in that ships with PyLearn. Your code is identical to real PyQt5 code except for the import line; on your computer use `from PyQt5.QtWidgets import ...` (and QtGui / QtCore) instead. qtsim doesn't draw anything: tests simulate clicks with `button.click()`."
+ ],
+ "guided": [
+  {
+   "prompt": "Convert Kelvin to Fahrenheit and show no decimals. Expected output: `97°F`.",
+   "starter": "temperature_k = 309.1\ntemperature_f = (temperature_k * 9 / 5) - ___\nprint(f\"{temperature_f:.0f}°F\")",
+   "solution": "temperature_k = 309.1\ntemperature_f = (temperature_k * 9 / 5) - 459.67\nprint(f\"{temperature_f:.0f}°F\")",
+   "hint": "The constant from the video: 459.67.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "36.0",
+   "code": "temperature_k = 309.15\nprint(round(temperature_k - 273.15, 1))"
+  },
+  {
+   "kind": "concept",
+   "question": "What does response.raise_for_status() do?",
+   "answer": "It raises requests.exceptions.HTTPError if the response has a 4xx or 5xx status code; otherwise it does nothing.",
+   "code": null
+  },
+  {
+   "kind": "concept",
+   "question": "Which status code means the city wasn't found, and which means the API key is invalid?",
+   "answer": "404 Not Found (city not found) and 401 Unauthorized (invalid API key).",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "requests.get(url) + raise_for_status() + response.json().",
+  "match on response.status_code for clear HTTP error messages.",
+  "Catch ConnectionError, Timeout, TooManyRedirects, then RequestException.",
+  "K - 273.15 = °C; K * 9/5 - 459.67 = °F; weather ID ranges pick the emoji."
+ ],
+ "cards": [
+  {
+   "kind": "concept",
+   "front": "Why call raise_for_status() inside the try block?",
+   "back": "requests doesn't raise for 4xx/5xx responses by itself; raise_for_status turns them into HTTPError so the except block can handle them.",
+   "code": null,
+   "id": "py091-c1"
+  },
+  {
+   "kind": "syntax",
+   "front": "Get the weather description from OpenWeatherMap data.",
+   "back": "data[\"weather\"][0][\"description\"]",
+   "code": null,
+   "id": "py091-c2"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "-459.67",
+   "code": "print(0 * 9 / 5 - 459.67)",
+   "id": "py091-c3"
+  },
+  {
+   "kind": "debug",
+   "front": "The specific ConnectionError message never appears; RequestException's does. Why?",
+   "back": "except RequestException is listed first; it's the parent class, so it catches everything. Put specific exceptions first.",
+   "code": null,
+   "id": "py091-c4"
+  },
+  {
+   "kind": "explain",
+   "front": "Why is get_weather_emoji a static method?",
+   "back": "It doesn't use any instance or class data; it just maps a weather ID to an emoji, a utility that belongs with the class.",
+   "code": null,
+   "id": "py091-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "Which emoji group is weather ID 803?",
+   "back": "801-804: clouds.",
+   "code": null,
+   "id": "py091-c6"
+  },
+  {
+   "kind": "concept",
+   "front": "What do the weather ID ranges 2xx, 3xx, 5xx, 6xx, 7xx, 800, 80x mean?",
+   "back": "Thunderstorm, drizzle, rain, snow, atmosphere (mist, ash, squall, tornado...), clear sky, clouds.",
+   "code": null,
+   "id": "py091-c7"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Kelvin converter",
+   "objective": "Convert API temperatures for display.",
+   "prompt": "Write `to_celsius(k)`, `to_fahrenheit(k)` and `temperature_text(k, unit)` which returns e.g. `97°F` or\n`36°C` (no decimals) for unit \"F\" or \"C\".",
+   "example_in": "temperature_text(309.1, \"F\")",
+   "example_out": "'97°F'",
+   "starter": "def to_celsius(k):\n    return k\n\n\ndef to_fahrenheit(k):\n    return k\n\n\ndef temperature_text(k, unit):\n    return f\"{k}°{unit}\"\n\n\nprint(temperature_text(309.1, \"F\"), temperature_text(309.1, \"C\"))",
+   "hints": [
+    "Celsius: k - 273.15; Fahrenheit: k * 9 / 5 - 459.67",
+    "value = to_fahrenheit(k) if unit == \"F\" else to_celsius(k); return f\"{value:.0f}°{unit}\""
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "97°F 36°C"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "abs(to_celsius(273.15)) < 1e-9 and abs(to_fahrenheit(273.15) - 32) < 1e-9",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "temperature_text(0, 'F') == '-460°F' and temperature_text(300, 'C') == '27°C'",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "def to_celsius(k):\n    return k - 273.15\n\n\ndef to_fahrenheit(k):\n    return k * 9 / 5 - 459.67\n\n\ndef temperature_text(k, unit):\n    value = to_fahrenheit(k) if unit == \"F\" else to_celsius(k)\n    return f\"{value:.0f}°{unit}\"\n\n\nprint(temperature_text(309.1, \"F\"), temperature_text(309.1, \"C\"))",
+   "explain": ":.0f rounds to a whole number, matching the video's display (95°F instead of 94.964...).",
+   "id": "py091-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Weather emoji",
+   "objective": "Map ID ranges with chained comparisons.",
+   "prompt": "Complete the static method `get_weather_emoji(weather_id)` using the video's ranges:\n200-232 ⛈, 300-321 🌦, 500-531 🌧, 600-622 ❄, 701-741 🌫, 762 🌋, 771 💨, 781 🌪, 800 ☀, 801-804 ☁,\nanything else \"\".",
+   "example_in": "WeatherApp.get_weather_emoji(803)",
+   "example_out": "'☁'",
+   "starter": "class WeatherApp:\n    @staticmethod\n    def get_weather_emoji(weather_id):\n        if weather_id >= 200 and weather_id <= 232:\n            return \"⛈\"\n        return \"\"\n\n\nfor weather_id in [211, 803, 800, 500]:\n    print(weather_id, WeatherApp.get_weather_emoji(weather_id))",
+   "hints": [
+    "Use chained comparisons: elif 300 <= weather_id <= 321:",
+    "Exact codes use ==: elif weather_id == 762:",
+    "Finish with else: return \"\""
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "211 ⛈",
+      "803 ☁",
+      "800 ☀",
+      "500 🌧"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "[WeatherApp.get_weather_emoji(i) for i in (300, 321, 531, 600, 622, 701, 741, 762, 771, 781, 804)] == ['🌦', '🌦', '🌧', '❄', '❄', '🌫', '🌫', '🌋', '💨', '🌪', '☁']",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "[WeatherApp.get_weather_emoji(i) for i in (199, 233, 750, 805, 900)] == ['', '', '', '', '']",
+     "name": "gaps return empty string",
+     "rand": null
+    }
+   ],
+   "solution": "class WeatherApp:\n    @staticmethod\n    def get_weather_emoji(weather_id):\n        if 200 <= weather_id <= 232:\n            return \"⛈\"\n        elif 300 <= weather_id <= 321:\n            return \"🌦\"\n        elif 500 <= weather_id <= 531:\n            return \"🌧\"\n        elif 600 <= weather_id <= 622:\n            return \"❄\"\n        elif 701 <= weather_id <= 741:\n            return \"🌫\"\n        elif weather_id == 762:\n            return \"🌋\"\n        elif weather_id == 771:\n            return \"💨\"\n        elif weather_id == 781:\n            return \"🌪\"\n        elif weather_id == 800:\n            return \"☀\"\n        elif 801 <= weather_id <= 804:\n            return \"☁\"\n        else:\n            return \"\"\n\n\nfor weather_id in [211, 803, 800, 500]:\n    print(weather_id, WeatherApp.get_weather_emoji(weather_id))",
+   "explain": "200 <= weather_id <= 232 is the chained comparison PyCharm suggests in the video; it's the same as two conditions joined with and.",
+   "id": "py091-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Explain the error",
+   "objective": "Use match-case to turn status codes into messages.",
+   "prompt": "Write `http_error_message(status_code)` returning the video's messages:\n400 `Bad request:\\nPlease check your input`, 401 `Unauthorized:\\nInvalid API key`,\n403 `Forbidden:\\nAccess is denied`, 404 `Not found:\\nCity not found`,\n500 `Internal Server Error:\\nPlease try again later`, 502 `Bad Gateway:\\nInvalid response from the server`,\n503 `Service Unavailable:\\nServer is down`, 504 `Gateway Timeout:\\nNo response from the server`,\nanything else `HTTP error occurred:\\n<status_code>`.",
+   "example_in": "http_error_message(404)",
+   "example_out": "'Not found:\\nCity not found'",
+   "starter": "def http_error_message(status_code):\n    if status_code == 404:\n        return \"Not found\"\n    return \"Error\"\n\n\nprint(http_error_message(404))\nprint(http_error_message(418))",
+   "hints": [
+    "match status_code:\n    case 400:\n        return \"Bad request:\\nPlease check your input\"",
+    "Add a case for each code from the prompt.",
+    "case _:\n    return f\"HTTP error occurred:\\n{status_code}\""
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Not found:",
+      "City not found",
+      "HTTP error occurred:",
+      "418"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "[http_error_message(c).split(':')[0] for c in (400, 401, 403, 404, 500, 502, 503, 504)] == ['Bad request', 'Unauthorized', 'Forbidden', 'Not found', 'Internal Server Error', 'Bad Gateway', 'Service Unavailable', 'Gateway Timeout']",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "http_error_message(401) == 'Unauthorized:\\nInvalid API key' and http_error_message(503) == 'Service Unavailable:\\nServer is down' and http_error_message(504) == 'Gateway Timeout:\\nNo response from the server'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "http_error_message(400) == 'Bad request:\\nPlease check your input' and http_error_message(502) == 'Bad Gateway:\\nInvalid response from the server' and http_error_message(500) == 'Internal Server Error:\\nPlease try again later' and http_error_message(403) == 'Forbidden:\\nAccess is denied'",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "def http_error_message(status_code):\n    match status_code:\n        case 400:\n            return \"Bad request:\\nPlease check your input\"\n        case 401:\n            return \"Unauthorized:\\nInvalid API key\"\n        case 403:\n            return \"Forbidden:\\nAccess is denied\"\n        case 404:\n            return \"Not found:\\nCity not found\"\n        case 500:\n            return \"Internal Server Error:\\nPlease try again later\"\n        case 502:\n            return \"Bad Gateway:\\nInvalid response from the server\"\n        case 503:\n            return \"Service Unavailable:\\nServer is down\"\n        case 504:\n            return \"Gateway Timeout:\\nNo response from the server\"\n        case _:\n            return f\"HTTP error occurred:\\n{status_code}\"\n\n\nprint(http_error_message(404))\nprint(http_error_message(418))",
+   "explain": "match-case (lesson 19) reads cleanly for a list of fixed codes; the _ wildcard catches anything unexpected.",
+   "id": "py091-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Show the weather",
+   "objective": "Update several widgets from API data and errors.",
+   "prompt": "Complete WeatherApp's `display_weather(data)` and `display_error(message)`:\n- display_weather: temperature label style `font-size: 75px;`, text like `97°F` (from Kelvin, no\n  decimals), emoji label from get_weather_emoji, description label from data[\"weather\"][0][\"description\"]\n- display_error: temperature label style `font-size: 30px;`, text = message, and clear the emoji and\n  description labels",
+   "example_in": "display_weather(houston)",
+   "example_out": "97°F / ☁ / broken clouds",
+   "starter": "from qtsim import QWidget, QLabel\n\n\nclass WeatherApp(QWidget):\n    def __init__(self):\n        super().__init__()\n        self.temperature_label = QLabel(self)\n        self.emoji_label = QLabel(self)\n        self.description_label = QLabel(self)\n\n    def display_error(self, message):\n        print(message)\n\n    def display_weather(self, data):\n        print(data)\n\n    @staticmethod\n    def get_weather_emoji(weather_id):\n        if 801 <= weather_id <= 804:\n            return \"☁\"\n        elif weather_id == 800:\n            return \"☀\"\n        return \"\"\n\n\nhouston = {\"weather\": [{\"id\": 803, \"description\": \"broken clouds\"}], \"main\": {\"temp\": 309.1}, \"cod\": 200}\napp = WeatherApp()\napp.display_weather(houston)\nprint(app.temperature_label.text(), app.emoji_label.text(), app.description_label.text())",
+   "hints": [
+    "temperature_f = (data[\"main\"][\"temp\"] * 9 / 5) - 459.67, then setText(f\"{temperature_f:.0f}°F\")",
+    "self.emoji_label.setText(self.get_weather_emoji(data[\"weather\"][0][\"id\"]))",
+    "display_error: setStyleSheet(\"font-size: 30px;\"), setText(message), then .clear() the other two labels"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "97°F ☁ broken clouds"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda a: (a.display_weather({'weather': [{'id': 803, 'description': 'broken clouds'}], 'main': {'temp': 309.1}}), a.display_error('Not found:\\nCity not found'), a.temperature_label.text(), a.emoji_label.text(), a.description_label.text(), a.temperature_label.styleSheet().replace(' ', ''))[2:])(WeatherApp()) == ('Not found:\\nCity not found', '', '', 'font-size:30px;')",
+     "name": "error clears the other labels",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda a: (a.display_error('x'), a.display_weather({'weather': [{'id': 800, 'description': 'clear sky'}], 'main': {'temp': 302.6}}), a.temperature_label.styleSheet().replace(' ', ''), a.temperature_label.text(), a.emoji_label.text())[2:])(WeatherApp()) == ('font-size:75px;', '85°F', '☀')",
+     "name": "font size reset after an error",
+     "rand": null
+    }
+   ],
+   "solution": "from qtsim import QWidget, QLabel\n\n\nclass WeatherApp(QWidget):\n    def __init__(self):\n        super().__init__()\n        self.temperature_label = QLabel(self)\n        self.emoji_label = QLabel(self)\n        self.description_label = QLabel(self)\n\n    def display_error(self, message):\n        self.temperature_label.setStyleSheet(\"font-size: 30px;\")\n        self.temperature_label.setText(message)\n        self.emoji_label.clear()\n        self.description_label.clear()\n\n    def display_weather(self, data):\n        self.temperature_label.setStyleSheet(\"font-size: 75px;\")\n        temperature_k = data[\"main\"][\"temp\"]\n        temperature_f = (temperature_k * 9 / 5) - 459.67\n        weather_id = data[\"weather\"][0][\"id\"]\n        weather_description = data[\"weather\"][0][\"description\"]\n\n        self.temperature_label.setText(f\"{temperature_f:.0f}°F\")\n        self.emoji_label.setText(self.get_weather_emoji(weather_id))\n        self.description_label.setText(weather_description)\n\n    @staticmethod\n    def get_weather_emoji(weather_id):\n        if 801 <= weather_id <= 804:\n            return \"☁\"\n        elif weather_id == 800:\n            return \"☀\"\n        return \"\"\n\n\nhouston = {\"weather\": [{\"id\": 803, \"description\": \"broken clouds\"}], \"main\": {\"temp\": 309.1}, \"cod\": 200}\napp = WeatherApp()\napp.display_weather(houston)\nprint(app.temperature_label.text(), app.emoji_label.text(), app.description_label.text())",
+   "explain": "Both display methods fix the two bugs the video found: a stuck 30px font after an error and leftover emoji/description text.",
+   "id": "py091-e4"
+  }
+ ],
+ "video": {
+  "number": 91,
+  "id": "Q4377DH5Jso",
+  "duration": 3268,
+  "title": "Create a weather app with Python!",
+  "url": "https://www.youtube.com/watch?v=Q4377DH5Jso&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "091_create-a-weather-app-with-python",
+ "notebook": "notebooks/python/091_create-a-weather-app-with-python.ipynb",
+ "phase": "p2",
+ "module": "p2m6",
+ "module_title": "GUI applications (playlist)"
+}

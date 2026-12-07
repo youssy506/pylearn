@@ -1,0 +1,372 @@
+{
+ "number": 11,
+ "summary": "Conditional expressions (Python's ternary operator): `X if condition else Y`, a one-line\nshortcut for if/else to print or assign one of two values. Examples: positive/negative,\neven/odd with %, max and min of a and b, adult/child status, hot/cold weather, and\n\"Full Access\" vs \"Limited Access\" based on a user role.",
+ "objectives": [
+  "Read and write `value_if_true if condition else value_if_false`",
+  "Use a conditional expression inside print() or an assignment",
+  "Decide when a full if/else is clearer"
+ ],
+ "why": "Many decisions just pick between two values. A conditional expression says that in one\nreadable line, e.g. `status = \"adult\" if age >= 18 else \"child\"`.",
+ "terms": [],
+ "concepts": [
+  {
+   "term": "Conditional expression",
+   "text": "X if condition else Y evaluates to X when the condition is True, otherwise Y."
+  },
+  {
+   "term": "It's an expression",
+   "text": "It produces a value, so it can go anywhere a value can: in print(), on the right of =, in an f-string."
+  },
+  {
+   "term": "Only two outcomes",
+   "text": "For three or more outcomes, a normal if/elif/else is clearer."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Assign one of two values",
+   "code": "num = 6\na, b = 6, 7\nage = 13\nprint(\"Positive\" if num > 0 else \"Negative\")\nresult = \"EVEN\" if num % 2 == 0 else \"ODD\"\nmax_num = a if a > b else b\nmin_num = a if a < b else b\nstatus = \"Adult\" if age >= 18 else \"Child\"\nprint(result, max_num, min_num, status)",
+   "explain": "Each line picks between exactly two values based on one condition.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Access level",
+   "code": "user_role = \"guest\"\naccess_level = \"Full Access\" if user_role == \"admin\" else \"Limited Access\"\nprint(access_level)",
+   "explain": "Change user_role to \"admin\".",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "x if cond else y",
+   "meaning": "Pick x or y"
+  },
+  {
+   "code": "label = \"on\" if flag else \"off\"",
+   "meaning": "Assign with a conditional expression"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Forgetting the else part.",
+   "fix": "A conditional expression always needs else: `\"yes\" if ok` is a SyntaxError.",
+   "code": null
+  },
+  {
+   "mistake": "Nesting them deeply.",
+   "fix": "a if c1 else b if c2 else c works but quickly becomes unreadable; use if/elif.",
+   "code": null
+  },
+  {
+   "mistake": "Reversing the order (C-style).",
+   "fix": "It's value_if_true if condition else value_if_false — the condition sits in the middle.",
+   "code": null
+  }
+ ],
+ "accuracy": [],
+ "guided": [
+  {
+   "prompt": "Set label to \"pass\" if score >= 50, else \"fail\".",
+   "starter": "score = 72\nlabel = ___ if ___ else ___\nprint(label)",
+   "solution": "score = 72\nlabel = \"pass\" if score >= 50 else \"fail\"\nprint(label)",
+   "hint": "value_if_true if condition else value_if_false",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "cold",
+   "code": "temperature = 20\nprint(\"hot\" if temperature > 20 else \"cold\")"
+  },
+  {
+   "kind": "concept",
+   "question": "When should you NOT use a conditional expression?",
+   "answer": "When there are more than two outcomes or the branches do more than produce a value (several statements).",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "X if cond else Y — always both values.",
+  "Use it to assign/print one of two values.",
+  "Prefer if/elif for 3+ outcomes."
+ ],
+ "cards": [
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "ODD",
+   "code": "n = 7\nprint(\"EVEN\" if n % 2 == 0 else \"ODD\")",
+   "id": "py011-c1"
+  },
+  {
+   "kind": "syntax",
+   "front": "Rewrite as a conditional expression:\nif a > b:\n    m = a\nelse:\n    m = b",
+   "back": "m = a if a > b else b",
+   "code": null,
+   "id": "py011-c2"
+  },
+  {
+   "kind": "debug",
+   "front": "Why is this a SyntaxError?",
+   "back": "A conditional expression needs an else part: \"adult\" if age >= 18 else \"child\"",
+   "code": "status = \"adult\" if age >= 18",
+   "id": "py011-c3"
+  },
+  {
+   "kind": "apply",
+   "front": "Print 'item' or 'items' depending on count, inside an f-string.",
+   "back": "f\"{count} {'item' if count == 1 else 'items'}\"",
+   "code": null,
+   "id": "py011-c4"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Even or odd",
+   "objective": "Use a conditional expression to choose a label.",
+   "prompt": "Ask for an integer and print `EVEN` or `ODD` using a conditional expression.",
+   "example_in": "6",
+   "example_out": "EVEN",
+   "starter": "",
+   "hints": [
+    "n % 2 == 0 for even.",
+    "result = \"EVEN\" if ... else \"ODD\"",
+    "print(result)"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "6"
+     ],
+     "expect": [
+      "EVEN"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "7"
+     ],
+     "expect": [
+      "ODD"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "0"
+     ],
+     "expect": [
+      "EVEN"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "n = int(input(\"Number: \"))\nprint(\"EVEN\" if n % 2 == 0 else \"ODD\")",
+   "explain": "The expression evaluates to one of the two strings, which print() then displays.",
+   "id": "py011-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Bigger and smaller",
+   "objective": "Compute max and min with conditional expressions (no max()/min()).",
+   "prompt": "Ask for two numbers a and b (int). Print `Max: <..>` and `Min: <..>` without using max() or min().",
+   "example_in": "6\n7",
+   "example_out": "Max: 7\nMin: 6",
+   "starter": "",
+   "hints": [
+    "biggest = a if a > b else b",
+    "Do the same with < for the minimum.",
+    "Equal numbers: either value works."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "6",
+      "7"
+     ],
+     "expect": [
+      "Max: 7",
+      "Min: 6"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "9",
+      "-2"
+     ],
+     "expect": [
+      "Max: 9",
+      "Min: -2"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "4",
+      "4"
+     ],
+     "expect": [
+      "Max: 4",
+      "Min: 4"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "a = int(input(\"a: \"))\nb = int(input(\"b: \"))\nbiggest = a if a > b else b\nsmallest = a if a < b else b\nprint(f\"Max: {biggest}\")\nprint(f\"Min: {smallest}\")",
+   "explain": "Each conditional expression chooses one of two variables; when they're equal both choices give the same number.",
+   "id": "py011-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Plural labels",
+   "objective": "Embed a conditional expression in an f-string.",
+   "prompt": "Ask how many apples. Print `1 apple` for exactly 1, otherwise `<n> apples` (including 0 apples).",
+   "example_in": "3",
+   "example_out": "3 apples",
+   "starter": "",
+   "hints": [
+    "Only the word changes.",
+    "word = \"apple\" if n == 1 else \"apples\"",
+    "print(f\"{n} {word}\")"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "1"
+     ],
+     "expect": [
+      "1 apple"
+     ],
+     "absent": [
+      "apples"
+     ],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "3"
+     ],
+     "expect": [
+      "3 apples"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "0"
+     ],
+     "expect": [
+      "0 apples"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "n = int(input(\"How many apples? \"))\nword = \"apple\" if n == 1 else \"apples\"\nprint(f\"{n} {word}\")",
+   "explain": "Only the part that varies is chosen by the expression; the rest of the sentence is shared.",
+   "id": "py011-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Shipping fee",
+   "objective": "Use a conditional expression in arithmetic.",
+   "prompt": "Ask for an order total (float). Shipping is free for totals of 50 or more,\notherwise 4.99. Print `Shipping: <fee>` and `Grand total: <total + fee rounded to 2>`.",
+   "example_in": "42",
+   "example_out": "Shipping: 4.99\nGrand total: 46.99",
+   "starter": "",
+   "hints": [
+    "fee = 0 if total >= 50 else 4.99",
+    "Then add it to the total.",
+    "round(total + fee, 2)"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "42"
+     ],
+     "expect": [
+      "Shipping: 4.99",
+      "Grand total: 46.99"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "50"
+     ],
+     "expect": [
+      "Shipping: 0",
+      "Grand total: 50.0"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "120.5"
+     ],
+     "expect": [
+      "Shipping: 0",
+      "Grand total: 120.5"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "total = float(input(\"Order total: \"))\nfee = 0 if total >= 50 else 4.99\nprint(f\"Shipping: {fee}\")\nprint(f\"Grand total: {round(total + fee, 2)}\")",
+   "explain": "The conditional expression produces a number that is then used in a calculation — it isn't limited to strings.",
+   "id": "py011-e4"
+  }
+ ],
+ "video": {
+  "number": 11,
+  "id": "TYyKQBC4bwE",
+  "duration": 333,
+  "title": "Learn conditional expressions in 5 minutes!",
+  "url": "https://www.youtube.com/watch?v=TYyKQBC4bwE&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "011_conditional-expressions",
+ "notebook": "notebooks/python/011_conditional-expressions.ipynb",
+ "phase": "p1",
+ "module": "p1m1",
+ "module_title": "First programs & decisions"
+}

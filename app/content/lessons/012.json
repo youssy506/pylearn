@@ -1,0 +1,417 @@
+{
+ "number": 12,
+ "summary": "String methods: len() for length; .find() (first index, -1 if missing) and .rfind()\n(last index); .capitalize(), .upper(), .lower(); .isdigit() and .isalpha() (both return\nbooleans and isalpha() is False if there are spaces); .count(); .replace() (e.g. remove\ndashes from a phone number); help(str). Exercise: validate a username (≤ 12 characters,\nno spaces, no digits).",
+ "objectives": [
+  "Measure strings with len()",
+  "Search with find/rfind and count",
+  "Transform with capitalize/upper/lower/replace",
+  "Validate with isdigit/isalpha",
+  "Know that string methods return NEW strings"
+ ],
+ "why": "Most user data is text. Cleaning it (lowercasing, removing dashes) and validating it\n(only digits? too long?) are everyday tasks, and the methods are already built in.",
+ "terms": [],
+ "concepts": [
+  {
+   "term": "Method",
+   "text": "A function attached to a value, called with a dot: name.upper()."
+  },
+  {
+   "term": "Strings are immutable",
+   "text": "Methods don't change the original string; they return a new one. Reassign: name = name.upper()."
+  },
+  {
+   "term": "find vs rfind",
+   "text": "find returns the index of the first occurrence, rfind the last. Both return -1 if not found."
+  },
+  {
+   "term": "Index starts at 0",
+   "text": "The first character is at index 0, so a space found 'fourth' is at index 3."
+  },
+  {
+   "term": "isdigit / isalpha",
+   "text": "True only if EVERY character is a digit / a letter. Spaces make isalpha() False."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Inspecting a name",
+   "code": "name = \"Bro Code\"\nprint(len(name))          # 8 (the space counts)\nprint(name.find(\" \"))     # 3\nprint(name.rfind(\"o\"))    # 5\nprint(name.find(\"q\"))     # -1\nprint(name.upper(), name.lower())\nprint(name.isalpha(), \"Bro\".isalpha(), \"123\".isdigit())",
+   "explain": "isalpha() is False for \"Bro Code\" because of the space.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Cleaning a phone number",
+   "code": "phone_number = \"1-234-567-8901\"\nprint(phone_number.count(\"-\"))\nphone_number = phone_number.replace(\"-\", \"\")\nprint(phone_number)",
+   "explain": "replace returns a new string; we reassign it to keep the change.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Username validation",
+   "code": "username = input(\"Enter a username: \")\nif len(username) > 12:\n    print(\"Your username can't be more than 12 characters\")\nelif not username.find(\" \") == -1:\n    print(\"Your username can't contain spaces\")\nelif not username.isalpha():\n    print(\"Your username can't contain numbers\")\nelse:\n    print(f\"Welcome {username}\")",
+   "explain": "Try 'Bro Code', 'bro123', and 'BroCode'.",
+   "stdin": [
+    "bro123"
+   ],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "len(s)",
+   "meaning": "Number of characters"
+  },
+  {
+   "code": "s.find(x) / s.rfind(x)",
+   "meaning": "First / last index of x, or -1"
+  },
+  {
+   "code": "s.upper() s.lower() s.capitalize()",
+   "meaning": "Case changes (new string)"
+  },
+  {
+   "code": "s.isdigit() s.isalpha()",
+   "meaning": "All digits? All letters?"
+  },
+  {
+   "code": "s.count(x)",
+   "meaning": "How many times x appears"
+  },
+  {
+   "code": "s.replace(old, new)",
+   "meaning": "Replace every occurrence"
+  },
+  {
+   "code": "help(str)",
+   "meaning": "List all string methods"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Calling a method but not saving the result.",
+   "fix": "name.upper() alone does nothing visible; write name = name.upper().",
+   "code": "name = \"bro\"\nname.upper()\nprint(name)   # still bro"
+  },
+  {
+   "mistake": "Forgetting the parentheses.",
+   "fix": "name.upper without () is the method itself, not its result.",
+   "code": null
+  },
+  {
+   "mistake": "Expecting find to raise an error when missing.",
+   "fix": "find returns -1. (index() raises ValueError — see lesson 14.)",
+   "code": null
+  },
+  {
+   "mistake": "Using isalpha() on a full name.",
+   "fix": "Spaces aren't letters, so \"Bro Code\".isalpha() is False.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "`not username.find(\" \") == -1` from the video works, but `\" \" in username` (membership, lesson 37) is the more idiomatic way to check for a space."
+ ],
+ "guided": [
+  {
+   "prompt": "Remove all spaces from s and print it in uppercase (HELLOWORLD).",
+   "starter": "s = \"hello world\"\ns = s.___(\" \", ___)\nprint(s.___())",
+   "solution": "s = \"hello world\"\ns = s.replace(\" \", \"\")\nprint(s.upper())",
+   "hint": "replace with an empty string deletes characters.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "3 -1 2",
+   "code": "s = \"banana\"\nprint(s.count(\"a\"), s.find(\"x\"), s.find(\"n\"))"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "bro\nBRO — the first upper() result was thrown away.",
+   "code": "s = \"bro\"\ns.upper()\nprint(s)\nprint(s.upper())"
+  },
+  {
+   "kind": "concept",
+   "question": "Why is \"12a\".isdigit() False?",
+   "answer": "isdigit() requires EVERY character to be a digit; 'a' isn't.",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "Methods are called with a dot and parentheses.",
+  "Strings never change in place; reassign the returned string.",
+  "find/rfind return an index or -1.",
+  "len, count, replace, upper/lower, isdigit/isalpha cover most cleanup and validation."
+ ],
+ "cards": [
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "3",
+   "code": "print(\"Bro Code\".find(\" \"))",
+   "id": "py012-c1"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "False",
+   "code": "print(\"Bro Code\".isalpha())",
+   "id": "py012-c2"
+  },
+  {
+   "kind": "debug",
+   "front": "Why is name still lowercase?",
+   "back": "Strings are immutable; upper() returns a new string. Use name = name.upper().",
+   "code": "name = \"bro\"\nname.upper()\nprint(name)",
+   "id": "py012-c3"
+  },
+  {
+   "kind": "syntax",
+   "front": "Remove every dash from phone.",
+   "back": "phone = phone.replace(\"-\", \"\")",
+   "code": null,
+   "id": "py012-c4"
+  },
+  {
+   "kind": "concept",
+   "front": "What does find() return if the text isn't there?",
+   "back": "-1",
+   "code": null,
+   "id": "py012-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "How can you check that a PIN typed by a user contains only digits?",
+   "back": "pin.isdigit() — True only if every character is a digit (and the string isn't empty).",
+   "code": null,
+   "id": "py012-c6"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "8",
+   "code": "print(len(\"Bro Code\"))",
+   "id": "py012-c7"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "String inspector",
+   "objective": "Call several string methods on user input.",
+   "prompt": "Ask for a word. Print on separate lines: its length, the word in uppercase,\nand how many times the letter `a` appears in it.",
+   "example_in": "banana",
+   "example_out": "6\nBANANA\n3",
+   "starter": "",
+   "hints": [
+    "len(word)",
+    "word.upper()",
+    "word.count(\"a\")"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "banana"
+     ],
+     "expect": [
+      "6\n",
+      "BANANA\n",
+      "3"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "Python"
+     ],
+     "expect": [
+      "6\n",
+      "PYTHON\n",
+      "0"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "word = input(\"Word: \")\nprint(len(word))\nprint(word.upper())\nprint(word.count(\"a\"))",
+   "explain": "Each method returns a new value without changing word, so you can call them one after another on the same original.",
+   "id": "py012-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Phone number cleaner",
+   "objective": "Use replace() to normalise input.",
+   "prompt": "Ask for a phone number that may contain dashes and spaces. Print the number with\nALL dashes and spaces removed, then `Digits: <count of characters left>`.",
+   "example_in": "1-234 567-8901",
+   "example_out": "12345678901\nDigits: 11",
+   "starter": "",
+   "hints": [
+    "You can chain: s.replace(\"-\", \"\").replace(\" \", \"\")",
+    "Store the cleaned string.",
+    "len(cleaned)"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "1-234 567-8901"
+     ],
+     "expect": [
+      "12345678901",
+      "Digits: 11"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "555 0199"
+     ],
+     "expect": [
+      "5550199",
+      "Digits: 7"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "phone = input(\"Phone: \")\ncleaned = phone.replace(\"-\", \"\").replace(\" \", \"\")\nprint(cleaned)\nprint(f\"Digits: {len(cleaned)}\")",
+   "explain": "replace returns a string, so you can call replace again on the result (method chaining).",
+   "id": "py012-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Username rules",
+   "objective": "Apply several validation checks in priority order.",
+   "prompt": "Ask for a username. Print exactly one message:\n- longer than 12 characters: `Too long`\n- contains a space: `No spaces allowed`\n- contains anything that isn't a letter: `Letters only`\n- otherwise: `Welcome <username>`",
+   "example_in": "BroCode",
+   "example_out": "Welcome BroCode",
+   "starter": "",
+   "hints": [
+    "Check the rules in the order given.",
+    "username.find(\" \") != -1 means there IS a space",
+    "not username.isalpha()"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "BroCode"
+     ],
+     "expect": [
+      "Welcome BroCode"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "averyveryverylongname"
+     ],
+     "expect": [
+      "Too long"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "Bro Code"
+     ],
+     "expect": [
+      "No spaces allowed"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "bro123"
+     ],
+     "expect": [
+      "Letters only"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "username = input(\"Username: \")\nif len(username) > 12:\n    print(\"Too long\")\nelif username.find(\" \") != -1:\n    print(\"No spaces allowed\")\nelif not username.isalpha():\n    print(\"Letters only\")\nelse:\n    print(f\"Welcome {username}\")",
+   "explain": "An if/elif chain reports only the first broken rule. The space rule comes before isalpha() so users get the most specific message.",
+   "id": "py012-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Title case by hand",
+   "objective": "Combine find, slicing-free methods and concatenation to transform text.",
+   "prompt": "Ask for a first and last name typed in any case on one line separated by ONE space,\ne.g. `sPONGEBOB squarePANTS`. Print it as `Spongebob Squarepants`.\nUse find() to locate the space; don't use .title().",
+   "example_in": "sPONGEBOB squarePANTS",
+   "example_out": "Spongebob Squarepants",
+   "starter": "",
+   "hints": [
+    "capitalize() uppercases the first letter AND lowercases the rest — but only for the whole string.",
+    "Find the space, then take the part before and after it. Slicing is next lesson, but you can use s[:i] and s[i+1:].",
+    "first = full[:space].capitalize(); last = full[space + 1:].capitalize()"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "sPONGEBOB squarePANTS"
+     ],
+     "expect": [
+      "Spongebob Squarepants"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "ada LOVELACE"
+     ],
+     "expect": [
+      "Ada Lovelace"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "full = input(\"Name: \")\nspace = full.find(\" \")\nfirst = full[:space].capitalize()\nlast = full[space + 1:].capitalize()\nprint(first + \" \" + last)",
+   "explain": "capitalize() on the whole string would only fix the first word. Splitting at the space's index lets you capitalise each part separately — a preview of slicing in lesson 13.",
+   "id": "py012-e4"
+  }
+ ],
+ "video": {
+  "number": 12,
+  "id": "tb6EYiHtcXU",
+  "duration": 726,
+  "title": "String methods in Python are easy!",
+  "url": "https://www.youtube.com/watch?v=tb6EYiHtcXU&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "012_string-methods-in-python-are-easy",
+ "notebook": "notebooks/python/012_string-methods-in-python-are-easy.ipynb",
+ "phase": "p1",
+ "module": "p1m2",
+ "module_title": "Strings & loops"
+}

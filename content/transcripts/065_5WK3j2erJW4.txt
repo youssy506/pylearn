@@ -1,0 +1,74 @@
+# 065 Learn Python zip() in 3 minutes! (https://youtu.be/5WK3j2erJW4)
+[00:00] All right, let's talk about the zip
+[00:02] function in Python. The zip function
+[00:04] combines multiple iterables such as
+[00:07] lists, tpples, sets, or dictionaries
+[00:09] into a single iterator. It makes
+[00:12] managing multiple indices easier. Here's
+[00:14] a demonstration. I have two lists, a
+[00:17] list of names and a list of ages. To
+[00:20] loop through these two lists
+[00:21] sequentially, I would have to manage two
+[00:23] different indices. Here's the output.
+[00:26] Spongebob is 30 years old. Patrick is 35
+[00:29] years old. Squidward is 50 years old.
+[00:31] Managing multiple different indices is
+[00:34] kind of a pain in the ass. Here's
+[00:35] another solution.
+[00:37] We'll use the zip function to zip these
+[00:40] two lists or other iterables together.
+[00:42] Here's how. We'll create an object.
+[00:44] Let's name it data. Data equals call the
+[00:48] zip function. One of which will be our
+[00:51] list of names and the other our list of
+[00:53] ages. Let's take a look at this object.
+[00:57] print our data.
+[01:00] Now data it's an object specifically a
+[01:03] zip object at this address in our
+[01:05] computer. Each of these pairs is stored
+[01:08] as a tpple within our object.
+[01:11] With our zip object that's returned, we
+[01:14] could type cast it to a list, a tpple, a
+[01:16] set. If we were to type cast our zip
+[01:19] object as a list, we would get a
+[01:21] two-dimensional list made of tpples.
+[01:24] Or we could type cast it to be a set.
+[01:28] It's now a set of tpples
+[01:32] or a tpple.
+[01:34] We would have a tpple of tpples or even
+[01:37] a dictionary by calling the dict
+[01:40] function.
+[01:41] Now we have a dictionary.
+[01:44] Let's loop through the zip object using
+[01:46] a for loop.
+[01:50] When we loop through this zip object, we
+[01:52] can unpack it. For every name and age in
+[01:57] my zip object of data, we'll do the
+[02:00] following.
+[02:02] We'll print
+[02:04] I'll use an f string.
+[02:07] Name
+[02:09] is
+[02:11] age years old.
+[02:15] And let's take a look. There we go.
+[02:18] Spongebob is 30. Patrick is 35.
+[02:20] Squidward is 50. With the zip function,
+[02:24] you can zip more than two iterables.
+[02:26] Let's add another list of jobs. Jobs
+[02:29] equals.
+[02:31] We have a cook.
+[02:33] Patrick is unemployed.
+[02:37] Squidward is a cashier. We'll also zip
+[02:40] our list of jobs. And then we'll unpack
+[02:44] it later. name, age, job in data. Name
+[02:48] is
+[02:50] a age
+[02:53] year old. Then insert a job.
+[02:58] Spongebob is a 30-year-old cook. Patrick
+[03:01] is a 35year-old unemployed. Squidward is
+[03:04] a 50-year-old cashier. All right,
+[03:07] everybody. So, that is the zip function.
+[03:09] It combines multiple iterables into a
+[03:12] single iterator. It makes managing
+[03:14] multiple indices easier and that is the
+[03:17] zip function in Python.

@@ -1,0 +1,534 @@
+{
+ "number": 46,
+ "summary": "A project video: hangman. The data comes first: a collection of words (fruit) and a dictionary\n`hangman_art` whose keys 0–6 are the number of wrong guesses and whose values are tuples of three\nstrings of ASCII art (a backslash has to be written as `\\\\` inside a string). Then the skeleton:\ndisplay_man(wrong_guesses), display_hint(hint), display_answer(answer) and main() under the __name__\nguard. main() picks the answer with random.choice, builds the hint as `[\"_\"] * len(answer)`, and\ntracks wrong_guesses, a set of guessed_letters and an is_running flag. Each guess is lower-cased and\nvalidated (exactly one letter: `len(guess) != 1 or not guess.isalpha()`), rejected if already guessed,\nthen either revealed at every matching index (`for i in range(len(answer))`) or counted as wrong.\nNo \"_\" left in the hint means a win; `wrong_guesses >= len(hangman_art) - 1` (6) means a loss. Finally\nthe words move into a separate file, words_list.py, imported with `from words_list import words`.",
+ "objectives": [
+  "Store game data in a dictionary of tuples and print it with a loop",
+  "Build a hint with list repetition and update it by index",
+  "Validate a guess with len() and isalpha() and track guesses in a set",
+  "Detect win and lose conditions to end a game loop",
+  "Move data into its own module and import it"
+ ],
+ "why": "Hangman is a complete state machine: data (answer, hint, guesses) changes on every turn, and the\nprogram decides each round whether the game continues. Learning to keep that state consistent is\nthe foundation for every interactive program, from games to web apps.",
+ "terms": [
+  "ASCII art",
+  "escape sequence",
+  "list repetition",
+  "isalpha()",
+  "set.add()",
+  "win condition",
+  "module"
+ ],
+ "concepts": [
+  {
+   "term": "Data first",
+   "text": "`hangman_art` maps the number of wrong guesses (0–6) to a tuple of three text rows. `display_man` just loops over `hangman_art[wrong_guesses]` and prints each row."
+  },
+  {
+   "term": "Backslashes",
+   "text": "In a string, `\\` starts an escape sequence (like `\\n`). To print one backslash, write two: `\"/|\\\\\"` prints `/|\\`."
+  },
+  {
+   "term": "The hint",
+   "text": "`[\"_\"] * len(answer)` repeats the list, giving one underscore per letter. A correct guess replaces the underscore at every index where `answer[i] == guess`. `\" \".join(hint)` displays it."
+  },
+  {
+   "term": "Validating a guess",
+   "text": "Reject anything that isn't exactly one letter (`len(guess) != 1 or not guess.isalpha()`) and anything already in the `guessed_letters` set. `continue` asks again without counting it."
+  },
+  {
+   "term": "Ending the game",
+   "text": "Win: `\"_\" not in hint`. Lose: wrong_guesses reached 6, the last key of the art (`len(hangman_art) - 1`). Either way set `is_running = False`."
+  },
+  {
+   "term": "Words in their own file",
+   "text": "Put `words = (...)` in words_list.py and write `from words_list import words` in the game. Bigger word lists don't clutter the game code."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Building and revealing the hint",
+   "code": "answer = \"banana\"\nhint = [\"_\"] * len(answer)\nprint(\" \".join(hint))\n\nguess = \"a\"\nfor i in range(len(answer)):\n    if answer[i] == guess:\n        hint[i] = guess\n\nprint(\" \".join(hint))",
+   "explain": "The loop checks every position, so all three a's are revealed at once.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "ASCII art from a dictionary",
+   "code": "hangman_art = {4: (\" o \",\n                   \"/|\\\\\",\n                   \"   \")}\n\nfor line in hangman_art[4]:\n    print(line)",
+   "explain": "`\\\\` in the source becomes a single backslash in the output.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "The complete game",
+   "code": "import random\n\nwords = (\"apple\", \"orange\", \"banana\", \"coconut\", \"pineapple\")\n\nhangman_art = {0: (\"   \",\n                   \"   \",\n                   \"   \"),\n               1: (\" o \",\n                   \"   \",\n                   \"   \"),\n               2: (\" o \",\n                   \" | \",\n                   \"   \"),\n               3: (\" o \",\n                   \"/| \",\n                   \"   \"),\n               4: (\" o \",\n                   \"/|\\\\\",\n                   \"   \"),\n               5: (\" o \",\n                   \"/|\\\\\",\n                   \"/  \"),\n               6: (\" o \",\n                   \"/|\\\\\",\n                   \"/ \\\\\")}\n\n\ndef display_man(wrong_guesses):\n    print(\"**********\")\n    for line in hangman_art[wrong_guesses]:\n        print(line)\n    print(\"**********\")\n\n\ndef display_hint(hint):\n    print(\" \".join(hint))\n\n\ndef display_answer(answer):\n    print(\" \".join(answer))\n\n\ndef main():\n    answer = random.choice(words)\n    hint = [\"_\"] * len(answer)\n    wrong_guesses = 0\n    guessed_letters = set()\n    is_running = True\n\n    while is_running:\n        display_man(wrong_guesses)\n        display_hint(hint)\n        guess = input(\"Enter a letter: \").lower()\n\n        if len(guess) != 1 or not guess.isalpha():\n            print(\"Invalid input\")\n            continue\n\n        if guess in guessed_letters:\n            print(f\"{guess} is already guessed\")\n            continue\n\n        guessed_letters.add(guess)\n\n        if guess in answer:\n            for i in range(len(answer)):\n                if answer[i] == guess:\n                    hint[i] = guess\n        else:\n            wrong_guesses += 1\n\n        if \"_\" not in hint:\n            display_man(wrong_guesses)\n            display_answer(answer)\n            print(\"YOU WIN!\")\n            is_running = False\n        elif wrong_guesses >= len(hangman_art) - 1:\n            display_man(wrong_guesses)\n            display_answer(answer)\n            print(\"YOU LOSE!\")\n            is_running = False\n\n\nif __name__ == \"__main__\":\n    main()",
+   "explain": "The sample input plays one game; the answer is random, so the result varies. Run it yourself to play properly.",
+   "stdin": [
+    "a",
+    "e",
+    "o",
+    "n",
+    "p",
+    "l",
+    "c",
+    "i",
+    "r",
+    "g",
+    "t",
+    "u",
+    "b"
+   ],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "[\"_\"] * len(answer)",
+   "meaning": "One underscore per letter"
+  },
+  {
+   "code": "\" \".join(hint)",
+   "meaning": "Show the hint with spaces"
+  },
+  {
+   "code": "hint[i] = guess",
+   "meaning": "Reveal a letter at index i"
+  },
+  {
+   "code": "guess.isalpha()",
+   "meaning": "Is it made only of letters?"
+  },
+  {
+   "code": "guessed_letters = set()",
+   "meaning": "An empty set (not {}, which is a dict)"
+  },
+  {
+   "code": "guessed_letters.add(guess)",
+   "meaning": "Remember a guess"
+  },
+  {
+   "code": "from words_list import words",
+   "meaning": "Import a name from your own module"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Creating an empty set with {}.",
+   "fix": "`{}` is an empty dictionary. Use `set()`.",
+   "code": null
+  },
+  {
+   "mistake": "A single backslash in the art.",
+   "fix": "\"/|\\\" is an unterminated or escaped string. Write \"/|\\\\\".",
+   "code": null
+  },
+  {
+   "mistake": "Revealing only the first match.",
+   "fix": "`answer.index(guess)` finds one position. Loop over every index so repeated letters are all shown.",
+   "code": null
+  },
+  {
+   "mistake": "Counting repeated or invalid guesses as wrong.",
+   "fix": "Validate and check guessed_letters first, then `continue` before updating the game.",
+   "code": null
+  },
+  {
+   "mistake": "Using random.choice on a set of words.",
+   "fix": "random.choice needs a sequence it can index. A set raises TypeError: use a tuple or list (or random.choice(list(words))).",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "random.choice picks by position, so it works on lists, tuples and strings but raises TypeError for a set. Keep word collections as tuples or lists.",
+  "`or` evaluates left to right and stops at the first True (short-circuit evaluation), so for \"pizza\" Python never even calls isalpha().",
+  "Store each guess in lowercase (`.lower()`) and keep the words lowercase too, or a capital letter will count as a wrong guess."
+ ],
+ "guided": [
+  {
+   "prompt": "Reveal every position where the guess matches. Expected output: `_ o _ o _ _ _`.",
+   "starter": "answer = \"coconut\"\nhint = [\"_\"] * len(answer)\nguess = \"o\"\n\nfor i in range(___(answer)):\n    if answer[i] == ___:\n        hint[i] = guess\n\nprint(\" \".join(hint))",
+   "solution": "answer = \"coconut\"\nhint = [\"_\"] * len(answer)\nguess = \"o\"\n\nfor i in range(len(answer)):\n    if answer[i] == guess:\n        hint[i] = guess\n\nprint(\" \".join(hint))",
+   "hint": "Loop over every index of the answer and compare that letter to the guess.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "_ _ _",
+   "code": "print(\" \".join([\"_\"] * 3))"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "/|\\",
+   "code": "print(\"/|\\\\\")"
+  },
+  {
+   "kind": "debug",
+   "question": "This crashes with AttributeError on add. Why?",
+   "answer": "{} creates an empty dictionary, which has no add(). Use set().",
+   "code": "guessed = {}\nguessed.add(\"a\")"
+  }
+ ],
+ "takeaways": [
+  "Model the data first (words, art, hint), then write functions that display it.",
+  "A list of underscores plus index assignment is an easy, visible game state.",
+  "Validate input, remember guesses in a set, and only then update the state.",
+  "Each turn: check the win, then the loss, and stop the loop when either happens."
+ ],
+ "cards": [
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "_ a _ a _ a",
+   "code": "answer = \"banana\"\nhint = [\"_\"] * 6\nfor i in range(len(answer)):\n    if answer[i] == \"a\":\n        hint[i] = \"a\"\nprint(\" \".join(hint))",
+   "id": "py046-c1"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "False\nFalse\nTrue",
+   "code": "print(\"ab\".isalpha() and len(\"ab\") == 1)\nprint(\"1\".isalpha())\nprint(\"q\".isalpha())",
+   "id": "py046-c2"
+  },
+  {
+   "kind": "syntax",
+   "front": "Create an empty set called guessed.",
+   "back": "guessed = set()",
+   "code": null,
+   "id": "py046-c3"
+  },
+  {
+   "kind": "debug",
+   "front": "The word 'banana' only reveals one a. Why?",
+   "back": "index() returns the first match only. Loop over every index and replace each match.",
+   "code": "i = answer.index(guess)\nhint[i] = guess",
+   "id": "py046-c4"
+  },
+  {
+   "kind": "explain",
+   "front": "Why does the lose check use `len(hangman_art) - 1`?",
+   "back": "The art has keys 0 to 6 (7 entries). The last picture, 6, is the full figure, so 7 - 1 = 6 wrong guesses ends the game. It also keeps working if you add more pictures.",
+   "code": null,
+   "id": "py046-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "How do you check that the player has guessed every letter?",
+   "back": "if \"_\" not in hint:  # no underscores left",
+   "code": null,
+   "id": "py046-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Show the blanks",
+   "objective": "Build the hint with list repetition and display it with join().",
+   "prompt": "Ask for a word. Create `hint`, a list with one `\"_\"` per letter, and print it with spaces:\n`banana` → `_ _ _ _ _ _`",
+   "example_in": "apple",
+   "example_out": "_ _ _ _ _",
+   "starter": "answer = input(\"Secret word: \")\nhint = []\nprint(hint)",
+   "hints": [
+    "A list times a number repeats it: [\"_\"] * 3 is [\"_\", \"_\", \"_\"].",
+    "hint = [\"_\"] * len(answer)",
+    "print(\" \".join(hint))"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "apple"
+     ],
+     "expect": [
+      "_ _ _ _ _"
+     ],
+     "absent": [
+      "["
+     ],
+     "check": "hint == ['_'] * 5",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "banana"
+     ],
+     "expect": [
+      "_ _ _ _ _ _"
+     ],
+     "absent": [],
+     "check": "hint == ['_'] * 6",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "answer = input(\"Secret word: \")\nhint = [\"_\"] * len(answer)\nprint(\" \".join(hint))",
+   "explain": "Repeating a one-element list makes a list of the right length that we can later change item by item; join() displays it without brackets or quotes.",
+   "id": "py046-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Reveal the letters",
+   "objective": "Update a list in place at every matching index.",
+   "prompt": "Write `reveal(answer, hint, guess)`: replace the `\"_\"` in `hint` at **every** index where\n`answer` has `guess`, and return True if the guess was found, otherwise False.",
+   "example_in": "reveal(\"banana\", hint, \"a\")",
+   "example_out": "_ a _ a _ a",
+   "starter": "def reveal(answer, hint, guess):\n    pass\n\n\nanswer = \"banana\"\nhint = [\"_\"] * len(answer)\nfound_a = reveal(answer, hint, \"a\")\nfound_q = reveal(answer, hint, \"q\")\nprint(\" \".join(hint))",
+   "hints": [
+    "`for i in range(len(answer)):` visits every index.",
+    "`if answer[i] == guess: hint[i] = guess`.",
+    "After the loop, `return guess in answer`."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "_ a _ a _ a"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "found_a is True and found_q is False",
+     "name": "returns True / False",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "hint == ['_', 'a', '_', 'a', '_', 'a']",
+     "name": "hint updated in place",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "reveal('apple', ['_'] * 5, 'p') is True",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "def reveal(answer, hint, guess):\n    for i in range(len(answer)):\n        if answer[i] == guess:\n            hint[i] = guess\n    return guess in answer\n\n\nanswer = \"banana\"\nhint = [\"_\"] * len(answer)\nfound_a = reveal(answer, hint, \"a\")\nfound_q = reveal(answer, hint, \"q\")\nprint(\" \".join(hint))",
+   "explain": "Lists are mutable, so changing hint[i] inside the function changes the caller's list too; nothing needs to be returned for that. The Boolean return tells the game whether to count a wrong guess.",
+   "id": "py046-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Validate a guess",
+   "objective": "Decide whether a guess counts, using len(), isalpha() and a set.",
+   "prompt": "Write `validate_guess(guess, guessed)` that returns:\n- `\"invalid\"` if the guess isn't exactly one letter\n- `\"repeat\"` if it's already in the set `guessed`\n- `\"ok\"` otherwise, **and** adds it to `guessed`",
+   "example_in": "validate_guess(\"pizza\", set())",
+   "example_out": "invalid",
+   "starter": "def validate_guess(guess, guessed):\n    return \"ok\"\n\n\nguessed = set()\nfirst = validate_guess(\"e\", guessed)\nsecond = validate_guess(\"e\", guessed)",
+   "hints": [
+    "Check the length and isalpha() first: `if len(guess) != 1 or not guess.isalpha():`.",
+    "Then `if guess in guessed: return \"repeat\"`.",
+    "Before returning \"ok\", call guessed.add(guess)."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "validate_guess('pizza', set()) == 'invalid'",
+     "name": "whole word",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "validate_guess('1', set()) == 'invalid'",
+     "name": "digit",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "validate_guess('', set()) == 'invalid'",
+     "name": "empty input",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "validate_guess('a', {'a'}) == 'repeat'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "first == 'ok' and second == 'repeat' and guessed == {'e'}",
+     "name": "ok guesses are remembered",
+     "rand": null
+    }
+   ],
+   "solution": "def validate_guess(guess, guessed):\n    if len(guess) != 1 or not guess.isalpha():\n        return \"invalid\"\n    if guess in guessed:\n        return \"repeat\"\n    guessed.add(guess)\n    return \"ok\"\n\n\nguessed = set()\nfirst = validate_guess(\"e\", guessed)\nsecond = validate_guess(\"e\", guessed)",
+   "explain": "The order matters: an invalid guess must never be stored, so validation comes first. A set is ideal for 'have I seen this?' because membership checks are fast and duplicates are impossible.",
+   "id": "py046-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Play hangman",
+   "objective": "Build the complete game loop with win and lose conditions.",
+   "prompt": "Write the full game (the ASCII art is optional). Pick the answer with\n`random.choice(words)`, then repeatedly show the hint and ask `Enter a letter: `.\n\n- lowercase the guess; reject non-single-letters with `Invalid input`\n- repeated letters: `a is already guessed` (not counted as wrong)\n- when every letter is found: print the answer spaced out (`a p p l e`) and `YOU WIN!`\n- after 6 wrong guesses: print the answer the same way and `YOU LOSE!`\n\nThe tests make random.choice return \"apple\".",
+   "example_in": "a, q, p, l, e",
+   "example_out": "...\na p p l e\nYOU WIN!",
+   "starter": "import random\n\nwords = (\"apple\", \"orange\", \"banana\", \"coconut\", \"pineapple\")\n\n\ndef main():\n    answer = random.choice(words)\n    hint = [\"_\"] * len(answer)\n    # your game loop here\n\n\nif __name__ == \"__main__\":\n    main()",
+   "hints": [
+    "State: wrong_guesses = 0, guessed_letters = set(), is_running = True; then `while is_running:`.",
+    "Per turn: print the hint, read and validate the guess (continue on problems), add it to the set, reveal or count a wrong guess.",
+    "After updating: `if \"_\" not in hint:` → win; `elif wrong_guesses >= 6:` → lose. Print \" \".join(answer) and stop the loop."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "a",
+      "q",
+      "p",
+      "l",
+      "e"
+     ],
+     "expect": [
+      "a p p l e",
+      "YOU WIN!"
+     ],
+     "absent": [
+      "YOU LOSE!"
+     ],
+     "check": null,
+     "name": "win with one wrong guess",
+     "rand": {
+      "choice": [
+       "apple"
+      ]
+     }
+    },
+    {
+     "stdin": [
+      "q",
+      "z",
+      "x",
+      "w",
+      "v",
+      "u"
+     ],
+     "expect": [
+      "a p p l e",
+      "YOU LOSE!"
+     ],
+     "absent": [
+      "YOU WIN!"
+     ],
+     "check": null,
+     "name": "six wrong guesses lose",
+     "rand": {
+      "choice": [
+       "apple"
+      ]
+     }
+    },
+    {
+     "stdin": [
+      "pizza",
+      "1",
+      "a",
+      "a",
+      "p",
+      "l",
+      "e"
+     ],
+     "expect": [
+      "Invalid input",
+      "Invalid input",
+      "a is already guessed",
+      "YOU WIN!"
+     ],
+     "absent": [],
+     "check": null,
+     "name": "validation",
+     "rand": {
+      "choice": [
+       "apple"
+      ]
+     }
+    },
+    {
+     "stdin": [
+      "A",
+      "P",
+      "L",
+      "E"
+     ],
+     "expect": [
+      "YOU WIN!"
+     ],
+     "absent": [],
+     "check": null,
+     "name": "uppercase guesses",
+     "rand": {
+      "choice": [
+       "apple"
+      ]
+     }
+    },
+    {
+     "stdin": [
+      "q",
+      "z",
+      "x",
+      "w",
+      "v",
+      "q",
+      "a",
+      "p",
+      "l",
+      "e"
+     ],
+     "expect": [
+      "q is already guessed",
+      "YOU WIN!"
+     ],
+     "absent": [
+      "YOU LOSE!"
+     ],
+     "check": null,
+     "name": "5 wrong + a repeat is not a loss",
+     "rand": {
+      "choice": [
+       "apple"
+      ]
+     }
+    }
+   ],
+   "solution": "import random\n\nwords = (\"apple\", \"orange\", \"banana\", \"coconut\", \"pineapple\")\n\nhangman_art = {0: (\"   \",\n                   \"   \",\n                   \"   \"),\n               1: (\" o \",\n                   \"   \",\n                   \"   \"),\n               2: (\" o \",\n                   \" | \",\n                   \"   \"),\n               3: (\" o \",\n                   \"/| \",\n                   \"   \"),\n               4: (\" o \",\n                   \"/|\\\\\",\n                   \"   \"),\n               5: (\" o \",\n                   \"/|\\\\\",\n                   \"/  \"),\n               6: (\" o \",\n                   \"/|\\\\\",\n                   \"/ \\\\\")}\n\n\ndef display_man(wrong_guesses):\n    print(\"**********\")\n    for line in hangman_art[wrong_guesses]:\n        print(line)\n    print(\"**********\")\n\n\ndef display_hint(hint):\n    print(\" \".join(hint))\n\n\ndef display_answer(answer):\n    print(\" \".join(answer))\n\n\ndef main():\n    answer = random.choice(words)\n    hint = [\"_\"] * len(answer)\n    wrong_guesses = 0\n    guessed_letters = set()\n    is_running = True\n\n    while is_running:\n        display_man(wrong_guesses)\n        display_hint(hint)\n        guess = input(\"Enter a letter: \").lower()\n\n        if len(guess) != 1 or not guess.isalpha():\n            print(\"Invalid input\")\n            continue\n\n        if guess in guessed_letters:\n            print(f\"{guess} is already guessed\")\n            continue\n\n        guessed_letters.add(guess)\n\n        if guess in answer:\n            for i in range(len(answer)):\n                if answer[i] == guess:\n                    hint[i] = guess\n        else:\n            wrong_guesses += 1\n\n        if \"_\" not in hint:\n            display_man(wrong_guesses)\n            display_answer(answer)\n            print(\"YOU WIN!\")\n            is_running = False\n        elif wrong_guesses >= len(hangman_art) - 1:\n            display_man(wrong_guesses)\n            display_answer(answer)\n            print(\"YOU LOSE!\")\n            is_running = False\n\n\nif __name__ == \"__main__\":\n    main()",
+   "explain": "The loop body is: show state → read → validate (continue) → remember → update → check win/loss. A repeated wrong letter must not cost a life, which is why the set check comes before the update. Win is checked first so a last correct letter always wins.",
+   "id": "py046-e4"
+  }
+ ],
+ "video": {
+  "number": 46,
+  "id": "ag8NtD1e0Kc",
+  "duration": 1507,
+  "title": "Let's code a HANGMAN GAME in Python!",
+  "url": "https://www.youtube.com/watch?v=ag8NtD1e0Kc&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "046_let-s-code-a-hangman-game-in-python",
+ "notebook": "notebooks/python/046_let-s-code-a-hangman-game-in-python.ipynb",
+ "phase": "p1",
+ "module": "p1m4",
+ "module_title": "Functions, scope & modules"
+}

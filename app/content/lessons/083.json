@@ -1,0 +1,344 @@
+{
+ "number": 83,
+ "summary": "Layout managers in PyQt5: vertical, horizontal and grid. Imports: QLabel, QWidget, QVBoxLayout,\nQHBoxLayout and QGridLayout (layout managers aren't widgets). A common practice is an initUI method,\ncalled from the constructor, that holds all user-interface code. A QMainWindow has its own structure, so\nyou can't add a layout to it directly: create a generic `central_widget = QWidget()`, call\n`self.setCentralWidget(central_widget)`, add the layout to the central widget, and the central widget is\ndisplayed in the window. Five labels with background colours (red, yellow, green, blue, purple) overlap\nuntil you use a layout: `vbox = QVBoxLayout()`, `vbox.addWidget(label1)` ... `label5`, then\n`central_widget.setLayout(vbox)` arranges them vertically. QHBoxLayout arranges them horizontally.\nQGridLayout's addWidget also takes a row and a column, both starting at 0: label1 (0, 0), label2 (0, 1),\nlabel3 (1, 0), label4 (1, 1), label5 (1, 2), or (2, 2) to put it in a third row.",
+ "objectives": [
+  "Organise UI code in an initUI method",
+  "Use a central widget to hold a layout in a QMainWindow",
+  "Arrange widgets with QVBoxLayout and QHBoxLayout",
+  "Place widgets in rows and columns with QGridLayout"
+ ],
+ "why": "Layout managers resize and arrange widgets for you, so interfaces don't overlap and adapt to the window\nsize. Almost every real GUI uses them instead of fixed coordinates.",
+ "terms": [
+  "layout manager",
+  "initUI",
+  "central widget",
+  "QWidget",
+  "setCentralWidget",
+  "QVBoxLayout",
+  "QHBoxLayout",
+  "QGridLayout",
+  "addWidget",
+  "setLayout",
+  "row",
+  "column"
+ ],
+ "concepts": [
+  {
+   "term": "initUI",
+   "text": "A method called from __init__ that contains all the user-interface code, keeping the class organised."
+  },
+  {
+   "term": "Central widget",
+   "text": "QMainWindow can't take a layout directly. Create QWidget(), set it with self.setCentralWidget(...), and give the layout to that widget."
+  },
+  {
+   "term": "QVBoxLayout / QHBoxLayout",
+   "text": "addWidget(w) stacks widgets vertically / places them side by side, in the order you add them."
+  },
+  {
+   "term": "QGridLayout",
+   "text": "addWidget(w, row, column) with rows and columns starting at 0."
+  },
+  {
+   "term": "setLayout",
+   "text": "central_widget.setLayout(layout) is the last step: it applies the arrangement."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Five coloured labels in a grid",
+   "code": "import sys\nfrom PyQt5.QtWidgets import (QApplication, QMainWindow, QLabel, QWidget,\n                             QVBoxLayout, QHBoxLayout, QGridLayout)\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.setGeometry(700, 300, 500, 500)\n        self.initUI()\n\n    def initUI(self):\n        central_widget = QWidget()\n        self.setCentralWidget(central_widget)\n\n        label1 = QLabel(\"#1\", self)\n        label2 = QLabel(\"#2\", self)\n        label3 = QLabel(\"#3\", self)\n        label4 = QLabel(\"#4\", self)\n        label5 = QLabel(\"#5\", self)\n\n        label1.setStyleSheet(\"background-color: red;\")\n        label2.setStyleSheet(\"background-color: yellow;\")\n        label3.setStyleSheet(\"background-color: green;\")\n        label4.setStyleSheet(\"background-color: blue;\")\n        label5.setStyleSheet(\"background-color: purple;\")\n\n        grid = QGridLayout()\n        grid.addWidget(label1, 0, 0)\n        grid.addWidget(label2, 0, 1)\n        grid.addWidget(label3, 1, 0)\n        grid.addWidget(label4, 1, 1)\n        grid.addWidget(label5, 2, 2)\n\n        central_widget.setLayout(grid)\n\n\ndef main():\n    app = QApplication(sys.argv)\n    window = MainWindow()\n    window.show()\n    sys.exit(app.exec_())\n\n\nif __name__ == \"__main__\":\n    main()",
+   "explain": "Swap QGridLayout for QVBoxLayout or QHBoxLayout (and drop the row/column numbers) to compare.",
+   "stdin": [],
+   "desktop": "PyQt5"
+  },
+  {
+   "title": "Inspecting a layout (runs here)",
+   "code": "from qtsim import QMainWindow, QWidget, QLabel, QVBoxLayout, QGridLayout\n\nwindow = QMainWindow()\ncentral_widget = QWidget()\nwindow.setCentralWidget(central_widget)\n\nlabels = [QLabel(f\"#{n}\", window) for n in range(1, 6)]\nvbox = QVBoxLayout()\nfor label in labels:\n    vbox.addWidget(label)\ncentral_widget.setLayout(vbox)\n\nlayout = window.centralWidget().layout()\nprint(type(layout).__name__, layout.count())\nprint([layout.itemAt(i).widget().text() for i in range(layout.count())])\n\ngrid = QGridLayout()\nfor label, (row, col) in zip(labels, [(0, 0), (0, 1), (1, 0), (1, 1), (2, 2)]):\n    grid.addWidget(label, row, col)\nprint([grid.getItemPosition(i)[:2] for i in range(grid.count())])",
+   "explain": "count(), itemAt(i).widget() and getItemPosition(i) are real PyQt5 methods for inspecting layouts. PyQt5 can't open windows inside the browser, so the runnable examples and exercises import the same class names from `qtsim`, a small stand-in that ships with PyLearn. Your code is identical to real PyQt5 code except for the import line; on your computer use `from PyQt5.QtWidgets import ...` (and QtGui / QtCore) instead. qtsim doesn't draw anything: tests simulate clicks with `button.click()`.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "central_widget = QWidget()\nself.setCentralWidget(central_widget)",
+   "meaning": "Central widget"
+  },
+  {
+   "code": "vbox = QVBoxLayout()",
+   "meaning": "Vertical layout (QHBoxLayout for horizontal)"
+  },
+  {
+   "code": "vbox.addWidget(label1)",
+   "meaning": "Add a widget"
+  },
+  {
+   "code": "grid.addWidget(label5, 2, 2)",
+   "meaning": "Grid: row 2, column 2"
+  },
+  {
+   "code": "central_widget.setLayout(vbox)",
+   "meaning": "Apply the layout"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Calling self.setLayout(vbox) on the QMainWindow.",
+   "fix": "Main windows already have a layout; use a central widget and set the layout on it.",
+   "code": null
+  },
+  {
+   "mistake": "Forgetting setLayout.",
+   "fix": "Widgets are added to the layout object, but the layout is never applied, so they still overlap.",
+   "code": null
+  },
+  {
+   "mistake": "Counting rows and columns from 1.",
+   "fix": "Grid rows and columns start at 0.",
+   "code": null
+  },
+  {
+   "mistake": "Putting all the UI code in __init__.",
+   "fix": "It works but gets messy fast; an initUI method keeps it organised.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "Layouts can be nested: vbox.addLayout(hbox) puts a row of buttons under a label (the stopwatch in lesson 90 does this).",
+  "QWidget-based windows (not QMainWindow) can call self.setLayout directly, as the clock and stopwatch lessons do.",
+  "PyQt5 can't open windows inside the browser, so the runnable examples and exercises import the same class names from `qtsim`, a small stand-in that ships with PyLearn. Your code is identical to real PyQt5 code except for the import line; on your computer use `from PyQt5.QtWidgets import ...` (and QtGui / QtCore) instead. qtsim doesn't draw anything: tests simulate clicks with `button.click()`."
+ ],
+ "guided": [
+  {
+   "prompt": "Apply the vertical layout to the central widget. Expected output: `3`.",
+   "starter": "from qtsim import QMainWindow, QWidget, QLabel, QVBoxLayout\n\nwindow = QMainWindow()\ncentral_widget = QWidget()\nwindow.setCentralWidget(central_widget)\n\nvbox = QVBoxLayout()\nfor text in [\"#1\", \"#2\", \"#3\"]:\n    vbox.addWidget(QLabel(text, window))\ncentral_widget.___(vbox)\n\nprint(window.centralWidget().layout().count())",
+   "solution": "from qtsim import QMainWindow, QWidget, QLabel, QVBoxLayout\n\nwindow = QMainWindow()\ncentral_widget = QWidget()\nwindow.setCentralWidget(central_widget)\n\nvbox = QVBoxLayout()\nfor text in [\"#1\", \"#2\", \"#3\"]:\n    vbox.addWidget(QLabel(text, window))\ncentral_widget.setLayout(vbox)\n\nprint(window.centralWidget().layout().count())",
+   "hint": "Which method gives a widget its layout?",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "concept",
+   "question": "Why do we need a central widget to use a layout in a QMainWindow?",
+   "answer": "A main window has its own built-in structure that isn't compatible with layout managers; you set the layout on a generic QWidget and make that the central widget.",
+   "code": null
+  },
+  {
+   "kind": "concept",
+   "question": "In a QGridLayout, where does grid.addWidget(label, 1, 0) put the label?",
+   "answer": "Second row, first column (rows and columns start at 0).",
+   "code": null
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "(1, 2)",
+   "code": "from qtsim import QGridLayout, QLabel\ngrid = QGridLayout()\ngrid.addWidget(QLabel('#1'), 0, 0)\ngrid.addWidget(QLabel('#5'), 1, 2)\nprint(grid.getItemPosition(1)[:2])"
+  }
+ ],
+ "takeaways": [
+  "Main windows need a central widget to hold a layout.",
+  "QVBoxLayout stacks, QHBoxLayout lines up, QGridLayout uses (row, column) from 0.",
+  "addWidget for each widget, then setLayout.",
+  "Keep UI code in an initUI method."
+ ],
+ "cards": [
+  {
+   "kind": "syntax",
+   "front": "Give a QMainWindow a vertical layout.",
+   "back": "central_widget = QWidget()\nself.setCentralWidget(central_widget)\nvbox = QVBoxLayout()\n# vbox.addWidget(...)\ncentral_widget.setLayout(vbox)",
+   "code": null,
+   "id": "py083-c1"
+  },
+  {
+   "kind": "concept",
+   "front": "Difference between QVBoxLayout and QHBoxLayout?",
+   "back": "QVBoxLayout arranges widgets vertically (a column); QHBoxLayout horizontally (a row).",
+   "code": null,
+   "id": "py083-c2"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "QHBoxLayout 2",
+   "code": "from qtsim import QWidget, QHBoxLayout, QLabel\nw = QWidget()\nh = QHBoxLayout()\nh.addWidget(QLabel('a'))\nh.addWidget(QLabel('b'))\nw.setLayout(h)\nprint(type(w.layout()).__name__, w.layout().count())",
+   "id": "py083-c3"
+  },
+  {
+   "kind": "debug",
+   "front": "The labels still overlap after adding them to vbox. What's missing?",
+   "back": "central_widget.setLayout(vbox): the layout was never applied.",
+   "code": null,
+   "id": "py083-c4"
+  },
+  {
+   "kind": "explain",
+   "front": "Why put UI code in an initUI method?",
+   "back": "It keeps the constructor short and all interface code in one organised place, a common PyQt5 practice.",
+   "code": null,
+   "id": "py083-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "Put label5 in the third row, third column of a grid.",
+   "back": "grid.addWidget(label5, 2, 2)",
+   "code": null,
+   "id": "py083-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Stack five labels",
+   "objective": "Use a central widget and a QVBoxLayout.",
+   "prompt": "In initUI create a central widget, set it on the window, create labels \"#1\" to \"#5\" (store them in\n`self.labels`), add them to a QVBoxLayout and apply it to the central widget.",
+   "example_in": "MainWindow()",
+   "example_out": "central widget with a QVBoxLayout of 5 labels",
+   "starter": "from qtsim import QMainWindow, QWidget, QLabel, QVBoxLayout\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.initUI()\n\n    def initUI(self):\n        self.labels = [QLabel(f\"#{n}\", self) for n in range(1, 6)]\n\n\nwindow = MainWindow()",
+   "hints": [
+    "central_widget = QWidget() and self.setCentralWidget(central_widget)",
+    "vbox = QVBoxLayout(); for label in self.labels: vbox.addWidget(label)",
+    "central_widget.setLayout(vbox)"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "isinstance(MainWindow().centralWidget().layout(), QVBoxLayout)",
+     "name": "vertical layout on the central widget",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda lay: [lay.itemAt(i).widget().text() for i in range(lay.count())])(MainWindow().centralWidget().layout()) == ['#1', '#2', '#3', '#4', '#5']",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "from qtsim import QMainWindow, QWidget, QLabel, QVBoxLayout\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.initUI()\n\n    def initUI(self):\n        central_widget = QWidget()\n        self.setCentralWidget(central_widget)\n\n        self.labels = [QLabel(f\"#{n}\", self) for n in range(1, 6)]\n\n        vbox = QVBoxLayout()\n        for label in self.labels:\n            vbox.addWidget(label)\n        central_widget.setLayout(vbox)\n\n\nwindow = MainWindow()",
+   "explain": "The layout lives on the central widget, which the window displays.",
+   "id": "py083-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Colourful row",
+   "objective": "Use QHBoxLayout and style sheets together.",
+   "prompt": "Give the labels the video's background colours in order (red, yellow, green, blue, purple) using\n`setStyleSheet(\"background-color: <colour>;\")`, and arrange them horizontally.",
+   "example_in": "MainWindow()",
+   "example_out": "QHBoxLayout: red, yellow, green, blue, purple",
+   "starter": "from qtsim import QMainWindow, QWidget, QLabel, QHBoxLayout\n\nCOLORS = [\"red\", \"yellow\", \"green\", \"blue\", \"purple\"]\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.initUI()\n\n    def initUI(self):\n        central_widget = QWidget()\n        self.setCentralWidget(central_widget)\n        self.labels = [QLabel(f\"#{n}\", self) for n in range(1, 6)]",
+   "hints": [
+    "for label, color in zip(self.labels, COLORS): label.setStyleSheet(f\"background-color: {color};\")",
+    "hbox = QHBoxLayout(), addWidget each label, central_widget.setLayout(hbox)"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "[l.styleSheet() for l in MainWindow().labels] == ['background-color: red;', 'background-color: yellow;', 'background-color: green;', 'background-color: blue;', 'background-color: purple;']",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "isinstance(MainWindow().centralWidget().layout(), QHBoxLayout) and MainWindow().centralWidget().layout().count() == 5",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "from qtsim import QMainWindow, QWidget, QLabel, QHBoxLayout\n\nCOLORS = [\"red\", \"yellow\", \"green\", \"blue\", \"purple\"]\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.initUI()\n\n    def initUI(self):\n        central_widget = QWidget()\n        self.setCentralWidget(central_widget)\n        self.labels = [QLabel(f\"#{n}\", self) for n in range(1, 6)]\n\n        hbox = QHBoxLayout()\n        for label, color in zip(self.labels, COLORS):\n            label.setStyleSheet(f\"background-color: {color};\")\n            hbox.addWidget(label)\n        central_widget.setLayout(hbox)",
+   "explain": "zip pairs each label with its colour; swapping QVBoxLayout for QHBoxLayout is all it takes to change direction.",
+   "id": "py083-e2"
+  },
+  {
+   "level": "problem",
+   "title": "The video's grid",
+   "objective": "Place widgets by row and column.",
+   "prompt": "Arrange the labels in a QGridLayout exactly like the end of the video: #1 (0, 0), #2 (0, 1),\n#3 (1, 0), #4 (1, 1), #5 (2, 2).",
+   "example_in": "MainWindow()",
+   "example_out": "positions [(0, 0), (0, 1), (1, 0), (1, 1), (2, 2)]",
+   "starter": "from qtsim import QMainWindow, QWidget, QLabel, QGridLayout\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.initUI()\n\n    def initUI(self):\n        central_widget = QWidget()\n        self.setCentralWidget(central_widget)\n        self.labels = [QLabel(f\"#{n}\", self) for n in range(1, 6)]\n        grid = QGridLayout()\n        central_widget.setLayout(grid)",
+   "hints": [
+    "grid.addWidget(self.labels[0], 0, 0) and so on.",
+    "Label #5 is self.labels[4], at row 2, column 2."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda g: [(g.itemAt(i).widget().text(), g.getItemPosition(i)[:2]) for i in range(g.count())])(MainWindow().centralWidget().layout()) == [('#1', (0, 0)), ('#2', (0, 1)), ('#3', (1, 0)), ('#4', (1, 1)), ('#5', (2, 2))]",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "from qtsim import QMainWindow, QWidget, QLabel, QGridLayout\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.initUI()\n\n    def initUI(self):\n        central_widget = QWidget()\n        self.setCentralWidget(central_widget)\n        self.labels = [QLabel(f\"#{n}\", self) for n in range(1, 6)]\n        grid = QGridLayout()\n        grid.addWidget(self.labels[0], 0, 0)\n        grid.addWidget(self.labels[1], 0, 1)\n        grid.addWidget(self.labels[2], 1, 0)\n        grid.addWidget(self.labels[3], 1, 1)\n        grid.addWidget(self.labels[4], 2, 2)\n        central_widget.setLayout(grid)",
+   "explain": "The two extra arguments of addWidget are the row and column, counted from 0.",
+   "id": "py083-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Auto-fill a grid",
+   "objective": "Compute grid positions with // and %.",
+   "prompt": "Write `grid_positions(n, columns)` returning a list of (row, column) for n widgets filled left to\nright, top to bottom. Then make `build_grid(widgets, columns)` return a QGridLayout with each widget\nadded at its position.",
+   "example_in": "grid_positions(5, 2)",
+   "example_out": "[(0, 0), (0, 1), (1, 0), (1, 1), (2, 0)]",
+   "starter": "from qtsim import QLabel, QGridLayout\n\n\ndef grid_positions(n, columns):\n    return []\n\n\ndef build_grid(widgets, columns):\n    grid = QGridLayout()\n    return grid\n\n\nprint(grid_positions(5, 2))",
+   "hints": [
+    "Widget number i goes to row i // columns and column i % columns.",
+    "for widget, (row, col) in zip(widgets, grid_positions(len(widgets), columns)): grid.addWidget(widget, row, col)"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "[(0, 0), (0, 1), (1, 0), (1, 1), (2, 0)]"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "grid_positions(7, 3) == [(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (1, 2), (2, 0)] and grid_positions(0, 3) == []",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda g: [g.getItemPosition(i)[:2] for i in range(g.count())])(build_grid([QLabel(str(i)) for i in range(4)], 3)) == [(0, 0), (0, 1), (0, 2), (1, 0)]",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "from qtsim import QLabel, QGridLayout\n\n\ndef grid_positions(n, columns):\n    return [(i // columns, i % columns) for i in range(n)]\n\n\ndef build_grid(widgets, columns):\n    grid = QGridLayout()\n    for widget, (row, col) in zip(widgets, grid_positions(len(widgets), columns)):\n        grid.addWidget(widget, row, col)\n    return grid\n\n\nprint(grid_positions(5, 2))",
+   "explain": "Integer division counts full rows; the remainder is the position within the row. Useful for keypads and calculators.",
+   "id": "py083-e4"
+  }
+ ],
+ "video": {
+  "number": 83,
+  "id": "ml-mBl77h6Q",
+  "duration": 400,
+  "title": "Layout managers in Python are easy!",
+  "url": "https://www.youtube.com/watch?v=ml-mBl77h6Q&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "083_layout-managers-in-python-are-easy",
+ "notebook": "notebooks/python/083_layout-managers-in-python-are-easy.ipynb",
+ "phase": "p2",
+ "module": "p2m6",
+ "module_title": "GUI applications (playlist)"
+}

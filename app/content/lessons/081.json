@@ -1,0 +1,406 @@
+{
+ "number": 81,
+ "summary": "Labels with PyQt5: QLabel (from QtWidgets) displays text or images. In the main window's constructor,\n`label = QLabel(\"Hello\", self)`: the text, then the parent widget (self, the window). The default font is\ntiny, so `from PyQt5.QtGui import QFont` and `label.setFont(QFont(\"Arial\", 40))`. Position and size with\n`label.setGeometry(0, 0, 500, 100)`. `label.setStyleSheet(...)` takes CSS-like properties, each ending in\na semicolon: color (names, hexadecimal or RGB values from a colour picker), background-color,\nfont-weight: bold, font-style: italic, text-decoration: underline. Alignment needs\n`from PyQt5.QtCore import Qt`: `label.setAlignment(Qt.AlignTop)`, AlignBottom, AlignVCenter (vertical),\nAlignRight, AlignHCenter, AlignLeft (horizontal). Combine a horizontal and a vertical flag with the\nbitwise OR operator `|`, e.g. Qt.AlignHCenter | Qt.AlignTop. Qt.AlignCenter is the shortcut for\nAlignHCenter | AlignVCenter.",
+ "objectives": [
+  "Create a QLabel on a window and set its font and geometry",
+  "Style a label with CSS-like properties in setStyleSheet",
+  "Align text with Qt alignment flags",
+  "Combine flags with the | operator"
+ ],
+ "why": "Labels are how a GUI talks to the user: titles, instructions, results, errors. Styling and alignment are\nwhat make an interface readable.",
+ "terms": [
+  "QLabel",
+  "parent widget",
+  "QFont",
+  "setGeometry",
+  "setStyleSheet",
+  "CSS-like property",
+  "hexadecimal colour",
+  "Qt",
+  "setAlignment",
+  "flag",
+  "bitwise OR"
+ ],
+ "concepts": [
+  {
+   "term": "QLabel(text, parent)",
+   "text": "A widget that shows text (or an image). Passing self makes the window its parent, so it appears inside the window."
+  },
+  {
+   "term": "QFont(family, size)",
+   "text": "From PyQt5.QtGui. label.setFont(QFont(\"Arial\", 40)) sets the font family and size."
+  },
+  {
+   "term": "Style sheets",
+   "text": "label.setStyleSheet(\"color: #292929; background-color: #6fdcf7; font-weight: bold;\") uses CSS-like properties, each ending with ;"
+  },
+  {
+   "term": "Alignment flags",
+   "text": "Qt.AlignTop / AlignVCenter / AlignBottom (vertical), Qt.AlignLeft / AlignHCenter / AlignRight (horizontal)."
+  },
+  {
+   "term": "Combining flags",
+   "text": "Flags are numbers with one bit each, so the bitwise OR | combines them: Qt.AlignHCenter | Qt.AlignTop. Qt.AlignCenter = both centres."
+  }
+ ],
+ "examples": [
+  {
+   "title": "A styled, centred label",
+   "code": "import sys\nfrom PyQt5.QtWidgets import QApplication, QMainWindow, QLabel\nfrom PyQt5.QtGui import QFont\nfrom PyQt5.QtCore import Qt\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.setGeometry(700, 300, 500, 500)\n\n        label = QLabel(\"Hello\", self)\n        label.setFont(QFont(\"Arial\", 40))\n        label.setGeometry(0, 0, 500, 100)\n        label.setStyleSheet(\"color: #292929;\"\n                            \"background-color: #6fdcf7;\"\n                            \"font-weight: bold;\"\n                            \"font-style: italic;\"\n                            \"text-decoration: underline;\")\n        label.setAlignment(Qt.AlignCenter)\n\n\ndef main():\n    app = QApplication(sys.argv)\n    window = MainWindow()\n    window.show()\n    sys.exit(app.exec_())\n\n\nif __name__ == \"__main__\":\n    main()",
+   "explain": "Adjacent string literals are joined, so the style sheet is one long string.",
+   "stdin": [],
+   "desktop": "PyQt5"
+  },
+  {
+   "title": "Flags are numbers you can combine",
+   "code": "from qtsim import QMainWindow, QLabel, QFont, Qt\n\nwindow = QMainWindow()\nlabel = QLabel(\"Hello\", window)\nlabel.setFont(QFont(\"Arial\", 40))\nlabel.setAlignment(Qt.AlignHCenter | Qt.AlignTop)\n\nprint(label.text(), label.font().family(), label.font().pointSize())\nprint(label.alignment() == Qt.AlignHCenter | Qt.AlignTop)\nprint(Qt.AlignCenter == Qt.AlignHCenter | Qt.AlignVCenter)\nprint(bin(Qt.AlignHCenter), bin(Qt.AlignTop), bin(Qt.AlignHCenter | Qt.AlignTop))",
+   "explain": "Each flag is a different bit, so | merges them without losing either. PyQt5 can't open windows inside the browser, so the runnable examples and exercises import the same class names from `qtsim`, a small stand-in that ships with PyLearn. Your code is identical to real PyQt5 code except for the import line; on your computer use `from PyQt5.QtWidgets import ...` (and QtGui / QtCore) instead. qtsim doesn't draw anything: tests simulate clicks with `button.click()`.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "label = QLabel(\"Hello\", self)",
+   "meaning": "Text + parent"
+  },
+  {
+   "code": "label.setFont(QFont(\"Arial\", 40))",
+   "meaning": "Font family and size"
+  },
+  {
+   "code": "label.setGeometry(0, 0, 500, 100)",
+   "meaning": "x, y, width, height inside the window"
+  },
+  {
+   "code": "label.setStyleSheet(\"color: blue; background-color: #6fdcf7;\")",
+   "meaning": "CSS-like styling"
+  },
+  {
+   "code": "label.setAlignment(Qt.AlignHCenter | Qt.AlignTop)",
+   "meaning": "Combine horizontal and vertical"
+  },
+  {
+   "code": "label.setAlignment(Qt.AlignCenter)",
+   "meaning": "Centre both ways"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Forgetting self as the parent.",
+   "fix": "QLabel(\"Hello\") with no parent isn't placed in the window, so you don't see it.",
+   "code": null
+  },
+  {
+   "mistake": "Missing semicolons between properties.",
+   "fix": "\"color: blue background-color: red\" is one invalid property. End each with ;",
+   "code": null
+  },
+  {
+   "mistake": "Using + or and to combine flags.",
+   "fix": "Use the bitwise OR |. and returns just one of the values.",
+   "code": null
+  },
+  {
+   "mistake": "Two horizontal flags at once.",
+   "fix": "AlignLeft | AlignRight makes no sense; pick one horizontal and one vertical flag.",
+   "code": null
+  },
+  {
+   "mistake": "Writing background color without the hyphen.",
+   "fix": "The property is background-color.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "Qt flag values are powers of two (AlignLeft = 1, AlignRight = 2, AlignHCenter = 4, AlignTop = 32, AlignBottom = 64, AlignVCenter = 128), which is why | can combine them.",
+  "PyQt5 can't open windows inside the browser, so the runnable examples and exercises import the same class names from `qtsim`, a small stand-in that ships with PyLearn. Your code is identical to real PyQt5 code except for the import line; on your computer use `from PyQt5.QtWidgets import ...` (and QtGui / QtCore) instead. qtsim doesn't draw anything: tests simulate clicks with `button.click()`."
+ ],
+ "guided": [
+  {
+   "prompt": "Align the label horizontally centred and at the bottom. Expected output: `True`.",
+   "starter": "from qtsim import QLabel, Qt\n\nlabel = QLabel(\"Hello\")\nlabel.setAlignment(Qt.AlignHCenter ___ Qt.AlignBottom)\nprint(label.alignment() == 4 + 64)",
+   "solution": "from qtsim import QLabel, Qt\n\nlabel = QLabel(\"Hello\")\nlabel.setAlignment(Qt.AlignHCenter | Qt.AlignBottom)\nprint(label.alignment() == 4 + 64)",
+   "hint": "Which operator combines flags?",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "True",
+   "code": "from qtsim import Qt\nprint(Qt.AlignCenter == Qt.AlignHCenter | Qt.AlignVCenter)"
+  },
+  {
+   "kind": "concept",
+   "question": "What does the second argument in QLabel(\"Hello\", self) do?",
+   "answer": "It sets the parent widget: the window (self), so the label is displayed inside that window.",
+   "code": null
+  },
+  {
+   "kind": "concept",
+   "question": "Which CSS-like properties make text bold, italic and underlined?",
+   "answer": "font-weight: bold; font-style: italic; text-decoration: underline;",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "QLabel(text, self) puts a label in the window.",
+  "setFont(QFont(family, size)) and setGeometry(x, y, w, h).",
+  "setStyleSheet with CSS-like properties ending in ;",
+  "setAlignment with Qt flags; combine with |; Qt.AlignCenter for the middle."
+ ],
+ "cards": [
+  {
+   "kind": "syntax",
+   "front": "Create a label saying Hello inside the window and set an Arial 40 font.",
+   "back": "label = QLabel(\"Hello\", self)\nlabel.setFont(QFont(\"Arial\", 40))",
+   "code": null,
+   "id": "py081-c1"
+  },
+  {
+   "kind": "concept",
+   "front": "What does Qt.AlignCenter combine?",
+   "back": "Qt.AlignHCenter | Qt.AlignVCenter: centred horizontally and vertically.",
+   "code": null,
+   "id": "py081-c2"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "36",
+   "code": "from qtsim import Qt\nprint(Qt.AlignHCenter | Qt.AlignTop)",
+   "id": "py081-c3"
+  },
+  {
+   "kind": "debug",
+   "front": "Only the colour is applied, not the background. Why?",
+   "back": "The semicolon after the first property is missing, so the rest isn't read as a separate property.",
+   "code": "label.setStyleSheet(\"color: blue background-color: red;\")",
+   "id": "py081-c4"
+  },
+  {
+   "kind": "explain",
+   "front": "Why can flags be combined with | ?",
+   "back": "Each flag is a different bit (a power of two); OR keeps every bit that's set in either value.",
+   "code": null,
+   "id": "py081-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "Make a label's text dark grey on a light blue background, in bold.",
+   "back": "label.setStyleSheet(\"color: #292929; background-color: #6fdcf7; font-weight: bold;\")",
+   "code": null,
+   "id": "py081-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Hello, label",
+   "objective": "Create a label with a font and geometry.",
+   "prompt": "In the constructor create `self.label` with the text `Hello` and the window as parent, set its font to\nArial size 40 and its geometry to (0, 0, 500, 100).",
+   "example_in": "MainWindow().label",
+   "example_out": "text 'Hello', Arial 40, (0, 0, 500, 100)",
+   "starter": "from qtsim import QMainWindow, QLabel, QFont\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.label = QLabel()\n\n\nwindow = MainWindow()\nprint(window.label.text())",
+   "hints": [
+    "self.label = QLabel(\"Hello\", self)",
+    "self.label.setFont(QFont(\"Arial\", 40)) and self.label.setGeometry(0, 0, 500, 100)"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Hello"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda l: (l.font().family(), l.font().pointSize(), l.x(), l.y(), l.width(), l.height()))(MainWindow().label) == ('Arial', 40, 0, 0, 500, 100)",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda w: w.label.parent() is w)(MainWindow())",
+     "name": "the window is the parent",
+     "rand": null
+    }
+   ],
+   "solution": "from qtsim import QMainWindow, QLabel, QFont\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.label = QLabel(\"Hello\", self)\n        self.label.setFont(QFont(\"Arial\", 40))\n        self.label.setGeometry(0, 0, 500, 100)\n\n\nwindow = MainWindow()\nprint(window.label.text())",
+   "explain": "Text and parent go in the constructor; font and geometry are set with methods afterwards.",
+   "id": "py081-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Build a style sheet",
+   "objective": "Write CSS-like properties correctly.",
+   "prompt": "Write `label_style(color, background, bold=False, italic=False, underline=False)` that returns a style\nstring such as `color: #292929; background-color: #6fdcf7; font-weight: bold;` (properties in that\norder: color, background-color, font-weight, font-style, text-decoration, each followed by `; `,\nwith no trailing space at the end).",
+   "example_in": "label_style(\"blue\", \"yellow\", italic=True)",
+   "example_out": "'color: blue; background-color: yellow; font-style: italic;'",
+   "starter": "def label_style(color, background, bold=False, italic=False, underline=False):\n    return f\"color: {color} background-color: {background}\"\n\n\nprint(label_style(\"#292929\", \"#6fdcf7\", bold=True))",
+   "hints": [
+    "Collect the parts in a list: [f\"color: {color};\", f\"background-color: {background};\"]",
+    "Append \"font-weight: bold;\", \"font-style: italic;\" or \"text-decoration: underline;\" when the flag is True.",
+    "\" \".join(parts)"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "color: #292929; background-color: #6fdcf7; font-weight: bold;"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "label_style('blue', 'yellow', italic=True) == 'color: blue; background-color: yellow; font-style: italic;'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "label_style('red', 'black', True, True, True) == 'color: red; background-color: black; font-weight: bold; font-style: italic; text-decoration: underline;'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "label_style('red', 'black') == 'color: red; background-color: black;'",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "def label_style(color, background, bold=False, italic=False, underline=False):\n    parts = [f\"color: {color};\", f\"background-color: {background};\"]\n    if bold:\n        parts.append(\"font-weight: bold;\")\n    if italic:\n        parts.append(\"font-style: italic;\")\n    if underline:\n        parts.append(\"text-decoration: underline;\")\n    return \" \".join(parts)\n\n\nprint(label_style(\"#292929\", \"#6fdcf7\", bold=True))",
+   "explain": "Each property ends with a semicolon; that's what separates them in a style sheet.",
+   "id": "py081-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Align by name",
+   "objective": "Map words to Qt flags and combine them with |.",
+   "prompt": "Write `align(label, horizontal, vertical)` where horizontal is \"left\", \"center\" or \"right\" and\nvertical is \"top\", \"center\" or \"bottom\". It sets the label's alignment by combining the matching\nflags with |.",
+   "example_in": "align(label, \"center\", \"top\")",
+   "example_out": "label.alignment() == Qt.AlignHCenter | Qt.AlignTop",
+   "starter": "from qtsim import QLabel, Qt\n\n\ndef align(label, horizontal, vertical):\n    label.setAlignment(Qt.AlignCenter)\n\n\nlabel = QLabel(\"Hello\")\nalign(label, \"center\", \"top\")\nprint(label.alignment())",
+   "hints": [
+    "Use two dictionaries: {\"left\": Qt.AlignLeft, \"center\": Qt.AlignHCenter, \"right\": Qt.AlignRight}",
+    "...and {\"top\": Qt.AlignTop, \"center\": Qt.AlignVCenter, \"bottom\": Qt.AlignBottom}",
+    "label.setAlignment(h[horizontal] | v[vertical])"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "36"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda l: (align(l, 'right', 'bottom'), l.alignment())[1])(QLabel()) == Qt.AlignRight | Qt.AlignBottom",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda l: (align(l, 'center', 'center'), l.alignment())[1])(QLabel()) == Qt.AlignCenter",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda l: (align(l, 'left', 'top'), l.alignment())[1])(QLabel()) == Qt.AlignLeft | Qt.AlignTop",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "from qtsim import QLabel, Qt\n\nHORIZONTAL = {\"left\": Qt.AlignLeft, \"center\": Qt.AlignHCenter, \"right\": Qt.AlignRight}\nVERTICAL = {\"top\": Qt.AlignTop, \"center\": Qt.AlignVCenter, \"bottom\": Qt.AlignBottom}\n\n\ndef align(label, horizontal, vertical):\n    label.setAlignment(HORIZONTAL[horizontal] | VERTICAL[vertical])\n\n\nlabel = QLabel(\"Hello\")\nalign(label, \"center\", \"top\")\nprint(label.alignment())",
+   "explain": "AlignHCenter (4) | AlignTop (32) = 36. Two lookups and one | cover all nine combinations.",
+   "id": "py081-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Read the flags back",
+   "objective": "Use the bitwise AND & to test which flags are set.",
+   "prompt": "Write `describe(flags)` returning a tuple `(horizontal, vertical)` of words (\"left\"/\"center\"/\"right\",\n\"top\"/\"center\"/\"bottom\") for an alignment value. Test each flag with `flags & Qt.AlignRight` etc.",
+   "example_in": "describe(Qt.AlignHCenter | Qt.AlignTop)",
+   "example_out": "('center', 'top')",
+   "starter": "from qtsim import Qt\n\n\ndef describe(flags):\n    return (\"left\", \"top\")\n\n\nprint(describe(Qt.AlignHCenter | Qt.AlignTop))",
+   "hints": [
+    "flags & Qt.AlignRight is non-zero only when that bit is set.",
+    "Check right, then hcenter, else left; check bottom, then vcenter, else top."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "('center', 'top')"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "describe(Qt.AlignCenter) == ('center', 'center') and describe(Qt.AlignRight | Qt.AlignBottom) == ('right', 'bottom')",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "describe(Qt.AlignLeft | Qt.AlignVCenter) == ('left', 'center')",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "from qtsim import Qt\n\n\ndef describe(flags):\n    if flags & Qt.AlignRight:\n        horizontal = \"right\"\n    elif flags & Qt.AlignHCenter:\n        horizontal = \"center\"\n    else:\n        horizontal = \"left\"\n    if flags & Qt.AlignBottom:\n        vertical = \"bottom\"\n    elif flags & Qt.AlignVCenter:\n        vertical = \"center\"\n    else:\n        vertical = \"top\"\n    return (horizontal, vertical)\n\n\nprint(describe(Qt.AlignHCenter | Qt.AlignTop))",
+   "explain": "| combines bits; & tests one bit. Together they let one integer store several independent options.",
+   "id": "py081-e4"
+  }
+ ],
+ "video": {
+  "number": 81,
+  "id": "nFLADhwXjW4",
+  "duration": 536,
+  "title": "Create LABELS with Python in 8 minutes!",
+  "url": "https://www.youtube.com/watch?v=nFLADhwXjW4&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "081_create-labels-with-python",
+ "notebook": "notebooks/python/081_create-labels-with-python.ipynb",
+ "phase": "p2",
+ "module": "p2m6",
+ "module_title": "GUI applications (playlist)"
+}

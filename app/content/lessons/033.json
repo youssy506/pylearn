@@ -1,0 +1,301 @@
+{
+ "number": 33,
+ "summary": "Default arguments: parameters with a default value used when the argument is omitted.\nnet_price(list_price, discount=0, tax=0.05) returns list_price * (1 - discount) *\n(1 + tax), so net_price(500) uses the defaults and net_price(500, 0.1) or\nnet_price(500, 0.1, 0) override them. A count(end, start=0) timer shows that\nnon-default parameters must come before default ones.",
+ "objectives": [
+  "Give parameters default values",
+  "Override defaults positionally",
+  "Order parameters: required first, defaults after"
+ ],
+ "why": "Defaults make functions convenient for the common case while still flexible for the rare\none — you've already used them: print's end=\"\\n\" is a default.",
+ "terms": [],
+ "concepts": [
+  {
+   "term": "Default value",
+   "text": "def f(x, y=10): y is 10 unless the caller passes something else."
+  },
+  {
+   "term": "Order rule",
+   "text": "Parameters with defaults must come after those without: def count(end, start=0)."
+  },
+  {
+   "term": "Four argument styles",
+   "text": "positional, default, keyword (next lesson) and arbitrary (*args/**kwargs)."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Net price",
+   "code": "def net_price(list_price, discount=0, tax=0.05):\n    return list_price * (1 - discount) * (1 + tax)\n\nprint(net_price(500))\nprint(net_price(500, 0.1))\nprint(net_price(500, 0.1, 0))",
+   "explain": "525.0, 472.5, 450.0",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Count with a default start",
+   "code": "import time\n\ndef count(end, start=0):\n    for x in range(start, end + 1):\n        print(x)\n        time.sleep(1)\n    print(\"DONE!\")\n\ncount(3)\ncount(5, 3)",
+   "explain": "end + 1 because range's stop is exclusive.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "def f(a, b=0):",
+   "meaning": "b defaults to 0"
+  },
+  {
+   "code": "f(1)  f(1, 5)",
+   "meaning": "Use / override the default"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "def count(start=0, end):",
+   "fix": "SyntaxError: non-default argument follows default argument. Put required parameters first.",
+   "code": null
+  },
+  {
+   "mistake": "Using a mutable default like def add(item, items=[]):",
+   "fix": "The SAME list is reused across calls. Use items=None and create a new list inside.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "The mutable-default pitfall isn't in the video but is one of Python's most famous gotchas; it's worth knowing early."
+ ],
+ "guided": [
+  {
+   "prompt": "Give greeting a default of \"Hello\" so greet(\"Ada\") returns \"Hello Ada\".",
+   "starter": "def greet(name, greeting=___):\n    return f\"{greeting} {name}\"\n\nprint(greet(\"Ada\"))",
+   "solution": "def greet(name, greeting=\"Hello\"):\n    return f\"{greeting} {name}\"\n\nprint(greet(\"Ada\"))",
+   "hint": "A default is written with = in the def line.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "525.0",
+   "code": "def net_price(p, discount=0, tax=0.05):\n    return p * (1 - discount) * (1 + tax)\n\nprint(net_price(500))"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "[1]\n[1, 2] — the default list is shared between calls!",
+   "code": "def add(x, items=[]):\n    items.append(x)\n    return items\n\nprint(add(1))\nprint(add(2))"
+  }
+ ],
+ "takeaways": [
+  "Defaults cover the common case.",
+  "Required parameters first, defaulted ones after.",
+  "Avoid mutable default values."
+ ],
+ "cards": [
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "450.0",
+   "code": "def net_price(p, discount=0, tax=0.05):\n    return p * (1 - discount) * (1 + tax)\n\nprint(net_price(500, 0.1, 0))",
+   "id": "py033-c1"
+  },
+  {
+   "kind": "debug",
+   "front": "Why is this a SyntaxError?",
+   "back": "A parameter without a default can't follow one with a default. Use def count(end, start=0).",
+   "code": "def count(start=0, end):\n    pass",
+   "id": "py033-c2"
+  },
+  {
+   "kind": "concept",
+   "front": "When is a default value used?",
+   "back": "Only when the caller omits that argument.",
+   "code": null,
+   "id": "py033-c3"
+  },
+  {
+   "kind": "debug",
+   "front": "Why does the list keep growing across calls?",
+   "back": "The default list is created once at definition time and shared. Use items=None, then items = [] inside.",
+   "code": "def add(x, items=[]):\n    items.append(x)\n    return items",
+   "id": "py033-c4"
+  },
+  {
+   "kind": "apply",
+   "front": "Which built-in function parameter you've already used has a default?",
+   "back": "print's end (default \"\\n\") and sep (default \" \").",
+   "code": null,
+   "id": "py033-c5"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Net price",
+   "objective": "Write a function with two defaults.",
+   "prompt": "Write net_price(list_price, discount=0, tax=0.05) returning list_price * (1 - discount) * (1 + tax), rounded to 2 decimals.",
+   "example_in": "net_price(500)",
+   "example_out": "525.0",
+   "starter": "",
+   "hints": [
+    "Defaults go in the def line.",
+    "return round(..., 2)",
+    "Required parameter first."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "net_price(500) == 525.0",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "net_price(500, 0.1) == 472.5",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "net_price(500, 0.1, 0) == 450.0",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "def net_price(list_price, discount=0, tax=0.05):\n    return round(list_price * (1 - discount) * (1 + tax), 2)",
+   "explain": "Omitted arguments fall back to their defaults; passed arguments override them in order.",
+   "id": "py033-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Count range",
+   "objective": "Order required and default parameters correctly.",
+   "prompt": "Write count(end, start=0, step=1) that RETURNS a list of the numbers from start to end inclusive, counting by step.",
+   "example_in": "count(5)",
+   "example_out": "[0, 1, 2, 3, 4, 5]",
+   "starter": "",
+   "hints": [
+    "range(start, end + 1, step)",
+    "Build a list with append (or list(range(...))).",
+    "end is required, so it comes first."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "count(5) == [0, 1, 2, 3, 4, 5]",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "count(5, 3) == [3, 4, 5]",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "count(10, 0, 5) == [0, 5, 10]",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "def count(end, start=0, step=1):\n    numbers = []\n    for x in range(start, end + 1, step):\n        numbers.append(x)\n    return numbers",
+   "explain": "Required parameter first, then the optional ones in order of how often you'd change them.",
+   "id": "py033-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Banner maker",
+   "objective": "Design sensible defaults for a utility function.",
+   "prompt": "Write banner(text, width=20, char=\"*\") that returns a 3-line string: a line of `char`\nrepeated width times, the text centred in width, then the char line again (lines\njoined with \"\\n\").",
+   "example_in": "banner(\"Hi\", 6, \"-\")",
+   "example_out": "------\n  Hi  \n------",
+   "starter": "",
+   "hints": [
+    "char * width",
+    "f\"{text:^{width}}\" centres using a nested placeholder.",
+    "return line + \"\\n\" + middle + \"\\n\" + line"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "banner(\"Hi\", 6, \"-\") == \"------\\n  Hi  \\n------\"",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "banner(\"Python\").split(\"\\n\")[0] == \"*\" * 20",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "def banner(text, width=20, char=\"*\"):\n    line = char * width\n    middle = f\"{text:^{width}}\"\n    return line + \"\\n\" + middle + \"\\n\" + line",
+   "explain": "Defaults encode the 'usual' look; callers override only what they need. Format specs can themselves contain placeholders ({width}).",
+   "id": "py033-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Safe list default",
+   "objective": "Avoid the mutable default argument trap.",
+   "prompt": "Write add_item(item, items=None) that appends item to items and returns the list.\nWhen items is not given, start a NEW empty list each call (so add_item(\"a\") twice\nreturns [\"a\"] both times).",
+   "example_in": "add_item(\"a\"); add_item(\"a\")",
+   "example_out": "['a'] and ['a']",
+   "starter": "",
+   "hints": [
+    "Never write items=[] as a default.",
+    "if items is None: items = []",
+    "Then append and return."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "add_item(\"a\") == [\"a\"] and add_item(\"a\") == [\"a\"]",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "add_item(\"b\", [\"a\"]) == [\"a\", \"b\"]",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "def add_item(item, items=None):\n    if items is None:\n        items = []\n    items.append(item)\n    return items",
+   "explain": "Default values are evaluated once, when def runs. None is immutable, so using it as a sentinel and creating the list inside gives a fresh list per call.",
+   "id": "py033-e4"
+  }
+ ],
+ "video": {
+  "number": 33,
+  "id": "m2uURZxex3c",
+  "duration": 367,
+  "title": "Python default arguments are awesome!",
+  "url": "https://www.youtube.com/watch?v=m2uURZxex3c&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "033_python-default-arguments-are-awesome",
+ "notebook": "notebooks/python/033_python-default-arguments-are-awesome.ipynb",
+ "phase": "p1",
+ "module": "p1m4",
+ "module_title": "Functions, scope & modules"
+}

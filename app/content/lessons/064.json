@@ -1,0 +1,376 @@
+{
+ "number": 64,
+ "summary": "Two ways to sort: the list `sort()` method and the `sorted()` function. Lists: `fruits.sort()` sorts\nin place (alphabetical for strings, ascending for numbers); `sort(reverse=True)` reverses. Tuples have\nno sort method (AttributeError), so use `sorted(fruits)`, which returns a list; wrap it in `tuple()`\nto keep a tuple, and pass `reverse=True` for reverse order. Dictionaries (fruit name -> calories per\nserving): `sorted(fruits)` keeps only the keys, so use `dict(sorted(fruits.items()))`; with\n`key=lambda item: item[0]` you sort by key and with `key=lambda item: item[1]` by value, plus\n`reverse=True`. Objects: a Fruit class with name, calories and `__repr__`; sort a list of Fruit objects\nwith `sorted(fruits, key=lambda fruit: fruit.name)` or `fruit.calories`, optionally reversed.",
+ "objectives": [
+  "Sort a list in place with sort() and reverse it with reverse=True",
+  "Sort a tuple with sorted() and turn the result back into a tuple",
+  "Sort a dictionary by key or by value with sorted(d.items(), key=lambda ...)",
+  "Sort a list of objects by an attribute with a key function"
+ ],
+ "why": "Leaderboards, price lists, search results and file listings are all sorted data. The key= trick\nwith a lambda is how you sort anything by anything in Python.",
+ "terms": [
+  "sort()",
+  "sorted()",
+  "reverse",
+  "key function",
+  "items()",
+  "in place",
+  "__repr__"
+ ],
+ "concepts": [
+  {
+   "term": "sort() vs sorted()",
+   "text": "`list.sort()` changes the list itself and returns None. `sorted(iterable)` works on any iterable (tuples, dicts...) and returns a new list."
+  },
+  {
+   "term": "reverse=True",
+   "text": "Both sort() and sorted() accept reverse=True for descending / reverse-alphabetical order."
+  },
+  {
+   "term": "Sorting a tuple",
+   "text": "Tuples are immutable and have no sort method. `tuple(sorted(fruits))` sorts and converts back to a tuple."
+  },
+  {
+   "term": "Sorting a dictionary",
+   "text": "`fruits.items()` gives (key, value) tuples. Sort those, then wrap with dict() to get a dictionary again. item[0] is the key, item[1] the value."
+  },
+  {
+   "term": "The key argument",
+   "text": "key= takes a function that is called on each element. Sorting is done by whatever it returns: item[1], fruit.name, fruit.calories..."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Lists and tuples",
+   "code": "fruits = [\"banana\", \"orange\", \"apple\", \"coconut\"]\nfruits.sort()\nprint(fruits)\nfruits.sort(reverse=True)\nprint(fruits)\n\nnumbers = [3, 1, 5, 2, 4]\nnumbers.sort()\nprint(numbers)\n\nfruit_tuple = (\"banana\", \"orange\", \"apple\", \"coconut\")\nprint(sorted(fruit_tuple))\nprint(tuple(sorted(fruit_tuple, reverse=True)))",
+   "explain": "sort() changes the list. sorted() returns a new list, which tuple() converts back.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Dictionaries by key and by value",
+   "code": "fruits = {\"banana\": 105, \"orange\": 73, \"apple\": 72, \"coconut\": 354}\n\nprint(sorted(fruits))                     # only the keys!\nprint(dict(sorted(fruits.items())))\nprint(dict(sorted(fruits.items(), key=lambda item: item[0], reverse=True)))\nprint(dict(sorted(fruits.items(), key=lambda item: item[1])))\nprint(dict(sorted(fruits.items(), key=lambda item: item[1], reverse=True)))",
+   "explain": "items() gives (key, value) pairs. item[0] sorts by name, item[1] by calories.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Objects",
+   "code": "class Fruit:\n    def __init__(self, name, calories):\n        self.name = name\n        self.calories = calories\n\n    def __repr__(self):\n        return f\"{self.name}: {self.calories}\"\n\n\nfruits = [Fruit(\"banana\", 105),\n          Fruit(\"apple\", 72),\n          Fruit(\"orange\", 73),\n          Fruit(\"coconut\", 354)]\n\nprint(sorted(fruits, key=lambda fruit: fruit.name))\nprint(sorted(fruits, key=lambda fruit: fruit.calories))\nprint(sorted(fruits, key=lambda fruit: fruit.calories, reverse=True))",
+   "explain": "The lambda receives one Fruit at a time and returns the attribute to sort by.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "my_list.sort()",
+   "meaning": "Sort a list in place"
+  },
+  {
+   "code": "my_list.sort(reverse=True)",
+   "meaning": "Sort in reverse order"
+  },
+  {
+   "code": "tuple(sorted(my_tuple))",
+   "meaning": "Sort a tuple and keep it a tuple"
+  },
+  {
+   "code": "dict(sorted(d.items(), key=lambda item: item[1]))",
+   "meaning": "Sort a dictionary by value"
+  },
+  {
+   "code": "sorted(objects, key=lambda obj: obj.attr)",
+   "meaning": "Sort objects by an attribute"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Calling .sort() on a tuple.",
+   "fix": "Tuples have no sort method (AttributeError). Use sorted(), and tuple() if you need a tuple back.",
+   "code": "fruits = (\"banana\", \"apple\")\nfruits.sort()"
+  },
+  {
+   "mistake": "Writing fruits = fruits.sort().",
+   "fix": "sort() returns None, so you lose the list. Either call fruits.sort() on its own line or use fruits = sorted(fruits).",
+   "code": null
+  },
+  {
+   "mistake": "Sorting a dictionary with sorted(fruits).",
+   "fix": "That returns only the sorted keys; the values are lost. Use dict(sorted(fruits.items(), ...)).",
+   "code": null
+  },
+  {
+   "mistake": "Mixing up item[0] and item[1].",
+   "fix": "In a (key, value) pair, index 0 is the key and index 1 is the value.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "Since Python 3.7, dictionaries keep insertion order, which is why dict(sorted(...)) stays sorted.",
+  "Uppercase letters sort before lowercase ones ('Zebra' < 'apple'). Use key=str.lower for case-insensitive sorting.",
+  "sorted() can also sort a list without changing the original, which is often safer than sort()."
+ ],
+ "guided": [
+  {
+   "prompt": "Sort the dictionary by calories, lowest first. Expected: `{'apple': 72, 'orange': 73, 'banana': 105, 'coconut': 354}`.",
+   "starter": "fruits = {\"banana\": 105, \"orange\": 73, \"apple\": 72, \"coconut\": 354}\nfruits = dict(sorted(fruits.items(), key=lambda item: item[___]))\nprint(fruits)",
+   "solution": "fruits = {\"banana\": 105, \"orange\": 73, \"apple\": 72, \"coconut\": 354}\nfruits = dict(sorted(fruits.items(), key=lambda item: item[1]))\nprint(fruits)",
+   "hint": "Each item is a (name, calories) tuple. Which index holds the calories?",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "[1, 2, 3, 4, 5]",
+   "code": "numbers = [3, 1, 5, 2, 4]\nnumbers.sort()\nprint(numbers)"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "['apple', 'banana', 'coconut', 'orange']",
+   "code": "fruits = {\"banana\": 105, \"orange\": 73, \"apple\": 72, \"coconut\": 354}\nprint(sorted(fruits))"
+  },
+  {
+   "kind": "debug",
+   "question": "This raises AttributeError: 'tuple' object has no attribute 'sort'. Fix it.",
+   "answer": "fruits = tuple(sorted(fruits))",
+   "code": "fruits = (\"banana\", \"orange\", \"apple\")\nfruits.sort()"
+  }
+ ],
+ "takeaways": [
+  "Lists: my_list.sort() (in place). Everything else: sorted() (returns a new list).",
+  "reverse=True flips the order for both.",
+  "Dictionaries: dict(sorted(d.items(), key=lambda item: item[0 or 1])).",
+  "Objects: sorted(objects, key=lambda obj: obj.attribute)."
+ ],
+ "cards": [
+  {
+   "kind": "concept",
+   "front": "Difference between list.sort() and sorted()?",
+   "back": "sort() is a list method that sorts in place and returns None. sorted() works on any iterable and returns a new list.",
+   "code": null,
+   "id": "py064-c1"
+  },
+  {
+   "kind": "syntax",
+   "front": "Sort the dictionary prices by value, highest first.",
+   "back": "dict(sorted(prices.items(), key=lambda item: item[1], reverse=True))",
+   "code": null,
+   "id": "py064-c2"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "('orange', 'coconut', 'banana', 'apple')",
+   "code": "fruits = (\"banana\", \"orange\", \"apple\", \"coconut\")\nprint(tuple(sorted(fruits, reverse=True)))",
+   "id": "py064-c3"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "None",
+   "code": "fruits = [\"banana\", \"apple\"]\nfruits = fruits.sort()\nprint(fruits)",
+   "id": "py064-c4"
+  },
+  {
+   "kind": "debug",
+   "front": "Why did the calories disappear?",
+   "back": "sorted(fruits) on a dict sorts only the keys. Use dict(sorted(fruits.items())).",
+   "code": "fruits = {\"banana\": 105, \"apple\": 72}\nfruits = sorted(fruits)",
+   "id": "py064-c5"
+  },
+  {
+   "kind": "explain",
+   "front": "What does key=lambda fruit: fruit.calories do in sorted()?",
+   "back": "For each Fruit object, sorted() calls the lambda and compares the returned calories, so the objects are ordered by calories.",
+   "code": null,
+   "id": "py064-c6"
+  },
+  {
+   "kind": "apply",
+   "front": "Sort a list of Student objects by gpa, best first.",
+   "back": "sorted(students, key=lambda student: student.gpa, reverse=True)",
+   "code": null,
+   "id": "py064-c7"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Sort the fruit list",
+   "objective": "Use sort() and reverse=True on a list.",
+   "prompt": "Sort `fruits` alphabetically and print it. Then sort it in reverse alphabetical order and print\nit again.",
+   "example_in": "(no input)",
+   "example_out": "['apple', 'banana', 'coconut', 'orange']\n['orange', 'coconut', 'banana', 'apple']",
+   "starter": "fruits = [\"banana\", \"orange\", \"apple\", \"coconut\"]\n\nprint(fruits)",
+   "hints": [
+    "fruits.sort() sorts the list itself.",
+    "fruits.sort(reverse=True) for reverse order."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "['apple', 'banana', 'coconut', 'orange']",
+      "['orange', 'coconut', 'banana', 'apple']"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "fruits == ['orange', 'coconut', 'banana', 'apple']",
+     "name": "the list itself ends reversed",
+     "rand": null
+    }
+   ],
+   "solution": "fruits = [\"banana\", \"orange\", \"apple\", \"coconut\"]\n\nfruits.sort()\nprint(fruits)\nfruits.sort(reverse=True)\nprint(fruits)",
+   "explain": "sort() rearranges the existing list. reverse=True gives descending order.",
+   "id": "py064-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Sort a tuple",
+   "objective": "Use sorted() on a tuple and keep it a tuple.",
+   "prompt": "The starter crashes with AttributeError. Make `fruits` a tuple in reverse alphabetical order and\nprint it.",
+   "example_in": "(no input)",
+   "example_out": "('orange', 'coconut', 'banana', 'apple')",
+   "starter": "fruits = (\"banana\", \"orange\", \"apple\", \"coconut\")\nfruits.sort(reverse=True)\nprint(fruits)",
+   "hints": [
+    "Tuples have no sort method: use sorted(fruits, reverse=True).",
+    "sorted() returns a list. Wrap it in tuple(...)."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "('orange', 'coconut', 'banana', 'apple')"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "isinstance(fruits, tuple)",
+     "name": "still a tuple",
+     "rand": null
+    }
+   ],
+   "solution": "fruits = (\"banana\", \"orange\", \"apple\", \"coconut\")\nfruits = tuple(sorted(fruits, reverse=True))\nprint(fruits)",
+   "explain": "sorted() works on any iterable and returns a list; tuple() casts it back.",
+   "id": "py064-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Calorie chart",
+   "objective": "Sort a dictionary by key and by value without losing the values.",
+   "prompt": "From `fruits`, build two new dictionaries:\n- `by_name`: sorted alphabetically by fruit name\n- `by_calories`: sorted by calories, highest first\nPrint both.",
+   "example_in": "(no input)",
+   "example_out": "{'apple': 72, 'banana': 105, 'coconut': 354, 'orange': 73}\n{'coconut': 354, 'banana': 105, 'orange': 73, 'apple': 72}",
+   "starter": "fruits = {\"banana\": 105, \"orange\": 73, \"apple\": 72, \"coconut\": 354}\n\nby_name = sorted(fruits)\nby_calories = fruits\n\nprint(by_name)\nprint(by_calories)",
+   "hints": [
+    "sorted(fruits) keeps only the keys. Sort fruits.items() instead.",
+    "dict(sorted(fruits.items())) sorts by key.",
+    "key=lambda item: item[1], reverse=True sorts by value, highest first."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "isinstance(by_name, dict) and list(by_name) == ['apple', 'banana', 'coconut', 'orange'] and by_name['coconut'] == 354",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "isinstance(by_calories, dict) and list(by_calories) == ['coconut', 'banana', 'orange', 'apple']",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [
+      "{'apple': 72, 'banana': 105, 'coconut': 354, 'orange': 73}",
+      "{'coconut': 354, 'banana': 105, 'orange': 73, 'apple': 72}"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "fruits = {\"banana\": 105, \"orange\": 73, \"apple\": 72, \"coconut\": 354}\n\nby_name = dict(sorted(fruits.items(), key=lambda item: item[0]))\nby_calories = dict(sorted(fruits.items(), key=lambda item: item[1], reverse=True))\n\nprint(by_name)\nprint(by_calories)",
+   "explain": "items() gives (name, calories) tuples. Index 0 sorts by name, index 1 by calories, and dict() rebuilds the dictionary.",
+   "id": "py064-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Fruit rankings",
+   "objective": "Sort objects with a key function without changing the original list.",
+   "prompt": "Using the Fruit class, write:\n- `lightest_first(fruits)`: a **new** list sorted by calories, lowest first. Fruits with the same\n  calories are ordered by name.\n- `top(fruits, n)`: a list of the **names** of the n fruits with the most calories.\nDon't change the original list.",
+   "example_in": "top(fruits, 2)",
+   "example_out": "['coconut', 'banana']",
+   "starter": "class Fruit:\n    def __init__(self, name, calories):\n        self.name = name\n        self.calories = calories\n\n    def __repr__(self):\n        return f\"{self.name}: {self.calories}\"\n\n\nfruits = [Fruit(\"banana\", 105), Fruit(\"plum\", 30), Fruit(\"apple\", 72),\n          Fruit(\"fig\", 30), Fruit(\"coconut\", 354)]\n\n\ndef lightest_first(fruits):\n    pass\n\n\ndef top(fruits, n):\n    pass",
+   "hints": [
+    "sorted(..., key=lambda fruit: fruit.calories) returns a new list.",
+    "For ties, the key can return a tuple: (fruit.calories, fruit.name).",
+    "top: sort by calories with reverse=True, take the first n with slicing [:n], then collect the names."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "[f.name for f in lightest_first(fruits)] == ['fig', 'plum', 'apple', 'banana', 'coconut']",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "top(fruits, 2) == ['coconut', 'banana'] and top(fruits, 1) == ['coconut']",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lightest_first(fruits), top(fruits, 3))[0] is not fruits and fruits[0].name == 'banana'",
+     "name": "original list unchanged",
+     "rand": null
+    }
+   ],
+   "solution": "class Fruit:\n    def __init__(self, name, calories):\n        self.name = name\n        self.calories = calories\n\n    def __repr__(self):\n        return f\"{self.name}: {self.calories}\"\n\n\nfruits = [Fruit(\"banana\", 105), Fruit(\"plum\", 30), Fruit(\"apple\", 72),\n          Fruit(\"fig\", 30), Fruit(\"coconut\", 354)]\n\n\ndef lightest_first(fruits):\n    return sorted(fruits, key=lambda fruit: (fruit.calories, fruit.name))\n\n\ndef top(fruits, n):\n    ranked = sorted(fruits, key=lambda fruit: fruit.calories, reverse=True)\n    return [fruit.name for fruit in ranked[:n]]",
+   "explain": "sorted() never changes its input. A tuple key compares calories first and only looks at the name when calories are equal (going beyond the video).",
+   "id": "py064-e4"
+  }
+ ],
+ "video": {
+  "number": 64,
+  "id": "cd-vtiO5chk",
+  "duration": 748,
+  "title": "Python SORTING is easy (sort of)",
+  "url": "https://www.youtube.com/watch?v=cd-vtiO5chk&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "064_python-sorting-is-easy-sort-of",
+ "notebook": "notebooks/python/064_python-sorting-is-easy-sort-of.ipynb",
+ "phase": "p1",
+ "module": "p1m6",
+ "module_title": "Advanced Python & libraries"
+}

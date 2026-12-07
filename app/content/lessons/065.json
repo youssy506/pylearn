@@ -1,0 +1,350 @@
+{
+ "number": 65,
+ "summary": "The zip() function combines multiple iterables (lists, tuples, sets, dictionaries) into a single\niterator, which makes managing multiple indices easier. With a list of names (Spongebob, Patrick,\nSquidward) and a list of ages (30, 35, 50), `data = zip(names, ages)` gives a zip object whose\nelements are tuples like (\"Spongebob\", 30). You can typecast it with list() (a 2D list of tuples),\nset(), tuple() or dict(). Usually you loop through it and unpack each tuple:\n`for name, age in data: print(f\"{name} is {age} years old\")`. You can zip more than two iterables:\nadding a jobs list (cook, unemployed, cashier) gives \"Spongebob is a 30 year old cook\".",
+ "objectives": [
+  "Combine parallel lists with zip()",
+  "Unpack zipped tuples in a for loop",
+  "Typecast a zip object to a list, tuple, set or dict",
+  "Zip three or more iterables together"
+ ],
+ "why": "Data often arrives as parallel columns: names and scores, items and prices, x and y values. zip()\nwalks them together without fiddly index variables.",
+ "terms": [
+  "zip()",
+  "iterable",
+  "iterator",
+  "zip object",
+  "unpacking",
+  "typecasting"
+ ],
+ "concepts": [
+  {
+   "term": "zip()",
+   "text": "zip(a, b) pairs the first element of a with the first of b, the second with the second, and so on. Each pair is a tuple."
+  },
+  {
+   "term": "Zip object",
+   "text": "zip() returns a lazy zip object. Printing it shows something like <zip object at 0x...>, not the pairs."
+  },
+  {
+   "term": "Typecasting",
+   "text": "list(zip(...)) gives a list of tuples, tuple(...) a tuple of tuples, set(...) a set of tuples, and dict(zip(keys, values)) a dictionary."
+  },
+  {
+   "term": "Unpacking in a loop",
+   "text": "`for name, age in zip(names, ages):` puts each tuple's two values straight into two variables."
+  },
+  {
+   "term": "More than two",
+   "text": "zip(names, ages, jobs) gives 3-tuples; unpack with `for name, age, job in ...`."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Two lists, one loop",
+   "code": "names = [\"Spongebob\", \"Patrick\", \"Squidward\"]\nages = [30, 35, 50]\n\nfor name, age in zip(names, ages):\n    print(f\"{name} is {age} years old\")",
+   "explain": "No index variable needed: zip pairs the elements for you.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Typecasting the zip object",
+   "code": "names = [\"Spongebob\", \"Patrick\", \"Squidward\"]\nages = [30, 35, 50]\n\nprint(list(zip(names, ages)))\nprint(tuple(zip(names, ages)))\nprint(dict(zip(names, ages)))",
+   "explain": "The same pairs as a list, a tuple and a dictionary (names become keys).",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Three iterables",
+   "code": "names = [\"Spongebob\", \"Patrick\", \"Squidward\"]\nages = [30, 35, 50]\njobs = [\"cook\", \"unemployed\", \"cashier\"]\n\nfor name, age, job in zip(names, ages, jobs):\n    print(f\"{name} is a {age} year old {job}\")",
+   "explain": "Each element is now a 3-tuple.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "zip(a, b)",
+   "meaning": "Pair up elements of two iterables"
+  },
+  {
+   "code": "for x, y in zip(a, b):",
+   "meaning": "Loop and unpack each pair"
+  },
+  {
+   "code": "list(zip(a, b))",
+   "meaning": "List of tuples"
+  },
+  {
+   "code": "dict(zip(keys, values))",
+   "meaning": "Build a dictionary"
+  },
+  {
+   "code": "zip(a, b, c)",
+   "meaning": "Three (or more) iterables"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Printing the zip object and expecting the pairs.",
+   "fix": "You'll see <zip object at ...>. Loop over it or typecast it with list().",
+   "code": null
+  },
+  {
+   "mistake": "Looping over the same zip object twice.",
+   "fix": "A zip object is an iterator: it's used up after one pass. Call zip() again or store list(zip(...)).",
+   "code": null
+  },
+  {
+   "mistake": "Unpacking into the wrong number of variables.",
+   "fix": "zip(names, ages, jobs) gives 3 values per tuple, so `for name, age in ...` raises ValueError.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "If the iterables have different lengths, zip() stops at the shortest one and silently ignores the rest.",
+  "The zip object being used up after one loop is why the video re-creates it or typecasts it."
+ ],
+ "guided": [
+  {
+   "prompt": "Zip the lists and unpack each pair. Expected first line: `Spongebob is 30 years old`.",
+   "starter": "names = [\"Spongebob\", \"Patrick\", \"Squidward\"]\nages = [30, 35, 50]\n\nfor name, age in ___(names, ages):\n    print(f\"{name} is {age} years old\")",
+   "solution": "names = [\"Spongebob\", \"Patrick\", \"Squidward\"]\nages = [30, 35, 50]\n\nfor name, age in zip(names, ages):\n    print(f\"{name} is {age} years old\")",
+   "hint": "The function that pairs up elements has a 3-letter name.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "[('a', 1), ('b', 2)]",
+   "code": "print(list(zip(['a', 'b'], [1, 2])))"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "{'Spongebob': 30, 'Patrick': 35}",
+   "code": "print(dict(zip([\"Spongebob\", \"Patrick\"], [30, 35])))"
+  },
+  {
+   "kind": "concept",
+   "question": "What type is each element of a zip object made from two lists?",
+   "answer": "A tuple, such as ('Spongebob', 30).",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "zip() combines iterables into one iterator of tuples.",
+  "Unpack in the loop: for a, b in zip(x, y).",
+  "Typecast with list(), tuple(), set() or dict().",
+  "Works with any number of iterables."
+ ],
+ "cards": [
+  {
+   "kind": "concept",
+   "front": "What does zip() do?",
+   "back": "Combines multiple iterables into a single iterator of tuples: first with first, second with second, and so on.",
+   "code": null,
+   "id": "py065-c1"
+  },
+  {
+   "kind": "syntax",
+   "front": "Make a dictionary from the lists keys and values.",
+   "back": "dict(zip(keys, values))",
+   "code": null,
+   "id": "py065-c2"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "Patrick 35",
+   "code": "names = [\"Spongebob\", \"Patrick\"]\nages = [30, 35]\nfor name, age in zip(names, ages):\n    if age > 30:\n        print(name, age)",
+   "id": "py065-c3"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "2",
+   "code": "print(len(list(zip([1, 2, 3], [\"a\", \"b\"]))))",
+   "id": "py065-c4"
+  },
+  {
+   "kind": "debug",
+   "front": "Why does the second loop print nothing?",
+   "back": "A zip object is an iterator and is used up by the first loop. Recreate it or store list(zip(...)).",
+   "code": "data = zip([\"a\", \"b\"], [1, 2])\nfor pair in data:\n    print(pair)\nfor pair in data:\n    print(pair)",
+   "id": "py065-c5"
+  },
+  {
+   "kind": "explain",
+   "front": "Why is zip() nicer than looping with an index over two lists?",
+   "back": "You don't manage index variables (names[i], ages[i]); the elements arrive already paired and can be unpacked into readable names.",
+   "code": null,
+   "id": "py065-c6"
+  },
+  {
+   "kind": "apply",
+   "front": "You have lists items and prices. Print 'item: price' for each.",
+   "back": "for item, price in zip(items, prices):\n    print(f\"{item}: {price}\")",
+   "code": null,
+   "id": "py065-c7"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Who is how old?",
+   "objective": "Loop over two lists together with zip().",
+   "prompt": "Print `Spongebob is 30 years old`, `Patrick is 35 years old` and `Squidward is 50 years old`\nusing zip() and unpacking.",
+   "example_in": "(no input)",
+   "example_out": "Spongebob is 30 years old\nPatrick is 35 years old\nSquidward is 50 years old",
+   "starter": "names = [\"Spongebob\", \"Patrick\", \"Squidward\"]\nages = [30, 35, 50]\n\nfor name in names:\n    print(f\"{name} is ??? years old\")",
+   "hints": [
+    "for name, age in zip(names, ages):",
+    "print(f\"{name} is {age} years old\")"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Spongebob is 30 years old",
+      "Patrick is 35 years old",
+      "Squidward is 50 years old"
+     ],
+     "absent": [
+      "???"
+     ],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "names = [\"Spongebob\", \"Patrick\", \"Squidward\"]\nages = [30, 35, 50]\n\nfor name, age in zip(names, ages):\n    print(f\"{name} is {age} years old\")",
+   "explain": "zip pairs each name with the age in the same position, and the loop unpacks each pair.",
+   "id": "py065-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Typecast the zip",
+   "objective": "Turn zipped data into a list and a dictionary.",
+   "prompt": "Create `pairs` (a list of (name, age) tuples) and `people` (a dictionary name -> age) using zip().",
+   "example_in": "(no input)",
+   "example_out": "people['Patrick'] == 35",
+   "starter": "names = [\"Spongebob\", \"Patrick\", \"Squidward\"]\nages = [30, 35, 50]\n\npairs = zip(names, ages)\npeople = {}\n\nprint(pairs)\nprint(people)",
+   "hints": [
+    "print(zip(...)) only shows the object. Wrap it in list().",
+    "dict(zip(names, ages)) builds the dictionary."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "pairs == [('Spongebob', 30), ('Patrick', 35), ('Squidward', 50)]",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "people == {'Spongebob': 30, 'Patrick': 35, 'Squidward': 50}",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "names = [\"Spongebob\", \"Patrick\", \"Squidward\"]\nages = [30, 35, 50]\n\npairs = list(zip(names, ages))\npeople = dict(zip(names, ages))\n\nprint(pairs)\nprint(people)",
+   "explain": "Each zip object is used once, so create a fresh one for the dict. dict() treats each 2-tuple as key, value.",
+   "id": "py065-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Three columns",
+   "objective": "Zip three iterables and unpack three values.",
+   "prompt": "Add the jobs to the loop so it prints `Spongebob is a 30 year old cook`,\n`Patrick is a 35 year old unemployed` and `Squidward is a 50 year old cashier`.",
+   "example_in": "(no input)",
+   "example_out": "Spongebob is a 30 year old cook\n...",
+   "starter": "names = [\"Spongebob\", \"Patrick\", \"Squidward\"]\nages = [30, 35, 50]\njobs = [\"cook\", \"unemployed\", \"cashier\"]\n\nfor name, age in zip(names, ages):\n    print(f\"{name} is {age} years old\")",
+   "hints": [
+    "zip(names, ages, jobs)",
+    "for name, age, job in ..."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Spongebob is a 30 year old cook",
+      "Patrick is a 35 year old unemployed",
+      "Squidward is a 50 year old cashier"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "names = [\"Spongebob\", \"Patrick\", \"Squidward\"]\nages = [30, 35, 50]\njobs = [\"cook\", \"unemployed\", \"cashier\"]\n\nfor name, age, job in zip(names, ages, jobs):\n    print(f\"{name} is a {age} year old {job}\")",
+   "explain": "Three iterables give 3-tuples, unpacked into three loop variables.",
+   "id": "py065-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Receipt and leaderboard",
+   "objective": "Combine zip() with calculations and sorting.",
+   "prompt": "Write two functions:\n- `receipt(items, prices, quantities)` prints one line per item like `Pizza x2 = $17.98` and\n  returns the total as a float (rounded to 2 decimals)\n- `leaderboard(names, scores)` returns a list of (name, score) tuples, highest score first",
+   "example_in": "receipt([\"Pizza\"], [8.99], [2])",
+   "example_out": "Pizza x2 = $17.98\n(returns 17.98)",
+   "starter": "def receipt(items, prices, quantities):\n    total = 0\n    return total\n\n\ndef leaderboard(names, scores):\n    return []\n\n\ntotal = receipt([\"Pizza\", \"Soda\"], [8.99, 1.50], [2, 3])\nprint(f\"Total: ${total:.2f}\")\nprint(leaderboard([\"Spongebob\", \"Patrick\", \"Sandy\"], [80, 55, 97]))",
+   "hints": [
+    "for item, price, quantity in zip(items, prices, quantities):",
+    "Line: f\"{item} x{quantity} = ${price * quantity:.2f}\"; add price * quantity to total.",
+    "leaderboard: sorted(zip(names, scores), key=lambda pair: pair[1], reverse=True)"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Pizza x2 = $17.98",
+      "Soda x3 = $4.50",
+      "Total: $22.48"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "receipt(['a', 'b'], [1.0, 2.5], [3, 2]) == 8.0",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "leaderboard(['Spongebob', 'Patrick', 'Sandy'], [80, 55, 97]) == [('Sandy', 97), ('Spongebob', 80), ('Patrick', 55)]",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "def receipt(items, prices, quantities):\n    total = 0\n    for item, price, quantity in zip(items, prices, quantities):\n        cost = price * quantity\n        print(f\"{item} x{quantity} = ${cost:.2f}\")\n        total += cost\n    return round(total, 2)\n\n\ndef leaderboard(names, scores):\n    return sorted(zip(names, scores), key=lambda pair: pair[1], reverse=True)\n\n\ntotal = receipt([\"Pizza\", \"Soda\"], [8.99, 1.50], [2, 3])\nprint(f\"Total: ${total:.2f}\")\nprint(leaderboard([\"Spongebob\", \"Patrick\", \"Sandy\"], [80, 55, 97]))",
+   "explain": "zip keeps parallel lists in step. sorted() with a lambda key (lesson 64) ranks the zipped pairs by score.",
+   "id": "py065-e4"
+  }
+ ],
+ "video": {
+  "number": 65,
+  "id": "5WK3j2erJW4",
+  "duration": 201,
+  "title": "Learn Python zip() in 3 minutes!",
+  "url": "https://www.youtube.com/watch?v=5WK3j2erJW4&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "065_zip",
+ "notebook": "notebooks/python/065_zip.ipynb",
+ "phase": "p1",
+ "module": "p1m6",
+ "module_title": "Advanced Python & libraries"
+}

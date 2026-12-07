@@ -1,0 +1,376 @@
+{
+ "number": 36,
+ "summary": "An iterable is any object or collection that can return its elements one at a time, so it can be\nlooped over. The video loops over a list (with a descriptive loop variable), walks it backwards with\nreversed(), changes print's line ending with end=, then iterates a tuple, a set (and shows that\nreversed() on a set raises TypeError), the characters of a string, and a dictionary: plain iteration\ngives the keys, .values() gives the values and .items() gives key/value pairs.",
+ "objectives": [
+  "Define an iterable and name the built-in ones: list, tuple, set, string, dict",
+  "Loop over each kind of iterable with a descriptive loop variable",
+  "Use reversed() and know that sets can't be reversed",
+  "Control line endings with print(..., end=...)",
+  "Choose between iterating a dict directly, .values() and .items()"
+ ],
+ "why": "Almost every program processes collections: lines of a file, rows of data, letters of a word.\nKnowing that one `for` loop works on *all* iterables, and what each one hands you (a dict\ngives keys!), saves you from a whole class of bugs.",
+ "terms": [
+  "iterable",
+  "iterate",
+  "reversed()",
+  "end=",
+  "keys()",
+  "values()",
+  "items()"
+ ],
+ "concepts": [
+  {
+   "term": "Iterable",
+   "text": "Any object that can give you its elements one at a time. If you can write `for x in thing:`, thing is iterable."
+  },
+  {
+   "term": "Loop variable",
+   "text": "The temporary name each element gets during the loop. Name it for what it holds: `for number in numbers`, `for fruit in fruits`, not `blah`."
+  },
+  {
+   "term": "reversed(iterable)",
+   "text": "Walks a sequence from the end. Works on lists, tuples and strings. Sets have no order, so `reversed(a_set)` raises TypeError."
+  },
+  {
+   "term": "print(..., end=...)",
+   "text": "print() normally ends with a newline. `end=\" \"` (or \"-\", or \" - \") puts something else there, so values stay on one line."
+  },
+  {
+   "term": "Iterating a dict",
+   "text": "`for key in d` gives the **keys** only. `d.values()` gives the values. `d.items()` gives (key, value) pairs you unpack: `for key, value in d.items()`."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Lists, reversed() and end=",
+   "code": "numbers = [1, 2, 3, 4, 5]\n\nfor number in numbers:\n    print(number, end=\" \")\nprint()\n\nfor number in reversed(numbers):\n    print(number, end=\" - \")",
+   "explain": "The first loop prints `1 2 3 4 5 ` on one line. `print()` with nothing moves to a new line. The second loop counts down with ` - ` after each number.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Strings are iterable too",
+   "code": "name = \"Bro Code\"\n\nfor character in name:\n    print(character, end=\" \")",
+   "explain": "A string hands you one character at a time, including the space.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Three ways to loop over a dictionary",
+   "code": "my_dictionary = {\"A\": 1, \"B\": 2, \"C\": 3}\n\nfor key in my_dictionary:\n    print(key)\n\nfor value in my_dictionary.values():\n    print(value)\n\nfor key, value in my_dictionary.items():\n    print(f\"{key} = {value}\")",
+   "explain": "Plain iteration gives keys (A B C), `.values()` gives 1 2 3, and `.items()` gives both, which we unpack into two loop variables separated by a comma.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "for item in iterable:",
+   "meaning": "Run the body once per element"
+  },
+  {
+   "code": "reversed(sequence)",
+   "meaning": "Iterate a list/tuple/string backwards"
+  },
+  {
+   "code": "print(x, end=\" \")",
+   "meaning": "Print without moving to a new line"
+  },
+  {
+   "code": "for key in d:",
+   "meaning": "Loop over a dict's keys"
+  },
+  {
+   "code": "for value in d.values():",
+   "meaning": "Loop over a dict's values"
+  },
+  {
+   "code": "for key, value in d.items():",
+   "meaning": "Loop over key/value pairs"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Expecting a dictionary loop to give values.",
+   "fix": "Looping over a dict gives its keys. Use .values() or .items().",
+   "code": "grades = {\"Sandy\": \"A\"}\nfor grade in grades:\n    print(grade)   # prints Sandy, not A"
+  },
+  {
+   "mistake": "Calling reversed() on a set.",
+   "fix": "Sets are unordered, so there is no 'backwards'. Convert first, e.g. sorted(my_set, reverse=True).",
+   "code": "fruits = {\"apple\", \"banana\"}\nfor fruit in reversed(fruits):   # TypeError\n    print(fruit)"
+  },
+  {
+   "mistake": "Using .items() with only one loop variable.",
+   "fix": "Each item is a (key, value) pair. Unpack both: `for key, value in d.items():`.",
+   "code": "for pair in d.items():\n    print(pair)   # prints tuples like ('A', 1)"
+  },
+  {
+   "mistake": "Meaningless loop variable names.",
+   "fix": "`for blah in numbers` works but hides intent. Use the singular of the collection: number, fruit, student.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "The order you see when looping over a set of strings can change between runs of the program, because sets don't keep any order. Lists, tuples, strings and dicts (Python 3.7+) keep their order.",
+  "`.items()` returns (key, value) tuples. `for key, value in ...` is tuple unpacking, the same as `key, value = ('A', 1)`."
+ ],
+ "guided": [
+  {
+   "prompt": "Print each key and value of `prices` as `apple costs 0.5`, one per line.",
+   "starter": "prices = {\"apple\": 0.5, \"banana\": 0.25}\n\nfor ___, ___ in prices.___():\n    print(f\"{item} costs {price}\")",
+   "solution": "prices = {\"apple\": 0.5, \"banana\": 0.25}\n\nfor item, price in prices.items():\n    print(f\"{item} costs {price}\")",
+   "hint": "You need both the key and the value, so use the method that returns pairs, and two loop variables named item and price.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "c b a",
+   "code": "for letter in reversed(\"abc\"):\n    print(letter, end=\" \")"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "x\ny",
+   "code": "d = {\"x\": 10, \"y\": 20}\nfor k in d:\n    print(k)"
+  },
+  {
+   "kind": "debug",
+   "question": "This raises TypeError. Why, and how could you fix it?",
+   "answer": "Sets have no order so they can't be reversed. Use sorted(nums, reverse=True), or convert to a list first.",
+   "code": "nums = {3, 1, 2}\nfor n in reversed(nums):\n    print(n)"
+  }
+ ],
+ "takeaways": [
+  "An iterable gives its elements one at a time; `for` works on all of them.",
+  "reversed() works on lists, tuples and strings, but not sets.",
+  "`end=` replaces print's newline.",
+  "Dicts: plain loop → keys, `.values()` → values, `.items()` → (key, value) pairs."
+ ],
+ "cards": [
+  {
+   "kind": "concept",
+   "front": "What makes an object 'iterable'?",
+   "back": "It can return its elements one at a time, so you can loop over it with `for`.",
+   "code": null,
+   "id": "py036-c1"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "1-2-3-",
+   "code": "for n in [1, 2, 3]:\n    print(n, end=\"-\")",
+   "id": "py036-c2"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "A = 1\nB = 2",
+   "code": "d = {\"A\": 1, \"B\": 2}\nfor key, value in d.items():\n    print(f\"{key} = {value}\")",
+   "id": "py036-c3"
+  },
+  {
+   "kind": "debug",
+   "front": "Why does this print the names instead of the grades?",
+   "back": "Looping over a dict gives its keys. Use grades.values() for the grades (or .items() for both).",
+   "code": "grades = {\"Sandy\": \"A\", \"Patrick\": \"D\"}\nfor grade in grades:\n    print(grade)",
+   "id": "py036-c4"
+  },
+  {
+   "kind": "explain",
+   "front": "Why can't you call reversed() on a set?",
+   "back": "A set has no defined order, so 'backwards' has no meaning. reversed() needs a sequence with positions (list, tuple, string).",
+   "code": null,
+   "id": "py036-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "You want to print every character of a word on one line separated by spaces. What do you write?",
+   "back": "for character in word:\n    print(character, end=\" \")",
+   "code": null,
+   "id": "py036-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Countdown on one line",
+   "objective": "Use reversed() and end= together.",
+   "prompt": "Given `numbers = [1, 2, 3, 4, 5]`, print the numbers backwards on ONE line separated by spaces:\n\n    5 4 3 2 1",
+   "example_in": "(no input)",
+   "example_out": "5 4 3 2 1",
+   "starter": "numbers = [1, 2, 3, 4, 5]\n\nfor number in numbers:\n    print(number)",
+   "hints": [
+    "Two changes: the order and the line ending.",
+    "Wrap the list in reversed(...) and give print an end= argument.",
+    "for number in reversed(numbers):\n    print(number, end=\" \")"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "5 4 3 2 1"
+     ],
+     "absent": [],
+     "check": null,
+     "name": "prints 5 4 3 2 1 on one line",
+     "rand": null
+    }
+   ],
+   "solution": "numbers = [1, 2, 3, 4, 5]\n\nfor number in reversed(numbers):\n    print(number, end=\" \")",
+   "explain": "reversed() hands the loop the elements from last to first, and end=\" \" replaces each newline with a space so everything stays on one line.",
+   "id": "py036-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Spell it out",
+   "objective": "Iterate over a string read from the user.",
+   "prompt": "Ask for a word and print its letters on one line separated by spaces.",
+   "example_in": "Python",
+   "example_out": "P y t h o n",
+   "starter": "word = input(\"Enter a word: \")",
+   "hints": [
+    "A string is iterable: `for letter in word:`.",
+    "Use print(letter, end=\" \")."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "Python"
+     ],
+     "expect": [
+      "P y t h o n"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "Bro"
+     ],
+     "expect": [
+      "B r o"
+     ],
+     "absent": [
+      "Bro"
+     ],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "word = input(\"Enter a word: \")\n\nfor letter in word:\n    print(letter, end=\" \")",
+   "explain": "Looping over a string gives one character per iteration; end=\" \" puts a space after each instead of a newline.",
+   "id": "py036-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Grade report",
+   "objective": "Use .items() and .values() on a dictionary.",
+   "prompt": "Using the `grades` dictionary in the starter:\n\n1. print each student and grade as `Sandy: 90`, one per line\n2. then print the average grade as `Average: 77.5`\n\nUse .items() for step 1 and .values() for step 2.",
+   "example_in": "(no input)",
+   "example_out": "Sandy: 90\nSquidward: 80\nSpongeBob: 75\nPatrick: 65\nAverage: 77.5",
+   "starter": "grades = {\"Sandy\": 90, \"Squidward\": 80, \"SpongeBob\": 75, \"Patrick\": 65}",
+   "hints": [
+    "`for student, grade in grades.items():` gives you both parts.",
+    "Add up the values in a second loop over grades.values(), then divide by len(grades).",
+    "total = 0\nfor grade in grades.values():\n    total += grade\nprint(f\"Average: {total / len(grades)}\")"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Sandy: 90",
+      "Squidward: 80",
+      "SpongeBob: 75",
+      "Patrick: 65",
+      "Average: 77.5"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "len(grades) == 4",
+     "name": "grades dictionary unchanged",
+     "rand": null
+    }
+   ],
+   "solution": "grades = {\"Sandy\": 90, \"Squidward\": 80, \"SpongeBob\": 75, \"Patrick\": 65}\n\nfor student, grade in grades.items():\n    print(f\"{student}: {grade}\")\n\ntotal = 0\nfor grade in grades.values():\n    total += grade\nprint(f\"Average: {total / len(grades)}\")",
+   "explain": ".items() yields (key, value) pairs we unpack into student and grade. .values() gives just the numbers to add up; len() of a dict counts its keys. (sum(grades.values()) is a shortcut you'll meet later.)",
+   "id": "py036-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Reverse anything",
+   "objective": "Handle the one built-in iterable that reversed() rejects.",
+   "prompt": "Write a function `reverse_items(collection)` that returns a **list** of the items in reverse order.\n\n- lists, tuples and strings: simply reverse them\n- sets have no order, so for a set return its items sorted from largest to smallest\n\n`reverse_items([1, 2, 3])` → `[3, 2, 1]`, `reverse_items(\"abc\")` → `['c', 'b', 'a']`,\n`reverse_items({3, 1, 2})` → `[3, 2, 1]`",
+   "example_in": "reverse_items((1, 2))",
+   "example_out": "[2, 1]",
+   "starter": "def reverse_items(collection):\n    return list(reversed(collection))",
+   "hints": [
+    "The starter works for everything except sets. What error does a set give?",
+    "Check the type first: `if type(collection) == set:` (or isinstance(collection, set)).",
+    "For a set: `return sorted(collection, reverse=True)`."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "reverse_items([1, 2, 3]) == [3, 2, 1]",
+     "name": "list",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "reverse_items('abc') == ['c', 'b', 'a']",
+     "name": "string",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "reverse_items((1, 2)) == [2, 1]",
+     "name": "tuple",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "reverse_items({3, 1, 2}) == [3, 2, 1]",
+     "name": "set",
+     "rand": null
+    }
+   ],
+   "solution": "def reverse_items(collection):\n    if isinstance(collection, set):\n        return sorted(collection, reverse=True)\n    return list(reversed(collection))",
+   "explain": "reversed() needs positions, which sets don't have, so it raises TypeError. Sorting gives the set an order we can control; reverse=True sorts from largest to smallest. list() turns the reversed iterator into a real list.",
+   "id": "py036-e4"
+  }
+ ],
+ "video": {
+  "number": 36,
+  "id": "VL_g3LjsFqs",
+  "duration": 390,
+  "title": "Learn Python iterables in 6 minutes!",
+  "url": "https://www.youtube.com/watch?v=VL_g3LjsFqs&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "036_iterables",
+ "notebook": "notebooks/python/036_iterables.ipynb",
+ "phase": "p1",
+ "module": "p1m4",
+ "module_title": "Functions, scope & modules"
+}

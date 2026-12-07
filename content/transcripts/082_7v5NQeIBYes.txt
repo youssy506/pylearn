@@ -1,0 +1,47 @@
+# 082 Python PyQt5 IMAGES are easy! (https://youtu.be/7v5NQeIBYes)
+[00:00] what is going on everybody in today's video I'm going to show you how we can add images to Pi qt5 you will need an image to work with me I'll be using my
+[00:09] profile picture for my YouTube channel feel free to take a moment to find a picture of your own maybe a profile picture of yourself we will need the
+[00:16] following Imports Q label the most common and straightforward approach to displaying an image is to add an image
+[00:25] to a label in order to display it then we will need this other import from PI
+[00:31] qt5 that's the package then the module of QT GUI import the class of
+[00:40] qix map the class of qix map it's used for handling images and provides functionality for loading manipulating
+[00:49] and displaying images we will load our image to a q pix map object then add this qix map object to a label in order
+[00:57] to display it within our Constructor of our main window we will create a label
+[01:03] label equals call the Q label Constructor then pass in self self
+[01:10] refers to the window object our window will be the parent widget our label widget is one of its children once we
+[01:17] have our label we'll set the geometry of the label label. set geometry method we
+[01:24] have to pass in X and Y coordinates as well as a width and height of the label for the coordinates let's say zero for
+[01:33] each the label will appear in the top left corner for the width 250 is good and the height 250 as
+[01:42] well here's my window the label is going to appear in the top left corner however there's nothing added to the label
+[01:49] that's where the widget of Q pix map comes in we will create a PIX map object
+[01:56] equals call The Constructor of Q pix map we have to pass in a string that represents a relative file path or an
+[02:05] absolute file path to our image my image is right next to my main python file I just need the file name the name of my
+[02:13] image is profile pick and this is a JPEG when I run this we don't see our
+[02:20] image we have to add the Pix map object to the label we have to set it here's
+[02:26] how take our label use the set pixmap method and pass in our pixmap
+[02:35] object and now we can see the image however the image doesn't scale according to the size of the label to
+[02:43] enable that we have to call the following method take our label called the set
+[02:50] scaled contents method then pass in true our image will now scale to the size of the
+[02:58] label if we we were to change the size of the label let's say it's 100
+[03:04] pixels it will scale down even further or I could even increase it to
+[03:11] 500 so now the image takes up the entire width and height of the window let's set that back to
+[03:21] 250 there's a few tricks that we can do with positioning of the image we've set our label with an image we can move the
+[03:28] label within the confines of the window currently it's set in the top left corner but here's a few tricks that we can do with positioning with our label
+[03:38] we will set the geometry again so the top left corner is 0 0 for the
+[03:46] cordinates we could pass in 250 and 250 again for the width and the height but if we were to change that here when we
+[03:55] initially create this label we would have to manually change that here as well I think it would be better if we were to get the current width and height of the
+[04:03] label take our label call the width method to get the width same thing applies with the height label. height
+[04:13] method that should work fine let's say we would like to take our image and move it to the right side of our window here's
+[04:22] how with the X cordinate we're going to access self that means our window called
+[04:29] the width method method here's what we have currently we can't see the label it was placed outside of the
+[04:37] confines of the window let's subtract our labels width label.
+[04:45] width I'll put each of these arguments on a new line just to help with readability so now our image is Right
+[04:54] Justified within our window for the bottom right corner we will take the second
+[05:02] argument access self. height that's the height of the window that we're
+[05:08] instantiating minus our labels height and now our image is in the bottom right
+[05:16] corner for the bottom left corner we will set X to be zero now here's the tricky part to have
+[05:26] our image placed in the center of our window we will take the width of the window minus the width of the label / by
+[05:34] two for integer division we'll be using double forward slashes we need our pixels to be whole integers so we're
+[05:42] going to be using integer Division and not standard division we will round to the nearest whole pixel then we will do
+[05:50] this with the height as well and now our image should be in the
+[05:56] middle of our window all right everybody and that is how to add an image to your Pi qt5 application

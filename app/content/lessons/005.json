@@ -1,0 +1,381 @@
+{
+ "number": 5,
+ "summary": "Arithmetic operators (+ - * / ** %), augmented assignment (friends += 1), built-in math\nfunctions round(), abs(), pow(), max(), min(), and the math module (math.pi, math.e,\nmath.sqrt, math.ceil, math.floor). Exercises: circle circumference, circle area and the\nhypotenuse of a right triangle.",
+ "objectives": [
+  "Use + - * / ** % and their augmented forms",
+  "Use % to find remainders and test even/odd",
+  "Call round, abs, pow, max, min",
+  "Import math and use pi, sqrt, ceil, floor"
+ ],
+ "why": "Nearly every program calculates something: totals, conversions, scores, coordinates.\nThe modulus operator in particular shows up everywhere (even/odd, clocks, wrapping around\nlists), and the math module saves you from re-deriving common formulas.",
+ "terms": [],
+ "concepts": [
+  {
+   "term": "Augmented assignment",
+   "text": "x += 1 means x = x + 1. Also -=, *=, /=, **=, %=."
+  },
+  {
+   "term": "Modulus %",
+   "text": "The remainder after division: 10 % 3 is 1. n % 2 == 0 means n is even."
+  },
+  {
+   "term": "Exponent **",
+   "text": "2 ** 3 is 8. pow(2, 3) does the same."
+  },
+  {
+   "term": "Built-ins",
+   "text": "round(x), abs(x), pow(b, e), max(a, b, c), min(a, b, c) work without importing anything."
+  },
+  {
+   "term": "math module",
+   "text": "import math, then math.pi, math.sqrt(x), math.ceil(x) (round up), math.floor(x) (round down)."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Operators and augmented assignment",
+   "code": "friends = 10\nfriends += 1      # 11\nfriends -= 2      # 9\nfriends *= 3      # 27\nfriends /= 2      # 13.5\nprint(friends)\nprint(10 % 3, 10 % 2, 2 ** 5)",
+   "explain": "/= always produces a float. % gives the remainder: 10 % 3 is 1.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Built-in and math functions",
+   "code": "import math\nx, y, z = 3.14, -4, 5\nprint(round(x), abs(y), pow(4, 3), max(x, y, z), min(x, y, z))\nprint(math.pi)\nprint(math.sqrt(9), math.ceil(9.1), math.floor(9.9))",
+   "explain": "ceil always rounds up, floor always rounds down, round goes to the nearest.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Hypotenuse",
+   "code": "import math\na = float(input(\"Enter side A: \"))\nb = float(input(\"Enter side B: \"))\nc = math.sqrt(pow(a, 2) + pow(b, 2))\nprint(f\"Side C = {c}\")",
+   "explain": "c = √(a² + b²). With 3 and 4 the answer is 5.0.",
+   "stdin": [
+    "3",
+    "4"
+   ],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "x += 1",
+   "meaning": "Increment x by 1"
+  },
+  {
+   "code": "a % b",
+   "meaning": "Remainder of a / b"
+  },
+  {
+   "code": "a ** b  /  pow(a, b)",
+   "meaning": "a to the power b"
+  },
+  {
+   "code": "import math",
+   "meaning": "Make the math module available"
+  },
+  {
+   "code": "math.sqrt(x)  math.ceil(x)  math.floor(x)",
+   "meaning": "Square root, round up, round down"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Using ^ for powers.",
+   "fix": "In Python ^ is bitwise XOR. Use ** or pow().",
+   "code": "print(2 ^ 3)   # 1, not 8"
+  },
+  {
+   "mistake": "Calling sqrt without the module name.",
+   "fix": "After import math, write math.sqrt(9).",
+   "code": "import math\nprint(sqrt(9))   # NameError"
+  },
+  {
+   "mistake": "Expecting / to give an int.",
+   "fix": "/ always returns a float (6 / 3 is 2.0).",
+   "code": null
+  },
+  {
+   "mistake": "Assuming round() always rounds .5 up.",
+   "fix": "Python rounds halves to the nearest even number: round(2.5) is 2, round(3.5) is 4.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "round() uses 'banker's rounding' for exact halves (round(2.5) == 2). The video's examples don't hit this case, but it surprises many beginners."
+ ],
+ "guided": [
+  {
+   "prompt": "Compute the area of a circle with radius r = 2 and print it rounded to 2 decimals (12.57).",
+   "starter": "import math\nr = 2\narea = ___ * ___(r, 2)\nprint(round(area, ___))",
+   "solution": "import math\nr = 2\narea = math.pi * pow(r, 2)\nprint(round(area, 2))",
+   "hint": "Area = π × r². π is math.pi.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "2 1 0",
+   "code": "print(17 % 5, 10 % 3, 8 % 2)"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "10 9 9",
+   "code": "import math\nprint(math.ceil(9.1), math.floor(9.9), round(9.4))"
+  },
+  {
+   "kind": "concept",
+   "question": "How can % tell you whether a number is even?",
+   "answer": "If n % 2 == 0 there is no remainder after dividing by 2, so n is even.",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "x += 1 is shorthand for x = x + 1 (works for all operators).",
+  "% is the remainder — the key to even/odd and 'wrap-around' problems.",
+  "round/abs/pow/max/min are built in; sqrt/ceil/floor/pi need import math.",
+  "/ always gives a float."
+ ],
+ "cards": [
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "1",
+   "code": "print(10 % 3)",
+   "id": "py005-c1"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "13.5",
+   "code": "x = 27\nx /= 2\nprint(x)",
+   "id": "py005-c2"
+  },
+  {
+   "kind": "debug",
+   "front": "Why does this print 1 instead of 8?",
+   "back": "^ is XOR in Python. Use 2 ** 3 or pow(2, 3).",
+   "code": "print(2 ^ 3)",
+   "id": "py005-c3"
+  },
+  {
+   "kind": "syntax",
+   "front": "Round 9.1 UP to 10 and 9.9 DOWN to 9.",
+   "back": "import math; math.ceil(9.1); math.floor(9.9)",
+   "code": null,
+   "id": "py005-c4"
+  },
+  {
+   "kind": "apply",
+   "front": "How would you check whether a number of people can be split into teams of 4 with nobody left over?",
+   "back": "people % 4 == 0",
+   "code": null,
+   "id": "py005-c5"
+  },
+  {
+   "kind": "concept",
+   "front": "What does `friends *= 3` do?",
+   "back": "Multiplies friends by 3 and stores the result back in friends (friends = friends * 3).",
+   "code": null,
+   "id": "py005-c6"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "2",
+   "code": "print(round(2.5))  # banker's rounding",
+   "id": "py005-c7"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Counter workout",
+   "objective": "Practise augmented assignment operators.",
+   "prompt": "Start with friends = 5. Using ONLY augmented assignment, do in order:\nadd 3, multiply by 2, subtract 6, then keep only the remainder after\ndividing by 4 (%=). Print friends after each step, one per line.",
+   "example_in": "(no input)",
+   "example_out": "8\n16\n10\n2",
+   "starter": "friends = 5",
+   "hints": [
+    "+=, *=, -=, %=",
+    "friends += 3\nprint(friends)",
+    "10 % 4 is 2"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "8\n16\n10\n2"
+     ],
+     "absent": [],
+     "check": "friends == 2",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "friends = 5\nfriends += 3\nprint(friends)\nfriends *= 2\nprint(friends)\nfriends -= 6\nprint(friends)\nfriends %= 4\nprint(friends)",
+   "explain": "Each augmented operator updates the variable in place, so every step builds on the previous value.",
+   "id": "py005-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Circle calculator",
+   "objective": "Use math.pi and pow() with user input.",
+   "prompt": "Ask for a radius. Print the circumference (2πr) and the area (πr²), each rounded to 2:\n\n    Circumference: 65.97\n    Area: 346.36",
+   "example_in": "10.5",
+   "example_out": "Circumference: 65.97\nArea: 346.36",
+   "starter": "import math",
+   "hints": [
+    "radius = float(input(...))",
+    "circumference = 2 * math.pi * radius",
+    "area = math.pi * pow(radius, 2)"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "10.5"
+     ],
+     "expect": [
+      "Circumference: 65.97",
+      "Area: 346.36"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "1"
+     ],
+     "expect": [
+      "Circumference: 6.28",
+      "Area: 3.14"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "import math\nradius = float(input(\"Radius: \"))\ncircumference = 2 * math.pi * radius\narea = math.pi * pow(radius, 2)\nprint(f\"Circumference: {round(circumference, 2)}\")\nprint(f\"Area: {round(area, 2)}\")",
+   "explain": "math.pi supplies π; pow(radius, 2) squares the radius. Rounding only when printing keeps full precision during the calculation.",
+   "id": "py005-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Hypotenuse",
+   "objective": "Translate a formula (c = √(a² + b²)) into code.",
+   "prompt": "Ask for sides a and b of a right triangle and print `Side C = <c>` (not rounded).",
+   "example_in": "3\n4",
+   "example_out": "Side C = 5.0",
+   "starter": "",
+   "hints": [
+    "You need the math module for sqrt.",
+    "Square each side, add, then take the square root.",
+    "c = math.sqrt(a ** 2 + b ** 2)"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "3",
+      "4"
+     ],
+     "expect": [
+      "Side C = 5.0"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "5",
+      "12"
+     ],
+     "expect": [
+      "Side C = 13.0"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "import math\na = float(input(\"Side A: \"))\nb = float(input(\"Side B: \"))\nc = math.sqrt(a ** 2 + b ** 2)\nprint(f\"Side C = {c}\")",
+   "explain": "Writing the formula inside-out — squares first, then the sum, then the root — mirrors how Python evaluates nested calls.",
+   "id": "py005-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Seconds to h:m:s",
+   "objective": "Use % and int() to split a quantity into units.",
+   "prompt": "Ask for a number of seconds and print it as hours, minutes and seconds:\n\n    1 h 2 m 5 s\n\n(3725 seconds = 1 hour, 2 minutes, 5 seconds.)",
+   "example_in": "3725",
+   "example_out": "1 h 2 m 5 s",
+   "starter": "",
+   "hints": [
+    "There are 3600 seconds in an hour.",
+    "hours = int(total / 3600); what's left over is total % 3600.",
+    "minutes = int(leftover / 60); seconds = leftover % 60"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "3725"
+     ],
+     "expect": [
+      "1 h 2 m 5 s"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "59"
+     ],
+     "expect": [
+      "0 h 0 m 59 s"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "7200"
+     ],
+     "expect": [
+      "2 h 0 m 0 s"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "total = int(input(\"Seconds: \"))\nhours = int(total / 3600)\nleftover = total % 3600\nminutes = int(leftover / 60)\nseconds = leftover % 60\nprint(f\"{hours} h {minutes} m {seconds} s\")",
+   "explain": "Division tells you how many whole units fit; modulus tells you what remains for the next smaller unit. (Python also has // for whole-number division.)",
+   "id": "py005-e4"
+  }
+ ],
+ "video": {
+  "number": 5,
+  "id": "jc7TBgMS_kw",
+  "duration": 831,
+  "title": "Math in Python is easy!",
+  "url": "https://www.youtube.com/watch?v=jc7TBgMS_kw&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "005_math-in-python-is-easy",
+ "notebook": "notebooks/python/005_math-in-python-is-easy.ipynb",
+ "phase": "p1",
+ "module": "p1m1",
+ "module_title": "First programs & decisions"
+}

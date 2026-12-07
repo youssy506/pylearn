@@ -1,0 +1,377 @@
+{
+ "number": 90,
+ "summary": "A stopwatch with PyQt5. Imports: QApplication, QWidget, QLabel, QPushButton, QVBoxLayout, QHBoxLayout and,\nfrom QtCore, QTimer (emits a signal after an interval), QTime and Qt. class Stopwatch(QWidget) creates\n`self.time = QTime(0, 0, 0, 0)` (hours, minutes, seconds, milliseconds), a time label \"00:00:00.00\", start,\nstop and reset buttons and a QTimer, then calls initUI. initUI sets the title, puts the label in a\nQVBoxLayout and the three buttons in a QHBoxLayout that is added to the vbox with addLayout, centres the\nlabel and applies a style sheet (QPushButton, QLabel{font-size: 120px; background-color: hsl(...);\nborder-radius: 20px;} and a combined selector `QPushButton, QLabel{padding: 20px; font-weight: bold;}`).\nSignals: start/stop/reset clicked -> start, stop, reset; timer timeout -> update_display. start() calls\nself.timer.start(10) (every 10 ms), stop() calls self.timer.stop(). format_time(time) reads time.hour(),\nminute(), second() and msec() // 10 (two digits) and returns f\"{hours:02}:{minutes:02}:{seconds:02}.\n{milliseconds:02}\". update_display does `self.time = self.time.addMSecs(10)` and sets the label to\nformat_time(self.time). reset() stops the timer, sets self.time = QTime(0, 0, 0, 0) and updates the label.",
+ "objectives": [
+  "Combine vertical and horizontal layouts with addLayout",
+  "Style several widget types with combined selectors",
+  "Use QTime to accumulate elapsed time with addMSecs",
+  "Format a duration with zero-padded fields and connect start/stop/reset"
+ ],
+ "why": "A stopwatch ties together everything from the PyQt5 lessons: widgets, layouts, styles, signals and timers.\nThe state machine (running, stopped, reset) is a pattern you'll reuse in many apps.",
+ "terms": [
+  "QTime(0, 0, 0, 0)",
+  "addMSecs",
+  "hour()",
+  "minute()",
+  "second()",
+  "msec()",
+  "addLayout",
+  "combined selector",
+  "timer.start(10)",
+  "timer.stop()",
+  "format specifier :02"
+ ],
+ "concepts": [
+  {
+   "term": "QTime as a duration",
+   "text": "Start from QTime(0, 0, 0, 0) and add 10 ms on every tick with time = time.addMSecs(10) (it returns a new QTime)."
+  },
+  {
+   "term": "Nested layouts",
+   "text": "hbox (buttons side by side) is added to vbox with vbox.addLayout(hbox), under the label."
+  },
+  {
+   "term": "Combined selectors",
+   "text": "\"QPushButton, QLabel{ padding: 20px; }\" applies the same properties to both classes."
+  },
+  {
+   "term": "format_time",
+   "text": "hour(), minute(), second(), msec(); msec() // 10 turns 3-digit milliseconds into 2-digit hundredths; :02 adds leading zeros."
+  },
+  {
+   "term": "start / stop / reset",
+   "text": "start: timer.start(10). stop: timer.stop(). reset: stop, set time back to QTime(0, 0, 0, 0) and refresh the label."
+  }
+ ],
+ "examples": [
+  {
+   "title": "The stopwatch",
+   "code": "import sys\nfrom PyQt5.QtWidgets import (QApplication, QWidget, QLabel, QPushButton,\n                             QVBoxLayout, QHBoxLayout)\nfrom PyQt5.QtCore import QTimer, QTime, Qt\n\n\nclass Stopwatch(QWidget):\n    def __init__(self):\n        super().__init__()\n        self.time = QTime(0, 0, 0, 0)\n        self.time_label = QLabel(\"00:00:00.00\", self)\n        self.start_button = QPushButton(\"Start\", self)\n        self.stop_button = QPushButton(\"Stop\", self)\n        self.reset_button = QPushButton(\"Reset\", self)\n        self.timer = QTimer(self)\n        self.initUI()\n\n    def initUI(self):\n        self.setWindowTitle(\"Stopwatch\")\n\n        vbox = QVBoxLayout()\n        vbox.addWidget(self.time_label)\n        self.setLayout(vbox)\n        self.time_label.setAlignment(Qt.AlignCenter)\n\n        hbox = QHBoxLayout()\n        hbox.addWidget(self.start_button)\n        hbox.addWidget(self.stop_button)\n        hbox.addWidget(self.reset_button)\n        vbox.addLayout(hbox)\n\n        self.setStyleSheet(\"\"\"\n            QPushButton, QLabel{\n                padding: 20px;\n                font-weight: bold;\n                font-family: calibri;\n            }\n            QPushButton{\n                font-size: 50px;\n            }\n            QLabel{\n                font-size: 120px;\n                background-color: hsl(200, 100%, 85%);\n                border-radius: 20px;\n            }\n        \"\"\")\n\n        self.start_button.clicked.connect(self.start)\n        self.stop_button.clicked.connect(self.stop)\n        self.reset_button.clicked.connect(self.reset)\n        self.timer.timeout.connect(self.update_display)\n\n    def start(self):\n        self.timer.start(10)\n\n    def stop(self):\n        self.timer.stop()\n\n    def reset(self):\n        self.timer.stop()\n        self.time = QTime(0, 0, 0, 0)\n        self.time_label.setText(self.format_time(self.time))\n\n    def format_time(self, time):\n        hours = time.hour()\n        minutes = time.minute()\n        seconds = time.second()\n        milliseconds = time.msec() // 10\n        return f\"{hours:02}:{minutes:02}:{seconds:02}.{milliseconds:02}\"\n\n    def update_display(self):\n        self.time = self.time.addMSecs(10)\n        self.time_label.setText(self.format_time(self.time))\n\n\nif __name__ == \"__main__\":\n    app = QApplication(sys.argv)\n    stopwatch = Stopwatch()\n    stopwatch.show()\n    sys.exit(app.exec_())",
+   "explain": "Start, stop, start again, reset.",
+   "stdin": [],
+   "desktop": "PyQt5"
+  },
+  {
+   "title": "QTime arithmetic (runs here)",
+   "code": "from qtsim import QTime\n\nt = QTime(0, 0, 0, 0)\nfor _ in range(6234):          # 6234 ticks of 10 ms\n    t = t.addMSecs(10)\nprint(t.hour(), t.minute(), t.second(), t.msec())\nprint(f\"{t.hour():02}:{t.minute():02}:{t.second():02}.{t.msec() // 10:02}\")",
+   "explain": "62,340 ms is 1 minute, 2 seconds and 340 ms, shown as 00:01:02.34. PyQt5 can't open windows inside the browser, so the runnable examples and exercises import the same class names from `qtsim`, a small stand-in that ships with PyLearn. Your code is identical to real PyQt5 code except for the import line; on your computer use `from PyQt5.QtWidgets import ...` (and QtGui / QtCore) instead. qtsim doesn't draw anything: tests simulate clicks with `button.click()`.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "self.time = QTime(0, 0, 0, 0)",
+   "meaning": "h, m, s, ms"
+  },
+  {
+   "code": "self.time = self.time.addMSecs(10)",
+   "meaning": "Add 10 ms (returns a new QTime)"
+  },
+  {
+   "code": "vbox.addLayout(hbox)",
+   "meaning": "Nest a layout"
+  },
+  {
+   "code": "\"QPushButton, QLabel{ padding: 20px; }\"",
+   "meaning": "Combined selector"
+  },
+  {
+   "code": "self.timer.start(10)",
+   "meaning": "Tick every 10 ms"
+  },
+  {
+   "code": "f\"{hours:02}:{minutes:02}:{seconds:02}.{milliseconds:02}\"",
+   "meaning": "Zero-padded display"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Calling self.time.addMSecs(10) without assigning.",
+   "fix": "addMSecs returns a new QTime; the stored time doesn't change. Write self.time = self.time.addMSecs(10).",
+   "code": null
+  },
+  {
+   "mistake": "Showing msec() directly.",
+   "fix": "It has three digits (0-999). Use msec() // 10 for hundredths, as in the video.",
+   "code": null
+  },
+  {
+   "mistake": "Forgetting :02.",
+   "fix": "5 seconds shows as 5 instead of 05, so the display jumps around.",
+   "code": null
+  },
+  {
+   "mistake": "Reset without stopping the timer.",
+   "fix": "The time goes back to zero and immediately keeps counting.",
+   "code": null
+  },
+  {
+   "mistake": "Adding the button row with addWidget(hbox).",
+   "fix": "Layouts are added with addLayout.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "QTimer at 10 ms isn't perfectly accurate, so a long run can drift a little from real time; precise stopwatches measure elapsed time with a clock (e.g. QElapsedTimer or time.perf_counter, lesson 71).",
+  "QTime wraps around after 24 hours; for longer durations you'd count milliseconds yourself.",
+  "PyQt5 can't open windows inside the browser, so the runnable examples and exercises import the same class names from `qtsim`, a small stand-in that ships with PyLearn. Your code is identical to real PyQt5 code except for the import line; on your computer use `from PyQt5.QtWidgets import ...` (and QtGui / QtCore) instead. qtsim doesn't draw anything: tests simulate clicks with `button.click()`."
+ ],
+ "guided": [
+  {
+   "prompt": "Make the stored time move forward 10 ms. Expected output: `0 10`.",
+   "starter": "from qtsim import QTime\n\ntime = QTime(0, 0, 0, 0)\ntime = time.___(10)\nprint(time.second(), time.msec())",
+   "solution": "from qtsim import QTime\n\ntime = QTime(0, 0, 0, 0)\ntime = time.addMSecs(10)\nprint(time.second(), time.msec())",
+   "hint": "QTime has a method that adds milliseconds and returns the new time.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "00:00:05.07",
+   "code": "from qtsim import QTime\nt = QTime(0, 0, 5, 70)\nprint(f\"{t.hour():02}:{t.minute():02}:{t.second():02}.{t.msec() // 10:02}\")"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "0",
+   "code": "from qtsim import QTime\nt = QTime(0, 0, 0, 0)\nt.addMSecs(10)\nprint(t.msec())"
+  },
+  {
+   "kind": "concept",
+   "question": "How are the three buttons placed in a row under the label?",
+   "answer": "They're added to a QHBoxLayout, and that layout is added to the vertical layout with vbox.addLayout(hbox).",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "QTime(0, 0, 0, 0) + addMSecs(10) each tick (reassign!).",
+  "msec() // 10 and :02 give a steady 00:00:00.00 display.",
+  "Nest layouts with addLayout; combine selectors with commas.",
+  "start -> timer.start(10), stop -> timer.stop(), reset -> stop + zero + refresh."
+ ],
+ "cards": [
+  {
+   "kind": "syntax",
+   "front": "Advance self.time by 10 milliseconds.",
+   "back": "self.time = self.time.addMSecs(10)",
+   "code": null,
+   "id": "py090-c1"
+  },
+  {
+   "kind": "concept",
+   "front": "Why msec() // 10 in format_time?",
+   "back": "msec() is 0-999 (three digits); // 10 gives hundredths (two digits) for the display.",
+   "code": null,
+   "id": "py090-c2"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "01:02:03.04",
+   "code": "h, m, s, ms = 1, 2, 3, 40\nprint(f\"{h:02}:{m:02}:{s:02}.{ms // 10:02}\")",
+   "id": "py090-c3"
+  },
+  {
+   "kind": "debug",
+   "front": "The stopwatch display never changes even though update_display runs. Why?",
+   "back": "addMSecs returns a new QTime; assign it: self.time = self.time.addMSecs(10).",
+   "code": "def update_display(self):\n    self.time.addMSecs(10)\n    self.time_label.setText(self.format_time(self.time))",
+   "id": "py090-c4"
+  },
+  {
+   "kind": "explain",
+   "front": "What must reset() do, in order?",
+   "back": "Stop the timer, set self.time back to QTime(0, 0, 0, 0), then update the label with the formatted zero time.",
+   "code": null,
+   "id": "py090-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "Style buttons and labels with the same padding.",
+   "back": "\"QPushButton, QLabel{ padding: 20px; }\"",
+   "code": null,
+   "id": "py090-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "format_time",
+   "objective": "Format a QTime as a stopwatch display.",
+   "prompt": "Write `format_time(time)` returning `hh:mm:ss.cc` where cc is msec() // 10, every field with two digits.",
+   "example_in": "format_time(QTime(0, 1, 2, 340))",
+   "example_out": "'00:01:02.34'",
+   "starter": "from qtsim import QTime\n\n\ndef format_time(time):\n    return f\"{time.hour()}:{time.minute()}:{time.second()}.{time.msec()}\"\n\n\nprint(format_time(QTime(0, 1, 2, 340)))",
+   "hints": [
+    "milliseconds = time.msec() // 10",
+    "Use :02 in each placeholder: f\"{hours:02}:...\""
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "00:01:02.34"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "format_time(QTime(0, 0, 0, 0)) == '00:00:00.00' and format_time(QTime(13, 5, 9, 999)) == '13:05:09.99'",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "from qtsim import QTime\n\n\ndef format_time(time):\n    hours = time.hour()\n    minutes = time.minute()\n    seconds = time.second()\n    milliseconds = time.msec() // 10\n    return f\"{hours:02}:{minutes:02}:{seconds:02}.{milliseconds:02}\"\n\n\nprint(format_time(QTime(0, 1, 2, 340)))",
+   "explain": "Zero-padding keeps the display a fixed width; // 10 shows hundredths of a second.",
+   "id": "py090-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "update_display",
+   "objective": "Accumulate time on each timer tick.",
+   "prompt": "Connect the timer's timeout to update_display, which adds 10 ms to self.time and shows it in the label\nwith format_time.",
+   "example_in": "150 ticks",
+   "example_out": "00:00:01.50",
+   "starter": "from qtsim import QWidget, QLabel, QTimer, QTime\n\n\ndef format_time(time):\n    return f\"{time.hour():02}:{time.minute():02}:{time.second():02}.{time.msec() // 10:02}\"\n\n\nclass Stopwatch(QWidget):\n    def __init__(self):\n        super().__init__()\n        self.time = QTime(0, 0, 0, 0)\n        self.time_label = QLabel(\"00:00:00.00\", self)\n        self.timer = QTimer(self)\n\n    def update_display(self):\n        self.time.addMSecs(10)\n        self.time_label.setText(format_time(self.time))\n\n\nstopwatch = Stopwatch()\nfor _ in range(150):\n    stopwatch.timer.timeout.emit()   # 150 ticks of 10 ms\nprint(stopwatch.time_label.text())",
+   "hints": [
+    "self.timer.timeout.connect(self.update_display) in __init__",
+    "addMSecs returns a new QTime: self.time = self.time.addMSecs(10)"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "00:00:01.50"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda s: ([s.timer.timeout.emit() for _ in range(6234)], s.time_label.text())[1])(Stopwatch()) == '00:01:02.34'",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "from qtsim import QWidget, QLabel, QTimer, QTime\n\n\ndef format_time(time):\n    return f\"{time.hour():02}:{time.minute():02}:{time.second():02}.{time.msec() // 10:02}\"\n\n\nclass Stopwatch(QWidget):\n    def __init__(self):\n        super().__init__()\n        self.time = QTime(0, 0, 0, 0)\n        self.time_label = QLabel(\"00:00:00.00\", self)\n        self.timer = QTimer(self)\n        self.timer.timeout.connect(self.update_display)\n\n    def update_display(self):\n        self.time = self.time.addMSecs(10)\n        self.time_label.setText(format_time(self.time))\n\n\nstopwatch = Stopwatch()\nfor _ in range(150):\n    stopwatch.timer.timeout.emit()   # 150 ticks of 10 ms\nprint(stopwatch.time_label.text())",
+   "explain": "Two bugs in one: the signal wasn't connected and addMSecs' result was thrown away.",
+   "id": "py090-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Start, stop, reset",
+   "objective": "Wire buttons to timer control methods.",
+   "prompt": "Connect the three buttons. start() starts the timer every 10 ms, stop() stops it, reset() stops it,\nsets self.time back to QTime(0, 0, 0, 0) and shows `00:00:00.00`.",
+   "example_in": "Start, 50 ticks, Stop, Reset",
+   "example_out": "00:00:00.50 then 00:00:00.00",
+   "starter": "from qtsim import QWidget, QLabel, QPushButton, QTimer, QTime\n\n\ndef format_time(time):\n    return f\"{time.hour():02}:{time.minute():02}:{time.second():02}.{time.msec() // 10:02}\"\n\n\nclass Stopwatch(QWidget):\n    def __init__(self):\n        super().__init__()\n        self.time = QTime(0, 0, 0, 0)\n        self.time_label = QLabel(\"00:00:00.00\", self)\n        self.start_button = QPushButton(\"Start\", self)\n        self.stop_button = QPushButton(\"Stop\", self)\n        self.reset_button = QPushButton(\"Reset\", self)\n        self.timer = QTimer(self)\n        self.timer.timeout.connect(self.update_display)\n\n    def start(self):\n        pass\n\n    def stop(self):\n        pass\n\n    def reset(self):\n        pass\n\n    def update_display(self):\n        self.time = self.time.addMSecs(10)\n        self.time_label.setText(format_time(self.time))\n\n\nsw = Stopwatch()\nsw.start_button.click()\nfor _ in range(50):\n    if sw.timer.isActive():\n        sw.timer.timeout.emit()\nsw.stop_button.click()\nprint(sw.time_label.text(), sw.timer.isActive())\nsw.reset_button.click()\nprint(sw.time_label.text())",
+   "hints": [
+    "In __init__: self.start_button.clicked.connect(self.start) (and stop, reset)",
+    "start: self.timer.start(10); stop: self.timer.stop()",
+    "reset: self.timer.stop(); self.time = QTime(0, 0, 0, 0); self.time_label.setText(format_time(self.time))"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "00:00:00.50 False",
+      "00:00:00.00"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda s: (s.start_button.click(), s.timer.interval())[1])(Stopwatch()) == 10",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda s: (s.start_button.click(), s.reset_button.click(), s.timer.isActive(), s.time == QTime(0, 0, 0, 0))[2:])(Stopwatch()) == (False, True)",
+     "name": "reset stops and zeroes",
+     "rand": null
+    }
+   ],
+   "solution": "from qtsim import QWidget, QLabel, QPushButton, QTimer, QTime\n\n\ndef format_time(time):\n    return f\"{time.hour():02}:{time.minute():02}:{time.second():02}.{time.msec() // 10:02}\"\n\n\nclass Stopwatch(QWidget):\n    def __init__(self):\n        super().__init__()\n        self.time = QTime(0, 0, 0, 0)\n        self.time_label = QLabel(\"00:00:00.00\", self)\n        self.start_button = QPushButton(\"Start\", self)\n        self.stop_button = QPushButton(\"Stop\", self)\n        self.reset_button = QPushButton(\"Reset\", self)\n        self.timer = QTimer(self)\n        self.timer.timeout.connect(self.update_display)\n        self.start_button.clicked.connect(self.start)\n        self.stop_button.clicked.connect(self.stop)\n        self.reset_button.clicked.connect(self.reset)\n\n    def start(self):\n        self.timer.start(10)\n\n    def stop(self):\n        self.timer.stop()\n\n    def reset(self):\n        self.timer.stop()\n        self.time = QTime(0, 0, 0, 0)\n        self.time_label.setText(format_time(self.time))\n\n    def update_display(self):\n        self.time = self.time.addMSecs(10)\n        self.time_label.setText(format_time(self.time))\n\n\nsw = Stopwatch()\nsw.start_button.click()\nfor _ in range(50):\n    if sw.timer.isActive():\n        sw.timer.timeout.emit()\nsw.stop_button.click()\nprint(sw.time_label.text(), sw.timer.isActive())\nsw.reset_button.click()\nprint(sw.time_label.text())",
+   "explain": "The timer is the stopwatch's motor: start and stop control it, reset also rewinds the stored time.",
+   "id": "py090-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Lap times",
+   "objective": "Extend the stopwatch with laps.",
+   "prompt": "Add a lap feature: `lap()` appends the current formatted time to `self.laps` and sets `self.laps_label`\nto the laps joined by newlines, numbered like `1. 00:00:01.00`. reset() must also clear the laps\n(empty list and empty label). The starter already has everything except lap() and the reset changes.",
+   "example_in": "100 ticks, lap, 50 ticks, lap",
+   "example_out": "1. 00:00:01.00\n2. 00:00:01.50",
+   "starter": "from qtsim import QWidget, QLabel, QTimer, QTime\n\n\ndef format_time(time):\n    return f\"{time.hour():02}:{time.minute():02}:{time.second():02}.{time.msec() // 10:02}\"\n\n\nclass Stopwatch(QWidget):\n    def __init__(self):\n        super().__init__()\n        self.time = QTime(0, 0, 0, 0)\n        self.time_label = QLabel(\"00:00:00.00\", self)\n        self.laps_label = QLabel(\"\", self)\n        self.laps = []\n        self.timer = QTimer(self)\n        self.timer.timeout.connect(self.update_display)\n\n    def update_display(self):\n        self.time = self.time.addMSecs(10)\n        self.time_label.setText(format_time(self.time))\n\n    def lap(self):\n        pass\n\n    def reset(self):\n        self.timer.stop()\n        self.time = QTime(0, 0, 0, 0)\n        self.time_label.setText(format_time(self.time))\n\n\nsw = Stopwatch()\nfor ticks in (100, 50):\n    for _ in range(ticks):\n        sw.timer.timeout.emit()\n    sw.lap()\nprint(sw.laps_label.text())",
+   "hints": [
+    "self.laps.append(format_time(self.time))",
+    "lines = [f\"{i}. {t}\" for i, t in enumerate(self.laps, start=1)] and \"\\n\".join(lines)",
+    "In reset: self.laps = [] (or .clear()) and self.laps_label.setText(\"\")"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "1. 00:00:01.00",
+      "2. 00:00:01.50"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda s: (s.lap(), s.reset(), s.laps, s.laps_label.text())[2:])(Stopwatch()) == ([], '')",
+     "name": "reset clears laps",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda s: (s.lap(), s.laps)[1])(Stopwatch()) == ['00:00:00.00']",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "from qtsim import QWidget, QLabel, QTimer, QTime\n\n\ndef format_time(time):\n    return f\"{time.hour():02}:{time.minute():02}:{time.second():02}.{time.msec() // 10:02}\"\n\n\nclass Stopwatch(QWidget):\n    def __init__(self):\n        super().__init__()\n        self.time = QTime(0, 0, 0, 0)\n        self.time_label = QLabel(\"00:00:00.00\", self)\n        self.laps_label = QLabel(\"\", self)\n        self.laps = []\n        self.timer = QTimer(self)\n        self.timer.timeout.connect(self.update_display)\n\n    def update_display(self):\n        self.time = self.time.addMSecs(10)\n        self.time_label.setText(format_time(self.time))\n\n    def lap(self):\n        self.laps.append(format_time(self.time))\n        lines = [f\"{i}. {t}\" for i, t in enumerate(self.laps, start=1)]\n        self.laps_label.setText(\"\\n\".join(lines))\n\n    def reset(self):\n        self.timer.stop()\n        self.time = QTime(0, 0, 0, 0)\n        self.time_label.setText(format_time(self.time))\n        self.laps = []\n        self.laps_label.setText(\"\")\n\n\nsw = Stopwatch()\nfor ticks in (100, 50):\n    for _ in range(ticks):\n        sw.timer.timeout.emit()\n    sw.lap()\nprint(sw.laps_label.text())",
+   "explain": "Laps are just snapshots of the formatted time; enumerate(start=1) numbers them like a real stopwatch.",
+   "id": "py090-e4"
+  }
+ ],
+ "video": {
+  "number": 90,
+  "id": "UKs0xhxSOg0",
+  "duration": 1078,
+  "title": "Code a stopwatch using Python!",
+  "url": "https://www.youtube.com/watch?v=UKs0xhxSOg0&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "090_code-a-stopwatch-using-python",
+ "notebook": "notebooks/python/090_code-a-stopwatch-using-python.ipynb",
+ "phase": "p2",
+ "module": "p2m6",
+ "module_title": "GUI applications (playlist)"
+}

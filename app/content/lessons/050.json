@@ -1,0 +1,370 @@
+{
+ "number": 50,
+ "summary": "Two more forms of inheritance. **Multiple inheritance**: a child inherits from more than one parent,\nlisted in the inheritance list. The video's `Prey` class has flee() and `Predator` has hunt(); Rabbit\ninherits Prey, Hawk inherits Predator, and Fish inherits both (`class Fish(Prey, Predator):`), so a\nrabbit can't hunt and a hawk can't flee (AttributeError), but a fish can do both. **Multi-level\ninheritance**: a parent inherits from another parent. Prey and Predator now inherit from `Animal`\n(the grandparent), which has eat(), sleep() and a constructor that assigns the name. The children don't\nneed their own constructors; they implicitly use the one they inherit. With f-strings the output\nbecomes \"Bugs is fleeing\", \"Tony is hunting\", \"Nemo is eating\" and so on.",
+ "objectives": [
+  "Inherit from two parents with `class C(A, B):`",
+  "Build a three-level chain: grandparent → parent → child",
+  "Know which methods each class has and predict AttributeError for missing ones",
+  "Rely on an inherited constructor instead of writing one in every class"
+ ],
+ "why": "Real things belong to several categories at once (a fish is prey *and* a predator) and categories\nare nested (prey are animals). Multiple and multi-level inheritance model this without copying\ncode. Small \"ability\" classes like Prey and Predator are known as mixins.",
+ "terms": [
+  "multiple inheritance",
+  "multi-level inheritance",
+  "grandparent class",
+  "AttributeError",
+  "mixin",
+  "MRO"
+ ],
+ "concepts": [
+  {
+   "term": "Multiple inheritance",
+   "text": "List several parents: `class Fish(Prey, Predator):`. Fish gets flee() from Prey and hunt() from Predator."
+  },
+  {
+   "term": "Multi-level inheritance",
+   "text": "`class Prey(Animal):` and `class Rabbit(Prey):`. Rabbit gets everything from Prey *and* from Animal, like a grandchild."
+  },
+  {
+   "term": "Missing abilities",
+   "text": "A Rabbit has no hunt() because neither Prey nor Animal defines it: `rabbit.hunt()` raises AttributeError."
+  },
+  {
+   "term": "Inherited constructor",
+   "text": "Only Animal assigns the name. Rabbit, Hawk and Fish have no __init__ so Python uses the nearest one up the chain."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Prey, predators and a fish that's both",
+   "code": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\n    def eat(self):\n        print(f\"{self.name} is eating\")\n\n    def sleep(self):\n        print(f\"{self.name} is sleeping\")\n\n\nclass Prey(Animal):\n    def flee(self):\n        print(f\"{self.name} is fleeing\")\n\n\nclass Predator(Animal):\n    def hunt(self):\n        print(f\"{self.name} is hunting\")\n\n\nclass Rabbit(Prey):\n    pass\n\n\nclass Hawk(Predator):\n    pass\n\n\nclass Fish(Prey, Predator):\n    pass\n\n\nrabbit = Rabbit(\"Bugs\")\nhawk = Hawk(\"Tony\")\nfish = Fish(\"Nemo\")\n\nrabbit.flee()\nhawk.hunt()\nfish.eat()\nfish.flee()\nfish.hunt()",
+   "explain": "Fish reaches Animal through both of its parents, but Python only uses Animal's methods once.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "What a rabbit can't do",
+   "code": "class Prey:\n    def flee(self):\n        print(\"This animal is fleeing\")\n\n\nclass Rabbit(Prey):\n    pass\n\n\nrabbit = Rabbit()\nprint(hasattr(rabbit, \"flee\"))\nprint(hasattr(rabbit, \"hunt\"))",
+   "explain": "hasattr() asks whether an object has an attribute or method, without crashing like rabbit.hunt() would.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "class Fish(Prey, Predator):",
+   "meaning": "Multiple inheritance"
+  },
+  {
+   "code": "class Prey(Animal):\nclass Rabbit(Prey):",
+   "meaning": "Multi-level inheritance"
+  },
+  {
+   "code": "hasattr(obj, \"hunt\")",
+   "meaning": "Does obj have a hunt attribute/method?"
+  },
+  {
+   "code": "Fish.__mro__",
+   "meaning": "The order Python searches classes for a method"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Calling a method only the other parent has.",
+   "fix": "rabbit.hunt() → AttributeError: Rabbit inherits only Prey. Add Predator to its inheritance list if it should hunt.",
+   "code": null
+  },
+  {
+   "mistake": "Writing the same constructor in every level.",
+   "fix": "Assign shared attributes once in the top class; children inherit it unless they need extra setup.",
+   "code": null
+  },
+  {
+   "mistake": "Forgetting to make Prey/Predator inherit from Animal.",
+   "fix": "Then Rabbit(\"Bugs\") fails (no constructor taking a name) and eat() doesn't exist.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "When two parents define the same method name, Python uses the Method Resolution Order (MRO): left to right through the inheritance list, then upwards. `Fish.__mro__` shows it: Fish, Prey, Predator, Animal, object.",
+  "Every class ultimately inherits from `object`, which is why even an empty class has methods like __init__ and __str__."
+ ],
+ "guided": [
+  {
+   "prompt": "Make Duck both a Swimmer and a Flyer so it prints `swimming` then `flying`.",
+   "starter": "class Swimmer:\n    def swim(self):\n        print(\"swimming\")\n\n\nclass Flyer:\n    def fly(self):\n        print(\"flying\")\n\n\nclass Duck(___, ___):\n    pass\n\n\nduck = Duck()\nduck.swim()\nduck.fly()",
+   "solution": "class Swimmer:\n    def swim(self):\n        print(\"swimming\")\n\n\nclass Flyer:\n    def fly(self):\n        print(\"flying\")\n\n\nclass Duck(Swimmer, Flyer):\n    pass\n\n\nduck = Duck()\nduck.swim()\nduck.fly()",
+   "hint": "List both parents, separated by a comma.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "True\nFalse",
+   "code": "class Prey:\n    def flee(self):\n        pass\n\nclass Predator:\n    def hunt(self):\n        pass\n\nclass Hawk(Predator):\n    pass\n\nprint(hasattr(Hawk(), \"hunt\"))\nprint(hasattr(Hawk(), \"flee\"))"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "Nemo is sleeping",
+   "code": "class Animal:\n    def __init__(self, name):\n        self.name = name\n    def sleep(self):\n        print(f\"{self.name} is sleeping\")\n\nclass Prey(Animal):\n    pass\n\nclass Fish(Prey):\n    pass\n\nFish(\"Nemo\").sleep()"
+  },
+  {
+   "kind": "concept",
+   "question": "What's the difference between multiple and multi-level inheritance?",
+   "answer": "Multiple: one class has several parents side by side (Fish(Prey, Predator)). Multi-level: a chain, where a parent itself has a parent (Rabbit → Prey → Animal).",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "Multiple inheritance: `class C(A, B):` combines abilities.",
+  "Multi-level inheritance: children also get the grandparent's members.",
+  "Assign shared attributes once, as high up as makes sense.",
+  "Missing methods raise AttributeError; hasattr() checks safely."
+ ],
+ "cards": [
+  {
+   "kind": "syntax",
+   "front": "Make class Fish inherit from both Prey and Predator.",
+   "back": "class Fish(Prey, Predator):",
+   "code": null,
+   "id": "py050-c1"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "False",
+   "code": "class Prey:\n    def flee(self):\n        pass\n\nclass Rabbit(Prey):\n    pass\n\nprint(hasattr(Rabbit(), \"hunt\"))",
+   "id": "py050-c2"
+  },
+  {
+   "kind": "concept",
+   "front": "What is multi-level inheritance?",
+   "back": "A chain of inheritance: C inherits from B, which inherits from A. C gets the members of both B and A.",
+   "code": null,
+   "id": "py050-c3"
+  },
+  {
+   "kind": "debug",
+   "front": "Why does `Rabbit(\"Bugs\")` fail with TypeError: Rabbit() takes no arguments?",
+   "back": "Prey doesn't inherit from Animal, so no class in Rabbit's chain has a constructor that takes a name. Write class Prey(Animal):.",
+   "code": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\nclass Prey:\n    pass\n\nclass Rabbit(Prey):\n    pass",
+   "id": "py050-c4"
+  },
+  {
+   "kind": "explain",
+   "front": "Why doesn't Fish need its own constructor in the video?",
+   "back": "It has nothing extra to initialise, so Python uses the constructor it inherits (Animal's, through Prey).",
+   "code": null,
+   "id": "py050-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "A Penguin can swim and walk but not fly. Given Swimmer, Walker and Flyer classes, what do you write?",
+   "back": "class Penguin(Swimmer, Walker):",
+   "code": null,
+   "id": "py050-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "A fish is both",
+   "objective": "Use multiple inheritance.",
+   "prompt": "Nemo should be able to flee **and** hunt. Fix the Fish class so the program prints\n`Nemo is fleeing` and `Nemo is hunting`.",
+   "example_in": "(no input)",
+   "example_out": "Nemo is fleeing\nNemo is hunting",
+   "starter": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\n\nclass Prey(Animal):\n    def flee(self):\n        print(f\"{self.name} is fleeing\")\n\n\nclass Predator(Animal):\n    def hunt(self):\n        print(f\"{self.name} is hunting\")\n\n\nclass Fish(Prey):\n    pass\n\n\nfish = Fish(\"Nemo\")\nfish.flee()\nfish.hunt()",
+   "hints": [
+    "Fish needs a second parent.",
+    "class Fish(Prey, Predator):"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Nemo is fleeing",
+      "Nemo is hunting"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "issubclass(Fish, Prey) and issubclass(Fish, Predator)",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\n\nclass Prey(Animal):\n    def flee(self):\n        print(f\"{self.name} is fleeing\")\n\n\nclass Predator(Animal):\n    def hunt(self):\n        print(f\"{self.name} is hunting\")\n\n\nclass Fish(Prey, Predator):\n    pass\n\n\nfish = Fish(\"Nemo\")\nfish.flee()\nfish.hunt()",
+   "explain": "Adding Predator to the inheritance list gives Fish hunt() in addition to flee().",
+   "id": "py050-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Add the grandparent",
+   "objective": "Build multi-level inheritance.",
+   "prompt": "Make Prey and Predator inherit from Animal so that every creature has a name and can eat and\nsleep. Expected output:\n\n    Bugs is eating\n    Tony is sleeping\n    Tony is hunting",
+   "example_in": "(no input)",
+   "example_out": "Bugs is eating\nTony is sleeping\nTony is hunting",
+   "starter": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\n    def eat(self):\n        print(f\"{self.name} is eating\")\n\n    def sleep(self):\n        print(f\"{self.name} is sleeping\")\n\n\nclass Prey:\n    def flee(self):\n        print(f\"{self.name} is fleeing\")\n\n\nclass Predator:\n    def hunt(self):\n        print(f\"{self.name} is hunting\")\n\n\nclass Rabbit(Prey):\n    pass\n\n\nclass Hawk(Predator):\n    pass\n\n\nRabbit(\"Bugs\").eat()\nhawk = Hawk(\"Tony\")\nhawk.sleep()\nhawk.hunt()",
+   "hints": [
+    "Only two lines change: the Prey and Predator class headers.",
+    "class Prey(Animal):"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Bugs is eating",
+      "Tony is sleeping",
+      "Tony is hunting"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "issubclass(Rabbit, Animal) and issubclass(Hawk, Animal)",
+     "name": "grandparent reached",
+     "rand": null
+    }
+   ],
+   "solution": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\n    def eat(self):\n        print(f\"{self.name} is eating\")\n\n    def sleep(self):\n        print(f\"{self.name} is sleeping\")\n\n\nclass Prey(Animal):\n    def flee(self):\n        print(f\"{self.name} is fleeing\")\n\n\nclass Predator(Animal):\n    def hunt(self):\n        print(f\"{self.name} is hunting\")\n\n\nclass Rabbit(Prey):\n    pass\n\n\nclass Hawk(Predator):\n    pass\n\n\nRabbit(\"Bugs\").eat()\nhawk = Hawk(\"Tony\")\nhawk.sleep()\nhawk.hunt()",
+   "explain": "Rabbit → Prey → Animal: Python searches up the chain for the constructor, eat and sleep, and finds them in the grandparent.",
+   "id": "py050-e2"
+  },
+  {
+   "level": "problem",
+   "title": "What can it do?",
+   "objective": "Inspect objects with hasattr().",
+   "prompt": "Using the classes from the video, write `abilities(creature)` that returns a list of the\nabilities the creature has, checking `\"flee\"` then `\"hunt\"` in that order.\n\n`abilities(Rabbit(\"Bugs\"))` → `[\"flee\"]`, `abilities(Fish(\"Nemo\"))` → `[\"flee\", \"hunt\"]`",
+   "example_in": "abilities(Hawk(\"Tony\"))",
+   "example_out": "['hunt']",
+   "starter": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\n\nclass Prey(Animal):\n    def flee(self):\n        print(f\"{self.name} is fleeing\")\n\n\nclass Predator(Animal):\n    def hunt(self):\n        print(f\"{self.name} is hunting\")\n\n\nclass Rabbit(Prey):\n    pass\n\n\nclass Hawk(Predator):\n    pass\n\n\nclass Fish(Prey, Predator):\n    pass\n\n\ndef abilities(creature):\n    return []",
+   "hints": [
+    "hasattr(creature, \"flee\") is True if the creature can flee.",
+    "Loop over the two names and append the ones the creature has.",
+    "return [a for a in [\"flee\", \"hunt\"] if hasattr(creature, a)]"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "abilities(Rabbit('Bugs')) == ['flee']",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "abilities(Hawk('Tony')) == ['hunt']",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "abilities(Fish('Nemo')) == ['flee', 'hunt']",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "abilities(Animal('Generic')) == []",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\n\nclass Prey(Animal):\n    def flee(self):\n        print(f\"{self.name} is fleeing\")\n\n\nclass Predator(Animal):\n    def hunt(self):\n        print(f\"{self.name} is hunting\")\n\n\nclass Rabbit(Prey):\n    pass\n\n\nclass Hawk(Predator):\n    pass\n\n\nclass Fish(Prey, Predator):\n    pass\n\n\ndef abilities(creature):\n    found = []\n    for ability in [\"flee\", \"hunt\"]:\n        if hasattr(creature, ability):\n            found.append(ability)\n    return found",
+   "explain": "hasattr() looks through the whole inheritance chain, exactly as calling the method would, but returns True/False instead of raising AttributeError.",
+   "id": "py050-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Ability mixins",
+   "objective": "Compose classes from small ability parents.",
+   "prompt": "Create `Animal(name)` and three ability classes that inherit from it. Each method **returns**\na string:\n- `Swimmer.swim()` → `\"Donald is swimming\"`\n- `Flyer.fly()` → `\"Donald is flying\"`\n- `Walker.walk()` → `\"Donald is walking\"`\n\nThen: `Duck` can do all three, `Penguin` can swim and walk (not fly), `Eagle` can fly and walk.",
+   "example_in": "Penguin(\"Pingu\").swim()",
+   "example_out": "Pingu is swimming",
+   "starter": "class Animal:\n    def __init__(self, name):\n        self.name = name",
+   "hints": [
+    "`class Swimmer(Animal):` with `def swim(self): return f\"{self.name} is swimming\"`; same for Flyer and Walker.",
+    "class Duck(Swimmer, Flyer, Walker): pass",
+    "Penguin and Eagle list only the abilities they have."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "Duck('Donald').swim() == 'Donald is swimming' and Duck('Donald').fly() == 'Donald is flying' and Duck('Donald').walk() == 'Donald is walking'",
+     "name": "duck does everything",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "Penguin('Pingu').swim() == 'Pingu is swimming' and Penguin('Pingu').walk() == 'Pingu is walking'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "not hasattr(Penguin('Pingu'), 'fly')",
+     "name": "penguins can't fly",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "Eagle('Sam').fly() == 'Sam is flying' and not hasattr(Eagle('Sam'), 'swim')",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "isinstance(Penguin('Pingu'), Animal)",
+     "name": "everything is an Animal",
+     "rand": null
+    }
+   ],
+   "solution": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\n\nclass Swimmer(Animal):\n    def swim(self):\n        return f\"{self.name} is swimming\"\n\n\nclass Flyer(Animal):\n    def fly(self):\n        return f\"{self.name} is flying\"\n\n\nclass Walker(Animal):\n    def walk(self):\n        return f\"{self.name} is walking\"\n\n\nclass Duck(Swimmer, Flyer, Walker):\n    pass\n\n\nclass Penguin(Swimmer, Walker):\n    pass\n\n\nclass Eagle(Flyer, Walker):\n    pass",
+   "explain": "Each ability is written once and combined freely, which is the point of multiple inheritance. All three ability classes share the Animal grandparent, so every creature still gets one name and one constructor.",
+   "id": "py050-e4"
+  }
+ ],
+ "video": {
+  "number": 50,
+  "id": "Q8YlYHjksLo",
+  "duration": 483,
+  "title": "Learn Python multiple inheritance in 8 minutes!",
+  "url": "https://www.youtube.com/watch?v=Q8YlYHjksLo&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "050_multiple-inheritance",
+ "notebook": "notebooks/python/050_multiple-inheritance.ipynb",
+ "phase": "p1",
+ "module": "p1m5",
+ "module_title": "Object-oriented programming"
+}

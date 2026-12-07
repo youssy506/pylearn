@@ -1,0 +1,124 @@
+# 007 Let's code a simple python calculator! (https://youtu.be/yUrYouDQZL8)
+[00:00] hey everybody this is a remake of my
+[00:02] python calculator program for absolute
+[00:04] beginners all you need to know to
+[00:05] complete this exercise is just if
+[00:07] statements and how they work so let's
+[00:09] get started for this exercise a user is
+[00:12] going to select an arithmetic Operator
+[00:15] Operator equals input we will ask the
+[00:18] user to enter an
+[00:22] operator this will be plus for addition
+[00:25] minus for subtraction as risk for
+[00:27] multiplication and a forward slash for
+[00:29] division
+[00:30] you could enter more than this but I
+[00:32] don't want to make this exercise too
+[00:34] complicated we will create a variable of
+[00:37] num one to contain our first number
+[00:39] let's say we would like to add two
+[00:41] numbers together what is the first
+[00:43] number going to
+[00:45] be enter the first
+[00:49] number and let's do this with the second
+[00:52] number num two enter the second
+[00:57] number let me show you something
+[01:00] I'm going to add num one and num two
+[01:03] together num one plus num two we'll do a
+[01:07] test
+[01:07] run enter an operator I would like to
+[01:10] use addition enter the first number 10
+[01:15] and 11 well the result is
+[01:19] 101 when we accept user input they are
+[01:22] string data types what we've ended up
+[01:24] doing is string concatenation we've
+[01:27] concatenated the string of 11 to 10
+[01:30] that's why we ended up with 101 we'll
+[01:32] have to convert these two strings to be
+[01:35] floating Point numbers by typ casting
+[01:37] them as a
+[01:43] float so enclose your input functions
+[01:46] with a typ cast a flat and now we should
+[01:49] be able to add those two numbers
+[01:50] together so let's add 10 and 11 and we
+[01:55] get
+[01:56] 21.0 depending on the operator that the
+[01:58] user selects we'll some if statements to
+[02:01] determine that we will check if our
+[02:03] operator variable is equal to a
+[02:07] character of
+[02:09] plus and for now I'll write pass as a
+[02:12] placeholder we'll get back to this later
+[02:15] else if our
+[02:17] operator is equal to minus we will use
+[02:22] subtraction and for now I'll write
+[02:24] pass Els if operator is equal to an
+[02:28] asterisk for
+[02:30] multiplication we will
+[02:32] multiply else if our operator is equal
+[02:35] to a forward slash for division we will
+[02:39] divide if our operator is addition let's
+[02:43] create a variable of
+[02:45] result result equals num 1 plus num
+[02:51] 2 for
+[02:53] subtraction it's going to be num one
+[02:56] minus num
+[02:57] 2 multiplication would be num 1 * num
+[03:03] 2 then division would be num one / num
+[03:07] 2 then we just have to print the result
+[03:11] print our
+[03:13] result be sure to do this with each of
+[03:15] the LF statements as
+[03:18] well and let's see what we have let's
+[03:21] add 5.5 +
+[03:26] 6.9 that gives us 12.4
+[03:30] let's
+[03:31] subtract
+[03:32] 420 minus
+[03:35] 0.69 that gives us
+[03:38] 41931 let's test
+[03:40] multiplication multiply
+[03:44] 3.14 *
+[03:46] 3.14 which gives us 9.85
+[03:50] n6 then
+[03:52] division let's
+[03:54] divide 69 by
+[03:58] 13 and that gives us a really long
+[04:01] number so you could round a number if
+[04:03] you would like we would enclose our
+[04:05] result within the round
+[04:10] function and we'll just update each of
+[04:12] these print
+[04:14] statements this will round to the
+[04:16] nearest whole integer so let's divide
+[04:20] 420 by
+[04:22] 13 let's say that we would like three
+[04:25] digits after the decimal within the
+[04:27] round function we could add comma 3 for
+[04:30] three decimal
+[04:33] places enter an operator let's use
+[04:36] division divide 420 by
+[04:41] 69 so that gives me
+[04:44] 6.87 so we can round to a given digit
+[04:47] after a decimal in this case three
+[04:51] places what if somebody types in an
+[04:53] operator that doesn't exist like the
+[04:55] word
+[04:55] pizza then I will divide two numbers
+[05:00] well let's add an L statement if
+[05:02] somebody selects some input that is
+[05:04] invalid let's let them
+[05:06] know I'll use an F string let's say that
+[05:10] the operator that the user has
+[05:13] selected is not valid and let's try this
+[05:17] again enter an operator Pizza enter the
+[05:21] first number 420 and
+[05:24] 69 Pizza is not valid let's say is not a
+[05:28] valid operator instead that makes more
+[05:33] sense pizza will be my
+[05:36] operator first number is 420 second
+[05:39] number is
+[05:40] 69 Pizza is not a valid
+[05:43] operator all right everybody so that is
+[05:46] a very simple python calculator program
+[05:49] you can make as a beginner

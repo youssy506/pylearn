@@ -1,0 +1,419 @@
+{
+ "number": 37,
+ "summary": "The membership operators `in` and `not in` test whether a value is found in a sequence (string, list,\ntuple, set or dictionary) and return True or False. Examples: guessing a letter of a secret word\n(\"APPLE\"; the check is case-sensitive), searching a set of students, looking up a student's grade in a\ndictionary (`in` checks the keys, then grades[student] gets the value), and a simple email check\nthat needs both \"@\" and \".\" in the string.",
+ "objectives": [
+  "Use `in` and `not in` to get a Boolean",
+  "Apply membership tests to strings, lists, tuples, sets and dictionaries",
+  "Know that `in` on a dictionary checks keys, not values",
+  "Combine membership tests with `and`/`or`"
+ ],
+ "why": "\"Is this thing in that collection?\" is one of the most common questions a program asks:\nis the letter in the word, is the username taken, is the item in the cart. `in` answers it\nin one readable expression.",
+ "terms": [
+  "membership operator",
+  "in",
+  "not in",
+  "case-sensitive"
+ ],
+ "concepts": [
+  {
+   "term": "in",
+   "text": "`value in sequence` is True if value is found in the sequence, otherwise False."
+  },
+  {
+   "term": "not in",
+   "text": "The opposite: True when the value is NOT found. `x not in s` reads better than `not x in s`."
+  },
+  {
+   "term": "Strings",
+   "text": "`\"A\" in \"APPLE\"` checks for a substring. It's case-sensitive: `\"a\" in \"APPLE\"` is False."
+  },
+  {
+   "term": "Dictionaries",
+   "text": "`key in my_dict` checks the **keys**. To check values use `value in my_dict.values()`. Once you know a key exists, `my_dict[key]` gets its value."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Guess a letter",
+   "code": "word = \"APPLE\"\nletter = input(\"Guess a letter in the secret word: \")\n\nif letter in word:\n    print(f\"There is a {letter}\")\nelse:\n    print(f\"{letter} was not found\")",
+   "explain": "Try A and then a lowercase a: membership tests are case-sensitive.",
+   "stdin": [
+    "A"
+   ],
+   "desktop": null
+  },
+  {
+   "title": "Look up a grade only if the student exists",
+   "code": "grades = {\"Sandy\": \"A\", \"Squidward\": \"B\", \"SpongeBob\": \"C\", \"Patrick\": \"D\"}\nstudent = input(\"Enter the name of a student: \")\n\nif student in grades:\n    print(f\"{student}'s grade is {grades[student]}\")\nelse:\n    print(f\"{student} was not found\")",
+   "explain": "`in` checks the keys. Checking first avoids a KeyError for unknown names like Larry.",
+   "stdin": [
+    "Patrick"
+   ],
+   "desktop": null
+  },
+  {
+   "title": "Two conditions at once",
+   "code": "email = \"brocode@gmail.com\"\n\nif \"@\" in email and \".\" in email:\n    print(\"Valid email\")\nelse:\n    print(\"Invalid email\")",
+   "explain": "Both membership tests must be True. (Real email validation is much more complicated; this is just a sanity check.)",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "x in sequence",
+   "meaning": "True if x is found"
+  },
+  {
+   "code": "x not in sequence",
+   "meaning": "True if x is NOT found"
+  },
+  {
+   "code": "key in my_dict",
+   "meaning": "Checks the dictionary's keys"
+  },
+  {
+   "code": "value in my_dict.values()",
+   "meaning": "Checks the dictionary's values"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Forgetting that string checks are case-sensitive.",
+   "fix": "Normalise first, e.g. letter.upper() in word.",
+   "code": "word = \"APPLE\"\nprint(\"a\" in word)   # False"
+  },
+  {
+   "mistake": "Expecting `in` on a dict to search values.",
+   "fix": "It searches keys. Use .values() to search values.",
+   "code": "grades = {\"Sandy\": \"A\"}\nprint(\"A\" in grades)   # False: \"A\" is a value, not a key"
+  },
+  {
+   "mistake": "Writing `if letter in word == True`.",
+   "fix": "`in` already gives a Boolean; comparing chains oddly. Write `if letter in word:`.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "`x in a_list` checks items one by one (slower for big lists); `x in a_set` or `x in a_dict` uses hashing and stays fast however big the collection is.",
+  "Checking `\"@\" in email and \".\" in email` is only a rough check; real email validation needs much more."
+ ],
+ "guided": [
+  {
+   "prompt": "Print `Squidward is a student` if the typed name is in `students`, otherwise `Squidward was not found`.",
+   "starter": "students = [\"SpongeBob\", \"Patrick\", \"Sandy\"]\nstudent = input(\"Enter the name of a student: \")\n\nif student ___ students:\n    print(f\"{student} is a student\")\nelse:\n    print(f\"{student} was not found\")",
+   "solution": "students = [\"SpongeBob\", \"Patrick\", \"Sandy\"]\nstudent = input(\"Enter the name of a student: \")\n\nif student in students:\n    print(f\"{student} is a student\")\nelse:\n    print(f\"{student} was not found\")",
+   "hint": "Which operator tests membership?",
+   "stdin": [
+    "Squidward"
+   ]
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "True\nFalse",
+   "code": "print(\"P\" in \"APPLE\")\nprint(\"p\" in \"APPLE\")"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "False\nTrue",
+   "code": "d = {\"Sandy\": \"A\"}\nprint(\"A\" in d)\nprint(\"A\" in d.values())"
+  },
+  {
+   "kind": "concept",
+   "question": "When would you prefer `not in` over `in`?",
+   "answer": "When the interesting case is absence, e.g. `if username not in taken: register()`. It avoids an empty if-branch or a confusing `not (x in y)`.",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "`in` / `not in` return True or False.",
+  "They work on strings, lists, tuples, sets and dicts.",
+  "On a dict, `in` checks keys.",
+  "String checks are case-sensitive."
+ ],
+ "cards": [
+  {
+   "kind": "syntax",
+   "front": "Test whether the variable name is NOT in the list banned.",
+   "back": "if name not in banned:",
+   "code": null,
+   "id": "py037-c1"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "True",
+   "code": "print(\"ell\" in \"Hello\")",
+   "id": "py037-c2"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "False",
+   "code": "print(3 in {\"a\": 3})",
+   "id": "py037-c3"
+  },
+  {
+   "kind": "debug",
+   "front": "Why does guessing 'e' say not found?",
+   "back": "The word is uppercase and `in` is case-sensitive. Use letter.upper() in word.",
+   "code": "word = \"APPLE\"\nletter = \"e\"\nprint(letter in word)",
+   "id": "py037-c4"
+  },
+  {
+   "kind": "explain",
+   "front": "Why check `if student in grades:` before using grades[student]?",
+   "back": "If the key doesn't exist, grades[student] raises KeyError. The membership test lets you handle unknown names gracefully.",
+   "code": null,
+   "id": "py037-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "How do you check that a password contains at least one '!' and no spaces?",
+   "back": "if \"!\" in password and \" \" not in password:",
+   "code": null,
+   "id": "py037-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Secret letter",
+   "objective": "Use `in` on a string.",
+   "prompt": "The secret word is `APPLE`. Ask the user to guess a letter. Print `There is a A` if the letter is\nin the word, otherwise `Z was not found` (using the letter they typed).",
+   "example_in": "A",
+   "example_out": "There is a A",
+   "starter": "word = \"APPLE\"\nletter = input(\"Guess a letter: \")",
+   "hints": [
+    "`if letter in word:` is True when the letter is found.",
+    "Use f-strings: f\"There is a {letter}\" and f\"{letter} was not found\"."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "A"
+     ],
+     "expect": [
+      "There is a A"
+     ],
+     "absent": [
+      "not found"
+     ],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "Z"
+     ],
+     "expect": [
+      "Z was not found"
+     ],
+     "absent": [
+      "There is"
+     ],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "P"
+     ],
+     "expect": [
+      "There is a P"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "word = \"APPLE\"\nletter = input(\"Guess a letter: \")\n\nif letter in word:\n    print(f\"There is a {letter}\")\nelse:\n    print(f\"{letter} was not found\")",
+   "explain": "`letter in word` checks whether the one-character string appears anywhere in word and gives True or False for the if statement.",
+   "id": "py037-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Grade book lookup",
+   "objective": "Use `in` on a dictionary, then read the value.",
+   "prompt": "Using the `grades` dictionary, ask for a student's name. If the student exists print\n`Sandy's grade is A`, otherwise print `Larry was not found`.",
+   "example_in": "Sandy",
+   "example_out": "Sandy's grade is A",
+   "starter": "grades = {\"Sandy\": \"A\", \"Squidward\": \"B\", \"SpongeBob\": \"C\", \"Patrick\": \"D\"}\nstudent = input(\"Enter the name of a student: \")\n\nprint(f\"{student}'s grade is {grades[student]}\")",
+   "hints": [
+    "The starter crashes with KeyError for unknown students. Check first.",
+    "`if student in grades:` checks the keys.",
+    "Put the existing print inside the if, and add an else that prints the 'not found' message."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "Sandy"
+     ],
+     "expect": [
+      "Sandy's grade is A"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "Patrick"
+     ],
+     "expect": [
+      "Patrick's grade is D"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "Larry"
+     ],
+     "expect": [
+      "Larry was not found"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "grades = {\"Sandy\": \"A\", \"Squidward\": \"B\", \"SpongeBob\": \"C\", \"Patrick\": \"D\"}\nstudent = input(\"Enter the name of a student: \")\n\nif student in grades:\n    print(f\"{student}'s grade is {grades[student]}\")\nelse:\n    print(f\"{student} was not found\")",
+   "explain": "`student in grades` asks whether the name is one of the dictionary's keys. Only then is grades[student] safe; otherwise we print a friendly message instead of crashing.",
+   "id": "py037-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Better email check",
+   "objective": "Combine several membership tests.",
+   "prompt": "Ask for an email address. Print `Valid email` only if it contains `@`, contains `.`, and does\n**not** contain a space. Otherwise print `Invalid email`.",
+   "example_in": "bro code@gmail.com",
+   "example_out": "Invalid email",
+   "starter": "email = input(\"Enter your email: \")\n\nif \"@\" in email:\n    print(\"Valid email\")\nelse:\n    print(\"Invalid email\")",
+   "hints": [
+    "You need three conditions joined with `and`.",
+    "The third uses `not in`: \" \" not in email.",
+    "if \"@\" in email and \".\" in email and \" \" not in email:"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "brocode@gmail.com"
+     ],
+     "expect": [
+      "Valid email"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "brocode@gmailcom"
+     ],
+     "expect": [
+      "Invalid email"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "bro code@gmail.com"
+     ],
+     "expect": [
+      "Invalid email"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "brocode.gmail.com"
+     ],
+     "expect": [
+      "Invalid email"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "email = input(\"Enter your email: \")\n\nif \"@\" in email and \".\" in email and \" \" not in email:\n    print(\"Valid email\")\nelse:\n    print(\"Invalid email\")",
+   "explain": "Each membership test produces a Boolean; `and` requires all three to be True. `not in` expresses the 'no spaces allowed' rule directly.",
+   "id": "py037-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Letters still to find",
+   "objective": "Use `not in` inside a loop to build a result (hangman preparation).",
+   "prompt": "Write `missing_letters(word, guesses)` that returns a **sorted list** of the different letters in\n`word` that are not in `guesses`.\n\n`missing_letters(\"APPLE\", {\"A\", \"P\"})` → `['E', 'L']`",
+   "example_in": "missing_letters(\"BANANA\", {\"A\"})",
+   "example_out": "['B', 'N']",
+   "starter": "def missing_letters(word, guesses):\n    missing = []\n    return missing",
+   "hints": [
+    "Loop over each letter in word.",
+    "Add the letter if it's `not in guesses` and also `not in missing` (no duplicates).",
+    "Return sorted(missing)."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "missing_letters('APPLE', {'A', 'P'}) == ['E', 'L']",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "missing_letters('BANANA', {'A'}) == ['B', 'N']",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "missing_letters('HI', {'H', 'I'}) == []",
+     "name": "all guessed",
+     "rand": null
+    }
+   ],
+   "solution": "def missing_letters(word, guesses):\n    missing = []\n    for letter in word:\n        if letter not in guesses and letter not in missing:\n            missing.append(letter)\n    return sorted(missing)",
+   "explain": "Two `not in` checks: one against the guesses (still hidden) and one against our own result (avoid duplicates such as the second P). sorted() returns a new list in alphabetical order.",
+   "id": "py037-e4"
+  }
+ ],
+ "video": {
+  "number": 37,
+  "id": "OJ5E7VLsZQM",
+  "duration": 530,
+  "title": "Learn Python MEMBERSHIP OPERATORS in 8 minutes!",
+  "url": "https://www.youtube.com/watch?v=OJ5E7VLsZQM&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "037_membership-operators",
+ "notebook": "notebooks/python/037_membership-operators.ipynb",
+ "phase": "p1",
+ "module": "p1m4",
+ "module_title": "Functions, scope & modules"
+}

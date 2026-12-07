@@ -1,0 +1,344 @@
+{
+ "number": 41,
+ "summary": "Variable scope is where a variable is visible and accessible. A variable created inside a function is\nlocal to it: function one can't see function two's variables (NameError), like not seeing inside your\nneighbour's house, which is why we pass arguments. Because of this, two functions can each have their\nown x. When Python looks up a name it follows the LEGB order: Local, Enclosed (a function defined inside\nanother), Global (outside all functions), Built-in (e.g. e from math in the video's demo). A global\nx = 3 is used only when there's no local or enclosed x.",
+ "objectives": [
+  "Define variable scope and local variables",
+  "Explain why one function can't see another's variables",
+  "Apply the LEGB lookup order",
+  "Pass values as arguments instead of relying on outside variables"
+ ],
+ "why": "Scope keeps functions independent: a variable inside one function can't be broken by another. Knowing\nLEGB explains confusing errors like NameError, and why the same name can mean different things in\ndifferent places.",
+ "terms": [
+  "scope",
+  "local",
+  "enclosed",
+  "global",
+  "built-in",
+  "LEGB"
+ ],
+ "concepts": [
+  {
+   "term": "Local scope",
+   "text": "Variables created inside a function exist only there, and only while it runs."
+  },
+  {
+   "term": "Functions can't see into each other",
+   "text": "Function two has no idea what function one's `a` is. To share a value, pass it as an argument or return it."
+  },
+  {
+   "term": "Enclosed scope",
+   "text": "A function defined inside another function can read the outer function's variables."
+  },
+  {
+   "term": "Global scope",
+   "text": "Variables created outside all functions. Functions can read them when there's no local variable of the same name."
+  },
+  {
+   "term": "LEGB",
+   "text": "Lookup order: Local → Enclosed → Global → Built-in. The first match wins."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Each function has its own x",
+   "code": "def function1():\n    x = 1\n    print(x)\n\ndef function2():\n    x = 2\n    print(x)\n\nfunction1()\nfunction2()",
+   "explain": "Two separate local variables that happen to share a name.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Local beats global",
+   "code": "x = 3\n\ndef function1():\n    x = 1\n    print(x)\n\ndef function2():\n    print(x)\n\nfunction1()\nfunction2()",
+   "explain": "function1 finds a local x (1). function2 has no local x, so it falls back to the global x (3).",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Enclosed scope",
+   "code": "def function1():\n    x = 1\n\n    def function2():\n        print(x)\n\n    function2()\n\nfunction1()",
+   "explain": "function2 has no local x, so Python looks in the enclosing function1 and finds x = 1.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "def f():\n    x = 1",
+   "meaning": "x is local to f"
+  },
+  {
+   "code": "x = 3  (top level)",
+   "meaning": "x is global"
+  },
+  {
+   "code": "L → E → G → B",
+   "meaning": "Name lookup order"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Using another function's variable.",
+   "fix": "Pass it in as an argument.",
+   "code": "def one():\n    a = 1\n\ndef two():\n    print(a)   # NameError"
+  },
+  {
+   "mistake": "Assigning to a global inside a function.",
+   "fix": "Any assignment makes the name local for the whole function, so reading it first fails with UnboundLocalError. Return a new value instead.",
+   "code": "score = 0\ndef add_point():\n    score = score + 1   # UnboundLocalError"
+  },
+  {
+   "mistake": "Shadowing built-ins.",
+   "fix": "Naming a variable list, sum or e (after importing it) hides the original. Choose different names.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "The video doesn't cover it, but assigning to a name anywhere in a function makes it local everywhere in that function. That's what causes UnboundLocalError in the 'score' example. The `global` keyword exists but usually signals a design problem; prefer parameters and return values.",
+  "In the video's last demo, e comes from `from math import e`, so strictly speaking it's a global imported from a module. True built-ins are names like print, len and sum."
+ ],
+ "guided": [
+  {
+   "prompt": "Fix the NameError by passing the value to `function2` as an argument.",
+   "starter": "def function1():\n    a = 1\n    function2(___)\n\ndef function2(___):\n    print(a)\n\nfunction1()",
+   "solution": "def function1():\n    a = 1\n    function2(a)\n\ndef function2(a):\n    print(a)\n\nfunction1()",
+   "hint": "function2 needs a parameter, and function1 must pass its local a when calling it.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "1\n3",
+   "code": "x = 3\n\ndef f():\n    x = 1\n    print(x)\n\nf()\nprint(x)"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "10",
+   "code": "def outer():\n    n = 10\n    def inner():\n        print(n)\n    inner()\n\nouter()"
+  },
+  {
+   "kind": "concept",
+   "question": "What does LEGB stand for, and what is it for?",
+   "answer": "Local, Enclosed, Global, Built-in: the order Python searches for a name; the first one found is used.",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "Scope = where a variable is visible.",
+  "Function variables are local; functions can't see into each other.",
+  "Lookup order: Local, Enclosed, Global, Built-in.",
+  "Share data with arguments and return values."
+ ],
+ "cards": [
+  {
+   "kind": "concept",
+   "front": "What is a local variable?",
+   "back": "A variable created inside a function; it's only visible inside that function.",
+   "code": null,
+   "id": "py041-c1"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "2\n5",
+   "code": "x = 5\n\ndef f():\n    x = 2\n    print(x)\n\nf()\nprint(x)",
+   "id": "py041-c2"
+  },
+  {
+   "kind": "debug",
+   "front": "Why NameError?",
+   "back": "b is local to two(); one() can't see it. Return it or pass it.",
+   "code": "def one():\n    print(b)\n\ndef two():\n    b = 2\n\ntwo()\none()",
+   "id": "py041-c3"
+  },
+  {
+   "kind": "syntax",
+   "front": "In which order does Python look up a name?",
+   "back": "Local → Enclosed → Global → Built-in (LEGB).",
+   "code": null,
+   "id": "py041-c4"
+  },
+  {
+   "kind": "explain",
+   "front": "Why is it useful that two functions can both have a variable called x?",
+   "back": "Each function is independent: you can write or change one without worrying about names inside another.",
+   "code": null,
+   "id": "py041-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "Function show() needs a username that main() created. How do you give it access?",
+   "back": "Add a parameter: def show(username): … and call show(username) from main().",
+   "code": null,
+   "id": "py041-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Share by passing",
+   "objective": "Fix a scope error with a parameter.",
+   "prompt": "The starter raises NameError. Fix it (without making `a` global) so it prints:\n\n    1\n    1",
+   "example_in": "(no input)",
+   "example_out": "1\n1",
+   "starter": "def function1():\n    a = 1\n    print(a)\n    function2()\n\ndef function2():\n    print(a)\n\nfunction1()",
+   "hints": [
+    "function2 can't see function1's a.",
+    "Give function2 a parameter and pass a when calling it."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "1\n1"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "'a' not in dir()",
+     "name": "a is not a global variable",
+     "rand": null
+    }
+   ],
+   "solution": "def function1():\n    a = 1\n    print(a)\n    function2(a)\n\ndef function2(a):\n    print(a)\n\nfunction1()",
+   "explain": "Passing a as an argument hands the value to function2, where it arrives as its own local parameter a.",
+   "id": "py041-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Local vs global",
+   "objective": "Predict and produce LEGB behaviour.",
+   "prompt": "Create a global `x = 3`, a function `one()` that makes a local `x = 1` and prints x, and a function\n`two()` that just prints x. Call one(), then two(), then print x at the top level. Output:\n\n    1\n    3\n    3",
+   "example_in": "(no input)",
+   "example_out": "1\n3\n3",
+   "starter": "",
+   "hints": [
+    "Three pieces: the global x, two functions, three calls/prints.",
+    "Inside two() don't create x; it will find the global one."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "1\n3\n3"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "x == 3",
+     "name": "global x is still 3",
+     "rand": null
+    }
+   ],
+   "solution": "x = 3\n\ndef one():\n    x = 1\n    print(x)\n\ndef two():\n    print(x)\n\none()\ntwo()\nprint(x)",
+   "explain": "one() finds its local x first. two() has no local x so it uses the global. The local x = 1 never touched the global one.",
+   "id": "py041-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Fix the score counter",
+   "objective": "Replace modifying a global with parameters and return values.",
+   "prompt": "The starter crashes with UnboundLocalError. Rewrite `add_point` so it takes the current score as a\nparameter and **returns** the new score. Use it three times and print `Score: 3`.",
+   "example_in": "(no input)",
+   "example_out": "Score: 3",
+   "starter": "score = 0\n\ndef add_point():\n    score = score + 1\n\nadd_point()\nadd_point()\nadd_point()\nprint(f\"Score: {score}\")",
+   "hints": [
+    "Assigning to score inside the function makes it local, so `score + 1` reads a local that doesn't exist yet.",
+    "def add_point(score):\n    return score + 1",
+    "Use the returned value: score = add_point(score)."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Score: 3"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "add_point(5) == 6",
+     "name": "add_point(5) returns 6",
+     "rand": null
+    }
+   ],
+   "solution": "score = 0\n\ndef add_point(score):\n    return score + 1\n\nscore = add_point(score)\nscore = add_point(score)\nscore = add_point(score)\nprint(f\"Score: {score}\")",
+   "explain": "Data goes in through the parameter and comes out through return, so the function never needs to touch a global. This style is easier to test and reason about.",
+   "id": "py041-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Greeter factory",
+   "objective": "Use the enclosed scope.",
+   "prompt": "Write `make_greeter(greeting)` that defines an inner function `greet(name)` returning\n`f\"{greeting}, {name}!\"`, and returns that inner function (without calling it).\n\n`make_greeter(\"Hi\")(\"Bro\")` → `\"Hi, Bro!\"`",
+   "example_in": "hello = make_greeter(\"Hello\")\nhello(\"Sandy\")",
+   "example_out": "\"Hello, Sandy!\"",
+   "starter": "def make_greeter(greeting):\n    pass",
+   "hints": [
+    "Define greet inside make_greeter.",
+    "greet uses greeting from the enclosing scope.",
+    "End with `return greet` (no parentheses)."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "make_greeter('Hi')('Bro') == 'Hi, Bro!'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "make_greeter('Hello')('Sandy') == 'Hello, Sandy!'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "callable(make_greeter('Yo'))",
+     "name": "returns a function",
+     "rand": null
+    }
+   ],
+   "solution": "def make_greeter(greeting):\n    def greet(name):\n        return f\"{greeting}, {name}!\"\n    return greet",
+   "explain": "greet has no local greeting, so lookup moves to the Enclosed scope, make_greeter's parameter. The inner function remembers that value even after make_greeter returns (this is called a closure).",
+   "id": "py041-e4"
+  }
+ ],
+ "video": {
+  "number": 41,
+  "id": "XN83IECAscM",
+  "duration": 334,
+  "title": "What is Python scope resolution?",
+  "url": "https://www.youtube.com/watch?v=XN83IECAscM&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "041_what-is-python-scope-resolution",
+ "notebook": "notebooks/python/041_what-is-python-scope-resolution.ipynb",
+ "phase": "p1",
+ "module": "p1m4",
+ "module_title": "Functions, scope & modules"
+}

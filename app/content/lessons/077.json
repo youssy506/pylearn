@@ -1,0 +1,418 @@
+{
+ "number": 77,
+ "summary": "A data class is a special kind of class designed mostly for holding data, without the boilerplate of a\nregular class. A normal Person class needs a hand-written __init__ (name, age, is_alive), __repr__ (a\nstring representation used when you print the object) and __eq__ (to compare two objects). With\n`from dataclasses import dataclass` and the `@dataclass` decorator you only list the attributes with\ntheir types, e.g. `name: str`, `age: int`, `is_alive: bool = True` (a default value), and __init__,\n__repr__ and __eq__ are generated for you: printing shows `Person(name='Spongebob', age=30,\nis_alive=True)` and `person1 == person2` compares the attributes. A `__post_init__(self)` method runs\nright after the constructor, good for verification (raise ValueError(\"Age cannot be negative\")).\n`@dataclass(frozen=True)` makes objects immutable (changing an attribute raises\nFrozenInstanceError). `password: str = field(repr=False)` (import field too) hides an attribute when\nthe object is printed.",
+ "objectives": [
+  "Replace a boilerplate class with @dataclass and typed attributes",
+  "Use default values and rely on the generated __init__, __repr__ and __eq__",
+  "Validate attributes in __post_init__",
+  "Make objects immutable with frozen=True and hide attributes with field(repr=False)"
+ ],
+ "why": "Many classes exist just to carry data: a user, a product, a point, a settings record. Data classes let\nyou declare them in a few readable lines and get correct printing and comparison for free.",
+ "terms": [
+  "data class",
+  "@dataclass",
+  "boilerplate",
+  "__repr__",
+  "__eq__",
+  "type annotation",
+  "default value",
+  "__post_init__",
+  "frozen",
+  "FrozenInstanceError",
+  "field(repr=False)"
+ ],
+ "concepts": [
+  {
+   "term": "@dataclass",
+   "text": "A decorator from the dataclasses module. It reads the annotated attributes (name: str, ...) and writes __init__, __repr__ and __eq__ for you."
+  },
+  {
+   "term": "Attributes with types",
+   "text": "Inside the class body write `name: str`, `age: int`. The types document what's expected; Python doesn't enforce them."
+  },
+  {
+   "term": "Default values",
+   "text": "`is_alive: bool = True` makes the argument optional. Attributes with defaults must come after those without."
+  },
+  {
+   "term": "__post_init__",
+   "text": "If defined, it's called automatically after the generated __init__. Use it to verify values (raise ValueError) or compute extra attributes."
+  },
+  {
+   "term": "frozen=True",
+   "text": "@dataclass(frozen=True) makes objects immutable: assigning to an attribute raises dataclasses.FrozenInstanceError."
+  },
+  {
+   "term": "field(repr=False)",
+   "text": "field() customises one attribute. repr=False keeps it out of the printed representation (e.g. a password)."
+  }
+ ],
+ "examples": [
+  {
+   "title": "A regular class vs a data class",
+   "code": "from dataclasses import dataclass\n\n\nclass PersonClassic:\n    def __init__(self, name, age, is_alive=True):\n        self.name = name\n        self.age = age\n        self.is_alive = is_alive\n\n    def __repr__(self):\n        return f\"PersonClassic(name={self.name!r}, age={self.age}, is_alive={self.is_alive})\"\n\n    def __eq__(self, other):\n        return (self.name, self.age, self.is_alive) == (other.name, other.age, other.is_alive)\n\n\n@dataclass\nclass Person:\n    name: str\n    age: int\n    is_alive: bool = True\n\n\nperson1 = Person(\"Spongebob\", 30)\nperson2 = Person(\"Patrick\", 35)\nprint(PersonClassic(\"Spongebob\", 30))\nprint(person1)\nprint(person2)\nprint(person1 == person2)\nprint(person1 == Person(\"Spongebob\", 30))",
+   "explain": "Three lines of attributes replace all the boilerplate: printing and == work out of the box.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Verification with __post_init__",
+   "code": "from dataclasses import dataclass\n\n\n@dataclass\nclass Person:\n    name: str\n    age: int\n    is_alive: bool = True\n\n    def __post_init__(self):\n        if self.age < 0:\n            raise ValueError(\"Age cannot be negative\")\n\n\nprint(Person(\"Patrick\", 35))\ntry:\n    Person(\"Spongebob\", -1)\nexcept ValueError as e:\n    print(f\"ValueError: {e}\")",
+   "explain": "__post_init__ runs right after the constructor, like a setter check.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "frozen=True and a hidden password",
+   "code": "from dataclasses import dataclass, field, FrozenInstanceError\n\n\n@dataclass(frozen=True)\nclass Person:\n    name: str\n    age: int\n    password: str = field(repr=False)\n    is_alive: bool = True\n\n\nperson1 = Person(\"Spongebob\", 30, \"pineapple1\")\nperson2 = Person(\"Patrick\", 35, \"password\")\nprint(person1)\nprint(person2)\n\ntry:\n    person1.age = -1\nexcept FrozenInstanceError as e:\n    print(f\"FrozenInstanceError: {e}\")",
+   "explain": "The password isn't shown when printing, and frozen objects can't be changed after creation.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "from dataclasses import dataclass, field",
+   "meaning": "Imports"
+  },
+  {
+   "code": "@dataclass\nclass Person:\n    name: str\n    age: int\n    is_alive: bool = True",
+   "meaning": "A data class with a default"
+  },
+  {
+   "code": "def __post_init__(self):",
+   "meaning": "Runs after the generated __init__"
+  },
+  {
+   "code": "@dataclass(frozen=True)",
+   "meaning": "Immutable objects"
+  },
+  {
+   "code": "password: str = field(repr=False)",
+   "meaning": "Hide an attribute when printing"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Forgetting the import.",
+   "fix": "NameError: name 'dataclass' is not defined. Add `from dataclasses import dataclass` (and field if you use it).",
+   "code": null
+  },
+  {
+   "mistake": "Putting an attribute without a default after one with a default.",
+   "fix": "TypeError: non-default argument follows default argument. Put attributes with defaults last.",
+   "code": "@dataclass\nclass Person:\n    is_alive: bool = True\n    name: str"
+  },
+  {
+   "mistake": "Writing your own __init__ in a data class.",
+   "fix": "It replaces the generated one, so you lose the benefit. Use __post_init__ for extra logic.",
+   "code": null
+  },
+  {
+   "mistake": "Expecting the types to be enforced.",
+   "fix": "Person(\"Spongebob\", \"thirty\") is accepted. Validate in __post_init__ if it matters.",
+   "code": null
+  },
+  {
+   "mistake": "Trying to change a frozen object.",
+   "fix": "Create a new object instead, e.g. dataclasses.replace(person, age=31) (beyond the video).",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "In the video the new attribute password is added before is_alive in the call; here it's declared before is_alive too, because an attribute without a default can't follow one with a default.",
+  "field(repr=False) only hides the value when printing; it's still stored on the object and still used by ==.",
+  "@dataclass(order=True) (beyond the video) also generates <, >, etc., so objects can be sorted."
+ ],
+ "guided": [
+  {
+   "prompt": "Turn the class into a data class. Expected output: `Person(name='Sandy', age=27, is_alive=True)`.",
+   "starter": "from dataclasses import ___\n\n\n@___\nclass Person:\n    name: str\n    age: int\n    is_alive: bool = True\n\n\nprint(Person(\"Sandy\", 27))",
+   "solution": "from dataclasses import dataclass\n\n\n@dataclass\nclass Person:\n    name: str\n    age: int\n    is_alive: bool = True\n\n\nprint(Person(\"Sandy\", 27))",
+   "hint": "Import the decorator and put it right above the class.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "Person(name='Patrick', age=35, is_alive=True)\nFalse",
+   "code": "from dataclasses import dataclass\n\n@dataclass\nclass Person:\n    name: str\n    age: int\n    is_alive: bool = True\n\np = Person(\"Patrick\", 35)\nprint(p)\nprint(p == Person(\"Patrick\", 36))"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "Account(user='sandy')",
+   "code": "from dataclasses import dataclass, field\n\n@dataclass\nclass Account:\n    user: str\n    password: str = field(repr=False, default=\"\")\n\nprint(Account(\"sandy\", \"acorns\"))"
+  },
+  {
+   "kind": "concept",
+   "question": "Which three special methods does @dataclass generate for you (as shown in the video)?",
+   "answer": "__init__ (the constructor), __repr__ (the printed representation) and __eq__ (comparing two objects with ==).",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "@dataclass + typed attributes = __init__, __repr__ and __eq__ for free.",
+  "Defaults go last: is_alive: bool = True.",
+  "__post_init__ is the place for validation.",
+  "frozen=True makes objects immutable; field(repr=False) hides an attribute when printing."
+ ],
+ "cards": [
+  {
+   "kind": "concept",
+   "front": "What is a data class designed for?",
+   "back": "Holding data without writing the boilerplate (__init__, __repr__, __eq__) of a regular class.",
+   "code": null,
+   "id": "py077-c1"
+  },
+  {
+   "kind": "syntax",
+   "front": "Declare a data class Point with x: int and y: int (default 0).",
+   "back": "from dataclasses import dataclass\n\n@dataclass\nclass Point:\n    x: int\n    y: int = 0",
+   "code": null,
+   "id": "py077-c2"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "True",
+   "code": "from dataclasses import dataclass\n\n@dataclass\nclass Point:\n    x: int\n    y: int\n\nprint(Point(1, 2) == Point(1, 2))",
+   "id": "py077-c3"
+  },
+  {
+   "kind": "debug",
+   "front": "Why does this class definition raise TypeError?",
+   "back": "An attribute without a default (name) follows one with a default. Move is_alive last.",
+   "code": "@dataclass\nclass Person:\n    is_alive: bool = True\n    name: str",
+   "id": "py077-c4"
+  },
+  {
+   "kind": "explain",
+   "front": "When does __post_init__ run, and what is it good for?",
+   "back": "Automatically, right after the generated __init__. It's good for validating values (raise ValueError) or computing extra attributes.",
+   "code": null,
+   "id": "py077-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "Make Settings objects impossible to change after creation.",
+   "back": "@dataclass(frozen=True)\nclass Settings:\n    ...",
+   "code": null,
+   "id": "py077-c6"
+  },
+  {
+   "kind": "syntax",
+   "front": "Hide api_key: str when the object is printed.",
+   "back": "api_key: str = field(repr=False)",
+   "code": null,
+   "id": "py077-c7"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Goodbye boilerplate",
+   "objective": "Rewrite a regular class as a data class.",
+   "prompt": "The starter's Person class has no __repr__ or __eq__, so printing shows a memory address and equal\npeople compare as False. Turn it into a data class with `name: str`, `age: int` and\n`is_alive: bool = True`.",
+   "example_in": "print(Person(\"Spongebob\", 30))",
+   "example_out": "Person(name='Spongebob', age=30, is_alive=True)",
+   "starter": "class Person:\n    def __init__(self, name, age, is_alive=True):\n        self.name = name\n        self.age = age\n        self.is_alive = is_alive\n\n\nperson1 = Person(\"Spongebob\", 30)\nperson2 = Person(\"Patrick\", 35)\nprint(person1)\nprint(person2)\nprint(person1 == Person(\"Spongebob\", 30))",
+   "hints": [
+    "from dataclasses import dataclass, then put @dataclass above the class.",
+    "Replace __init__ with three annotated lines: name: str, age: int, is_alive: bool = True."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Person(name='Spongebob', age=30, is_alive=True)",
+      "Person(name='Patrick', age=35, is_alive=True)",
+      "True"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "__import__('dataclasses').is_dataclass(Person)",
+     "name": "Person is a data class",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "Person('Sandy', 27, False).is_alive is False and Person('Sandy', 27) == Person('Sandy', 27)",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "from dataclasses import dataclass\n\n\n@dataclass\nclass Person:\n    name: str\n    age: int\n    is_alive: bool = True\n\n\nperson1 = Person(\"Spongebob\", 30)\nperson2 = Person(\"Patrick\", 35)\nprint(person1)\nprint(person2)\nprint(person1 == Person(\"Spongebob\", 30))",
+   "explain": "@dataclass generates __init__, __repr__ and __eq__ from the annotated attributes.",
+   "id": "py077-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "No negative ages",
+   "objective": "Validate attributes with __post_init__.",
+   "prompt": "Add a `__post_init__` method that raises `ValueError(\"Age cannot be negative\")` when age is below 0.",
+   "example_in": "Person(\"Spongebob\", -1)",
+   "example_out": "ValueError: Age cannot be negative",
+   "starter": "from dataclasses import dataclass\n\n\n@dataclass\nclass Person:\n    name: str\n    age: int\n    is_alive: bool = True\n\n\nprint(Person(\"Patrick\", 35))",
+   "hints": [
+    "def __post_init__(self):",
+    "if self.age < 0: raise ValueError(\"Age cannot be negative\")"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Person(name='Patrick', age=35, is_alive=True)"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "raises(ValueError, Person, 'Spongebob', -1)",
+     "name": "negative age rejected",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "Person('Baby', 0).age == 0",
+     "name": "age 0 is allowed",
+     "rand": null
+    }
+   ],
+   "solution": "from dataclasses import dataclass\n\n\n@dataclass\nclass Person:\n    name: str\n    age: int\n    is_alive: bool = True\n\n    def __post_init__(self):\n        if self.age < 0:\n            raise ValueError(\"Age cannot be negative\")\n\n\nprint(Person(\"Patrick\", 35))",
+   "explain": "The generated __init__ calls __post_init__ at the end, so every new Person is checked.",
+   "id": "py077-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Locked accounts",
+   "objective": "Use frozen=True and field(repr=False).",
+   "prompt": "Make `User` immutable and hide the password when printing. Keep the attribute order:\n`username: str`, `password: str`, `is_admin: bool = False`.",
+   "example_in": "print(User(\"spongebob\", \"pineapple1\"))",
+   "example_out": "User(username='spongebob', is_admin=False)",
+   "starter": "from dataclasses import dataclass\n\n\n@dataclass\nclass User:\n    username: str\n    password: str\n    is_admin: bool = False\n\n\nuser = User(\"spongebob\", \"pineapple1\")\nprint(user)",
+   "hints": [
+    "@dataclass(frozen=True)",
+    "from dataclasses import dataclass, field  then  password: str = field(repr=False)",
+    "An attribute with field(repr=False) and no default still has no default, so the order stays valid."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "User(username='spongebob', is_admin=False)"
+     ],
+     "absent": [
+      "pineapple1"
+     ],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "raises(__import__('dataclasses').FrozenInstanceError, setattr, User('a', 'b'), 'is_admin', True)",
+     "name": "objects are frozen",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "User('a', 'secret').password == 'secret'",
+     "name": "password still stored",
+     "rand": null
+    }
+   ],
+   "solution": "from dataclasses import dataclass, field\n\n\n@dataclass(frozen=True)\nclass User:\n    username: str\n    password: str = field(repr=False)\n    is_admin: bool = False\n\n\nuser = User(\"spongebob\", \"pineapple1\")\nprint(user)",
+   "explain": "frozen=True blocks attribute assignment after creation; field(repr=False) keeps the value but leaves it out of the printed text.",
+   "id": "py077-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "A small inventory",
+   "objective": "Combine data classes, defaults, validation and methods.",
+   "prompt": "Create a data class `Product` with `name: str`, `price: float`, `quantity: int = 0`.\n- `__post_init__` raises `ValueError(\"Price cannot be negative\")` if price < 0\n- method `total(self)` returns price * quantity\nThen write `inventory_value(products)` returning the sum of all totals rounded to 2 decimals.",
+   "example_in": "inventory_value([Product(\"Krabby Patty\", 2.5, 4), Product(\"Kelp Shake\", 1.25, 2)])",
+   "example_out": "12.5",
+   "starter": "from dataclasses import dataclass\n\n\nclass Product:\n    pass\n\n\ndef inventory_value(products):\n    return 0\n\n\nstock = [Product(\"Krabby Patty\", 2.5, 4), Product(\"Kelp Shake\", 1.25, 2)]\nprint(stock[0])\nprint(inventory_value(stock))",
+   "hints": [
+    "@dataclass above class Product with the three annotated attributes.",
+    "def total(self): return self.price * self.quantity",
+    "return round(sum(p.total() for p in products), 2)"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Product(name='Krabby Patty', price=2.5, quantity=4)",
+      "12.5"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "Product('Coral Bits', 1.0).quantity == 0 and Product('Coral Bits', 1.0).total() == 0",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "raises(ValueError, Product, 'Free lunch', -1.0)",
+     "name": "negative price rejected",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "inventory_value([Product('a', 0.1, 3), Product('b', 0.2, 1)]) == 0.5 and inventory_value([]) == 0",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "from dataclasses import dataclass\n\n\n@dataclass\nclass Product:\n    name: str\n    price: float\n    quantity: int = 0\n\n    def __post_init__(self):\n        if self.price < 0:\n            raise ValueError(\"Price cannot be negative\")\n\n    def total(self):\n        return self.price * self.quantity\n\n\ndef inventory_value(products):\n    return round(sum(p.total() for p in products), 2)\n\n\nstock = [Product(\"Krabby Patty\", 2.5, 4), Product(\"Kelp Shake\", 1.25, 2)]\nprint(stock[0])\nprint(inventory_value(stock))",
+   "explain": "Data classes are still classes: you can add methods like total() next to the generated ones.",
+   "id": "py077-e4"
+  }
+ ],
+ "video": {
+  "number": 77,
+  "id": "Gsfsq2epdr8",
+  "duration": 449,
+  "title": "You'll love Python data classes!",
+  "url": "https://www.youtube.com/watch?v=Gsfsq2epdr8&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "077_you-ll-love-python-data-classes",
+ "notebook": "notebooks/python/077_you-ll-love-python-data-classes.ipynb",
+ "phase": "p1",
+ "module": "p1m6",
+ "module_title": "Advanced Python & libraries"
+}

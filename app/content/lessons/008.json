@@ -1,0 +1,387 @@
+{
+ "number": 8,
+ "summary": "Weight converter: input a weight (float) and a unit — capital K for kilograms or L for\npounds — convert with × or ÷ 2.205, reassign the unit to \"Lbs.\"/\"Kgs.\", round to one\ndecimal, and move the final print into the valid branches so an invalid unit only prints\nan error.",
+ "objectives": [
+  "Reassign variables inside if branches",
+  "Convert between units with a conversion factor",
+  "Keep output inside branches so invalid input doesn't print nonsense"
+ ],
+ "why": "Unit conversion is a classic pattern: same value, different representation. It also teaches\na subtle design point — where you put a print statement decides when it runs.",
+ "terms": [],
+ "concepts": [
+  {
+   "term": "Conversion factor",
+   "text": "1 kg ≈ 2.205 lb. kg → lb multiply; lb → kg divide."
+  },
+  {
+   "term": "Reassignment",
+   "text": "weight = weight * 2.205 replaces the old value with the converted one."
+  },
+  {
+   "term": "Placement of output",
+   "text": "If the final print sits after the if/elif/else, it also runs after the error branch. Put it inside the valid branches."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Weight converter",
+   "code": "weight = float(input(\"Enter your weight: \"))\nunit = input(\"Kilograms or Pounds? (K or L): \")\n\nif unit == \"K\":\n    weight = weight * 2.205\n    unit = \"Lbs.\"\n    print(f\"Your weight is: {round(weight, 1)} {unit}\")\nelif unit == \"L\":\n    weight = weight / 2.205\n    unit = \"Kgs.\"\n    print(f\"Your weight is: {round(weight, 1)} {unit}\")\nelse:\n    print(f\"{unit} was not valid\")",
+   "explain": "180 L -> 81.6 Kgs.  An invalid unit prints only the error.",
+   "stdin": [
+    "180",
+    "L"
+   ],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "x = x * factor",
+   "meaning": "Convert and overwrite"
+  },
+  {
+   "code": "round(x, 1)",
+   "meaning": "One decimal place"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Printing the result after the whole if/else.",
+   "fix": "Then 'pizzas was not valid' is followed by a meaningless weight line. Print inside valid branches.",
+   "code": null
+  },
+  {
+   "mistake": "Multiplying when you should divide.",
+   "fix": "Sanity-check: 100 lb should be LESS than 100 in kg.",
+   "code": null
+  },
+  {
+   "mistake": "Case-sensitive unit comparison.",
+   "fix": "\"k\" != \"K\". Either tell the user to use capitals or convert with .upper().",
+   "code": null
+  }
+ ],
+ "accuracy": [],
+ "guided": [
+  {
+   "prompt": "Convert 50 km to miles (1 mile = 1.609 km) and print it rounded to 1 decimal (31.1).",
+   "starter": "km = 50\nmiles = km ___ 1.609\nprint(round(miles, ___))",
+   "solution": "km = 50\nmiles = km / 1.609\nprint(round(miles, 1))",
+   "hint": "There are fewer miles than km, so divide.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "unit is \"X\". What is printed?",
+   "answer": "X was not valid",
+   "code": "unit = \"X\"\nif unit == \"K\":\n    print(\"kg\")\nelif unit == \"L\":\n    print(\"lb\")\nelse:\n    print(f\"{unit} was not valid\")"
+  },
+  {
+   "kind": "concept",
+   "question": "Why did the video move the final print into the if and elif blocks?",
+   "answer": "So that an invalid unit doesn't also print a 'Your weight is…' line.",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "Conversion = multiply or divide by a factor.",
+  "Where you place output determines when it runs.",
+  "Sanity-check direction (bigger/smaller)."
+ ],
+ "cards": [
+  {
+   "kind": "concept",
+   "front": "Converting kg to lb: multiply or divide by 2.205?",
+   "back": "Multiply — a kilogram is heavier than a pound, so the number of pounds is bigger.",
+   "code": null,
+   "id": "py008-c1"
+  },
+  {
+   "kind": "debug",
+   "front": "Why does an invalid unit still print a weight?",
+   "back": "The final print is outside the if/elif, so it always runs. Move it into the valid branches.",
+   "code": "if unit == \"K\":\n    weight *= 2.205\nelif unit == \"L\":\n    weight /= 2.205\nelse:\n    print(\"invalid\")\nprint(f\"Weight: {weight}\")",
+   "id": "py008-c2"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "178.6",
+   "code": "print(round(81 * 2.205, 1))",
+   "id": "py008-c3"
+  },
+  {
+   "kind": "apply",
+   "front": "How could the program accept both 'k' and 'K'?",
+   "back": "Convert the input: unit = input(...).upper(), then compare to \"K\".",
+   "code": null,
+   "id": "py008-c4"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Weight converter",
+   "objective": "Rebuild the converter with output inside valid branches.",
+   "prompt": "Ask for a weight and a unit (K or L). Print `Your weight is: <w> Lbs.` or\n`Your weight is: <w> Kgs.` rounded to 1 decimal, or `<unit> was not valid`.",
+   "example_in": "180\nL",
+   "example_out": "Your weight is: 81.6 Kgs.",
+   "starter": "",
+   "hints": [
+    "K means the weight is in kilograms → convert to pounds.",
+    "weight * 2.205 or weight / 2.205",
+    "Put the success print inside both valid branches."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "180",
+      "L"
+     ],
+     "expect": [
+      "Your weight is: 81.6 Kgs."
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "81",
+      "K"
+     ],
+     "expect": [
+      "Your weight is: 178.6 Lbs."
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "180",
+      "pizzas"
+     ],
+     "expect": [
+      "pizzas was not valid"
+     ],
+     "absent": [
+      "Your weight"
+     ],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "weight = float(input(\"Weight: \"))\nunit = input(\"K or L: \")\nif unit == \"K\":\n    weight = weight * 2.205\n    print(f\"Your weight is: {round(weight, 1)} Lbs.\")\nelif unit == \"L\":\n    weight = weight / 2.205\n    print(f\"Your weight is: {round(weight, 1)} Kgs.\")\nelse:\n    print(f\"{unit} was not valid\")",
+   "explain": "Both valid branches convert and print; the invalid branch only reports the problem.",
+   "id": "py008-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Forgiving units",
+   "objective": "Accept lowercase and uppercase units.",
+   "prompt": "Same as before, but k/K and l/L are all accepted. Output format unchanged.",
+   "example_in": "100\nk",
+   "example_out": "Your weight is: 220.5 Lbs.",
+   "starter": "",
+   "hints": [
+    "Normalise the input once.",
+    "unit = input(...).upper()",
+    "Then compare to \"K\" and \"L\" as before."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "100",
+      "k"
+     ],
+     "expect": [
+      "Your weight is: 220.5 Lbs."
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "220.5",
+      "l"
+     ],
+     "expect": [
+      "Your weight is: 100.0 Kgs."
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "5",
+      "x"
+     ],
+     "expect": [
+      "X was not valid"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "weight = float(input(\"Weight: \"))\nunit = input(\"K or L: \").upper()\nif unit == \"K\":\n    print(f\"Your weight is: {round(weight * 2.205, 1)} Lbs.\")\nelif unit == \"L\":\n    print(f\"Your weight is: {round(weight / 2.205, 1)} Kgs.\")\nelse:\n    print(f\"{unit} was not valid\")",
+   "explain": ".upper() returns an uppercase copy, so both spellings match one comparison. Note the error message now shows the uppercased unit.",
+   "id": "py008-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Height converter",
+   "objective": "Apply the same pattern to a new conversion.",
+   "prompt": "Ask for a height and a unit: C (centimetres) or I (inches). 1 inch = 2.54 cm.\nPrint `<value> in` or `<value> cm` rounded to 1 decimal, otherwise `Invalid unit`.",
+   "example_in": "180\nC",
+   "example_out": "70.9 in",
+   "starter": "",
+   "hints": [
+    "C means the input is in cm → convert to inches (divide).",
+    "I → multiply by 2.54.",
+    "Same if/elif/else shape as the weight converter."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "180",
+      "C"
+     ],
+     "expect": [
+      "70.9 in"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "70",
+      "I"
+     ],
+     "expect": [
+      "177.8 cm"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "1",
+      "M"
+     ],
+     "expect": [
+      "Invalid unit"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "height = float(input(\"Height: \"))\nunit = input(\"C or I: \")\nif unit == \"C\":\n    print(f\"{round(height / 2.54, 1)} in\")\nelif unit == \"I\":\n    print(f\"{round(height * 2.54, 1)} cm\")\nelse:\n    print(\"Invalid unit\")",
+   "explain": "Same structure, different factor. Recognising that two problems share a shape is a core programming skill.",
+   "id": "py008-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Three units",
+   "objective": "Extend a two-way converter to three units.",
+   "prompt": "Ask for a weight and its unit: K (kg), L (lb) or S (stone; 1 st = 14 lb).\nConvert to the OTHER two units and print both, rounded to 1 decimal, e.g. for 14 L:\n\n    6.3 Kgs.\n    1.0 St.",
+   "example_in": "14\nL",
+   "example_out": "6.3 Kgs.\n1.0 St.",
+   "starter": "",
+   "hints": [
+    "Convert everything to pounds first, then from pounds to what you need.",
+    "From S: pounds = weight * 14. From K: pounds = weight * 2.205.",
+    "kg = pounds / 2.205, stone = pounds / 14"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "14",
+      "L"
+     ],
+     "expect": [
+      "6.3 Kgs.",
+      "1.0 St."
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "10",
+      "S"
+     ],
+     "expect": [
+      "140.0 Lbs.",
+      "63.5 Kgs."
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "63.5",
+      "K"
+     ],
+     "expect": [
+      "140.0 Lbs.",
+      "10.0 St."
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "1",
+      "Q"
+     ],
+     "expect": [
+      "Q was not valid"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "weight = float(input(\"Weight: \"))\nunit = input(\"K, L or S: \")\nif unit == \"L\":\n    print(f\"{round(weight / 2.205, 1)} Kgs.\")\n    print(f\"{round(weight / 14, 1)} St.\")\nelif unit == \"K\":\n    pounds = weight * 2.205\n    print(f\"{round(pounds, 1)} Lbs.\")\n    print(f\"{round(pounds / 14, 1)} St.\")\nelif unit == \"S\":\n    pounds = weight * 14\n    print(f\"{round(pounds, 1)} Lbs.\")\n    print(f\"{round(pounds / 2.205, 1)} Kgs.\")\nelse:\n    print(f\"{unit} was not valid\")",
+   "explain": "With 3+ units, converting through one 'hub' unit (pounds) means you only need two factors instead of one per pair.",
+   "id": "py008-e4"
+  }
+ ],
+ "video": {
+  "number": 8,
+  "id": "80kjCBRjkmU",
+  "duration": 241,
+  "title": "Python weight conversion exercise",
+  "url": "https://www.youtube.com/watch?v=80kjCBRjkmU&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "008_python-weight-conversion-exercise",
+ "notebook": "notebooks/python/008_python-weight-conversion-exercise.ipynb",
+ "phase": "p1",
+ "module": "p1m1",
+ "module_title": "First programs & decisions"
+}

@@ -1,0 +1,59 @@
+# 077 You'll love Python data classes! (https://youtu.be/Gsfsq2epdr8)
+[00:00] Whoa. Hey everybody. In this video, I'm going to explain data classes in Python and how to use them. A data class, it's a special kind of class. It's designed
+[00:09] mostly for holding data without writing a lot of the boilerplate code for regular classes. With a data class, you
+[00:16] have these special methods such as dunder init, dunderrepper, and dunder eq automatically generated for you. You don't even need to explicitly write
+[00:25] them. In this demonstration, I have a normal class, a class of person. And you can see we have a lot of boilerplate
+[00:32] code. We have dunder init, which assigns a few attributes such as name, age, is alive, dunderpper, which returns a
+[00:41] string representation of an object, and dunder eq where you can compare if two objects are equal or not. If I print
+[00:48] person one and person two, it's going to automatically call the dunderrepper method which returns a string representation of these objects. And
+[00:56] dunder eq is used to determine if two objects are equal. Person one and person two their attributes are different that returns false. But if these were the
+[01:06] same, well then they return true. This all is a lot of boilerplate code that we have to write for a class. All it seems is that our class is just holding data.
+[01:17] Another option instead of using a normal class is to use a data class. We'll write the same code but use a data class
+[01:24] instead. Here's how. We will create a class of person.
+[01:30] Then to make this a data class, we have to add a decorator at data class. And
+[01:37] you will probably need to import this from data classes. Import data class.
+[01:44] Now instead of defining a constructor dunder in it, we don't need to do that.
+[01:48] That method is provided for us. All we need to do is list the attributes and their data type. So name colon space that is a string.
+[01:59] We had age age colon space that was an int. We also had an attribute of is alive.
+[02:07] I'm going to set that to be a boolean.
+[02:09] And if you would like you can set default values too. I will set this to be true. To set a default value after
+[02:16] the data type, follow it with equals and then some value. All right, we should be able to create some person objects.
+[02:24] Let's create person one equals call the constructor for our person class. We'll
+[02:31] pass in a name such as Spongebob and an age 30. And then I should be able to print person one and get the details for person one.
+[02:42] There we go. Person one is a person object. Name Spongebob age30 is alive. That equals true.
+[02:50] Let's create person two. I'll do some copying and pasting. Person two equals a person. Their name is Patrick. Their age
+[02:59] will be 35. Print person 2. And here's Patrick. Patrick is a person.
+[03:07] Name is Patrick. Age 35. Patrick is alive. That's true. When you print an object, that will automatically call the
+[03:15] dunderrepper method. We don't need to explicitly write that. Our data class will provide that for us behind the
+[03:21] scenes. As well as dunder equals I will print is person one equal to person two.
+[03:32] That's going to return false.
+[03:35] But if they had the same attributes, Spongebob age 30, well then that returns true and we don't
+[03:44] need to explicitly write this method of dunder EQ. Now here's a few tricks you can do with data classes too within a
+[03:51] data class. After constructing an object, the data class can automatically call a dunder postit method.
+[04:00] But we'll need to define it. define dunder post innit and then we have an argument of self
+[04:09] here you can write some logic for any verification. So after calling the constructor let's check to see if age is
+[04:16] greater than or equal to zero. It works kind of like a setter. If self age is
+[04:22] less than zero then we will raise a value error with the following message.
+[04:31] age cannot be negative. Let me change this back to Patrick.
+[04:38] Patrick was 35. All right, let's try and construct a person object with the name of Spongebob. Their age will be
+[04:46] negative1 and we get a value error. Age cannot be negative. You could add a dunder post init method.
+[04:55] It adds verification when you try and assign attributes. Let's change Spongebob's age back to 30. Now, if you want your object to be immutable,
+[05:03] meaning that you can't change any of the attributes after you construct an object, you could add the following after the decorator.
+[05:11] A keyword argument of frozen equals true.
+[05:17] This makes any object created from the data class immutable. Let's try and change Spongebob's age. person one age
+[05:26] equals negative 1. And you can see we have a warning already. Person object attribute age is readon. We can't change
+[05:34] it. And you can see that we have a frozen instance error.
+[05:39] To make objects created from a data class immutable after the decorator, you can add a keyword argument of frozen
+[05:46] equals true. Another trick with data classes is that when you print one of these objects created from a data class,
+[05:54] you can hide attributes, too. Here's how. Let's add a new attribute of password.
+[06:00] Password colon space. Our password will be a string. We're going to set this equal to. Then we will call a function
+[06:08] of field. Then pass in a keyword argument of repper equals false. Now you
+[06:15] do need to import this name import field from data classes. So make sure you have this import. What this field function does, it's a special helper function.
+[06:26] It's used inside of data classes. It's used to customize how individual attributes behave. By setting repper equal to false, we're saying that when
+[06:35] we display our object, this attribute is going to be hidden. So now we need to pass in a password when we construct a person object. for Spongebob's password.
+[06:44] Let's say it's pineapple one. Then Patrick's password. Um, let's say it's also password. Patrick isn't concerned
+[06:53] about security. All right. Now, let's print person one and person two. And the password should be hidden. We only have
+[07:00] these three attributes. Name, age, is alive.
+[07:05] All right, everybody. So, those are data classes in Python. They're a special kind of class that's designed mostly for holding data without writing a lot of
+[07:13] the boilerplate code for regular classes. They automatically generate dunder init, dunderrepper, and dunder
+[07:20] eq. So you don't need to explicitly type them. And well everybody, those are data classes in Python.

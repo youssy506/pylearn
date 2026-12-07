@@ -1,0 +1,386 @@
+{
+ "number": 54,
+ "summary": "Duck typing is the second way to achieve polymorphism besides inheritance: an object can be treated\nas another type as long as it has the minimum necessary attributes and methods. \"If it looks like a\nduck and quacks like a duck, it must be a duck.\" In the video, `Animal` has a class attribute\n`alive = True`; Dog and Cat inherit it and each has a speak() method. A loop calls speak() on every\nitem in a list of animals. Adding a Car with only a horn() method gives AttributeError (no speak).\nRenaming horn() to speak() makes it work, even though Car has nothing to do with Animal. Printing\n`animal.alive` then fails for the car until it gets its own `alive = False` attribute.",
+ "objectives": [
+  "Explain duck typing and how it differs from polymorphism through inheritance",
+  "Make an unrelated class work with existing code by giving it the expected methods/attributes",
+  "Identify the 'minimum necessary' interface a piece of code uses",
+  "Use hasattr()/getattr() to handle objects that might not quack"
+ ],
+ "why": "Python code rarely checks types; it just calls methods. That's why you can pass a file, a network\nsocket or your own class to the same function, as long as it has the method being used. Knowing what\na function actually needs from its arguments is key to reusing it.",
+ "terms": [
+  "duck typing",
+  "interface",
+  "class attribute",
+  "AttributeError",
+  "hasattr()",
+  "getattr()"
+ ],
+ "concepts": [
+  {
+   "term": "Duck typing",
+   "text": "Python doesn't check *what* an object is, only whether it has what's used. Any object with speak() can be used where speak() is called."
+  },
+  {
+   "term": "Minimum necessary interface",
+   "text": "The loop `animal.speak(); print(animal.alive)` needs exactly two things: a speak() method and an alive attribute. Anything providing both fits."
+  },
+  {
+   "term": "No inheritance required",
+   "text": "Car doesn't inherit from Animal, yet it works in the list once it has speak() and alive."
+  },
+  {
+   "term": "When it doesn't quack",
+   "text": "Missing method → AttributeError at the moment it's used. hasattr(obj, \"speak\") lets you check first."
+  }
+ ],
+ "examples": [
+  {
+   "title": "A car that speaks",
+   "code": "class Animal:\n    alive = True\n\n\nclass Dog(Animal):\n    def speak(self):\n        print(\"WOOF!\")\n\n\nclass Cat(Animal):\n    def speak(self):\n        print(\"MEOW!\")\n\n\nclass Car:\n    alive = False\n\n    def speak(self):\n        print(\"HONK!\")\n\n\nanimals = [Dog(), Cat(), Car()]\n\nfor animal in animals:\n    animal.speak()\n    print(animal.alive)",
+   "explain": "Car isn't an Animal, but it has speak() and alive, which is all the loop uses.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Built-in duck typing",
+   "code": "import sys\n\n\ndef write_report(out, lines):\n    for line in lines:\n        out.write(line + \"\\n\")\n\n\nwrite_report(sys.stdout, [\"Report\", \"All good\"])",
+   "explain": "write_report only needs a .write() method. sys.stdout (the screen) has one, and so do open files and many other objects.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "for thing in things:\n    thing.speak()",
+   "meaning": "Works for any object with speak()"
+  },
+  {
+   "code": "hasattr(thing, \"speak\")",
+   "meaning": "Check before calling"
+  },
+  {
+   "code": "getattr(thing, \"alive\", False)",
+   "meaning": "Read an attribute with a default if it's missing"
+  },
+  {
+   "code": "class Car:\n    alive = False",
+   "meaning": "Provide the attribute the code expects"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Same idea, different method name.",
+   "fix": "horn() and speak() are different names; the loop calls speak(). Duck typing needs the exact name.",
+   "code": null
+  },
+  {
+   "mistake": "Forgetting an attribute the code also uses.",
+   "fix": "The loop also reads .alive; Car needs it too, or the second line fails.",
+   "code": null
+  },
+  {
+   "mistake": "Using isinstance checks everywhere.",
+   "fix": "`if isinstance(x, Animal)` rejects a perfectly good duck. Prefer calling the method (or hasattr) unless you really need the type.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "Duck typing trades early errors for flexibility: a missing method is only discovered when that line runs. Abstract classes (lesson 51) are the opposite: strict checks when the object is created.",
+  "getattr(obj, \"name\", default) returns the default instead of raising AttributeError, which is handy for optional attributes."
+ ],
+ "guided": [
+  {
+   "prompt": "Give Robot what the loop needs so the program prints `Woof!` then `Beep!`.",
+   "starter": "class Dog:\n    def speak(self):\n        return \"Woof!\"\n\n\nclass Robot:\n    def ___(self):\n        return \"Beep!\"\n\n\nfor thing in [Dog(), Robot()]:\n    print(thing.speak())",
+   "solution": "class Dog:\n    def speak(self):\n        return \"Woof!\"\n\n\nclass Robot:\n    def speak(self):\n        return \"Beep!\"\n\n\nfor thing in [Dog(), Robot()]:\n    print(thing.speak())",
+   "hint": "The loop calls one method name. Robot needs a method with exactly that name.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "Quack\nI'm quacking!",
+   "code": "class Duck:\n    def quack(self):\n        print(\"Quack\")\n\nclass Person:\n    def quack(self):\n        print(\"I'm quacking!\")\n\nfor x in [Duck(), Person()]:\n    x.quack()"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "True\nFalse",
+   "code": "class Car:\n    def horn(self):\n        pass\n\nprint(hasattr(Car(), \"horn\"))\nprint(hasattr(Car(), \"speak\"))"
+  },
+  {
+   "kind": "concept",
+   "question": "How is duck typing different from polymorphism through inheritance?",
+   "answer": "Inheritance: an object fits because it IS a subclass of the expected type. Duck typing: it fits simply because it HAS the methods/attributes the code uses, whatever its class.",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "If it has the methods and attributes the code uses, it works.",
+  "No common parent class is needed.",
+  "Find the minimum interface a loop or function relies on.",
+  "hasattr/getattr handle objects that may not fit."
+ ],
+ "cards": [
+  {
+   "kind": "concept",
+   "front": "What is duck typing?",
+   "back": "Treating an object as a type because it has the needed methods/attributes, regardless of its class. 'If it looks like a duck and quacks like a duck...'",
+   "code": null,
+   "id": "py054-c1"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "Honk",
+   "code": "class Car:\n    def speak(self):\n        return \"Honk\"\n\ndef talk(thing):\n    return thing.speak()\n\nprint(talk(Car()))",
+   "id": "py054-c2"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "False",
+   "code": "class Rock:\n    pass\n\nprint(getattr(Rock(), \"alive\", False))",
+   "id": "py054-c3"
+  },
+  {
+   "kind": "debug",
+   "front": "The loop fails with AttributeError: 'Car' object has no attribute 'speak'. Fix Car.",
+   "back": "Rename horn() to speak(): the loop calls speak(), so that exact method must exist.",
+   "code": "class Car:\n    def horn(self):\n        print(\"HONK!\")",
+   "id": "py054-c4"
+  },
+  {
+   "kind": "explain",
+   "front": "Why can you pass sys.stdout, an open file or your own class to the same write_report(out, lines) function?",
+   "back": "The function only calls out.write(...). Any object with a write method works; that's duck typing.",
+   "code": null,
+   "id": "py054-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "A function calls item.price and item.name. What must your new Gift class have to be used with it?",
+   "back": "A price attribute and a name attribute (inheritance isn't required).",
+   "code": null,
+   "id": "py054-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "The car that quacks",
+   "objective": "Give an unrelated class the methods and attributes a loop needs.",
+   "prompt": "Make Car work in the loop without making it inherit from Animal. Expected output:\n\n    Woof!\n    True\n    Meow!\n    True\n    Honk!\n    False",
+   "example_in": "(no input)",
+   "example_out": "Woof!\nTrue\nMeow!\nTrue\nHonk!\nFalse",
+   "starter": "class Animal:\n    alive = True\n\n\nclass Dog(Animal):\n    def speak(self):\n        print(\"Woof!\")\n\n\nclass Cat(Animal):\n    def speak(self):\n        print(\"Meow!\")\n\n\nclass Car:\n    def horn(self):\n        print(\"Honk!\")\n\n\nfor thing in [Dog(), Cat(), Car()]:\n    thing.speak()\n    print(thing.alive)",
+   "hints": [
+    "The loop uses speak() and alive.",
+    "Rename horn to speak, and add the class attribute alive = False to Car."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Woof!",
+      "True",
+      "Meow!",
+      "True",
+      "Honk!",
+      "False"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "not issubclass(Car, Animal)",
+     "name": "no inheritance needed",
+     "rand": null
+    }
+   ],
+   "solution": "class Animal:\n    alive = True\n\n\nclass Dog(Animal):\n    def speak(self):\n        print(\"Woof!\")\n\n\nclass Cat(Animal):\n    def speak(self):\n        print(\"Meow!\")\n\n\nclass Car:\n    alive = False\n\n    def speak(self):\n        print(\"Honk!\")\n\n\nfor thing in [Dog(), Cat(), Car()]:\n    thing.speak()\n    print(thing.alive)",
+   "explain": "The loop's 'interface' is speak() plus alive. Car provides both, so it fits, even though it's not an Animal.",
+   "id": "py054-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Make some noise",
+   "objective": "Write a function that works for anything with speak().",
+   "prompt": "1. Write `make_noise(things)` that returns a list of what each thing's `speak()` returns.\n2. Write a class `Robot` (not an Animal) whose speak() returns `\"Beep boop\"`.",
+   "example_in": "make_noise([Dog(), Robot()])",
+   "example_out": "['Woof!', 'Beep boop']",
+   "starter": "class Animal:\n    alive = True\n\n\nclass Dog(Animal):\n    def speak(self):\n        return \"Woof!\"\n\n\nclass Cat(Animal):\n    def speak(self):\n        return \"Meow!\"\n\n\ndef make_noise(things):\n    return []",
+   "hints": [
+    "make_noise: `return [thing.speak() for thing in things]`.",
+    "class Robot:\n    def speak(self):\n        return \"Beep boop\""
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "make_noise([Dog(), Cat()]) == ['Woof!', 'Meow!']",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "make_noise([Dog(), Robot()]) == ['Woof!', 'Beep boop']",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "not isinstance(Robot(), Animal)",
+     "name": "Robot is not an Animal",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "make_noise([]) == []",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "class Animal:\n    alive = True\n\n\nclass Dog(Animal):\n    def speak(self):\n        return \"Woof!\"\n\n\nclass Cat(Animal):\n    def speak(self):\n        return \"Meow!\"\n\n\nclass Robot:\n    def speak(self):\n        return \"Beep boop\"\n\n\ndef make_noise(things):\n    return [thing.speak() for thing in things]",
+   "explain": "make_noise never checks types; it calls speak() and trusts the object. Robot works because it has that method.",
+   "id": "py054-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Quacks like a file",
+   "objective": "Write a class that satisfies an existing function's interface.",
+   "prompt": "`write_report(out, lines)` (given) works with anything that has a `write(text)` method.\nWrite a class `Recorder` that **remembers** what was written instead of printing it:\n- `lines` is a list of every text passed to write(), in order\n- `text()` returns everything joined into one string",
+   "example_in": "write_report(rec, [\"Hello\", \"World\"])",
+   "example_out": "rec.lines == ['Hello\\n', 'World\\n']",
+   "starter": "def write_report(out, lines):\n    for line in lines:\n        out.write(line + \"\\n\")\n\n\nclass Recorder:\n    pass\n\n\nrec = Recorder()\nwrite_report(rec, [\"Hello\", \"World\"])",
+   "hints": [
+    "In __init__ create an empty list: self.lines = [].",
+    "write(self, text) appends text to self.lines.",
+    "text(self) returns \"\".join(self.lines)."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "rec.lines == ['Hello\\n', 'World\\n']",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "rec.text() == 'Hello\\nWorld\\n'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "Recorder().lines == []",
+     "name": "a new recorder is empty",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "Recorder().lines is not Recorder().lines",
+     "name": "each recorder has its own list",
+     "rand": null
+    }
+   ],
+   "solution": "def write_report(out, lines):\n    for line in lines:\n        out.write(line + \"\\n\")\n\n\nclass Recorder:\n    def __init__(self):\n        self.lines = []\n\n    def write(self, text):\n        self.lines.append(text)\n\n    def text(self):\n        return \"\".join(self.lines)\n\n\nrec = Recorder()\nwrite_report(rec, [\"Hello\", \"World\"])",
+   "explain": "write_report was written for files and the screen, but it only ever calls .write(). A Recorder 'quacks like a file', so it can capture the report, which is a common trick for testing code that writes output.",
+   "id": "py054-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Describe anything",
+   "objective": "Handle objects that only partly quack, with hasattr() and getattr().",
+   "prompt": "Write `describe_all(things)` returning one string per thing:\n- the text is `thing.speak()` if it has a speak method, otherwise `\"...\"`\n- the status is `alive` if the thing's `alive` attribute is True, otherwise `not alive`\n  (a missing alive attribute counts as not alive)\n\nFormat: `\"Woof! (alive)\"`, `\"Honk! (not alive)\"`, `\"... (not alive)\"`",
+   "example_in": "describe_all([Dog(), Car(), Rock()])",
+   "example_out": "['Woof! (alive)', 'Honk! (not alive)', '... (not alive)']",
+   "starter": "class Animal:\n    alive = True\n\n\nclass Dog(Animal):\n    def speak(self):\n        return \"Woof!\"\n\n\nclass Car:\n    alive = False\n\n    def speak(self):\n        return \"Honk!\"\n\n\nclass Rock:\n    pass\n\n\nclass Ghost:\n    def speak(self):\n        return \"Boo\"\n\n\ndef describe_all(things):\n    return [thing.speak() for thing in things]",
+   "hints": [
+    "text = thing.speak() if hasattr(thing, \"speak\") else \"...\"",
+    "getattr(thing, \"alive\", False) returns False when the attribute is missing.",
+    "Build f\"{text} ({status})\" and append it to a result list."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "describe_all([Dog()]) == ['Woof! (alive)']",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "describe_all([Car()]) == ['Honk! (not alive)']",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "describe_all([Rock()]) == ['... (not alive)']",
+     "name": "no speak, no alive",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "describe_all([Ghost()]) == ['Boo (not alive)']",
+     "name": "speak but no alive",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "describe_all([]) == []",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "class Animal:\n    alive = True\n\n\nclass Dog(Animal):\n    def speak(self):\n        return \"Woof!\"\n\n\nclass Car:\n    alive = False\n\n    def speak(self):\n        return \"Honk!\"\n\n\nclass Rock:\n    pass\n\n\nclass Ghost:\n    def speak(self):\n        return \"Boo\"\n\n\ndef describe_all(things):\n    results = []\n    for thing in things:\n        if hasattr(thing, \"speak\"):\n            text = thing.speak()\n        else:\n            text = \"...\"\n        if getattr(thing, \"alive\", False):\n            status = \"alive\"\n        else:\n            status = \"not alive\"\n        results.append(f\"{text} ({status})\")\n    return results",
+   "explain": "Strict duck typing would crash on Rock and Ghost. hasattr() and getattr() with a default let the function cope with objects that have only part of the interface. Use them when 'missing' is a normal case, not an error.",
+   "id": "py054-e4"
+  }
+ ],
+ "video": {
+  "number": 54,
+  "id": "Qe03kCuTMoU",
+  "duration": 260,
+  "title": "Learn Python DUCK TYPING in 4 minutes!",
+  "url": "https://www.youtube.com/watch?v=Qe03kCuTMoU&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "054_duck-typing",
+ "notebook": "notebooks/python/054_duck-typing.ipynb",
+ "phase": "p1",
+ "module": "p1m5",
+ "module_title": "Object-oriented programming"
+}

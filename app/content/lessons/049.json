@@ -1,0 +1,380 @@
+{
+ "number": 49,
+ "summary": "Inheritance lets a class inherit the attributes and methods of another class, like a child inheriting\ntraits from a parent. It helps with code reusability and extensibility. The video's parent class\n`Animal` has a constructor that sets `name` and `is_alive = True`, plus eat() and sleep() methods.\n`class Dog(Animal):`, `Cat(Animal)` and `Mouse(Animal)` list the parent in parentheses (the\ninheritance list) and, even with only `pass` as their body, Scooby, Garfield and Mickey can eat and\nsleep. Changing \"is sleeping\" to \"is asleep\" in the parent changes it for every child at once,\ninstead of editing copies in every class. Children can also have their own methods: speak() prints\nWoof, Meow or Squeak.",
+ "objectives": [
+  "Create a child class with `class Child(Parent):`",
+  "Use attributes and methods a child inherits without redefining them",
+  "Give child classes their own extra methods",
+  "Explain why inheritance reduces duplicated code"
+ ],
+ "why": "Without inheritance, shared code gets copy-pasted into every similar class, and every fix has to be\nmade many times. Inheritance puts shared behaviour in one place. It's also how most frameworks work:\nyou inherit from their classes and add your own parts.",
+ "terms": [
+  "inheritance",
+  "parent class",
+  "child class",
+  "inheritance list",
+  "subclass",
+  "superclass",
+  "reusability"
+ ],
+ "concepts": [
+  {
+   "term": "Inheritance list",
+   "text": "`class Dog(Animal):`: the class in parentheses is the parent. Dog gets everything Animal has."
+  },
+  {
+   "term": "Inherited constructor",
+   "text": "If the child has no __init__, the parent's is used. That's why `Dog(\"Scooby\")` needs exactly the name Animal's constructor asks for."
+  },
+  {
+   "term": "Write once, change once",
+   "text": "eat() and sleep() live only in Animal. A change there reaches Dog, Cat and Mouse automatically."
+  },
+  {
+   "term": "Child-specific methods",
+   "text": "Each child can add its own methods: dogs speak \"Woof!\", cats \"Meow!\". Those methods don't exist on Animal or the other children."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Three children, one parent",
+   "code": "class Animal:\n    def __init__(self, name):\n        self.name = name\n        self.is_alive = True\n\n    def eat(self):\n        print(f\"{self.name} is eating\")\n\n    def sleep(self):\n        print(f\"{self.name} is asleep\")\n\n\nclass Dog(Animal):\n    def speak(self):\n        print(\"Woof!\")\n\n\nclass Cat(Animal):\n    def speak(self):\n        print(\"Meow!\")\n\n\nclass Mouse(Animal):\n    def speak(self):\n        print(\"Squeak!\")\n\n\ndog = Dog(\"Scooby\")\ncat = Cat(\"Garfield\")\nmouse = Mouse(\"Mickey\")\n\nprint(dog.name, dog.is_alive)\ncat.eat()\nmouse.sleep()\ndog.speak()\ncat.speak()",
+   "explain": "Dog, Cat and Mouse don't define name, is_alive, eat or sleep, but they have them all through Animal.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "class Dog(Animal):",
+   "meaning": "Dog inherits from Animal"
+  },
+  {
+   "code": "class Dog(Animal):\n    pass",
+   "meaning": "A child with nothing extra"
+  },
+  {
+   "code": "Dog(\"Scooby\")",
+   "meaning": "Uses Animal's constructor"
+  },
+  {
+   "code": "issubclass(Dog, Animal)",
+   "meaning": "True if Dog inherits from Animal"
+  },
+  {
+   "code": "isinstance(dog, Animal)",
+   "meaning": "True: a Dog object is also an Animal"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Forgetting the parentheses / parent name.",
+   "fix": "`class Dog:` doesn't inherit anything. Write `class Dog(Animal):`.",
+   "code": null
+  },
+  {
+   "mistake": "Copy-pasting the parent's methods into each child.",
+   "fix": "Then you have to fix bugs in several places. Keep shared methods only in the parent.",
+   "code": null
+  },
+  {
+   "mistake": "Expecting the parent to have the child's methods.",
+   "fix": "Animal(\"x\").speak() fails: speak was only defined on the children. Inheritance flows from parent to child, not back.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "Parent/child are also called superclass/subclass; this matters for the next videos, because `super()` refers to the parent.",
+  "isinstance(obj, Class) and issubclass(Child, Parent) let you ask about these relationships in code. Both treat a child as a kind of its parent."
+ ],
+ "guided": [
+  {
+   "prompt": "Make Cat inherit from Animal so the program prints `Garfield is eating`.",
+   "starter": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\n    def eat(self):\n        print(f\"{self.name} is eating\")\n\n\nclass Cat(___):\n    pass\n\n\ncat = Cat(\"Garfield\")\ncat.eat()",
+   "solution": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\n    def eat(self):\n        print(f\"{self.name} is eating\")\n\n\nclass Cat(Animal):\n    pass\n\n\ncat = Cat(\"Garfield\")\ncat.eat()",
+   "hint": "The parent goes in the parentheses after the class name.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "Mickey is eating\nTrue",
+   "code": "class Animal:\n    def __init__(self, name):\n        self.name = name\n        self.is_alive = True\n\n    def eat(self):\n        print(f\"{self.name} is eating\")\n\nclass Mouse(Animal):\n    pass\n\nm = Mouse(\"Mickey\")\nm.eat()\nprint(m.is_alive)"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "True\nFalse",
+   "code": "class Animal:\n    pass\n\nclass Dog(Animal):\n    pass\n\nprint(isinstance(Dog(), Animal))\nprint(isinstance(Animal(), Dog))"
+  },
+  {
+   "kind": "concept",
+   "question": "Name two benefits of inheritance from the video.",
+   "answer": "Reusability (write shared code once in the parent) and extensibility (children add their own methods; one change in the parent reaches every child).",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "`class Child(Parent):` gives Child everything Parent has.",
+  "Put shared attributes and methods in the parent only.",
+  "Children add their own specific methods.",
+  "A child object is also an instance of its parent."
+ ],
+ "cards": [
+  {
+   "kind": "syntax",
+   "front": "Make class Hawk inherit from class Bird.",
+   "back": "class Hawk(Bird):",
+   "code": null,
+   "id": "py049-c1"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "Rex is sleeping",
+   "code": "class Animal:\n    def __init__(self, name):\n        self.name = name\n    def sleep(self):\n        print(f\"{self.name} is sleeping\")\n\nclass Dog(Animal):\n    pass\n\nDog(\"Rex\").sleep()",
+   "id": "py049-c2"
+  },
+  {
+   "kind": "debug",
+   "front": "Why does `Dog(\"Rex\")` raise TypeError: Dog() takes no arguments?",
+   "back": "Dog doesn't inherit from Animal (no parent in parentheses), so it has no constructor that accepts a name.",
+   "code": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\nclass Dog:\n    pass\n\nDog(\"Rex\")",
+   "id": "py049-c3"
+  },
+  {
+   "kind": "explain",
+   "front": "Why put eat() in Animal instead of in Dog, Cat and Mouse?",
+   "back": "Written once, it's inherited by every child. A fix or change happens in one place instead of three (or hundreds).",
+   "code": null,
+   "id": "py049-c4"
+  },
+  {
+   "kind": "concept",
+   "front": "Does a parent class get the methods of its children?",
+   "back": "No. Inheritance flows down: children get the parent's members, the parent knows nothing about the children's extras.",
+   "code": null,
+   "id": "py049-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "You have Car, Truck and Bike that all need start() and stop(). How do you organise them?",
+   "back": "Create a parent class Vehicle with start() and stop(), and make Car, Truck and Bike inherit from it.",
+   "code": null,
+   "id": "py049-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Inherit the basics",
+   "objective": "Use the inheritance list.",
+   "prompt": "Make Dog and Cat inherit from Animal so the program prints:\n\n    Scooby is eating\n    Garfield is sleeping",
+   "example_in": "(no input)",
+   "example_out": "Scooby is eating\nGarfield is sleeping",
+   "starter": "class Animal:\n    def __init__(self, name):\n        self.name = name\n        self.is_alive = True\n\n    def eat(self):\n        print(f\"{self.name} is eating\")\n\n    def sleep(self):\n        print(f\"{self.name} is sleeping\")\n\n\nclass Dog:\n    pass\n\n\nclass Cat:\n    pass\n\n\ndog = Dog(\"Scooby\")\ncat = Cat(\"Garfield\")\ndog.eat()\ncat.sleep()",
+   "hints": [
+    "The parent class goes in parentheses after the child's name.",
+    "class Dog(Animal):"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Scooby is eating",
+      "Garfield is sleeping"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "issubclass(Dog, Animal) and issubclass(Cat, Animal)",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "dog.is_alive is True",
+     "name": "inherited attribute",
+     "rand": null
+    }
+   ],
+   "solution": "class Animal:\n    def __init__(self, name):\n        self.name = name\n        self.is_alive = True\n\n    def eat(self):\n        print(f\"{self.name} is eating\")\n\n    def sleep(self):\n        print(f\"{self.name} is sleeping\")\n\n\nclass Dog(Animal):\n    pass\n\n\nclass Cat(Animal):\n    pass\n\n\ndog = Dog(\"Scooby\")\ncat = Cat(\"Garfield\")\ndog.eat()\ncat.sleep()",
+   "explain": "With Animal in the inheritance list, Dog and Cat use Animal's constructor (so they accept a name) and its methods.",
+   "id": "py049-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Different voices",
+   "objective": "Add child-specific methods.",
+   "prompt": "Give Dog, Cat and Mouse a `speak()` method that prints `Woof!`, `Meow!` and `Squeak!`.\nAnimal itself should **not** have a speak method.",
+   "example_in": "Dog('Scooby').speak()",
+   "example_out": "Woof!",
+   "starter": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\n\nclass Dog(Animal):\n    pass\n\n\nclass Cat(Animal):\n    pass\n\n\nclass Mouse(Animal):\n    pass\n\n\nDog(\"Scooby\").speak()\nCat(\"Garfield\").speak()\nMouse(\"Mickey\").speak()",
+   "hints": [
+    "Replace each `pass` with a method.",
+    "class Dog(Animal):\n    def speak(self):\n        print(\"Woof!\")"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Woof!",
+      "Meow!",
+      "Squeak!"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "not hasattr(Animal('x'), 'speak')",
+     "name": "Animal has no speak",
+     "rand": null
+    }
+   ],
+   "solution": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\n\nclass Dog(Animal):\n    def speak(self):\n        print(\"Woof!\")\n\n\nclass Cat(Animal):\n    def speak(self):\n        print(\"Meow!\")\n\n\nclass Mouse(Animal):\n    def speak(self):\n        print(\"Squeak!\")\n\n\nDog(\"Scooby\").speak()\nCat(\"Garfield\").speak()\nMouse(\"Mickey\").speak()",
+   "explain": "Each child extends the parent with its own behaviour. hasattr(obj, 'speak') is True only if the object (or its class chain) has that name, so Animal stays generic.",
+   "id": "py049-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Remove the duplication",
+   "objective": "Refactor copy-pasted code into a parent class.",
+   "prompt": "The three classes repeat the same constructor, eat() and sleep(), and someone already changed\nonly one copy (Mouse says \"is asleep\"). Refactor:\n\n- create `Animal` with the constructor, eat() and sleep() (use \"is asleep\")\n- Dog, Cat and Mouse inherit from it and keep **only** their speak() method",
+   "example_in": "(no input)",
+   "example_out": "Scooby is asleep\nGarfield is asleep\nMickey is asleep",
+   "starter": "class Dog:\n    def __init__(self, name):\n        self.name = name\n\n    def eat(self):\n        print(f\"{self.name} is eating\")\n\n    def sleep(self):\n        print(f\"{self.name} is sleeping\")\n\n    def speak(self):\n        print(\"Woof!\")\n\n\nclass Cat:\n    def __init__(self, name):\n        self.name = name\n\n    def eat(self):\n        print(f\"{self.name} is eating\")\n\n    def sleep(self):\n        print(f\"{self.name} is sleeping\")\n\n    def speak(self):\n        print(\"Meow!\")\n\n\nclass Mouse:\n    def __init__(self, name):\n        self.name = name\n\n    def eat(self):\n        print(f\"{self.name} is eating\")\n\n    def sleep(self):\n        print(f\"{self.name} is asleep\")\n\n    def speak(self):\n        print(\"Squeak!\")\n\n\nfor animal in [Dog(\"Scooby\"), Cat(\"Garfield\"), Mouse(\"Mickey\")]:\n    animal.sleep()",
+   "hints": [
+    "Create `class Animal:` with __init__, eat and sleep (copied once).",
+    "Change each child to `class Dog(Animal):` and delete its copies of __init__, eat and sleep.",
+    "vars(Dog) should then only contain speak (plus Python's own entries)."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Scooby is asleep",
+      "Garfield is asleep",
+      "Mickey is asleep"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "all(issubclass(c, Animal) for c in (Dog, Cat, Mouse))",
+     "name": "all inherit from Animal",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "not any(m in vars(c) for c in (Dog, Cat, Mouse) for m in ('__init__', 'eat', 'sleep'))",
+     "name": "no duplicated methods in the children",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "'speak' in vars(Dog) and 'speak' in vars(Cat) and 'speak' in vars(Mouse)",
+     "name": "children keep speak",
+     "rand": null
+    }
+   ],
+   "solution": "class Animal:\n    def __init__(self, name):\n        self.name = name\n\n    def eat(self):\n        print(f\"{self.name} is eating\")\n\n    def sleep(self):\n        print(f\"{self.name} is asleep\")\n\n\nclass Dog(Animal):\n    def speak(self):\n        print(\"Woof!\")\n\n\nclass Cat(Animal):\n    def speak(self):\n        print(\"Meow!\")\n\n\nclass Mouse(Animal):\n    def speak(self):\n        print(\"Squeak!\")\n\n\nfor animal in [Dog(\"Scooby\"), Cat(\"Garfield\"), Mouse(\"Mickey\")]:\n    animal.sleep()",
+   "explain": "This is the change from the video in reverse: once the shared code lives only in Animal, the 'is asleep' wording is in one place and the children can't drift apart again.",
+   "id": "py049-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Account types",
+   "objective": "Design a small class hierarchy.",
+   "prompt": "Write a parent class `Account(owner, balance=0)` with `deposit(amount)` (adds it) and\n`withdraw(amount)` (subtracts it only if there's enough money; returns True/False).\n\nTwo children inherit from it and add one method each:\n- `SavingsAccount.add_interest(rate)` adds `balance * rate`, rounded to 2 decimals\n- `CheckingAccount.write_check(amount)` withdraws the amount and returns `\"Check for $25\"`,\n  or `\"Check bounced\"` if the withdrawal fails\n\ndeposit and withdraw must be written **only** in Account.",
+   "example_in": "s = SavingsAccount('Ann', 100); s.add_interest(0.05)",
+   "example_out": "s.balance == 105.0",
+   "starter": "class Account:\n    def __init__(self, owner, balance=0):\n        self.owner = owner\n        self.balance = balance\n\n\nclass SavingsAccount:\n    pass\n\n\nclass CheckingAccount:\n    pass\n\n\nsavings = SavingsAccount(\"Ann\", 100)\nsavings.deposit(100)\nsavings.add_interest(0.05)\nchecking = CheckingAccount(\"Bob\", 50)\nc1 = checking.write_check(25)\nc2 = checking.write_check(100)",
+   "hints": [
+    "Both children start with `(Account)`.",
+    "withdraw: `if amount > self.balance: return False`, else subtract and return True.",
+    "write_check: `if self.withdraw(amount): return f\"Check for ${amount}\"` (a method can call another inherited method through self)."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "savings.balance == 210.0",
+     "name": "deposit then 5% interest",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "c1 == 'Check for $25' and c2 == 'Check bounced'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "checking.balance == 25",
+     "name": "bounced check doesn't withdraw",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "'deposit' not in vars(SavingsAccount) and 'withdraw' not in vars(CheckingAccount)",
+     "name": "no duplicated methods",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "not hasattr(CheckingAccount('x'), 'add_interest')",
+     "name": "checking accounts don't earn interest",
+     "rand": null
+    }
+   ],
+   "solution": "class Account:\n    def __init__(self, owner, balance=0):\n        self.owner = owner\n        self.balance = balance\n\n    def deposit(self, amount):\n        self.balance += amount\n\n    def withdraw(self, amount):\n        if amount > self.balance:\n            return False\n        self.balance -= amount\n        return True\n\n\nclass SavingsAccount(Account):\n    def add_interest(self, rate):\n        self.balance = round(self.balance + self.balance * rate, 2)\n\n\nclass CheckingAccount(Account):\n    def write_check(self, amount):\n        if self.withdraw(amount):\n            return f\"Check for ${amount}\"\n        return \"Check bounced\"\n\n\nsavings = SavingsAccount(\"Ann\", 100)\nsavings.deposit(100)\nsavings.add_interest(0.05)\nchecking = CheckingAccount(\"Bob\", 50)\nc1 = checking.write_check(25)\nc2 = checking.write_check(100)",
+   "explain": "The shared rules (deposit/withdraw) live once in Account; each child adds only what makes it special. write_check reuses the inherited withdraw through self, so the 'enough money?' rule is never duplicated.",
+   "id": "py049-e4"
+  }
+ ],
+ "video": {
+  "number": 49,
+  "id": "u1be7Vele5o",
+  "duration": 417,
+  "title": "Python INHERITANCE in 6 minutes!",
+  "url": "https://www.youtube.com/watch?v=u1be7Vele5o&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "049_python-inheritance",
+ "notebook": "notebooks/python/049_python-inheritance.ipynb",
+ "phase": "p1",
+ "module": "p1m5",
+ "module_title": "Object-oriented programming"
+}

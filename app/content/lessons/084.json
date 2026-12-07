@@ -1,0 +1,352 @@
+{
+ "number": 84,
+ "summary": "Push buttons in PyQt5 (QPushButton, plus QLabel). In the window, `self.button = QPushButton(\"Click me!\",\nself)`, `self.button.setGeometry(150, 200, 200, 100)` and `setStyleSheet(\"font-size: 30px;\")`. To make it\ndo something, define a method such as on_click(self) and connect a signal to a slot:\n`self.button.clicked.connect(self.on_click)`. A signal is emitted when a widget is interacted with\n(clicked); the slot is the action performed. Created without self, `button` is a local variable of\ninitUI, so on_click can't see it and the program crashes; prefix it with self so it belongs to the\nwindow (and create widgets in the constructor, styling them in initUI). In on_click you can change the\nbutton (`self.button.setText(\"Clicked!\")`, `self.button.setDisabled(True)`) or another widget:\n`self.label = QLabel(\"Hello\", self)` changes to `self.label.setText(\"Goodbye\")`.",
+ "objectives": [
+  "Create and style a QPushButton",
+  "Connect the clicked signal to a slot method",
+  "Explain why widgets need the self. prefix",
+  "Change text, disable buttons and update other widgets from a slot"
+ ],
+ "why": "Signals and slots are how every PyQt5 app reacts to the user. The same idea (events and handlers) appears in\nweb pages, games and mobile apps.",
+ "terms": [
+  "QPushButton",
+  "signal",
+  "slot",
+  "clicked",
+  "connect",
+  "local variable",
+  "instance attribute",
+  "setText",
+  "setDisabled"
+ ],
+ "concepts": [
+  {
+   "term": "Signal",
+   "text": "Emitted when the user interacts with a widget, e.g. button.clicked."
+  },
+  {
+   "term": "Slot",
+   "text": "The function or method that runs in response: button.clicked.connect(self.on_click). Pass the method without parentheses."
+  },
+  {
+   "term": "self.button vs button",
+   "text": "Without self the button is a local variable of the method that created it; other methods (the slot) can't reach it. self.button makes it an attribute of the window."
+  },
+  {
+   "term": "Changing widgets",
+   "text": "Inside a slot, self.button.setText(...), self.button.setDisabled(True) or self.label.setText(...) update the interface."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Click to say goodbye",
+   "code": "import sys\nfrom PyQt5.QtWidgets import QApplication, QMainWindow, QPushButton, QLabel\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.setGeometry(700, 300, 500, 500)\n        self.button = QPushButton(\"Click me!\", self)\n        self.label = QLabel(\"Hello\", self)\n        self.initUI()\n\n    def initUI(self):\n        self.button.setGeometry(150, 200, 200, 100)\n        self.button.setStyleSheet(\"font-size: 30px;\")\n        self.button.clicked.connect(self.on_click)\n\n        self.label.setGeometry(150, 300, 200, 100)\n        self.label.setStyleSheet(\"font-size: 50px;\")\n\n    def on_click(self):\n        print(\"Button clicked!\")\n        self.button.setText(\"Clicked!\")\n        self.button.setDisabled(True)\n        self.label.setText(\"Goodbye\")\n\n\ndef main():\n    app = QApplication(sys.argv)\n    window = MainWindow()\n    window.show()\n    sys.exit(app.exec_())\n\n\nif __name__ == \"__main__\":\n    main()",
+   "explain": "Click the button: it prints, changes its text, disables itself and changes the label.",
+   "stdin": [],
+   "desktop": "PyQt5"
+  },
+  {
+   "title": "Simulated clicks (runs here)",
+   "code": "from qtsim import QMainWindow, QPushButton, QLabel\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.button = QPushButton(\"Click me!\", self)\n        self.label = QLabel(\"Hello\", self)\n        self.button.clicked.connect(self.on_click)\n\n    def on_click(self):\n        print(\"Button clicked!\")\n        self.button.setText(\"Clicked!\")\n        self.button.setDisabled(True)\n        self.label.setText(\"Goodbye\")\n\n\nwindow = MainWindow()\nwindow.button.click()          # simulates the user clicking\nprint(window.button.text(), window.label.text(), window.button.isEnabled())\nwindow.button.click()          # disabled: nothing happens",
+   "explain": "click() emits the clicked signal, which calls the connected slot. The second click is ignored because the button is disabled. PyQt5 can't open windows inside the browser, so the runnable examples and exercises import the same class names from `qtsim`, a small stand-in that ships with PyLearn. Your code is identical to real PyQt5 code except for the import line; on your computer use `from PyQt5.QtWidgets import ...` (and QtGui / QtCore) instead. qtsim doesn't draw anything: tests simulate clicks with `button.click()`.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "self.button = QPushButton(\"Click me!\", self)",
+   "meaning": "Create a button in the window"
+  },
+  {
+   "code": "self.button.clicked.connect(self.on_click)",
+   "meaning": "Connect signal to slot"
+  },
+  {
+   "code": "def on_click(self):",
+   "meaning": "The slot method"
+  },
+  {
+   "code": "self.button.setText(\"Clicked!\")",
+   "meaning": "Change the text"
+  },
+  {
+   "code": "self.button.setDisabled(True)",
+   "meaning": "Disable it"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Writing connect(self.on_click()).",
+   "fix": "That calls on_click immediately and connects its return value (None). Pass the method itself: connect(self.on_click).",
+   "code": "self.button.clicked.connect(self.on_click())"
+  },
+  {
+   "mistake": "Creating the button without self.",
+   "fix": "on_click can't access a local variable of another method: NameError when clicked.",
+   "code": null
+  },
+  {
+   "mistake": "Forgetting connect entirely.",
+   "fix": "The button looks fine but clicking does nothing.",
+   "code": null
+  },
+  {
+   "mistake": "Misspelling the signal.",
+   "fix": "It's clicked (past tense), not click or onClick.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "The video's own habit (not a rule): create widgets in the constructor and style/position them in initUI.",
+  "A slot can be any callable, including a lambda: self.button.clicked.connect(lambda: print(\"hi\")).",
+  "PyQt5 can't open windows inside the browser, so the runnable examples and exercises import the same class names from `qtsim`, a small stand-in that ships with PyLearn. Your code is identical to real PyQt5 code except for the import line; on your computer use `from PyQt5.QtWidgets import ...` (and QtGui / QtCore) instead. qtsim doesn't draw anything: tests simulate clicks with `button.click()`."
+ ],
+ "guided": [
+  {
+   "prompt": "Connect the button so clicking prints `Button clicked!`.",
+   "starter": "from qtsim import QPushButton\n\n\ndef on_click():\n    print(\"Button clicked!\")\n\n\nbutton = QPushButton(\"Click me!\")\nbutton.clicked.___(on_click)\nbutton.click()",
+   "solution": "from qtsim import QPushButton\n\n\ndef on_click():\n    print(\"Button clicked!\")\n\n\nbutton = QPushButton(\"Click me!\")\nbutton.clicked.connect(on_click)\nbutton.click()",
+   "hint": "Signals have a method that attaches a slot.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "Clicked!",
+   "code": "from qtsim import QPushButton\nb = QPushButton(\"Click me!\")\nb.clicked.connect(lambda: b.setText(\"Clicked!\"))\nb.click()\nprint(b.text())"
+  },
+  {
+   "kind": "concept",
+   "question": "What are a signal and a slot?",
+   "answer": "A signal is emitted when a widget is interacted with (e.g. clicked); a slot is the function/method connected to it that performs an action in response.",
+   "code": null
+  },
+  {
+   "kind": "concept",
+   "question": "Why does on_click crash when the button was created as `button = QPushButton(...)` in initUI?",
+   "answer": "button is a local variable of initUI, so on_click can't access it. Use self.button so it belongs to the window object.",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "QPushButton(text, self) creates a button.",
+  "button.clicked.connect(self.method): no parentheses.",
+  "Prefix widgets with self. so every method can use them.",
+  "Slots can change any widget: setText, setDisabled..."
+ ],
+ "cards": [
+  {
+   "kind": "syntax",
+   "front": "Run self.on_click when self.button is clicked.",
+   "back": "self.button.clicked.connect(self.on_click)",
+   "code": null,
+   "id": "py084-c1"
+  },
+  {
+   "kind": "concept",
+   "front": "What is a slot?",
+   "back": "The function or method connected to a signal; it runs when the signal is emitted.",
+   "code": null,
+   "id": "py084-c2"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "False",
+   "code": "from qtsim import QPushButton\nb = QPushButton(\"Go\")\nb.clicked.connect(lambda: b.setDisabled(True))\nb.click()\nprint(b.isEnabled())",
+   "id": "py084-c3"
+  },
+  {
+   "kind": "debug",
+   "front": "on_click runs once when the window opens, never on clicks. Why?",
+   "back": "connect(self.on_click()) calls the method immediately. Remove the parentheses.",
+   "code": "self.button.clicked.connect(self.on_click())",
+   "id": "py084-c4"
+  },
+  {
+   "kind": "explain",
+   "front": "Why prefix widgets with self.?",
+   "back": "It makes them attributes of the window, reachable from every method (like the slot), not local variables of one method.",
+   "code": null,
+   "id": "py084-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "When clicked, the button should change a label to Goodbye.",
+   "back": "def on_click(self):\n    self.label.setText(\"Goodbye\")",
+   "code": null,
+   "id": "py084-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Make it clickable",
+   "objective": "Connect a signal to a slot.",
+   "prompt": "Connect the button's clicked signal to on_click so clicking prints `Button clicked!`.",
+   "example_in": "window.button.click()",
+   "example_out": "Button clicked!",
+   "starter": "from qtsim import QMainWindow, QPushButton\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.button = QPushButton(\"Click me!\", self)\n        self.initUI()\n\n    def initUI(self):\n        self.button.setGeometry(150, 200, 200, 100)\n        self.button.setStyleSheet(\"font-size: 30px;\")\n\n    def on_click(self):\n        print(\"Button clicked!\")\n\n\nwindow = MainWindow()\nwindow.button.click()   # simulate a click",
+   "hints": [
+    "In initUI: self.button.clicked.connect(...)",
+    "Pass self.on_click without parentheses."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Button clicked!"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "len(MainWindow().button.clicked._slots) == 1",
+     "name": "connected exactly once",
+     "rand": null
+    }
+   ],
+   "solution": "from qtsim import QMainWindow, QPushButton\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.button = QPushButton(\"Click me!\", self)\n        self.initUI()\n\n    def initUI(self):\n        self.button.setGeometry(150, 200, 200, 100)\n        self.button.setStyleSheet(\"font-size: 30px;\")\n        self.button.clicked.connect(self.on_click)\n\n    def on_click(self):\n        print(\"Button clicked!\")\n\n\nwindow = MainWindow()\nwindow.button.click()   # simulate a click",
+   "explain": "clicked is the signal, on_click the slot; connect links them.",
+   "id": "py084-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "The missing self",
+   "objective": "Fix a local-variable bug in a window class.",
+   "prompt": "Clicking crashes with NameError because `button` is local to initUI. Fix it so clicking changes the\nbutton's text to `Clicked!` and disables it.",
+   "example_in": "window.button.click()",
+   "example_out": "text 'Clicked!', disabled",
+   "starter": "from qtsim import QMainWindow, QPushButton\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.initUI()\n\n    def initUI(self):\n        button = QPushButton(\"Click me!\", self)\n        button.setGeometry(150, 200, 200, 100)\n        button.clicked.connect(self.on_click)\n\n    def on_click(self):\n        button.setText(\"Clicked!\")\n        button.setDisabled(True)\n\n\nwindow = MainWindow()\nwindow.button.click()\nprint(window.button.text())",
+   "hints": [
+    "Create it as self.button (ideally in __init__ before calling initUI).",
+    "Replace every button with self.button, including in on_click."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Clicked!"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda w: (w.button.click(), w.button.isEnabled())[1])(MainWindow()) is False",
+     "name": "disabled after click",
+     "rand": null
+    }
+   ],
+   "solution": "from qtsim import QMainWindow, QPushButton\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.button = QPushButton(\"Click me!\", self)\n        self.initUI()\n\n    def initUI(self):\n        self.button.setGeometry(150, 200, 200, 100)\n        self.button.clicked.connect(self.on_click)\n\n    def on_click(self):\n        self.button.setText(\"Clicked!\")\n        self.button.setDisabled(True)\n\n\nwindow = MainWindow()\nwindow.button.click()\nprint(window.button.text())",
+   "explain": "self.button is stored on the window object, so on_click can reach it; a plain local disappears when initUI returns.",
+   "id": "py084-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Hello, goodbye",
+   "objective": "Update another widget from a slot.",
+   "prompt": "Add `self.label = QLabel(\"Hello\", self)` and make the button change the label's text to `Goodbye`.",
+   "example_in": "window.button.click()",
+   "example_out": "label text: Goodbye",
+   "starter": "from qtsim import QMainWindow, QPushButton, QLabel\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.button = QPushButton(\"Click me!\", self)\n        self.initUI()\n\n    def initUI(self):\n        self.button.setGeometry(150, 200, 200, 100)\n        self.button.clicked.connect(self.on_click)\n\n    def on_click(self):\n        pass\n\n\nwindow = MainWindow()\nprint(window.label.text())\nwindow.button.click()\nprint(window.label.text())",
+   "hints": [
+    "self.label = QLabel(\"Hello\", self) in __init__",
+    "on_click: self.label.setText(\"Goodbye\")"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Hello",
+      "Goodbye"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "MainWindow().label.text() == 'Hello'",
+     "name": "starts with Hello",
+     "rand": null
+    }
+   ],
+   "solution": "from qtsim import QMainWindow, QPushButton, QLabel\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.button = QPushButton(\"Click me!\", self)\n        self.label = QLabel(\"Hello\", self)\n        self.initUI()\n\n    def initUI(self):\n        self.button.setGeometry(150, 200, 200, 100)\n        self.label.setGeometry(150, 300, 200, 100)\n        self.button.clicked.connect(self.on_click)\n\n    def on_click(self):\n        self.label.setText(\"Goodbye\")\n\n\nwindow = MainWindow()\nprint(window.label.text())\nwindow.button.click()\nprint(window.label.text())",
+   "explain": "The signal comes from the button, but the slot can change any widget the window owns.",
+   "id": "py084-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Five clicks max",
+   "objective": "Keep state between clicks.",
+   "prompt": "Make a click counter: the label starts as `Clicked 0 times`; each click adds one and updates it\n(`Clicked 1 time` for exactly one, otherwise `times`). After the 5th click disable the button.",
+   "example_in": "3 clicks",
+   "example_out": "Clicked 3 times",
+   "starter": "from qtsim import QMainWindow, QPushButton, QLabel\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.button = QPushButton(\"Click me!\", self)\n        self.label = QLabel(\"Clicked 0 times\", self)\n        self.button.clicked.connect(self.on_click)\n\n    def on_click(self):\n        self.label.setText(\"Clicked 1 times\")\n\n\nwindow = MainWindow()\nfor _ in range(3):\n    window.button.click()\nprint(window.label.text())",
+   "hints": [
+    "Store self.count = 0 in __init__ and increase it in on_click.",
+    "word = \"time\" if self.count == 1 else \"times\"",
+    "if self.count == 5: self.button.setDisabled(True)"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Clicked 3 times"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda w: (w.button.click(), w.label.text())[1])(MainWindow()) == 'Clicked 1 time'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda w: ([w.button.click() for _ in range(8)], w.label.text(), w.button.isEnabled())[1:])(MainWindow()) == ('Clicked 5 times', False)",
+     "name": "stops at 5",
+     "rand": null
+    }
+   ],
+   "solution": "from qtsim import QMainWindow, QPushButton, QLabel\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.count = 0\n        self.button = QPushButton(\"Click me!\", self)\n        self.label = QLabel(\"Clicked 0 times\", self)\n        self.button.clicked.connect(self.on_click)\n\n    def on_click(self):\n        self.count += 1\n        word = \"time\" if self.count == 1 else \"times\"\n        self.label.setText(f\"Clicked {self.count} {word}\")\n        if self.count == 5:\n            self.button.setDisabled(True)\n\n\nwindow = MainWindow()\nfor _ in range(3):\n    window.button.click()\nprint(window.label.text())",
+   "explain": "An attribute (self.count) remembers state between clicks; disabled buttons ignore further clicks.",
+   "id": "py084-e4"
+  }
+ ],
+ "video": {
+  "number": 84,
+  "id": "9pl55MxZlG4",
+  "duration": 425,
+  "title": "Create Python buttons in 7 minutes!",
+  "url": "https://www.youtube.com/watch?v=9pl55MxZlG4&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "084_create-python-buttons",
+ "notebook": "notebooks/python/084_create-python-buttons.ipynb",
+ "phase": "p2",
+ "module": "p2m6",
+ "module_title": "GUI applications (playlist)"
+}

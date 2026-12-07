@@ -1,0 +1,477 @@
+{
+ "number": 27,
+ "summary": "The random module: help(random), random.randint(1, 6) for a die (and 1–20 for a D&D\ndie, or between variables low and high), random.random() for a float between 0 and 1,\nrandom.choice(options) to pick from a sequence, random.shuffle(cards) to shuffle a list\nin place. Exercise: a number-guessing loop with 'too low' / 'too high' hints and a\nguess counter.",
+ "objectives": [
+  "Generate random integers and floats",
+  "Pick a random element and shuffle a list",
+  "Remember that randint includes BOTH ends",
+  "Build a loop that reacts to random values"
+ ],
+ "why": "Games, simulations, sampling data, shuffling training examples in machine learning and\ngenerating test data all depend on randomness.",
+ "terms": [],
+ "concepts": [
+  {
+   "term": "random.randint(a, b)",
+   "text": "A random integer from a to b INCLUSIVE (unlike range)."
+  },
+  {
+   "term": "random.random()",
+   "text": "A random float in [0.0, 1.0)."
+  },
+  {
+   "term": "random.choice(seq)",
+   "text": "One random element of a non-empty sequence."
+  },
+  {
+   "term": "random.shuffle(lst)",
+   "text": "Shuffles a list in place; returns None. Doesn't work on tuples or strings (immutable)."
+  },
+  {
+   "term": "Pseudo-random",
+   "text": "These numbers come from a deterministic algorithm. Fine for games, NOT for passwords/keys (use the secrets module)."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Random tools",
+   "code": "import random\nlow, high = 1, 100\nprint(random.randint(1, 6))\nprint(random.randint(low, high))\nprint(random.random())\noptions = (\"rock\", \"paper\", \"scissors\")\nprint(random.choice(options))\ncards = [\"2\", \"3\", \"4\", \"5\", \"6\", \"7\", \"8\", \"9\", \"10\", \"J\", \"Q\", \"K\", \"A\"]\nrandom.shuffle(cards)\nprint(cards)",
+   "explain": "Run it several times — the output changes.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Guessing loop",
+   "code": "import random\nlow, high = 1, 100\nnumber = random.randint(low, high)\nguesses = 0\nwhile True:\n    guess = int(input(f\"Enter a number between ({low} - {high}): \"))\n    guesses += 1\n    if guess < number:\n        print(f\"{guess} is too low\")\n    elif guess > number:\n        print(f\"{guess} is too high\")\n    else:\n        print(f\"{guess} is correct!\")\n        break\nprint(f\"This round took you {guesses} guesses\")",
+   "explain": "Binary search (halving the range) finds any number 1–100 in at most 7 guesses.",
+   "stdin": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "15",
+    "16",
+    "17",
+    "18",
+    "19",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29",
+    "30",
+    "31",
+    "32",
+    "33",
+    "34",
+    "35",
+    "36",
+    "37",
+    "38",
+    "39",
+    "40",
+    "41",
+    "42",
+    "43",
+    "44",
+    "45",
+    "46",
+    "47",
+    "48",
+    "49",
+    "50",
+    "51",
+    "52",
+    "53",
+    "54",
+    "55",
+    "56",
+    "57",
+    "58",
+    "59",
+    "60",
+    "61",
+    "62",
+    "63",
+    "64",
+    "65",
+    "66",
+    "67",
+    "68",
+    "69",
+    "70",
+    "71",
+    "72",
+    "73",
+    "74",
+    "75",
+    "76",
+    "77",
+    "78",
+    "79",
+    "80",
+    "81",
+    "82",
+    "83",
+    "84",
+    "85",
+    "86",
+    "87",
+    "88",
+    "89",
+    "90",
+    "91",
+    "92",
+    "93",
+    "94",
+    "95",
+    "96",
+    "97",
+    "98",
+    "99",
+    "100"
+   ],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "import random",
+   "meaning": "Load the module"
+  },
+  {
+   "code": "random.randint(a, b)",
+   "meaning": "Integer a..b inclusive"
+  },
+  {
+   "code": "random.random()",
+   "meaning": "Float 0..1"
+  },
+  {
+   "code": "random.choice(seq)",
+   "meaning": "Random element"
+  },
+  {
+   "code": "random.shuffle(lst)",
+   "meaning": "Shuffle in place"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Assuming randint excludes the end like range.",
+   "fix": "randint(1, 6) can return 6.",
+   "code": null
+  },
+  {
+   "mistake": "cards = random.shuffle(cards)",
+   "fix": "shuffle returns None; just call random.shuffle(cards).",
+   "code": null
+  },
+  {
+   "mistake": "Shuffling a tuple.",
+   "fix": "Tuples are immutable — convert to a list first.",
+   "code": null
+  },
+  {
+   "mistake": "Using random for security.",
+   "fix": "Use the secrets module for tokens and passwords.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "The random module is a pseudo-random generator (Mersenne Twister): predictable if its state is known. That matters later in the cybersecurity phase."
+ ],
+ "guided": [
+  {
+   "prompt": "Simulate rolling two dice and print their sum.",
+   "starter": "import random\ndie1 = random.___(1, 6)\ndie2 = random.___(1, 6)\nprint(die1 + die2)",
+   "solution": "import random\ndie1 = random.randint(1, 6)\ndie2 = random.randint(1, 6)\nprint(die1 + die2)",
+   "hint": "randint includes both ends.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "concept",
+   "question": "Can random.randint(1, 6) return 6? Can range(1, 6) contain 6?",
+   "answer": "Yes; no. randint is inclusive, range's stop is exclusive.",
+   "code": null
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "None",
+   "code": "import random\nprint(random.shuffle([1, 2, 3]))"
+  },
+  {
+   "kind": "concept",
+   "question": "Why shouldn't you generate passwords with random?",
+   "answer": "It's pseudo-random and predictable; secrets uses a cryptographically secure source.",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "randint is inclusive at both ends.",
+  "choice picks, shuffle reorders in place (returns None).",
+  "random is for games/simulations, secrets for security."
+ ],
+ "cards": [
+  {
+   "kind": "concept",
+   "front": "What range of values can random.randint(1, 20) return?",
+   "back": "1 to 20 inclusive.",
+   "code": null,
+   "id": "py027-c1"
+  },
+  {
+   "kind": "debug",
+   "front": "Why is cards None?",
+   "back": "random.shuffle shuffles in place and returns None.",
+   "code": "cards = random.shuffle(cards)",
+   "id": "py027-c2"
+  },
+  {
+   "kind": "syntax",
+   "front": "Pick a random element from options.",
+   "back": "random.choice(options)",
+   "code": null,
+   "id": "py027-c3"
+  },
+  {
+   "kind": "concept",
+   "front": "Is Python's random module safe for generating passwords?",
+   "back": "No — it's predictable pseudo-randomness. Use secrets.",
+   "code": null,
+   "id": "py027-c4"
+  },
+  {
+   "kind": "apply",
+   "front": "Simulate a coin flip.",
+   "back": "random.choice((\"heads\", \"tails\"))  or  random.randint(0, 1)",
+   "code": null,
+   "id": "py027-c5"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Dice roll",
+   "objective": "Use randint with variables.",
+   "prompt": "Ask how many sides the die has and print `You rolled <n>` where n is random between 1 and sides (inclusive). Store the roll in a variable named roll.",
+   "example_in": "20",
+   "example_out": "You rolled 16",
+   "starter": "import random",
+   "hints": [
+    "sides = int(input(...))",
+    "random.randint(1, sides)",
+    "print(f\"You rolled {roll}\")"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "20"
+     ],
+     "expect": [
+      "You rolled 16"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": {
+      "randint": [
+       16
+      ]
+     }
+    },
+    {
+     "stdin": [
+      "6"
+     ],
+     "expect": [],
+     "absent": [],
+     "check": "1 <= roll <= 6",
+     "name": "roll stored in variable `roll` is in range",
+     "rand": null
+    }
+   ],
+   "solution": "import random\nsides = int(input(\"Sides: \"))\nroll = random.randint(1, sides)\nprint(f\"You rolled {roll}\")",
+   "explain": "randint's upper bound is inclusive, so randint(1, sides) can produce every face. (The first test pins randint to 16 so the output is predictable; the second runs real randomness and checks the range — store your roll in a variable named roll.)",
+   "id": "py027-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Guess the number",
+   "objective": "React to a random secret in a loop.",
+   "prompt": "Pick a secret with random.randint(1, 100). Loop: read a guess, print `Too low`,\n`Too high`, or `Correct!` (then stop). Finally print `Guesses: <n>`.",
+   "example_in": "50\n25\n37",
+   "example_out": "Too high\nToo low\nCorrect!\nGuesses: 3",
+   "starter": "import random",
+   "hints": [
+    "while True with a break on correct.",
+    "Count every guess.",
+    "Print the count after the loop."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "50",
+      "25",
+      "37"
+     ],
+     "expect": [
+      "Too high",
+      "Too low",
+      "Correct!",
+      "Guesses: 3"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": {
+      "randint": [
+       37
+      ]
+     }
+    },
+    {
+     "stdin": [
+      "99"
+     ],
+     "expect": [
+      "Correct!",
+      "Guesses: 1"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": {
+      "randint": [
+       99
+      ]
+     }
+    }
+   ],
+   "solution": "import random\nsecret = random.randint(1, 100)\nguesses = 0\nwhile True:\n    guess = int(input(\"Guess: \"))\n    guesses += 1\n    if guess < secret:\n        print(\"Too low\")\n    elif guess > secret:\n        print(\"Too high\")\n    else:\n        print(\"Correct!\")\n        break\nprint(f\"Guesses: {guesses}\")",
+   "explain": "The counter increases on every guess including the correct one, which is why it's incremented before the comparisons.",
+   "id": "py027-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Shuffle a deck",
+   "objective": "Shuffle a list and deal from it.",
+   "prompt": "Build the list [\"2\", ..., \"10\", \"J\", \"Q\", \"K\", \"A\"] (13 cards), shuffle it, then deal\nthe first 5 cards: print `Hand: <c1> <c2> <c3> <c4> <c5>` and `Left: 8`.",
+   "example_in": "(no input)",
+   "example_out": "Hand: A K Q J 10\nLeft: 8",
+   "starter": "import random",
+   "hints": [
+    "You can build 2–10 with a loop and str(n).",
+    "random.shuffle(cards) — don't assign its result.",
+    "hand = cards[:5]; remove them with cards = cards[5:]"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Hand: A K Q J 10",
+      "Left: 8"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": {
+      "shuffle": "reverse"
+     }
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "len(cards) == 8",
+     "name": "8 cards remain in `cards`",
+     "rand": null
+    }
+   ],
+   "solution": "import random\ncards = []\nfor n in range(2, 11):\n    cards.append(str(n))\ncards += [\"J\", \"Q\", \"K\", \"A\"]\nrandom.shuffle(cards)\nhand = cards[:5]\ncards = cards[5:]\nprint(\"Hand:\", \" \".join(hand))\nprint(f\"Left: {len(cards)}\")",
+   "explain": "Shuffling then slicing models dealing from the top of a deck. (The test replaces shuffle with 'reverse' so the hand is predictable.)",
+   "id": "py027-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Monte Carlo π",
+   "objective": "Use random floats to estimate a value statistically.",
+   "prompt": "Ask for n. Generate n random points (x, y) with random.random(). Count how many land\ninside the quarter circle (x*x + y*y <= 1). Print `Estimate: <4 * inside / n>`.\nWith large n the estimate approaches π. Store the count in a variable named inside.",
+   "example_in": "100000",
+   "example_out": "Estimate: 3.14…",
+   "starter": "import random",
+   "hints": [
+    "Two random.random() calls per point.",
+    "if x * x + y * y <= 1: inside += 1",
+    "The quarter circle covers π/4 of the unit square."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "4"
+     ],
+     "expect": [
+      "Estimate: 2.0"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": {
+      "random": [
+       0.1,
+       0.2,
+       0.9,
+       0.9,
+       0.5,
+       0.5,
+       0.99,
+       0.5
+      ]
+     }
+    },
+    {
+     "stdin": [
+      "20000"
+     ],
+     "expect": [],
+     "absent": [],
+     "check": "2.9 < 4 * inside / 20000 < 3.4",
+     "name": "estimate close to pi with real randomness",
+     "rand": null
+    }
+   ],
+   "solution": "import random\nn = int(input(\"Points: \"))\ninside = 0\nfor i in range(n):\n    x = random.random()\n    y = random.random()\n    if x * x + y * y <= 1:\n        inside += 1\nprint(f\"Estimate: {4 * inside / n}\")",
+   "explain": "The probability that a random point in the unit square lands in the quarter circle is (area of quarter circle)/(area of square) = π/4. Monte Carlo methods use randomness to estimate quantities — a technique used in ML and physics.",
+   "id": "py027-e4"
+  }
+ ],
+ "video": {
+  "number": 27,
+  "id": "piJc18hcH0Y",
+  "duration": 483,
+  "title": "Generate random numbers in Python",
+  "url": "https://www.youtube.com/watch?v=piJc18hcH0Y&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "027_generate-random-numbers-in-python",
+ "notebook": "notebooks/python/027_generate-random-numbers-in-python.ipynb",
+ "phase": "p1",
+ "module": "p1m3",
+ "module_title": "Collections & games"
+}

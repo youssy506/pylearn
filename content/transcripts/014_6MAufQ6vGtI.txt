@@ -1,0 +1,97 @@
+# 014 Python email slicer program (https://youtu.be/6MAufQ6vGtI)
+[00:00] Hey everybody. In this topic, we're
+[00:01] going to create an email slicer program.
+[00:04] I was going to create this program as an
+[00:05] exercise at the end of our string
+[00:07] indexing video, but I completely forgot.
+[00:10] So I'm going to make a separate video on
+[00:11] it. It's a fairly straightforward
+[00:13] program. It won't take too many lines of
+[00:15] code. All right, let's begin. We'll
+[00:16] accept some user input.
+[00:18] We will store this as a variable named
+[00:20] email.
+[00:21] Email equals input. We'll create a
+[00:24] prompt. Enter your email.
+[00:28] For my email example, let's say my email
+[00:30] is bro123@gmail.com.
+[00:33] There is a built-in method of strings
+[00:35] called the index function. This function
+[00:38] index will return the first instance of
+[00:40] a character. Let's find the index of our
+[00:42] at symbol. We'll split the email by
+[00:44] username and domain, but we need to know
+[00:46] where to split it exactly at this at
+[00:48] symbol.
+[00:49] So we will find our index of that at
+[00:52] symbol
+[00:53] equals
+[00:55] take our email. Our email is technically
+[00:57] a string, so there is a built-in index
+[01:00] method. We will find the index
+[01:03] of our at symbol.
+[01:05] This method will return a number. We
+[01:07] will create two new variables, username
+[01:11] as well as domain.
+[01:14] Username equals our email. We will use
+[01:17] the indexing operator
+[01:19] then place a colon. So where do we begin
+[01:21] and end with the username? Well, with
+[01:23] Python, we don't need to specify the
+[01:25] beginning of a string. You could say
+[01:27] zero, but we can omit that, but we do
+[01:29] need an ending index, and that would be
+[01:32] our index variable.
+[01:34] With our domain, we can take the other
+[01:36] half of our email.
+[01:38] Email
+[01:40] index of operator.
+[01:42] Where do we begin and end? Well, we will
+[01:44] begin where we left off, index.
+[01:47] Index by itself isn't going to work as
+[01:49] you would think, and I'll demonstrate
+[01:50] why.
+[01:52] Then let's print using an f-string.
+[01:55] Your username
+[01:58] is
+[01:59] our placeholder
+[02:01] username
+[02:04] and domain is
+[02:07] our domain variable.
+[02:10] Okay, let's test this.
+[02:12] Enter your email, bro123@gmail.com.
+[02:16] Feel free to use your own email.
+[02:19] Your username is bro123 and domain is
+[02:22] @gmail.com.
+[02:24] I would like to omit this at symbol at
+[02:26] the beginning of my domain. What we'll
+[02:28] do when we assign our domain variable is
+[02:31] set the beginning index to index + 1.
+[02:35] Then we will start after the at symbol.
+[02:39] So bro
+[02:41] 123@gmail.com.
+[02:44] Yeah, here we go.
+[02:46] Your username is bro123 and domain is
+[02:49] gmail.com. If you would like to take
+[02:51] less lines of code, here's how.
+[02:54] Let's copy this index function,
+[02:56] delete our index variable, replace index
+[02:59] with that function.
+[03:02] So let's test this with a new email.
+[03:05] bro blah blah blah blah 1 2 3 4 5 6
+[03:10] @gmail.com.
+[03:14] That's a very long username
+[03:16] and domain is gmail.com.
+[03:19] This style would work as well. However,
+[03:21] it's less readable, but it does take
+[03:23] less lines of code. So it's up to you
+[03:25] how you'd like to write this. It's
+[03:26] personal preference. But yeah, I thought
+[03:28] that'd be a nice exercise now that we
+[03:30] know how string indexing works. And like
+[03:32] I said, I forgot to include this
+[03:33] exercise at the end of that string
+[03:35] indexing video. But a separate video on
+[03:37] this topic wouldn't be bad either. But
+[03:39] uh yeah, everybody, that is a email
+[03:41] slicing program in Python.

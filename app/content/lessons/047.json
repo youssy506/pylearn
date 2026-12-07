@@ -1,0 +1,391 @@
+{
+ "number": 47,
+ "summary": "Object-oriented programming starts here. An object is a bundle of related **attributes** (variables\ndescribing what it has, e.g. a phone's version, is_on, price) and **methods** (functions that belong\nto the object, describing what it can do: call, power on). A **class** is the blueprint used to create\nmany objects. The video builds `class Car` with a constructor `__init__(self, model, year, color,\nfor_sale)` that assigns `self.model = model` and so on, creates three cars by calling `Car(...)` with\nmatching arguments, and reads attributes with the dot (the attribute access operator). Printing the\nobject itself only shows its memory address. The class can live in its own file (car.py) and be\nimported with `from car import Car`. Finally it adds methods drive(), stop() and describe() that use\nself.model, self.color and self.year in f-strings.",
+ "objectives": [
+  "Explain object, attribute, method and class in your own words",
+  "Write a class with an __init__ constructor that assigns attributes through self",
+  "Create several objects from one class and read their attributes with the dot operator",
+  "Add methods that use the object's own attributes via self",
+  "Import a class from its own module"
+ ],
+ "why": "Classes let you model things (a car, a bank account, a player) as one unit that keeps its data and\nits behaviour together. Almost every Python library you'll use is built from classes, so reading\n`thing.attribute` and `thing.method()` fluently is essential.",
+ "terms": [
+  "object",
+  "attribute",
+  "method",
+  "class",
+  "constructor",
+  "__init__",
+  "self",
+  "instance",
+  "attribute access operator"
+ ],
+ "concepts": [
+  {
+   "term": "Object",
+   "text": "A bundle of related attributes (what it *has*) and methods (what it can *do*). A phone has a version and can make calls."
+  },
+  {
+   "term": "Class",
+   "text": "The blueprint for objects. `class Car:` describes the structure; `Car(...)` builds one car object (an *instance*)."
+  },
+  {
+   "term": "__init__ (the constructor)",
+   "text": "A special 'dunder' (double underscore) method that runs automatically when you create an object. Its parameters are what you must pass when calling `Car(...)`."
+  },
+  {
+   "term": "self",
+   "text": "The object being created or used right now. `self.model = model` stores the argument as an attribute of *this* car. Python passes self for you; you never write it in the call."
+  },
+  {
+   "term": "Methods",
+   "text": "Functions defined inside a class. They always receive self, so they can use the object's attributes: `print(f\"You drive the {self.color} {self.model}\")`."
+  }
+ ],
+ "examples": [
+  {
+   "title": "A class and three objects",
+   "code": "class Car:\n    def __init__(self, model, year, color, for_sale):\n        self.model = model\n        self.year = year\n        self.color = color\n        self.for_sale = for_sale\n\n    def drive(self):\n        print(f\"You drive the {self.color} {self.model}\")\n\n    def stop(self):\n        print(f\"You stop the {self.color} {self.model}\")\n\n    def describe(self):\n        print(f\"{self.year} {self.color} {self.model}\")\n\n\ncar1 = Car(\"Mustang\", 2024, \"red\", False)\ncar2 = Car(\"Corvette\", 2025, \"blue\", True)\ncar3 = Car(\"Charger\", 2026, \"yellow\", True)\n\nprint(car1.model)\nprint(car2.for_sale)\ncar1.drive()\ncar3.stop()\ncar2.describe()",
+   "explain": "One blueprint, three independent objects. Each method call uses the attributes of the car it was called on.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Printing an object vs. an attribute",
+   "code": "class Book:\n    def __init__(self, title, pages):\n        self.title = title\n        self.pages = pages\n\nbook = Book(\"The Hobbit\", 310)\nprint(book)          # where the object lives in memory\nprint(book.title)    # the attribute you actually want",
+   "explain": "The first line shows something like `<__main__.Book object at 0x...>`. Use the dot to get the data.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "class Car:",
+   "meaning": "Define a class (names use CapitalCase)"
+  },
+  {
+   "code": "def __init__(self, model):",
+   "meaning": "Constructor: runs when an object is created"
+  },
+  {
+   "code": "self.model = model",
+   "meaning": "Store an attribute on this object"
+  },
+  {
+   "code": "car1 = Car(\"Mustang\")",
+   "meaning": "Create an object (self is passed automatically)"
+  },
+  {
+   "code": "car1.model",
+   "meaning": "Read an attribute"
+  },
+  {
+   "code": "car1.drive()",
+   "meaning": "Call a method"
+  },
+  {
+   "code": "from car import Car",
+   "meaning": "Import a class from car.py"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Forgetting self as the first parameter of a method.",
+   "fix": "Every method needs `self` first, or calling it gives TypeError: takes 0 positional arguments but 1 was given.",
+   "code": "class Car:\n    def drive():\n        print(\"vroom\")"
+  },
+  {
+   "mistake": "Assigning to a plain variable instead of self.",
+   "fix": "`model = model` only makes a local variable that disappears. Write `self.model = model`.",
+   "code": null
+  },
+  {
+   "mistake": "Passing the wrong number of arguments to the constructor.",
+   "fix": "Match __init__'s parameters (not counting self): Car(\"Mustang\", 2024, \"red\", False).",
+   "code": null
+  },
+  {
+   "mistake": "Misspelling __init__ (e.g. _init_ or __int__).",
+   "fix": "With a misspelled name Python doesn't call it, and Car(\"Mustang\") fails with 'Car() takes no arguments'.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "A method is a function that belongs to an object, so `car1.drive()` is really `Car.drive(car1)`. That's where self comes from.",
+  "Python's convention (PEP 8) is CapitalCase for class names (`Car`) and lowercase for module files (`car.py`), exactly as in the video."
+ ],
+ "guided": [
+  {
+   "prompt": "Complete the class so the program prints `Rex says woof`.",
+   "starter": "class Dog:\n    def __init__(self, ___):\n        self.name = name\n\n    def bark(___):\n        print(f\"{___.name} says woof\")\n\n\ndog = Dog(\"Rex\")\ndog.bark()",
+   "solution": "class Dog:\n    def __init__(self, name):\n        self.name = name\n\n    def bark(self):\n        print(f\"{self.name} says woof\")\n\n\ndog = Dog(\"Rex\")\ndog.bark()",
+   "hint": "The constructor receives the name; methods receive self and read attributes through it.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "blue",
+   "code": "class Car:\n    def __init__(self, color):\n        self.color = color\n\ncar1 = Car(\"red\")\ncar2 = Car(\"blue\")\ncar1.color = \"green\"\nprint(car2.color)"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "You fill the cup with tea",
+   "code": "class Cup:\n    def __init__(self):\n        self.liquid = None\n\n    def fill(self, liquid):\n        self.liquid = liquid\n        print(f\"You fill the cup with {self.liquid}\")\n\nCup().fill(\"tea\")"
+  },
+  {
+   "kind": "concept",
+   "question": "What's the difference between a class and an object?",
+   "answer": "A class is the blueprint (it describes the attributes and methods); an object is one thing built from it, with its own attribute values. One class, many objects.",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "Object = attributes (has) + methods (does). Class = the blueprint.",
+  "__init__ runs on creation; `self.x = x` stores data on the object.",
+  "Each object keeps its own attribute values.",
+  "Methods take self and use the object's attributes."
+ ],
+ "cards": [
+  {
+   "kind": "concept",
+   "front": "What does `self` refer to inside a method?",
+   "back": "The object the method was called on (or, in __init__, the object being created).",
+   "code": null,
+   "id": "py047-c1"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "Rex says woof",
+   "code": "class Dog:\n    def __init__(self, name):\n        self.name = name\n\n    def bark(self):\n        print(f\"{self.name} says woof\")\n\nDog(\"Rex\").bark()",
+   "id": "py047-c2"
+  },
+  {
+   "kind": "syntax",
+   "front": "Write a constructor for class Book that stores title and pages.",
+   "back": "def __init__(self, title, pages):\n    self.title = title\n    self.pages = pages",
+   "code": null,
+   "id": "py047-c3"
+  },
+  {
+   "kind": "debug",
+   "front": "Why does `Car(\"Mustang\").model` raise AttributeError?",
+   "back": "The constructor assigns a local variable `model = model` instead of `self.model = model`, so the object never gets the attribute.",
+   "code": "class Car:\n    def __init__(self, model):\n        model = model",
+   "id": "py047-c4"
+  },
+  {
+   "kind": "explain",
+   "front": "Why does print(car1) show something like `<__main__.Car object at 0x...>`?",
+   "back": "Printing an object shows its type and memory address by default. To see data, print an attribute (car1.model) or add a method that describes it.",
+   "code": null,
+   "id": "py047-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "You need 50 enemies in a game, each with its own health. How do classes help?",
+   "back": "Write one Enemy class with a health attribute and create 50 objects from it; each object keeps its own health.",
+   "code": null,
+   "id": "py047-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Build a car",
+   "objective": "Assign every constructor parameter to an attribute.",
+   "prompt": "Finish the constructor so each `Car` stores `model`, `year`, `color` and `for_sale` as attributes.\nThe code at the bottom should then print `Mustang`, `2024`, `red`, `False`.",
+   "example_in": "(no input)",
+   "example_out": "Mustang\n2024\nred\nFalse",
+   "starter": "class Car:\n    def __init__(self, model, year, color, for_sale):\n        self.model = model\n\n\ncar1 = Car(\"Mustang\", 2024, \"red\", False)\nprint(car1.model)",
+   "hints": [
+    "One line per parameter: `self.year = year`, and so on.",
+    "Then print car1.year, car1.color and car1.for_sale too."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Mustang",
+      "2024",
+      "red",
+      "False"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "car1.year == 2024 and car1.color == 'red' and car1.for_sale is False",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "Car('Corvette', 2025, 'blue', True).color == 'blue'",
+     "name": "works for any car",
+     "rand": null
+    }
+   ],
+   "solution": "class Car:\n    def __init__(self, model, year, color, for_sale):\n        self.model = model\n        self.year = year\n        self.color = color\n        self.for_sale = for_sale\n\n\ncar1 = Car(\"Mustang\", 2024, \"red\", False)\nprint(car1.model)\nprint(car1.year)\nprint(car1.color)\nprint(car1.for_sale)",
+   "explain": "Parameters only exist while __init__ runs. Copying them onto self makes them attributes that live as long as the object does.",
+   "id": "py047-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Car methods",
+   "objective": "Write methods that use the object's attributes.",
+   "prompt": "Add three methods to Car:\n- `drive()` prints `You drive the red Mustang`\n- `stop()` prints `You stop the red Mustang`\n- `describe()` prints `2024 red Mustang`\n(with the object's own color, model and year).",
+   "example_in": "car2.drive()",
+   "example_out": "You drive the blue Corvette",
+   "starter": "class Car:\n    def __init__(self, model, year, color):\n        self.model = model\n        self.year = year\n        self.color = color\n\n    def drive(self):\n        print(\"You drive the car\")\n\n\ncar1 = Car(\"Mustang\", 2024, \"red\")\ncar2 = Car(\"Corvette\", 2025, \"blue\")\ncar1.drive()\ncar1.stop()\ncar2.drive()\ncar2.describe()",
+   "hints": [
+    "Use f-strings with self.color and self.model.",
+    "stop and describe are new methods: `def stop(self):` ...",
+    "def describe(self):\n    print(f\"{self.year} {self.color} {self.model}\")"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "You drive the red Mustang",
+      "You stop the red Mustang",
+      "You drive the blue Corvette",
+      "2025 blue Corvette"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "class Car:\n    def __init__(self, model, year, color):\n        self.model = model\n        self.year = year\n        self.color = color\n\n    def drive(self):\n        print(f\"You drive the {self.color} {self.model}\")\n\n    def stop(self):\n        print(f\"You stop the {self.color} {self.model}\")\n\n    def describe(self):\n        print(f\"{self.year} {self.color} {self.model}\")\n\n\ncar1 = Car(\"Mustang\", 2024, \"red\")\ncar2 = Car(\"Corvette\", 2025, \"blue\")\ncar1.drive()\ncar1.stop()\ncar2.drive()\ncar2.describe()",
+   "explain": "The method code is shared by all cars, but self is different for each call, so car2.drive() reads car2's color and model.",
+   "id": "py047-e2"
+  },
+  {
+   "level": "problem",
+   "title": "A cup object",
+   "objective": "Use methods to change an object's state.",
+   "prompt": "Write a class `Cup` (no constructor arguments). A new cup is empty: `liquid` is None and\n`is_empty` is True.\n- `fill(liquid)` stores the liquid and sets is_empty to False\n- `drink()` **returns** `\"You drink the coffee\"` (with the liquid) and empties the cup,\n  or returns `\"The cup is empty\"` if there's nothing to drink",
+   "example_in": "cup.fill(\"coffee\"); cup.drink()",
+   "example_out": "You drink the coffee",
+   "starter": "class Cup:\n    pass\n\n\ncup = Cup()\nfirst = cup.drink()\ncup.fill(\"coffee\")\nsecond = cup.drink()\nthird = cup.drink()",
+   "hints": [
+    "In __init__ set `self.liquid = None` and `self.is_empty = True`.",
+    "fill sets both attributes; drink checks `if self.is_empty:` first.",
+    "In drink, set `self.is_empty = True` before returning the message."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "Cup().is_empty is True and Cup().liquid is None",
+     "name": "a new cup is empty",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "first == 'The cup is empty'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "second == 'You drink the coffee'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "third == 'The cup is empty'",
+     "name": "drinking empties the cup",
+     "rand": null
+    }
+   ],
+   "solution": "class Cup:\n    def __init__(self):\n        self.liquid = None\n        self.is_empty = True\n\n    def fill(self, liquid):\n        self.liquid = liquid\n        self.is_empty = False\n\n    def drink(self):\n        if self.is_empty:\n            return \"The cup is empty\"\n        self.is_empty = True\n        return f\"You drink the {self.liquid}\"\n\n\ncup = Cup()\nfirst = cup.drink()\ncup.fill(\"coffee\")\nsecond = cup.drink()\nthird = cup.drink()",
+   "explain": "Attributes are the object's memory between method calls: fill() changes is_empty, and drink() reads and changes it again. That stored state is what makes objects different from plain functions.",
+   "id": "py047-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Bank account objects",
+   "objective": "Design a class whose objects each keep their own balance.",
+   "prompt": "Write `BankAccount(owner, balance=0)` with:\n- `deposit(amount)`: adds positive amounts and returns True; returns False for 0 or less\n- `withdraw(amount)`: subtracts if 0 < amount <= balance and returns True, else returns False\n- `describe()`: returns e.g. `\"Ann: $70.00\"`\n\nTwo accounts must never share a balance.",
+   "example_in": "ann.deposit(100); ann.withdraw(30); ann.describe()",
+   "example_out": "Ann: $70.00",
+   "starter": "class BankAccount:\n    def __init__(self, owner):\n        self.owner = owner\n\n\nann = BankAccount(\"Ann\")\nbob = BankAccount(\"Bob\", 50)\nr1 = ann.deposit(100)\nr2 = ann.withdraw(30)\nr3 = ann.withdraw(500)\nr4 = bob.deposit(-5)",
+   "hints": [
+    "Give the constructor a default: `def __init__(self, owner, balance=0):` and store both.",
+    "deposit: `if amount <= 0: return False`, otherwise add and return True.",
+    "withdraw: `if amount <= 0 or amount > self.balance: return False`."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "BankAccount('Cy').balance == 0",
+     "name": "default balance",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "ann.balance == 70 and bob.balance == 50",
+     "name": "separate balances",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(r1, r2, r3, r4) == (True, True, False, False)",
+     "name": "return values",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "ann.describe() == 'Ann: $70.00' and bob.describe() == 'Bob: $50.00'",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "class BankAccount:\n    def __init__(self, owner, balance=0):\n        self.owner = owner\n        self.balance = balance\n\n    def deposit(self, amount):\n        if amount <= 0:\n            return False\n        self.balance += amount\n        return True\n\n    def withdraw(self, amount):\n        if amount <= 0 or amount > self.balance:\n            return False\n        self.balance -= amount\n        return True\n\n    def describe(self):\n        return f\"{self.owner}: ${self.balance:.2f}\"\n\n\nann = BankAccount(\"Ann\")\nbob = BankAccount(\"Bob\", 50)\nr1 = ann.deposit(100)\nr2 = ann.withdraw(30)\nr3 = ann.withdraw(500)\nr4 = bob.deposit(-5)",
+   "explain": "Compare this with the banking program from lesson 44: the balance no longer has to be passed around, because each account object carries its own. Returning True/False lets the caller decide what to print.",
+   "id": "py047-e4"
+  }
+ ],
+ "video": {
+  "number": 47,
+  "id": "1XE-_s4ZBT8",
+  "duration": 738,
+  "title": "Learn Python Object Oriented Programming!",
+  "url": "https://www.youtube.com/watch?v=1XE-_s4ZBT8&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "047_object-oriented-programming",
+ "notebook": "notebooks/python/047_object-oriented-programming.ipynb",
+ "phase": "p1",
+ "module": "p1m5",
+ "module_title": "Object-oriented programming"
+}

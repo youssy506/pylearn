@@ -1,0 +1,376 @@
+{
+ "number": 88,
+ "summary": "Style sheets (CSS: cascading style sheets) in PyQt5, more in depth. Three QPushButtons in a QHBoxLayout on a\ncentral widget (no need to pass self as parent when a layout manager adds them). Instead of styling each\nwidget, call `self.setStyleSheet(...)` once on the window, passing a triple-quoted string to keep long\nCSS organised. Selecting a class, `QPushButton{ ... }`, styles every push button: font-size: 40px;\nfont-family: Arial; padding: 15px 75px; (space between text and border: top/bottom, then sides);\nmargin: 25px; (space around the widget); border: 3px solid; border-radius: 15px; (rounded corners). To style\na single widget, give it an object name, `self.button1.setObjectName(\"button1\")`, and select it with\n`QPushButton#button1{ background-color: ...; }`. Colours can be names, hex, rgb(...) or hsl(...) (hue,\nsaturation, lightness; remove the degree symbol copied from a colour picker). Pseudo-classes such as\n`QPushButton#button1:hover{ ... }` apply only while the mouse is over the button, e.g. 20% more lightness.",
+ "objectives": [
+  "Write a multi-property style sheet in a triple-quoted string",
+  "Style all widgets of a class with a selector",
+  "Style one widget with setObjectName and #id",
+  "Use padding, margin, border, border-radius, colour formats and :hover"
+ ],
+ "why": "Good-looking interfaces are easier to use. Qt style sheets reuse CSS, the same language used to style every\nwebsite, so this knowledge carries straight over to web development.",
+ "terms": [
+  "CSS",
+  "style sheet",
+  "selector",
+  "class selector",
+  "object name",
+  "ID selector (#)",
+  "padding",
+  "margin",
+  "border",
+  "border-radius",
+  "hex",
+  "rgb",
+  "hsl",
+  "pseudo-class",
+  ":hover"
+ ],
+ "concepts": [
+  {
+   "term": "One style sheet for the window",
+   "text": "self.setStyleSheet(\"\"\" ... \"\"\") with several rules styles everything inside; triple quotes keep it readable."
+  },
+  {
+   "term": "Class selector",
+   "text": "QPushButton{ ... } applies to every push button."
+  },
+  {
+   "term": "Object name + #",
+   "text": "widget.setObjectName(\"button1\") then QPushButton#button1{ ... } targets just that widget."
+  },
+  {
+   "term": "Box model",
+   "text": "padding = space between the text and the border; margin = space around the widget; border: 3px solid; border-radius rounds corners."
+  },
+  {
+   "term": "Colours",
+   "text": "red, #ff0000, rgb(255, 0, 0) or hsl(0, 100%, 50%). HSL makes it easy to adjust lightness."
+  },
+  {
+   "term": ":hover",
+   "text": "A pseudo-class: QPushButton#button1:hover{ ... } applies while the mouse is over the button."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Three styled buttons",
+   "code": "import sys\nfrom PyQt5.QtWidgets import QApplication, QMainWindow, QPushButton, QWidget, QHBoxLayout\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.button1 = QPushButton(\"#1\")\n        self.button2 = QPushButton(\"#2\")\n        self.button3 = QPushButton(\"#3\")\n        self.initUI()\n\n    def initUI(self):\n        central_widget = QWidget()\n        self.setCentralWidget(central_widget)\n\n        hbox = QHBoxLayout()\n        hbox.addWidget(self.button1)\n        hbox.addWidget(self.button2)\n        hbox.addWidget(self.button3)\n        central_widget.setLayout(hbox)\n\n        self.button1.setObjectName(\"button1\")\n        self.button2.setObjectName(\"button2\")\n        self.button3.setObjectName(\"button3\")\n\n        self.setStyleSheet(\"\"\"\n            QPushButton{\n                font-size: 40px;\n                font-family: Arial;\n                padding: 15px 75px;\n                margin: 25px;\n                border: 3px solid;\n                border-radius: 15px;\n            }\n            QPushButton#button1{\n                background-color: hsl(0, 100%, 64%);\n            }\n            QPushButton#button2{\n                background-color: hsl(122, 100%, 64%);\n            }\n            QPushButton#button3{\n                background-color: hsl(204, 100%, 64%);\n            }\n            QPushButton#button1:hover{\n                background-color: hsl(0, 100%, 84%);\n            }\n            QPushButton#button2:hover{\n                background-color: hsl(122, 100%, 84%);\n            }\n            QPushButton#button3:hover{\n                background-color: hsl(204, 100%, 84%);\n            }\n        \"\"\")\n\n\ndef main():\n    app = QApplication(sys.argv)\n    window = MainWindow()\n    window.show()\n    sys.exit(app.exec_())\n\n\nif __name__ == \"__main__\":\n    main()",
+   "explain": "Hover over each button to see it lighten.",
+   "stdin": [],
+   "desktop": "PyQt5"
+  },
+  {
+   "title": "Building style rules with Python (runs here)",
+   "code": "colors = {\"button1\": (0, 100, 64), \"button2\": (122, 100, 64), \"button3\": (204, 100, 64)}\n\nrules = [\"QPushButton{font-size: 40px; padding: 15px 75px; margin: 25px; border: 3px solid; border-radius: 15px;}\"]\nfor name, (h, s, l) in colors.items():\n    rules.append(f\"QPushButton#{name}{{background-color: hsl({h}, {s}%, {l}%);}}\")\n    rules.append(f\"QPushButton#{name}:hover{{background-color: hsl({h}, {s}%, {min(l + 20, 100)}%);}}\")\n\nprint(\"\\n\".join(rules))",
+   "explain": "In an f-string, {{ and }} produce literal braces. Generating rules avoids copy-paste mistakes.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "self.setStyleSheet(\"\"\"\n    QPushButton{ font-size: 40px; }\n\"\"\")",
+   "meaning": "Style all push buttons"
+  },
+  {
+   "code": "self.button1.setObjectName(\"button1\")",
+   "meaning": "Name a widget"
+  },
+  {
+   "code": "QPushButton#button1{ background-color: red; }",
+   "meaning": "Style one widget"
+  },
+  {
+   "code": "padding: 15px 75px;",
+   "meaning": "Top/bottom, then left/right"
+  },
+  {
+   "code": "border: 3px solid; border-radius: 15px;",
+   "meaning": "Border and rounded corners"
+  },
+  {
+   "code": "QPushButton#button1:hover{ ... }",
+   "meaning": "While hovered"
+  },
+  {
+   "code": "hsl(0, 100%, 64%)",
+   "meaning": "Hue, saturation, lightness"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Forgetting setObjectName before using #button1.",
+   "fix": "The rule matches nothing, so the button keeps the default look.",
+   "code": null
+  },
+  {
+   "mistake": "Copying hsl values with the degree symbol.",
+   "fix": "hsl(0°, 100%, 64%) is invalid; remove the °.",
+   "code": null
+  },
+  {
+   "mistake": "Missing semicolons or braces.",
+   "fix": "One error can make Qt ignore the rest of the rule.",
+   "code": null
+  },
+  {
+   "mistake": "Confusing padding and margin.",
+   "fix": "Padding is inside the border (around the text); margin is outside (between widgets).",
+   "code": null
+  },
+  {
+   "mistake": "Styling each widget separately.",
+   "fix": "Works, but one window-level style sheet with selectors is shorter and consistent.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "Qt style sheets support a subset of web CSS; most common properties (colours, fonts, borders, padding, margin) behave the same.",
+  "The name in setObjectName doesn't have to match the variable name; the video keeps them the same for clarity.",
+  "PyQt5 can't open windows inside the browser, so the runnable examples and exercises import the same class names from `qtsim`, a small stand-in that ships with PyLearn. Your code is identical to real PyQt5 code except for the import line; on your computer use `from PyQt5.QtWidgets import ...` (and QtGui / QtCore) instead. qtsim doesn't draw anything: tests simulate clicks with `button.click()`."
+ ],
+ "guided": [
+  {
+   "prompt": "Name the button so the #button1 rule applies. Expected output: `button1`.",
+   "starter": "from qtsim import QPushButton\n\nbutton1 = QPushButton(\"#1\")\nbutton1.___(\"button1\")\nprint(button1.objectName())",
+   "solution": "from qtsim import QPushButton\n\nbutton1 = QPushButton(\"#1\")\nbutton1.setObjectName(\"button1\")\nprint(button1.objectName())",
+   "hint": "Which method sets the name used after # in a style sheet?",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "concept",
+   "question": "What's the difference between QPushButton{...} and QPushButton#button1{...}?",
+   "answer": "The first styles every push button; the second only the one whose object name is button1.",
+   "code": null
+  },
+  {
+   "kind": "concept",
+   "question": "padding: 15px 75px; - what do the two numbers mean?",
+   "answer": "15 pixels of padding at the top and bottom, 75 pixels on the left and right.",
+   "code": null
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "QPushButton#ok{color: red;}",
+   "code": "name = \"ok\"\nprint(f\"QPushButton#{name}{{color: red;}}\")"
+  }
+ ],
+ "takeaways": [
+  "One window style sheet, many rules: selector { property: value; }.",
+  "Class selector for all; setObjectName + #name for one.",
+  "padding inside, margin outside, border-radius for round corners.",
+  "hsl makes lighter/darker variants easy; :hover for mouse-over."
+ ],
+ "cards": [
+  {
+   "kind": "syntax",
+   "front": "Make every QPushButton in the window 40px Arial.",
+   "back": "self.setStyleSheet(\"QPushButton{font-size: 40px; font-family: Arial;}\")",
+   "code": null,
+   "id": "py088-c1"
+  },
+  {
+   "kind": "concept",
+   "front": "Padding vs margin?",
+   "back": "Padding: space between content and border. Margin: space around the widget, outside the border.",
+   "code": null,
+   "id": "py088-c2"
+  },
+  {
+   "kind": "syntax",
+   "front": "Give only button2 a green background.",
+   "back": "self.button2.setObjectName(\"button2\")\n# in the style sheet:\nQPushButton#button2{ background-color: green; }",
+   "code": null,
+   "id": "py088-c3"
+  },
+  {
+   "kind": "debug",
+   "front": "The #button1 rule has no effect. Why?",
+   "back": "button1 has no object name. Call self.button1.setObjectName(\"button1\").",
+   "code": null,
+   "id": "py088-c4"
+  },
+  {
+   "kind": "explain",
+   "front": "Why does the video like HSL colours?",
+   "back": "Hue, saturation and lightness are separate numbers, so making a hover colour lighter is just raising the last value.",
+   "code": null,
+   "id": "py088-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "Lighten button1 on hover.",
+   "back": "QPushButton#button1:hover{ background-color: hsl(0, 100%, 84%); }",
+   "code": null,
+   "id": "py088-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Style every button",
+   "objective": "Write a class-selector rule with several properties.",
+   "prompt": "Set the window's style sheet so every QPushButton has: font-size: 40px; font-family: Arial;\npadding: 15px 75px; margin: 25px; border: 3px solid; border-radius: 15px;",
+   "example_in": "MainWindow().styleSheet()",
+   "example_out": "QPushButton{ ... six properties ... }",
+   "starter": "from qtsim import QMainWindow, QPushButton\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.buttons = [QPushButton(f\"#{n}\") for n in (1, 2, 3)]\n        self.setStyleSheet(\"\"\"\n            QPushButton{\n                font-size: 40px;\n            }\n        \"\"\")",
+   "hints": [
+    "Add each property on its own line inside the braces, ending with ;",
+    "padding: 15px 75px; is one property with two values."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda css: all(p in css for p in ['QPushButton{', 'font-size:40px;', 'font-family:Arial;', 'padding:15px75px;', 'margin:25px;', 'border:3pxsolid;', 'border-radius:15px;']))(''.join(MainWindow().styleSheet().split()))",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "from qtsim import QMainWindow, QPushButton\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.buttons = [QPushButton(f\"#{n}\") for n in (1, 2, 3)]\n        self.setStyleSheet(\"\"\"\n            QPushButton{\n                font-size: 40px;\n                font-family: Arial;\n                padding: 15px 75px;\n                margin: 25px;\n                border: 3px solid;\n                border-radius: 15px;\n            }\n        \"\"\")",
+   "explain": "One rule styles all three buttons, because the selector is the class name.",
+   "id": "py088-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "One colour each",
+   "objective": "Use setObjectName and #id selectors.",
+   "prompt": "Give the buttons the object names button1, button2, button3 and add rules so button1 is red,\nbutton2 green and button3 blue (background-color).",
+   "example_in": "MainWindow()",
+   "example_out": "QPushButton#button1{background-color: red;} ...",
+   "starter": "from qtsim import QMainWindow, QPushButton\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.button1 = QPushButton(\"#1\")\n        self.button2 = QPushButton(\"#2\")\n        self.button3 = QPushButton(\"#3\")\n        self.setStyleSheet(\"\"\"\n            QPushButton{ font-size: 40px; }\n        \"\"\")",
+   "hints": [
+    "self.button1.setObjectName(\"button1\") (same for 2 and 3)",
+    "QPushButton#button1{ background-color: red; } and so on, inside the triple-quoted string"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda w: [w.button1.objectName(), w.button2.objectName(), w.button3.objectName()])(MainWindow()) == ['button1', 'button2', 'button3']",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda css: all(r in css for r in ['QPushButton#button1{background-color:red;}', 'QPushButton#button2{background-color:green;}', 'QPushButton#button3{background-color:blue;}']))(''.join(MainWindow().styleSheet().split()))",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "from qtsim import QMainWindow, QPushButton\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.button1 = QPushButton(\"#1\")\n        self.button2 = QPushButton(\"#2\")\n        self.button3 = QPushButton(\"#3\")\n        self.button1.setObjectName(\"button1\")\n        self.button2.setObjectName(\"button2\")\n        self.button3.setObjectName(\"button3\")\n        self.setStyleSheet(\"\"\"\n            QPushButton{ font-size: 40px; }\n            QPushButton#button1{ background-color: red; }\n            QPushButton#button2{ background-color: green; }\n            QPushButton#button3{ background-color: blue; }\n        \"\"\")",
+   "explain": "Class rules set the shared look; #id rules override single properties for one widget.",
+   "id": "py088-e2"
+  },
+  {
+   "level": "problem",
+   "title": "A rule builder",
+   "objective": "Generate CSS text from Python data.",
+   "prompt": "Write `css_rule(selector, properties)` where properties is a dictionary. It returns the rule on one\nline: `selector{prop: value; prop: value;}` (a space after each colon, a space between properties,\nnone before the closing brace).",
+   "example_in": "css_rule(\"QPushButton#button1\", {\"background-color\": \"red\", \"font-size\": \"40px\"})",
+   "example_out": "'QPushButton#button1{background-color: red; font-size: 40px;}'",
+   "starter": "def css_rule(selector, properties):\n    return selector + \"{}\"\n\n\nprint(css_rule(\"QPushButton#button1\", {\"background-color\": \"red\", \"font-size\": \"40px\"}))",
+   "hints": [
+    "parts = [f\"{name}: {value};\" for name, value in properties.items()]",
+    "return f\"{selector}{{\" + \" \".join(parts) + \"}\""
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "QPushButton#button1{background-color: red; font-size: 40px;}"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "css_rule('QLabel', {'color': 'hsl(122, 100%, 64%)'}) == 'QLabel{color: hsl(122, 100%, 64%);}'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "css_rule('QPushButton', {}) == 'QPushButton{}'",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "def css_rule(selector, properties):\n    parts = [f\"{name}: {value};\" for name, value in properties.items()]\n    return f\"{selector}{{\" + \" \".join(parts) + \"}\"\n\n\nprint(css_rule(\"QPushButton#button1\", {\"background-color\": \"red\", \"font-size\": \"40px\"}))",
+   "explain": "Dictionaries keep insertion order, so properties come out in the order you wrote them; {{ in an f-string is a literal brace.",
+   "id": "py088-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Hover colours with HSL",
+   "objective": "Parse and adjust HSL colours to create :hover rules.",
+   "prompt": "Write `lighter(hsl, amount=20)` that takes a string like `hsl(0, 100%, 64%)` and returns it with the\nlightness raised by amount (capped at 100). Then `hover_rules(colors)` takes {object_name: hsl string}\nand returns a list of rules: for each name, the normal rule\n`QPushButton#name{background-color: <hsl>;}` followed by the hover rule with the lighter colour.",
+   "example_in": "lighter(\"hsl(0, 100%, 64%)\")",
+   "example_out": "'hsl(0, 100%, 84%)'",
+   "starter": "def lighter(hsl, amount=20):\n    return hsl\n\n\ndef hover_rules(colors):\n    return []\n\n\nprint(lighter(\"hsl(0, 100%, 64%)\"))\nfor rule in hover_rules({\"button1\": \"hsl(0, 100%, 64%)\"}):\n    print(rule)",
+   "hints": [
+    "Strip \"hsl(\" and \")\" then split on \",\": h, s, l = hsl[4:-1].split(\",\")",
+    "l = min(int(l.strip().rstrip('%')) + amount, 100)",
+    "Rebuild with f\"hsl({h.strip()}, {s.strip()}, {l}%)\""
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "hsl(0, 100%, 84%)",
+      "QPushButton#button1{background-color: hsl(0, 100%, 64%);}",
+      "QPushButton#button1:hover{background-color: hsl(0, 100%, 84%);}"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "lighter('hsl(204, 100%, 90%)') == 'hsl(204, 100%, 100%)' and lighter('hsl(122,80%,40%)', 10) == 'hsl(122, 80%, 50%)'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "len(hover_rules({'a': 'hsl(1, 2%, 3%)', 'b': 'hsl(4, 5%, 6%)'})) == 4 and hover_rules({'b': 'hsl(4, 5%, 6%)'})[1] == 'QPushButton#b:hover{background-color: hsl(4, 5%, 26%);}'",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "def lighter(hsl, amount=20):\n    h, s, l = hsl.strip()[4:-1].split(\",\")\n    l = min(int(l.strip().rstrip(\"%\")) + amount, 100)\n    return f\"hsl({h.strip()}, {s.strip()}, {l}%)\"\n\n\ndef hover_rules(colors):\n    rules = []\n    for name, color in colors.items():\n        rules.append(f\"QPushButton#{name}{{background-color: {color};}}\")\n        rules.append(f\"QPushButton#{name}:hover{{background-color: {lighter(color)};}}\")\n    return rules\n\n\nprint(lighter(\"hsl(0, 100%, 64%)\"))\nfor rule in hover_rules({\"button1\": \"hsl(0, 100%, 64%)\"}):\n    print(rule)",
+   "explain": "This is exactly the video's +20% lightness hover trick, automated for any number of buttons.",
+   "id": "py088-e4"
+  }
+ ],
+ "video": {
+  "number": 88,
+  "id": "YJM9d0F3n-o",
+  "duration": 653,
+  "title": "Add CSS to Python in 10 minutes!",
+  "url": "https://www.youtube.com/watch?v=YJM9d0F3n-o&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "088_add-css-to-python",
+ "notebook": "notebooks/python/088_add-css-to-python.ipynb",
+ "phase": "p2",
+ "module": "p2m6",
+ "module_title": "GUI applications (playlist)"
+}

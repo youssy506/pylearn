@@ -1,0 +1,372 @@
+{
+ "number": 17,
+ "summary": "Compound interest calculator: validate principal, rate and time with while loops\n(re-prompting while <= 0), compute total = principal * pow(1 + rate / 100, time) and print\nit with :.2f. Then a variant that allows zeros: starting variables at 0 means `while x < 0`\nnever runs, so the video switches to `while True:` with an if/else that `break`s.",
+ "objectives": [
+  "Validate several inputs with while loops",
+  "Use while True with break",
+  "Apply the compound-interest formula",
+  "Explain why a while condition that's False at the start never runs"
+ ],
+ "why": "Money calculations need clean input. This project shows two styles of validation loop and\nthe subtle bug where a loop never starts because of how variables are initialised.",
+ "terms": [],
+ "concepts": [
+  {
+   "term": "Compound interest",
+   "text": "total = principal × (1 + rate/100) ^ years."
+  },
+  {
+   "term": "Pre-test loop",
+   "text": "while principal <= 0: runs only if the condition is True at the start — initialising principal = 0 makes it run."
+  },
+  {
+   "term": "while True + break",
+   "text": "Loop forever and explicitly break out when the input is valid; the condition can't be False 'too early'."
+  },
+  {
+   "term": "break",
+   "text": "Immediately exits the innermost loop."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Compound interest with while True",
+   "code": "while True:\n    principal = float(input(\"Enter the principal amount: \"))\n    if principal < 0:\n        print(\"Principal can't be less than zero\")\n    else:\n        break\nwhile True:\n    rate = float(input(\"Enter the interest rate: \"))\n    if rate < 0:\n        print(\"Interest rate can't be less than zero\")\n    else:\n        break\nwhile True:\n    time = int(input(\"Enter the time in years: \"))\n    if time < 0:\n        print(\"Time can't be less than zero\")\n    else:\n        break\ntotal = principal * pow((1 + rate / 100), time)\nprint(f\"Balance after {time} year/s: ${total:.2f}\")",
+   "explain": "1000, 10, 1 → $1100.00. Zeros are allowed in this version.",
+   "stdin": [
+    "-5",
+    "1000",
+    "10",
+    "1"
+   ],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "while True:\\n    ...\\n    break",
+   "meaning": "Loop until explicitly broken"
+  },
+  {
+   "code": "pow(1 + r / 100, t)",
+   "meaning": "Growth factor over t years"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Initialising principal = 0 and using `while principal < 0:`.",
+   "fix": "The condition is False immediately, so the user is never asked. Use while True + break, or ask before the loop.",
+   "code": null
+  },
+  {
+   "mistake": "Forgetting break in while True.",
+   "fix": "Without a break (or return) the loop runs forever.",
+   "code": null
+  },
+  {
+   "mistake": "Using the rate as 10 instead of 0.10.",
+   "fix": "Divide a percentage by 100 inside the formula.",
+   "code": null
+  }
+ ],
+ "accuracy": [],
+ "guided": [
+  {
+   "prompt": "Loop until the user types a positive number, then print it.",
+   "starter": "while True:\n    n = float(input(\"Positive number: \"))\n    if n > 0:\n        ___\n    print(\"Try again\")\nprint(n)",
+   "solution": "while True:\n    n = float(input(\"Positive number: \"))\n    if n > 0:\n        break\n    print(\"Try again\")\nprint(n)",
+   "hint": "Which keyword leaves the loop?",
+   "stdin": [
+    "-1",
+    "3"
+   ]
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "How many times is 'ask' printed?",
+   "answer": "0 — the condition 0 < 0 is False at the start.",
+   "code": "x = 0\nwhile x < 0:\n    print(\"ask\")"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "1100.00",
+   "code": "print(f\"{1000 * pow(1 + 10 / 100, 1):.2f}\")"
+  },
+  {
+   "kind": "concept",
+   "question": "Why might you prefer while True + break for input validation?",
+   "answer": "You don't need a 'fake' starting value, and the exit point is explicit right where the input is checked.",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "Compound interest: P × (1 + r/100)^t.",
+  "A while loop whose condition starts False never runs.",
+  "while True + break = validate, then leave."
+ ],
+ "cards": [
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "Nothing — the loop body never runs because 0 < 0 is False.",
+   "code": "principal = 0\nwhile principal < 0:\n    principal = float(input(\"P: \"))\nprint(\"x\" * principal)",
+   "id": "py017-c1"
+  },
+  {
+   "kind": "concept",
+   "front": "What does break do?",
+   "back": "Immediately exits the innermost loop; execution continues after it.",
+   "code": null,
+   "id": "py017-c2"
+  },
+  {
+   "kind": "syntax",
+   "front": "Compound interest formula in Python.",
+   "back": "total = principal * pow(1 + rate / 100, years)",
+   "code": null,
+   "id": "py017-c3"
+  },
+  {
+   "kind": "debug",
+   "front": "This loop never ends. Why?",
+   "back": "There's no break when the input is valid.",
+   "code": "while True:\n    n = int(input())\n    if n < 0:\n        print(\"negative\")",
+   "id": "py017-c4"
+  },
+  {
+   "kind": "apply",
+   "front": "You want to allow 0 but reject negatives. Which condition do you re-prompt on?",
+   "back": "while value < 0 (or in while True: if value < 0: complain; else: break).",
+   "code": null,
+   "id": "py017-c5"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Compound interest",
+   "objective": "Implement the formula with validated inputs.",
+   "prompt": "Ask for principal, rate (%) and years. Re-prompt each one while it is <= 0, printing\n`Must be greater than zero`. Then print `Balance after <t> year/s: $<total:.2f>`.",
+   "example_in": "1000\n10\n1",
+   "example_out": "Balance after 1 year/s: $1100.00",
+   "starter": "",
+   "hints": [
+    "Ask first, then while value <= 0: complain and ask again.",
+    "Years is an int.",
+    "total = principal * pow(1 + rate / 100, years)"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "1000",
+      "10",
+      "1"
+     ],
+     "expect": [
+      "Balance after 1 year/s: $1100.00"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "-5",
+      "500",
+      "0",
+      "7",
+      "2"
+     ],
+     "expect": [
+      "Must be greater than zero",
+      "Must be greater than zero",
+      "Balance after 2 year/s: $572.45"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "principal = float(input(\"Principal: \"))\nwhile principal <= 0:\n    print(\"Must be greater than zero\")\n    principal = float(input(\"Principal: \"))\nrate = float(input(\"Rate: \"))\nwhile rate <= 0:\n    print(\"Must be greater than zero\")\n    rate = float(input(\"Rate: \"))\nyears = int(input(\"Years: \"))\nwhile years <= 0:\n    print(\"Must be greater than zero\")\n    years = int(input(\"Years: \"))\ntotal = principal * pow(1 + rate / 100, years)\nprint(f\"Balance after {years} year/s: ${total:.2f}\")",
+   "explain": "Each input has its own validation loop. Dividing rate by 100 turns 7 into 0.07; pow applies it once per year.",
+   "id": "py017-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Zero allowed",
+   "objective": "Use while True + break so 0 is accepted.",
+   "prompt": "Same program, but 0 is allowed; only negatives are rejected with `Can't be negative`. Use while True and break.",
+   "example_in": "0\n5\n3",
+   "example_out": "Balance after 3 year/s: $0.00",
+   "starter": "",
+   "hints": [
+    "while True:\n    value = ...\n    if value < 0: print(...)\n    else: break",
+    "Three such loops.",
+    "Same formula."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "0",
+      "5",
+      "3"
+     ],
+     "expect": [
+      "Balance after 3 year/s: $0.00"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "1000",
+      "-1",
+      "0",
+      "4"
+     ],
+     "expect": [
+      "Can't be negative",
+      "Balance after 4 year/s: $1000.00"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "while True:\n    principal = float(input(\"Principal: \"))\n    if principal < 0:\n        print(\"Can't be negative\")\n    else:\n        break\nwhile True:\n    rate = float(input(\"Rate: \"))\n    if rate < 0:\n        print(\"Can't be negative\")\n    else:\n        break\nwhile True:\n    years = int(input(\"Years: \"))\n    if years < 0:\n        print(\"Can't be negative\")\n    else:\n        break\ntotal = principal * pow(1 + rate / 100, years)\nprint(f\"Balance after {years} year/s: ${total:.2f}\")",
+   "explain": "while True can't fail its condition early, so every input is always asked at least once; break is the only exit, placed exactly where the value is known to be valid.",
+   "id": "py017-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Year-by-year table",
+   "objective": "Use a loop to show intermediate results.",
+   "prompt": "Ask for principal, rate and years (assume valid). Print the balance at the end of\neach year: `Year 1: $<x:.2f>` … then `Final: $<x:.2f>`.",
+   "example_in": "1000\n10\n3",
+   "example_out": "Year 1: $1100.00\nYear 2: $1210.00\nYear 3: $1331.00\nFinal: $1331.00",
+   "starter": "",
+   "hints": [
+    "Keep a balance variable and a year counter.",
+    "while year < years: balance *= 1 + rate / 100",
+    "Print inside the loop after updating."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "1000",
+      "10",
+      "3"
+     ],
+     "expect": [
+      "Year 1: $1100.00",
+      "Year 2: $1210.00",
+      "Year 3: $1331.00",
+      "Final: $1331.00"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "200",
+      "5",
+      "1"
+     ],
+     "expect": [
+      "Year 1: $210.00",
+      "Final: $210.00"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "balance = float(input(\"Principal: \"))\nrate = float(input(\"Rate: \"))\nyears = int(input(\"Years: \"))\nyear = 0\nwhile year < years:\n    balance *= 1 + rate / 100\n    year += 1\n    print(f\"Year {year}: ${balance:.2f}\")\nprint(f\"Final: ${balance:.2f}\")",
+   "explain": "Multiplying once per iteration is exactly what pow(1 + r, t) does in one step — the loop just lets you see each step.",
+   "id": "py017-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Savings goal",
+   "objective": "Invert the formula with a loop instead of algebra.",
+   "prompt": "Ask for principal, rate (%) and a goal amount. Print `Years needed: <n>` — the\nsmallest whole number of years for the balance to reach at least the goal.",
+   "example_in": "1000\n10\n2000",
+   "example_out": "Years needed: 8",
+   "starter": "",
+   "hints": [
+    "Like the doubling challenge from lesson 16.",
+    "while balance < goal: grow one year, count it.",
+    "1000 × 1.1^7 ≈ 1948.7 (not enough), ×1.1^8 ≈ 2143.6"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "1000",
+      "10",
+      "2000"
+     ],
+     "expect": [
+      "Years needed: 8"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "500",
+      "5",
+      "500"
+     ],
+     "expect": [
+      "Years needed: 0"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "100",
+      "100",
+      "800"
+     ],
+     "expect": [
+      "Years needed: 3"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "balance = float(input(\"Principal: \"))\nrate = float(input(\"Rate: \"))\ngoal = float(input(\"Goal: \"))\nyears = 0\nwhile balance < goal:\n    balance *= 1 + rate / 100\n    years += 1\nprint(f\"Years needed: {years}\")",
+   "explain": "Solving for t algebraically needs logarithms; a loop that simulates year by year gets the same answer with tools you already know.",
+   "id": "py017-e4"
+  }
+ ],
+ "video": {
+  "number": 17,
+  "id": "aM5dttidg4Q",
+  "duration": 456,
+  "title": "Code an interest calculator in 7 minutes!",
+  "url": "https://www.youtube.com/watch?v=aM5dttidg4Q&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "017_code-an-interest-calculator",
+ "notebook": "notebooks/python/017_code-an-interest-calculator.ipynb",
+ "phase": "p1",
+ "module": "p1m2",
+ "module_title": "Strings & loops"
+}

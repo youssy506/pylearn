@@ -1,0 +1,362 @@
+{
+ "number": 48,
+ "summary": "Class variables are shared by all instances (objects) of a class. They're defined inside the class but\noutside the constructor, while instance variables like self.name and self.age are defined inside the\nconstructor and each object has its own copy. The video's `Student` class has the class variable\n`class_year = 2024`, which every student shares. It can be read through an object, but it's better\npractice to access it through the class name (`Student.class_year`) so readers know it's a class\nvariable. A second class variable `num_students = 0` is incremented in the constructor with\n`Student.num_students += 1` (the class name, not self), so it counts how many students have been\ncreated. It ends by printing `My graduating class of 2025 has 4 students` with an f-string.",
+ "objectives": [
+  "Tell instance variables (inside __init__, per object) from class variables (in the class body, shared)",
+  "Access class variables through the class name",
+  "Update a class variable from the constructor, e.g. to count objects",
+  "Predict what happens when an instance assigns to a name that is also a class variable"
+ ],
+ "why": "Some data belongs to the whole group rather than to one object: a shared setting, a counter, a\nconstant. Class variables store it once, and changing it updates every object at the same time.",
+ "terms": [
+  "class variable",
+  "instance variable",
+  "instance",
+  "shared state",
+  "counter"
+ ],
+ "concepts": [
+  {
+   "term": "Instance variables",
+   "text": "Created with `self.name = name` inside __init__. Every object has its own value."
+  },
+  {
+   "term": "Class variables",
+   "text": "Written directly in the class body: `class_year = 2024`. Stored once on the class and shared by every object."
+  },
+  {
+   "term": "Access by class name",
+   "text": "`student1.class_year` works, but `Student.class_year` makes it obvious that it's shared. Prefer the class name."
+  },
+  {
+   "term": "Counting objects",
+   "text": "Put `Student.num_students += 1` in __init__. Every new object adds one to the shared counter."
+  },
+  {
+   "term": "Watch out for self.x += 1",
+   "text": "`self.num_students += 1` reads the class variable but then creates a new *instance* variable on that object. The class counter never changes."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Shared and personal data",
+   "code": "class Student:\n    class_year = 2024\n    num_students = 0\n\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n        Student.num_students += 1\n\n\nstudent1 = Student(\"SpongeBob\", 30)\nstudent2 = Student(\"Patrick\", 35)\nstudent3 = Student(\"Squidward\", 55)\nstudent4 = Student(\"Sandy\", 27)\n\nprint(f\"My graduating class of {Student.class_year} has {Student.num_students} students\")\nprint(student1.name)\nprint(student4.name)",
+   "explain": "Each student has its own name and age, but there is only one class_year and one num_students.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Changing a class variable changes it for everyone",
+   "code": "class Student:\n    class_year = 2024\n\n    def __init__(self, name):\n        self.name = name\n\n\na = Student(\"SpongeBob\")\nb = Student(\"Patrick\")\nStudent.class_year = 2025\nprint(a.class_year, b.class_year)",
+   "explain": "Neither object has its own class_year, so both look it up on the class and see 2025.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "class Student:\n    class_year = 2024",
+   "meaning": "A class variable (in the class body)"
+  },
+  {
+   "code": "self.name = name",
+   "meaning": "An instance variable (inside __init__)"
+  },
+  {
+   "code": "Student.class_year",
+   "meaning": "Access a class variable by the class name"
+  },
+  {
+   "code": "Student.num_students += 1",
+   "meaning": "Update the shared value"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Incrementing a counter with self.",
+   "fix": "`self.num_students += 1` makes a per-object copy. Use `Student.num_students += 1`.",
+   "code": "class Student:\n    num_students = 0\n    def __init__(self):\n        self.num_students += 1"
+  },
+  {
+   "mistake": "Defining the 'shared' value inside __init__.",
+   "fix": "`self.class_year = 2024` gives each object its own copy; changing one doesn't change the others.",
+   "code": null
+  },
+  {
+   "mistake": "Using a mutable class variable by accident.",
+   "fix": "`items = []` in the class body is ONE list shared by every object. If each object needs its own list, create it in __init__: `self.items = []`.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "When you read `obj.x`, Python looks for x on the object first and then on its class. That's why reading a class variable through an object works, and why assigning `obj.x = ...` hides the class variable for that one object.",
+  "Shared mutable class variables (lists, dicts) are a classic source of bugs; they're fine for a deliberate shared registry, but per-object data belongs in __init__."
+ ],
+ "guided": [
+  {
+   "prompt": "Make every Robot share `maker = \"Acme\"` and count the robots. Expected output: `Acme 2`.",
+   "starter": "class Robot:\n    maker = \"Acme\"\n    count = 0\n\n    def __init__(self, name):\n        self.name = name\n        ___.count += 1\n\n\nr1 = Robot(\"R1\")\nr2 = Robot(\"R2\")\nprint(Robot.___, Robot.count)",
+   "solution": "class Robot:\n    maker = \"Acme\"\n    count = 0\n\n    def __init__(self, name):\n        self.name = name\n        Robot.count += 1\n\n\nr1 = Robot(\"R1\")\nr2 = Robot(\"R2\")\nprint(Robot.maker, Robot.count)",
+   "hint": "Shared values are updated and read through the class name.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "2025 2025",
+   "code": "class Student:\n    class_year = 2024\n\na = Student()\nb = Student()\nStudent.class_year = 2025\nprint(a.class_year, b.class_year)"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "2024 2024 1999",
+   "code": "class Student:\n    class_year = 2024\n\na = Student()\nb = Student()\na.class_year = 1999\nprint(Student.class_year, b.class_year, a.class_year)"
+  },
+  {
+   "kind": "debug",
+   "question": "After creating three students, Student.count is still 0. Why?",
+   "answer": "`self.count += 1` creates an instance variable on each object. Write `Student.count += 1` to update the shared class variable.",
+   "code": "class Student:\n    count = 0\n    def __init__(self):\n        self.count += 1"
+  }
+ ],
+ "takeaways": [
+  "Instance variables: inside __init__, one per object.",
+  "Class variables: in the class body, one shared value.",
+  "Read and write class variables through the class name.",
+  "`self.x = ...` never changes a class variable; it creates/overwrites an instance one."
+ ],
+ "cards": [
+  {
+   "kind": "concept",
+   "front": "Where are class variables defined, and who shares them?",
+   "back": "In the class body, outside __init__. Every object created from the class shares the single value.",
+   "code": null,
+   "id": "py048-c1"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "3",
+   "code": "class Dog:\n    count = 0\n    def __init__(self):\n        Dog.count += 1\n\nfor i in range(3):\n    Dog()\nprint(Dog.count)",
+   "id": "py048-c2"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "0 1",
+   "code": "class Dog:\n    count = 0\n    def __init__(self):\n        self.count += 1\n\nd = Dog()\nprint(Dog.count, d.count)",
+   "id": "py048-c3"
+  },
+  {
+   "kind": "syntax",
+   "front": "Increase the class variable total of class Order by 1 inside __init__.",
+   "back": "Order.total += 1",
+   "code": null,
+   "id": "py048-c4"
+  },
+  {
+   "kind": "explain",
+   "front": "Why is `Student.class_year` better style than `student1.class_year`?",
+   "back": "It shows the reader the value belongs to the class and is shared. Through an object it looks like a per-object value.",
+   "code": null,
+   "id": "py048-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "Every Ticket needs a unique number 1, 2, 3, ... How do you do it?",
+   "back": "Keep a class variable `next_number = 1`; in __init__ set `self.number = Ticket.next_number` then `Ticket.next_number += 1`.",
+   "code": null,
+   "id": "py048-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Graduating class",
+   "objective": "Create and read a class variable.",
+   "prompt": "Add a class variable `class_year = 2025` to Student (in the class body, not in __init__) and\nprint `My graduating class of 2025` using `Student.class_year`.",
+   "example_in": "(no input)",
+   "example_out": "My graduating class of 2025",
+   "starter": "class Student:\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n        self.class_year = 2025\n\n\nstudent1 = Student(\"SpongeBob\", 30)",
+   "hints": [
+    "Move class_year out of __init__ into the class body.",
+    "print(f\"My graduating class of {Student.class_year}\")"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "My graduating class of 2025"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "Student.class_year == 2025",
+     "name": "class variable exists",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "'class_year' not in vars(student1)",
+     "name": "not stored on each object",
+     "rand": null
+    }
+   ],
+   "solution": "class Student:\n    class_year = 2025\n\n    def __init__(self, name, age):\n        self.name = name\n        self.age = age\n\n\nstudent1 = Student(\"SpongeBob\", 30)\nprint(f\"My graduating class of {Student.class_year}\")",
+   "explain": "vars(student1) lists the object's own attributes (name, age). class_year lives on the class, once, and every student reads it from there.",
+   "id": "py048-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Fix the counter",
+   "objective": "Update a class variable correctly.",
+   "prompt": "The counter stays at 0 no matter how many students are created. Fix it so the program prints\n`Students: 3`.",
+   "example_in": "(no input)",
+   "example_out": "Students: 3",
+   "starter": "class Student:\n    num_students = 0\n\n    def __init__(self, name):\n        self.name = name\n        self.num_students += 1\n\n\nStudent(\"SpongeBob\")\nStudent(\"Patrick\")\nStudent(\"Sandy\")\nprint(f\"Students: {Student.num_students}\")",
+   "hints": [
+    "What does `self.num_students += 1` actually create?",
+    "Use the class name instead of self."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Students: 3"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "Student.num_students == 3",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "class Student:\n    num_students = 0\n\n    def __init__(self, name):\n        self.name = name\n        Student.num_students += 1\n\n\nStudent(\"SpongeBob\")\nStudent(\"Patrick\")\nStudent(\"Sandy\")\nprint(f\"Students: {Student.num_students}\")",
+   "explain": "`self.num_students += 1` means `self.num_students = self.num_students + 1`: it reads 0 from the class, then stores 1 on the object. Writing through `Student.` updates the one shared value.",
+   "id": "py048-e2"
+  },
+  {
+   "level": "problem",
+   "title": "One tax rate for all products",
+   "objective": "Use a class variable as a shared setting.",
+   "prompt": "Each Product has a name and a price. All products share one tax rate, `tax_rate = 0.1`.\n`price_with_tax()` returns the price including tax, rounded to 2 decimals.\n\nChanging `Product.tax_rate` must immediately change the result for **every** product.",
+   "example_in": "Product(\"pen\", 10).price_with_tax()",
+   "example_out": "11.0",
+   "starter": "class Product:\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n        self.tax_rate = 0.1\n\n    def price_with_tax(self):\n        return round(self.price * (1 + self.tax_rate), 2)\n\n\npen = Product(\"pen\", 10)\nbook = Product(\"book\", 20)\nbefore = pen.price_with_tax()\nProduct.tax_rate = 0.5\nafter = (pen.price_with_tax(), book.price_with_tax())",
+   "hints": [
+    "Why doesn't `Product.tax_rate = 0.5` affect pen? Look at where tax_rate is stored.",
+    "Make tax_rate a class variable and remove it from __init__.",
+    "Read it as Product.tax_rate in price_with_tax."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "before == 11.0",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "after == (15.0, 30.0)",
+     "name": "changing Product.tax_rate affects every product",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "'tax_rate' not in vars(pen)",
+     "name": "not stored per object",
+     "rand": null
+    }
+   ],
+   "solution": "class Product:\n    tax_rate = 0.1\n\n    def __init__(self, name, price):\n        self.name = name\n        self.price = price\n\n    def price_with_tax(self):\n        return round(self.price * (1 + Product.tax_rate), 2)\n\n\npen = Product(\"pen\", 10)\nbook = Product(\"book\", 20)\nbefore = pen.price_with_tax()\nProduct.tax_rate = 0.5\nafter = (pen.price_with_tax(), book.price_with_tax())",
+   "explain": "With tax_rate on each object, the objects shadow the class value and never see the change. One class variable is one setting: change it once and every product uses it.",
+   "id": "py048-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "IDs and a roster",
+   "objective": "Combine a counter and a shared registry.",
+   "prompt": "Write `Student(name)` so that:\n- each student gets a unique `id`: 1, 2, 3, ... (use a class variable `next_id = 1`)\n- a class variable `roster` (a list) collects the names of all students created, in order",
+   "example_in": "Student(\"SpongeBob\").id",
+   "example_out": "1",
+   "starter": "class Student:\n    def __init__(self, name):\n        self.name = name\n\n\ns1 = Student(\"SpongeBob\")\ns2 = Student(\"Patrick\")\ns3 = Student(\"Sandy\")",
+   "hints": [
+    "Class body: `next_id = 1` and `roster = []`.",
+    "In __init__: `self.id = Student.next_id`, then `Student.next_id += 1`.",
+    "Also `Student.roster.append(name)`."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(s1.id, s2.id, s3.id) == (1, 2, 3)",
+     "name": "unique ids",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "Student.next_id == 4",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "Student.roster == ['SpongeBob', 'Patrick', 'Sandy']",
+     "name": "roster in order",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "s1.roster is Student.roster and 'roster' not in vars(s1)",
+     "name": "one shared list",
+     "rand": null
+    }
+   ],
+   "solution": "class Student:\n    next_id = 1\n    roster = []\n\n    def __init__(self, name):\n        self.name = name\n        self.id = Student.next_id\n        Student.next_id += 1\n        Student.roster.append(name)\n\n\ns1 = Student(\"SpongeBob\")\ns2 = Student(\"Patrick\")\ns3 = Student(\"Sandy\")",
+   "explain": "The id is copied into an *instance* variable, so it stays fixed for that student while the class counter moves on. The roster is deliberately one shared list: append() changes it in place, so there's still only one list.",
+   "id": "py048-e4"
+  }
+ ],
+ "video": {
+  "number": 48,
+  "id": "bytvWg4fPB0",
+  "duration": 496,
+  "title": "Learn class variables in 8 minutes!",
+  "url": "https://www.youtube.com/watch?v=bytvWg4fPB0&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "048_class-variables",
+ "notebook": "notebooks/python/048_class-variables.ipynb",
+ "phase": "p1",
+ "module": "p1m5",
+ "module_title": "Object-oriented programming"
+}

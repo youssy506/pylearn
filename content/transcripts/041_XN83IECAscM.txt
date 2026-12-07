@@ -1,0 +1,130 @@
+# 041 What is Python scope resolution? (https://youtu.be/XN83IECAscM)
+[00:00] hey friends it's me again today I'm
+[00:01] going to explain both variable scope and
+[00:04] scope resolution variable scope is where
+[00:07] a variable is both visible and
+[00:09] accessible with scope resolution when
+[00:11] we're using a variable there is a
+[00:13] certain order known as the Leb rule in
+[00:16] which we locate that variable local
+[00:19] enclosed Global built-in we'll get to
+[00:21] this momentarily let's begin with
+[00:23] variable scope I have two functions
+[00:26] Function One function two within
+[00:29] Function One a = 1 then we print a
+[00:32] within function 2 Bal 2 then we print B
+[00:36] if I were to invoke these functions
+[00:38] let's invoke function one then function
+[00:42] two we would print one then two
+[00:45] variables declared within a function
+[00:47] have a local scope variable a is local
+[00:50] to function one variable B is local to
+[00:53] function two within function one if I
+[00:55] were to print B and function two if I
+[00:58] were to print a we would run into a name
+[01:01] error name B is not defined and the same
+[01:04] thing would apply with a functions can't
+[01:06] see inside of other functions imagine
+[01:09] that we're function one this is our
+[01:11] house we can see everything that's going
+[01:13] on inside of our house but function 2 is
+[01:16] our neighbor's house we can't see what's
+[01:18] going on inside of our neighbor's house
+[01:20] we have no idea what B is with function
+[01:23] two function 2 has no idea what a is
+[01:26] that's where variable scope comes in
+[01:28] it's where a variable is visible and
+[01:30] accessible functions can't see inside of
+[01:33] other functions but they can see inside
+[01:34] of their own function that's why we
+[01:37] sometimes pass arguments to functions so
+[01:39] that our functions are aware of them
+[01:42] using this concept we could create
+[01:44] different versions of the same variable
+[01:46] let's rename a to be X and B to be X as
+[01:49] well then I will print
+[01:53] X we have two different versions of x a
+[01:57] local version of X found within function
+[01:59] one and a local version of X found
+[02:01] within function 2 whenever we utilize a
+[02:04] variable we will first look to see if
+[02:06] there's any local instance of that
+[02:08] variable if there isn't we would move to
+[02:10] the enclosed scope with an enclosed
+[02:13] scope one example is when you have a
+[02:15] function declared within another
+[02:17] function I'm going to place function two
+[02:20] within function one this is allowed in
+[02:22] Python this is a more advanced concept
+[02:24] we'll cover this more in the future so
+[02:27] I'm going to eliminate this print
+[02:28] statement let let's get rid of function
+[02:31] two at the end of function one we will
+[02:34] invoke function two like I said it's
+[02:37] pretty complex we won't be using this
+[02:39] until much later within function 2 if I
+[02:42] was to print X we would use the local
+[02:44] version or x equals
+[02:47] 2 if I was to eliminate this variable
+[02:51] declaration we would use the enclosed
+[02:53] version instead where x equal 1 there's
+[02:56] an order of operations use any local
+[02:59] variables first
+[03:00] then enclosed variables we're printing X
+[03:03] within function 2 since X wasn't found
+[03:06] within the local scope we would use x
+[03:08] within the enclos scope but like I said
+[03:11] that's a more advanced topic you should
+[03:12] at least be aware of it let's move on to
+[03:15] the global scope Global meaning outside
+[03:17] of any functions I will eliminate these
+[03:20] variable
+[03:22] declarations within function one we're
+[03:24] printing X and within function two we're
+[03:26] also printing X I will declare a global
+[03:29] version of X where xal 3 x is outside of
+[03:34] any functions when I run this program
+[03:37] we're printing three twice once for
+[03:40] function one and once for function two
+[03:43] there's no longer a local version of X
+[03:45] for both of these functions if there
+[03:47] were we would end up using these local
+[03:49] versions instead Function One prints one
+[03:51] function two prints two if there's no
+[03:54] local version as well as no enclosed
+[03:56] version we would move on to the global
+[03:59] version where x equals 3 last in our
+[04:02] order is built in I think what we'll do
+[04:04] though is from math import e e is an
+[04:09] exponential constant I'm going to print
+[04:11] what e is e is
+[04:15] 2.71 e is built in I will create a
+[04:18] function to print e Define function one
+[04:23] all I'm doing is printing e then we
+[04:25] should invoke it invoke Function One
+[04:30] if I was to set e to be a different
+[04:32] value like three what we're doing
+[04:35] technically is creating two different
+[04:37] versions of e variables can share the
+[04:39] same name as long as they're within a
+[04:41] different scope we have a built-in
+[04:43] version of e and a global version of e
+[04:46] if I was to print e now it would print
+[04:49] my Global version because using the lb
+[04:52] order we would first look for any local
+[04:55] version of e then enclosed version then
+[04:58] Global which we do have one
+[05:00] then lastly built in all right everybody
+[05:03] so in conclusion variable scope is just
+[05:05] where a variable is both visible and
+[05:07] accessible python has a scope resolution
+[05:10] order
+[05:11] lb if we're using a variable we will
+[05:14] first look in the local scope for that
+[05:15] variable if we don't find that variable
+[05:17] in the local scope we will move over to
+[05:19] an enclosed scope then Global then
+[05:22] built-in we will have more practice with
+[05:25] this in the future and well everybody
+[05:27] that is both variable scope and scope
+[05:29] resolution and python

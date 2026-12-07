@@ -1,0 +1,104 @@
+# 054 Learn Python DUCK TYPING in 4 minutes! (https://youtu.be/Qe03kCuTMoU)
+[00:00] Hey everybody. So, today I got to talk
+[00:02] about duck typing in Python. Duck typing
+[00:05] is another way to achieve polymorphism
+[00:07] besides using inheritance. Objects can
+[00:09] be treated as if they're a different
+[00:11] type as long as they meet the minimum
+[00:13] necessary attributes and methods
+[00:14] required of them. It follows this adage,
+[00:17] if it looks like a duck and quacks like
+[00:20] a duck, it must be a duck.
+[00:22] As long as an object resembles another,
+[00:25] it could also be treated of that type.
+[00:27] So, in this example, let's create a
+[00:29] class
+[00:30] of animal.
+[00:32] We will have a class attribute of alive.
+[00:35] If you're an animal,
+[00:37] you will have an attribute of alive.
+[00:39] You're a living creature.
+[00:41] Let's create a class of dog.
+[00:44] The dog class will inherit from the
+[00:46] animal class.
+[00:48] They will inherit the alive attribute.
+[00:50] Let's also define a speak method.
+[00:53] If you're a dog, you gain the ability to
+[00:55] speak. We will print
+[00:59] woof.
+[01:00] Then we'll create a cat class.
+[01:04] Class cat inherits from animal.
+[01:07] For the speak method, we will print
+[01:09] meow.
+[01:12] Let's create a list of animals. What do
+[01:14] these two classes have in common? They
+[01:16] both could be considered animals.
+[01:18] Let's create a list of animals.
+[01:21] We will construct a dog object
+[01:24] and a cat object.
+[01:26] If I was to write a for loop,
+[01:28] for every animal in my list of animals,
+[01:33] have each animal
+[01:35] use its speak method,
+[01:37] which will result in
+[01:39] the dog going woof, the cat going meow.
+[01:42] They're both speaking.
+[01:44] What if we add a class that has nothing
+[01:46] to do with animals?
+[01:49] Like class car.
+[01:52] Cars will have a horn method. That's how
+[01:55] they speak.
+[01:57] When you honk the horn,
+[01:59] you will print
+[02:01] honk.
+[02:03] Within my list of animals, let's create
+[02:06] a car object. It really doesn't belong
+[02:08] in here, but let's see what happens.
+[02:14] We have an attribute error. Car object
+[02:16] has no attribute speak.
+[02:19] Our car object doesn't have the minimum
+[02:22] necessary attributes and methods.
+[02:25] When iterating through this list of
+[02:26] animals, we're calling each animal's
+[02:29] speak method, which our car object
+[02:31] doesn't have. But it does have a horn
+[02:34] method. So, what if we rename our horn
+[02:36] method as speak?
+[02:39] Maybe it's an AI car or something.
+[02:43] Well, this would work.
+[02:45] The dog goes woof, the cat goes meow,
+[02:47] the car goes honk.
+[02:50] So, our car object
+[02:53] it quacks like a duck. We could consider
+[02:56] it a duck. It has the minimum necessary
+[02:59] methods to be considered an animal.
+[03:02] Animals inherit this alive attribute.
+[03:04] Let's utilize that.
+[03:06] After the animal speaks,
+[03:09] let's print their alive attribute.
+[03:13] Print my animal's alive attribute.
+[03:16] My car object doesn't have that
+[03:18] attribute.
+[03:19] We get an attribute error.
+[03:21] Car object has no attribute alive.
+[03:25] But if I was to add that attribute,
+[03:28] alive equals false.
+[03:33] We have true for the dog, it's living,
+[03:36] true for the cat, it's living, but false
+[03:38] for the car, it's not living. It's not a
+[03:41] living creature.
+[03:43] My car meets the minimum necessary
+[03:45] requirements to be considered an animal.
+[03:48] If I were to set this to be alive,
+[03:52] well, then it would be a living car.
+[03:54] Kind of like the movie Cars.
+[03:57] So, with Python, duck typing is another
+[03:59] way to achieve polymorphism besides
+[04:02] using inheritance. As long as an object
+[04:04] has the minimum necessary attributes and
+[04:06] methods, you could treat it as a
+[04:08] different type of object. If it looks
+[04:10] like a duck and quacks like a duck, it
+[04:13] must be a duck.
+[04:14] And well, everybody, that is duck typing
+[04:16] in Python.

@@ -1,0 +1,380 @@
+{
+ "number": 56,
+ "summary": "Composition is when the composed object directly **owns** its components, which can't exist\nindependently (\"owns-a\" instead of aggregation's \"has-a\"; like owning versus renting). The video\nwrites `Engine(horsepower)` and `Wheel(size)`, then a `Car(make, model, horsepower, wheel_size)` whose\nconstructor *creates* its parts: `self.engine = Engine(horsepower)` and four wheels with the list\ncomprehension `[Wheel(wheel_size) for wheel in range(4)]`. Cars are created with keyword arguments.\ndisplay_car() returns an f-string that reaches into the parts: `self.engine.horsepower` and, after the\nerror \"'list' object has no attribute 'size'\", `self.wheels[0].size`. Two cars are shown (Ford Mustang\n500 hp 18 in, Chevrolet Corvette 670 hp 19 in). Deleting a car would also make its engine and wheels\nstop existing, unlike the books in the library.",
+ "objectives": [
+  "Explain composition and contrast it with aggregation",
+  "Create component objects inside a constructor",
+  "Build several components with a list comprehension",
+  "Reach into components with chained attribute access (self.engine.horsepower)"
+ ],
+ "why": "Big objects are easier to build and change when they're made of smaller ones: a car from an engine\nand wheels, a game from a board and pieces. Composition keeps each part simple and lets the whole\ncontrol its parts' lifetime.",
+ "terms": [
+  "composition",
+  "owns-a relationship",
+  "component",
+  "aggregation vs composition",
+  "chained attribute access"
+ ],
+ "concepts": [
+  {
+   "term": "Owns-a",
+   "text": "The Car creates its Engine and Wheels itself. They belong to that car only and disappear with it."
+  },
+  {
+   "term": "Components inside __init__",
+   "text": "`self.engine = Engine(horsepower)`: the car passes the data its component needs to the component's constructor."
+  },
+  {
+   "term": "Many components",
+   "text": "`[Wheel(wheel_size) for wheel in range(4)]` calls Wheel(...) four times, giving four separate wheel objects."
+  },
+  {
+   "term": "Chained access",
+   "text": "`self.engine.horsepower` = this car → its engine → that engine's horsepower. For a list of parts, index first: `self.wheels[0].size`."
+  },
+  {
+   "term": "Aggregation vs composition",
+   "text": "Library has books created elsewhere (they survive without it). Car owns an engine it created (it doesn't)."
+  }
+ ],
+ "examples": [
+  {
+   "title": "A car made of parts",
+   "code": "class Engine:\n    def __init__(self, horsepower):\n        self.horsepower = horsepower\n\n\nclass Wheel:\n    def __init__(self, size):\n        self.size = size\n\n\nclass Car:\n    def __init__(self, make, model, horsepower, wheel_size):\n        self.make = make\n        self.model = model\n        self.engine = Engine(horsepower)\n        self.wheels = [Wheel(wheel_size) for wheel in range(4)]\n\n    def display_car(self):\n        return f\"{self.make} {self.model} {self.engine.horsepower}hp {self.wheels[0].size}in\"\n\n\ncar1 = Car(make=\"Ford\", model=\"Mustang\", horsepower=500, wheel_size=18)\ncar2 = Car(make=\"Chevrolet\", model=\"Corvette\", horsepower=670, wheel_size=19)\n\nprint(car1.display_car())\nprint(car2.display_car())\nprint(len(car1.wheels))",
+   "explain": "Each Car builds its own Engine and four Wheels. Nobody outside the car created them.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Why `[Wheel(size)] * 4` is a trap",
+   "code": "class Wheel:\n    def __init__(self, size):\n        self.size = size\n\n\ngood = [Wheel(18) for wheel in range(4)]\nbad = [Wheel(18)] * 4\n\nbad[0].size = 20\nprint([w.size for w in bad])\nprint([w.size for w in good])",
+   "explain": "Multiplying a list repeats the *reference*: bad holds one wheel four times. The comprehension creates four separate wheels.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "self.engine = Engine(horsepower)",
+   "meaning": "Create a component inside the constructor"
+  },
+  {
+   "code": "[Wheel(size) for wheel in range(4)]",
+   "meaning": "Create several separate components"
+  },
+  {
+   "code": "self.engine.horsepower",
+   "meaning": "Read a component's attribute"
+  },
+  {
+   "code": "self.wheels[0].size",
+   "meaning": "Index into a list of components first"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "`self.wheels.size` on a list of wheels.",
+   "fix": "A list has no size attribute ('list' object has no attribute 'size'). Pick a wheel: self.wheels[0].size.",
+   "code": null
+  },
+  {
+   "mistake": "`[Wheel(size)] * 4`.",
+   "fix": "That's one Wheel referenced four times. Use a comprehension so each wheel is its own object.",
+   "code": null
+  },
+  {
+   "mistake": "Creating components outside and passing them in, then calling it composition.",
+   "fix": "That's aggregation. In composition the whole creates (owns) its parts.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "Python frees objects when nothing references them any more. A car's engine 'stops existing' when the car does only if nothing else kept a reference to that engine, so composition is mostly a design rule about who creates and owns the parts.",
+  "'Favour composition over inheritance' is common design advice: a Car *has* an Engine rather than *being* one, which keeps class hierarchies shallow."
+ ],
+ "guided": [
+  {
+   "prompt": "Make the Robot create its own Battery so the program prints `100`.",
+   "starter": "class Battery:\n    def __init__(self, charge):\n        self.charge = charge\n\n\nclass Robot:\n    def __init__(self, name):\n        self.name = name\n        self.battery = ___(100)\n\n\nrobot = Robot(\"R2\")\nprint(robot.___.charge)",
+   "solution": "class Battery:\n    def __init__(self, charge):\n        self.charge = charge\n\n\nclass Robot:\n    def __init__(self, name):\n        self.name = name\n        self.battery = Battery(100)\n\n\nrobot = Robot(\"R2\")\nprint(robot.battery.charge)",
+   "hint": "Call the component's constructor inside Robot's, then chain the attribute access.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "500",
+   "code": "class Engine:\n    def __init__(self, horsepower):\n        self.horsepower = horsepower\n\nclass Car:\n    def __init__(self, horsepower):\n        self.engine = Engine(horsepower)\n\nprint(Car(500).engine.horsepower)"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "[20, 20, 20]",
+   "code": "class Wheel:\n    def __init__(self, size):\n        self.size = size\n\nwheels = [Wheel(18)] * 3\nwheels[0].size = 20\nprint([w.size for w in wheels])"
+  },
+  {
+   "kind": "debug",
+   "question": "This raises AttributeError: 'list' object has no attribute 'size'. Fix it.",
+   "answer": "self.wheels is a list; choose one wheel first: self.wheels[0].size.",
+   "code": "return f\"{self.wheels.size}in\""
+  }
+ ],
+ "takeaways": [
+  "Composition: the whole creates and owns its parts (owns-a).",
+  "Aggregation: the whole only refers to independent parts (has-a).",
+  "Create several parts with a comprehension, never `[Part()] * n`.",
+  "Chain dots (and indexes) to reach into parts."
+ ],
+ "cards": [
+  {
+   "kind": "concept",
+   "front": "Composition vs aggregation in one sentence each.",
+   "back": "Composition: the object creates and owns its components, which can't exist without it (Car → Engine). Aggregation: it holds references to independent objects (Library → Books).",
+   "code": null,
+   "id": "py056-c1"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "4",
+   "code": "class Wheel:\n    pass\n\nclass Car:\n    def __init__(self):\n        self.wheels = [Wheel() for wheel in range(4)]\n\nprint(len(Car().wheels))",
+   "id": "py056-c2"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "False",
+   "code": "class Wheel:\n    pass\n\nwheels = [Wheel() for i in range(2)]\nprint(wheels[0] is wheels[1])",
+   "id": "py056-c3"
+  },
+  {
+   "kind": "syntax",
+   "front": "Inside Car.__init__, create an Engine with the parameter horsepower and store it.",
+   "back": "self.engine = Engine(horsepower)",
+   "code": null,
+   "id": "py056-c4"
+  },
+  {
+   "kind": "debug",
+   "front": "Why do all four wheels change size together?",
+   "back": "`[Wheel(18)] * 4` repeats one Wheel object. Use [Wheel(18) for wheel in range(4)].",
+   "code": "self.wheels = [Wheel(18)] * 4\nself.wheels[0].size = 20",
+   "id": "py056-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "A House has Rooms that only exist as part of that house. How do you build it?",
+   "back": "Composition: create the Room objects inside House.__init__ (e.g. self.rooms = [Room(name) for name in room_names]).",
+   "code": null,
+   "id": "py056-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "The car owns an engine",
+   "objective": "Create a component inside the constructor.",
+   "prompt": "Change Car so it **creates** an `Engine` object from the horsepower and stores it as\n`self.engine`, then print `500hp` using `car.engine.horsepower`.",
+   "example_in": "(no input)",
+   "example_out": "500hp",
+   "starter": "class Engine:\n    def __init__(self, horsepower):\n        self.horsepower = horsepower\n\n\nclass Car:\n    def __init__(self, make, model, horsepower):\n        self.make = make\n        self.model = model\n        self.horsepower = horsepower\n\n\ncar = Car(\"Ford\", \"Mustang\", 500)",
+   "hints": [
+    "self.engine = Engine(horsepower)",
+    "print(f\"{car.engine.horsepower}hp\")"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "500hp"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "isinstance(car.engine, Engine) and car.engine.horsepower == 500",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "Car('A', 'B', 1).engine is not Car('A', 'B', 1).engine",
+     "name": "each car owns its own engine",
+     "rand": null
+    }
+   ],
+   "solution": "class Engine:\n    def __init__(self, horsepower):\n        self.horsepower = horsepower\n\n\nclass Car:\n    def __init__(self, make, model, horsepower):\n        self.make = make\n        self.model = model\n        self.engine = Engine(horsepower)\n\n\ncar = Car(\"Ford\", \"Mustang\", 500)\nprint(f\"{car.engine.horsepower}hp\")",
+   "explain": "The car receives plain data (a number) and builds its own Engine from it. Every car therefore owns a separate engine.",
+   "id": "py056-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Four separate wheels",
+   "objective": "Create several distinct components.",
+   "prompt": "The wheels are created with `[Wheel(wheel_size)] * 4`, so changing one wheel changes all of\nthem. Create four **separate** Wheel objects instead.",
+   "example_in": "car.wheels[0].size = 20",
+   "example_out": "[20, 18, 18, 18]",
+   "starter": "class Wheel:\n    def __init__(self, size):\n        self.size = size\n\n\nclass Car:\n    def __init__(self, make, model, wheel_size):\n        self.make = make\n        self.model = model\n        self.wheels = [Wheel(wheel_size)] * 4\n\n\ncar = Car(\"Ford\", \"Mustang\", 18)\ncar.wheels[0].size = 20\nprint([wheel.size for wheel in car.wheels])",
+   "hints": [
+    "A list comprehension calls Wheel(...) once per iteration.",
+    "self.wheels = [Wheel(wheel_size) for wheel in range(4)]"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "[20, 18, 18, 18]"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "len(car.wheels) == 4 and all(isinstance(w, Wheel) for w in car.wheels)",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "len({id(w) for w in car.wheels}) == 4",
+     "name": "four different objects",
+     "rand": null
+    }
+   ],
+   "solution": "class Wheel:\n    def __init__(self, size):\n        self.size = size\n\n\nclass Car:\n    def __init__(self, make, model, wheel_size):\n        self.make = make\n        self.model = model\n        self.wheels = [Wheel(wheel_size) for wheel in range(4)]\n\n\ncar = Car(\"Ford\", \"Mustang\", 18)\ncar.wheels[0].size = 20\nprint([wheel.size for wheel in car.wheels])",
+   "explain": "`[x] * 4` copies the reference, not the object. The comprehension runs Wheel(wheel_size) four times, so each wheel is its own object, as real wheels are.",
+   "id": "py056-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Display the car",
+   "objective": "Reach into components with chained attribute access.",
+   "prompt": "Fix `display_car()` (it crashes, as in the video) so it returns\n`\"Ford Mustang 500hp 18in\"`.",
+   "example_in": "car1.display_car()",
+   "example_out": "Ford Mustang 500hp 18in",
+   "starter": "class Engine:\n    def __init__(self, horsepower):\n        self.horsepower = horsepower\n\n\nclass Wheel:\n    def __init__(self, size):\n        self.size = size\n\n\nclass Car:\n    def __init__(self, make, model, horsepower, wheel_size):\n        self.make = make\n        self.model = model\n        self.engine = Engine(horsepower)\n        self.wheels = [Wheel(wheel_size) for wheel in range(4)]\n\n    def display_car(self):\n        return f\"{self.make} {self.model} {self.horsepower}hp {self.wheels.size}in\"\n\n\ncar1 = Car(make=\"Ford\", model=\"Mustang\", horsepower=500, wheel_size=18)\ncar2 = Car(make=\"Chevrolet\", model=\"Corvette\", horsepower=670, wheel_size=19)\nprint(car1.display_car())\nprint(car2.display_car())",
+   "hints": [
+    "The car has no horsepower attribute; its engine does.",
+    "self.wheels is a list, so pick one wheel: self.wheels[0].size."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Ford Mustang 500hp 18in",
+      "Chevrolet Corvette 670hp 19in"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "car1.display_car() == 'Ford Mustang 500hp 18in'",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "class Engine:\n    def __init__(self, horsepower):\n        self.horsepower = horsepower\n\n\nclass Wheel:\n    def __init__(self, size):\n        self.size = size\n\n\nclass Car:\n    def __init__(self, make, model, horsepower, wheel_size):\n        self.make = make\n        self.model = model\n        self.engine = Engine(horsepower)\n        self.wheels = [Wheel(wheel_size) for wheel in range(4)]\n\n    def display_car(self):\n        return f\"{self.make} {self.model} {self.engine.horsepower}hp {self.wheels[0].size}in\"\n\n\ncar1 = Car(make=\"Ford\", model=\"Mustang\", horsepower=500, wheel_size=18)\ncar2 = Car(make=\"Chevrolet\", model=\"Corvette\", horsepower=670, wheel_size=19)\nprint(car1.display_car())\nprint(car2.display_car())",
+   "explain": "Follow the ownership chain: self (the car) → .engine → .horsepower, and self → .wheels → [0] → .size.",
+   "id": "py056-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Build a computer",
+   "objective": "Design a composed object that manages its own components.",
+   "prompt": "Write `CPU(cores)`, `Memory(gb)`, `Disk(gb)` and `Computer(name, cores, memory_gb, disk_sizes)`:\n- the computer creates one CPU, one Memory and one Disk per size in the `disk_sizes` list\n- `total_storage()` returns the sum of all disk sizes\n- `upgrade_memory(gb)` replaces the memory with a **new** Memory object\n- `spec()` returns e.g. `\"Office PC: 4 cores, 16GB RAM, 1500GB storage\"`",
+   "example_in": "Computer(\"Office PC\", 4, 16, [500, 1000]).spec()",
+   "example_out": "Office PC: 4 cores, 16GB RAM, 1500GB storage",
+   "starter": "class CPU:\n    def __init__(self, cores):\n        self.cores = cores\n\n\nclass Memory:\n    def __init__(self, gb):\n        self.gb = gb\n\n\nclass Disk:\n    def __init__(self, gb):\n        self.gb = gb\n\n\nclass Computer:\n    def __init__(self, name, cores, memory_gb, disk_sizes):\n        self.name = name\n\n\npc = Computer(\"Office PC\", 4, 16, [500, 1000])\nold_memory = pc.memory\npc.upgrade_memory(32)",
+   "hints": [
+    "In __init__: self.cpu = CPU(cores), self.memory = Memory(memory_gb), self.disks = [Disk(gb) for gb in disk_sizes].",
+    "total_storage: add up disk.gb for every disk.",
+    "spec: f\"{self.name}: {self.cpu.cores} cores, {self.memory.gb}GB RAM, {self.total_storage()}GB storage\""
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "isinstance(pc.cpu, CPU) and all(isinstance(d, Disk) for d in pc.disks) and len(pc.disks) == 2",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "pc.total_storage() == 1500",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "pc.memory.gb == 32 and pc.memory is not old_memory",
+     "name": "upgrade creates a new Memory",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "pc.spec() == 'Office PC: 4 cores, 32GB RAM, 1500GB storage'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "Computer('Laptop', 8, 16, [256]).spec() == 'Laptop: 8 cores, 16GB RAM, 256GB storage'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "Computer('A', 1, 1, [1]).cpu is not Computer('B', 1, 1, [1]).cpu",
+     "name": "components aren't shared",
+     "rand": null
+    }
+   ],
+   "solution": "class CPU:\n    def __init__(self, cores):\n        self.cores = cores\n\n\nclass Memory:\n    def __init__(self, gb):\n        self.gb = gb\n\n\nclass Disk:\n    def __init__(self, gb):\n        self.gb = gb\n\n\nclass Computer:\n    def __init__(self, name, cores, memory_gb, disk_sizes):\n        self.name = name\n        self.cpu = CPU(cores)\n        self.memory = Memory(memory_gb)\n        self.disks = [Disk(gb) for gb in disk_sizes]\n\n    def total_storage(self):\n        total = 0\n        for disk in self.disks:\n            total += disk.gb\n        return total\n\n    def upgrade_memory(self, gb):\n        self.memory = Memory(gb)\n\n    def spec(self):\n        return f\"{self.name}: {self.cpu.cores} cores, {self.memory.gb}GB RAM, {self.total_storage()}GB storage\"\n\n\npc = Computer(\"Office PC\", 4, 16, [500, 1000])\nold_memory = pc.memory\npc.upgrade_memory(32)",
+   "explain": "The computer is in charge of its parts: it builds them from plain numbers, swaps one out on upgrade, and summarises them in spec(). Code using a Computer never has to create a CPU or Disk itself.",
+   "id": "py056-e4"
+  }
+ ],
+ "video": {
+  "number": 56,
+  "id": "TPUdUkFHD5I",
+  "duration": 442,
+  "title": "Learn Python COMPOSITION in 7 minutes!",
+  "url": "https://www.youtube.com/watch?v=TPUdUkFHD5I&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "056_composition",
+ "notebook": "notebooks/python/056_composition.ipynb",
+ "phase": "p1",
+ "module": "p1m5",
+ "module_title": "Object-oriented programming"
+}

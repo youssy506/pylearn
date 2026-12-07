@@ -1,0 +1,404 @@
+{
+ "number": 55,
+ "summary": "Aggregation is a relationship where one object (the whole, the container) contains references to one\nor more **independent** objects (the parts). The video creates a `Library` (with a name such as the\nNew York Public Library) and `Book` objects (title and author: Harry Potter, The Hobbit, The Colour of\nMagic). The library and the books can each exist without the other, which is the main difference from\ncomposition. The library gets a `books` list in its constructor, an `add_book(book)` method that\nappends a book object created *outside* the library, and a `list_books()` method that returns a list\ncomprehension of f\"{book.title} by {book.author}\" strings, printed with a for loop.",
+ "objectives": [
+  "Describe aggregation as a 'has-a' relationship between independent objects",
+  "Store references to other objects in a list attribute",
+  "Add objects created elsewhere to a container object",
+  "Read the parts' attributes from the container's methods"
+ ],
+ "why": "Real programs are networks of objects: a library has books, a playlist has songs, a team has players.\nAggregation is how you connect objects that have their own life, and understanding that the container\nholds *references* (not copies) prevents surprising bugs.",
+ "terms": [
+  "aggregation",
+  "has-a relationship",
+  "container",
+  "reference",
+  "independent object"
+ ],
+ "concepts": [
+  {
+   "term": "Whole and parts",
+   "text": "The Library is the whole (container); Books are the parts. The library holds them in `self.books`."
+  },
+  {
+   "term": "Independent lifetimes",
+   "text": "Books are created outside the library and passed in. Deleting the library wouldn't delete the books; they still exist and could be in another library."
+  },
+  {
+   "term": "References, not copies",
+   "text": "`self.books.append(book)` stores a reference to the same Book object. Change the book through any variable and the library sees the change."
+  },
+  {
+   "term": "Methods over the parts",
+   "text": "list_books() loops over the stored objects and reads their attributes: `f\"{book.title} by {book.author}\"`."
+  }
+ ],
+ "examples": [
+  {
+   "title": "A library of independent books",
+   "code": "class Library:\n    def __init__(self, name):\n        self.name = name\n        self.books = []\n\n    def add_book(self, book):\n        self.books.append(book)\n\n    def list_books(self):\n        return [f\"{book.title} by {book.author}\" for book in self.books]\n\n\nclass Book:\n    def __init__(self, title, author):\n        self.title = title\n        self.author = author\n\n\nlibrary = Library(\"New York Public Library\")\nbook1 = Book(\"Harry Potter and the Philosopher's Stone\", \"J. K. Rowling\")\nbook2 = Book(\"The Hobbit\", \"J. R. R. Tolkien\")\nbook3 = Book(\"The Colour of Magic\", \"Terry Pratchett\")\n\nlibrary.add_book(book1)\nlibrary.add_book(book2)\nlibrary.add_book(book3)\n\nprint(library.name)\nfor book in library.list_books():\n    print(book)",
+   "explain": "The books exist before the library knows about them. add_book just stores references.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Same object, two places",
+   "code": "class Library:\n    def __init__(self, name):\n        self.name = name\n        self.books = []\n\n    def add_book(self, book):\n        self.books.append(book)\n\n    def list_books(self):\n        return [f\"{book.title} by {book.author}\" for book in self.books]\n\n\nclass Book:\n    def __init__(self, title, author):\n        self.title = title\n        self.author = author\n\n\nhobbit = Book(\"The Hobbit\", \"J. R. R. Tolkien\")\ncity = Library(\"City Library\")\nschool = Library(\"School Library\")\ncity.add_book(hobbit)\nschool.add_book(hobbit)\n\nhobbit.title = \"The Hobbit (illustrated)\"\nprint(city.list_books())\nprint(school.list_books())\nprint(city.books[0] is school.books[0])",
+   "explain": "Both libraries reference the same Book, so one change shows up in both.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "self.books = []",
+   "meaning": "A list attribute to hold the parts"
+  },
+  {
+   "code": "self.books.append(book)",
+   "meaning": "Store a reference to a part"
+  },
+  {
+   "code": "library.add_book(book1)",
+   "meaning": "Pass an existing object into the container"
+  },
+  {
+   "code": "[f\"{b.title} by {b.author}\" for b in self.books]",
+   "meaning": "Build strings from the parts"
+  },
+  {
+   "code": "a is b",
+   "meaning": "Are two names the same object?"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Creating books_list as a class variable.",
+   "fix": "`books = []` in the class body would be shared by every library. Create it in __init__.",
+   "code": null
+  },
+  {
+   "mistake": "Appending the title instead of the object.",
+   "fix": "`self.books.append(book.title)` loses the author and the link to the object. Store the Book itself.",
+   "code": null
+  },
+  {
+   "mistake": "Printing the list of Book objects directly.",
+   "fix": "You'll see memory addresses. Build readable strings from their attributes (list_books).",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "Python never copies objects when you append or assign them; it stores another reference. That's exactly what makes aggregation work, and also why changes are visible everywhere the object is referenced.",
+  "UML diagrams draw aggregation with a hollow diamond and composition (next lesson) with a filled one."
+ ],
+ "guided": [
+  {
+   "prompt": "Finish add_book so the program prints `2`.",
+   "starter": "class Library:\n    def __init__(self, name):\n        self.name = name\n        self.books = []\n\n    def add_book(self, book):\n        self.books.___(book)\n\n\nclass Book:\n    def __init__(self, title):\n        self.title = title\n\n\nlibrary = Library(\"City Library\")\nlibrary.add_book(Book(\"Dune\"))\nlibrary.add_book(Book(\"Emma\"))\nprint(len(library.___))",
+   "solution": "class Library:\n    def __init__(self, name):\n        self.name = name\n        self.books = []\n\n    def add_book(self, book):\n        self.books.append(book)\n\n\nclass Book:\n    def __init__(self, title):\n        self.title = title\n\n\nlibrary = Library(\"City Library\")\nlibrary.add_book(Book(\"Dune\"))\nlibrary.add_book(Book(\"Emma\"))\nprint(len(library.books))",
+   "hint": "Lists grow with append; the books are stored in the books attribute.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "True",
+   "code": "class Box:\n    def __init__(self):\n        self.items = []\n\nclass Item:\n    pass\n\nitem = Item()\nbox = Box()\nbox.items.append(item)\nprint(box.items[0] is item)"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "['Dune by Herbert']",
+   "code": "class Book:\n    def __init__(self, title, author):\n        self.title = title\n        self.author = author\n\nbooks = [Book(\"Dune\", \"Herbert\")]\nprint([f\"{b.title} by {b.author}\" for b in books])"
+  },
+  {
+   "kind": "concept",
+   "question": "What makes the Library/Book relationship aggregation rather than composition?",
+   "answer": "The books are independent: they're created outside the library, can exist without it and could belong to several libraries. The library only holds references to them.",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "Aggregation: a whole holds references to independent parts (has-a).",
+  "Parts are created outside and passed in.",
+  "Containers store references, not copies.",
+  "Methods on the whole can loop over its parts."
+ ],
+ "cards": [
+  {
+   "kind": "concept",
+   "front": "Define aggregation.",
+   "back": "One object (the whole) contains references to independent objects (the parts) that can exist without it, e.g. a Library and its Books.",
+   "code": null,
+   "id": "py055-c1"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "Hobbit 2",
+   "code": "class Book:\n    def __init__(self, title):\n        self.title = title\n\nb = Book(\"Hobbit\")\nshelf1 = [b]\nshelf2 = [b]\nprint(shelf2[0].title, len(shelf1) + len(shelf2))",
+   "id": "py055-c2"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "New",
+   "code": "class Book:\n    def __init__(self, title):\n        self.title = title\n\nb = Book(\"Old\")\nlibrary = [b]\nb.title = \"New\"\nprint(library[0].title)",
+   "id": "py055-c3"
+  },
+  {
+   "kind": "syntax",
+   "front": "Write a method add_book that stores a Book object in the list self.books.",
+   "back": "def add_book(self, book):\n    self.books.append(book)",
+   "code": null,
+   "id": "py055-c4"
+  },
+  {
+   "kind": "explain",
+   "front": "If you delete a Library object, what happens to its Book objects in aggregation?",
+   "back": "They keep existing (as long as something else refers to them). The library only referenced them; it didn't own them.",
+   "code": null,
+   "id": "py055-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "Model a Team that has Players who can also exist without the team. Which relationship and how?",
+   "back": "Aggregation: create Player objects separately and add them to a list attribute on Team with an add_player(player) method.",
+   "code": null,
+   "id": "py055-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Add books to the library",
+   "objective": "Store object references in a list attribute.",
+   "prompt": "Finish `add_book(book)` so it stores the **Book object** in `self.books`.",
+   "example_in": "library.add_book(book1)",
+   "example_out": "len(library.books) == 1",
+   "starter": "class Library:\n    def __init__(self, name):\n        self.name = name\n        self.books = []\n\n    def add_book(self, book):\n        pass\n\n\nclass Book:\n    def __init__(self, title, author):\n        self.title = title\n        self.author = author\n\n\nlibrary = Library(\"New York Public Library\")\nbook1 = Book(\"The Hobbit\", \"J. R. R. Tolkien\")\nbook2 = Book(\"The Colour of Magic\", \"Terry Pratchett\")\nlibrary.add_book(book1)\nlibrary.add_book(book2)",
+   "hints": [
+    "Lists have append().",
+    "self.books.append(book)"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "len(library.books) == 2",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "library.books[0] is book1 and library.books[1] is book2",
+     "name": "stores the objects themselves",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "Library('Empty').books == []",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "class Library:\n    def __init__(self, name):\n        self.name = name\n        self.books = []\n\n    def add_book(self, book):\n        self.books.append(book)\n\n\nclass Book:\n    def __init__(self, title, author):\n        self.title = title\n        self.author = author\n\n\nlibrary = Library(\"New York Public Library\")\nbook1 = Book(\"The Hobbit\", \"J. R. R. Tolkien\")\nbook2 = Book(\"The Colour of Magic\", \"Terry Pratchett\")\nlibrary.add_book(book1)\nlibrary.add_book(book2)",
+   "explain": "`is` confirms the library holds the very same objects as book1 and book2, not copies. That's aggregation.",
+   "id": "py055-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "List the books",
+   "objective": "Build strings from the parts with a list comprehension.",
+   "prompt": "Write `list_books()` returning strings like `\"The Hobbit by J. R. R. Tolkien\"`, then print\nthe library's name and each book on its own line.",
+   "example_in": "(no input)",
+   "example_out": "New York Public Library\nThe Hobbit by J. R. R. Tolkien\nThe Colour of Magic by Terry Pratchett",
+   "starter": "class Library:\n    def __init__(self, name):\n        self.name = name\n        self.books = []\n\n    def add_book(self, book):\n        self.books.append(book)\n\n\nclass Book:\n    def __init__(self, title, author):\n        self.title = title\n        self.author = author\n\n\nlibrary = Library(\"New York Public Library\")\nlibrary.add_book(Book(\"The Hobbit\", \"J. R. R. Tolkien\"))\nlibrary.add_book(Book(\"The Colour of Magic\", \"Terry Pratchett\"))\nprint(library.books)",
+   "hints": [
+    "return [f\"{book.title} by {book.author}\" for book in self.books]",
+    "Print library.name, then `for book in library.list_books(): print(book)`."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "New York Public Library",
+      "The Hobbit by J. R. R. Tolkien",
+      "The Colour of Magic by Terry Pratchett"
+     ],
+     "absent": [
+      "object at"
+     ],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "library.list_books() == ['The Hobbit by J. R. R. Tolkien', 'The Colour of Magic by Terry Pratchett']",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "class Library:\n    def __init__(self, name):\n        self.name = name\n        self.books = []\n\n    def add_book(self, book):\n        self.books.append(book)\n\n    def list_books(self):\n        return [f\"{book.title} by {book.author}\" for book in self.books]\n\n\nclass Book:\n    def __init__(self, title, author):\n        self.title = title\n        self.author = author\n\n\nlibrary = Library(\"New York Public Library\")\nlibrary.add_book(Book(\"The Hobbit\", \"J. R. R. Tolkien\"))\nlibrary.add_book(Book(\"The Colour of Magic\", \"Terry Pratchett\"))\n\nprint(library.name)\nfor book in library.list_books():\n    print(book)",
+   "explain": "Printing the list of Book objects shows memory addresses. The container's method turns each part into readable text using the parts' own attributes.",
+   "id": "py055-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Lend and search",
+   "objective": "Remove and search parts without destroying them.",
+   "prompt": "Add two methods to Library:\n- `remove_book(title)` removes the book with that title from the library and **returns the\n  Book object** (or None if it isn't there)\n- `books_by(author)` returns a list of the titles by that author\n\nThe removed book must still exist afterwards; it just isn't in the library.",
+   "example_in": "library.remove_book(\"The Hobbit\")",
+   "example_out": "<the Hobbit Book object>",
+   "starter": "class Library:\n    def __init__(self, name):\n        self.name = name\n        self.books = []\n\n    def add_book(self, book):\n        self.books.append(book)\n\n    def list_books(self):\n        return [f\"{book.title} by {book.author}\" for book in self.books]\n\n\nclass Book:\n    def __init__(self, title, author):\n        self.title = title\n        self.author = author\n\n\nlibrary = Library(\"City Library\")\nhobbit = Book(\"The Hobbit\", \"J. R. R. Tolkien\")\nrings = Book(\"The Fellowship of the Ring\", \"J. R. R. Tolkien\")\nmagic = Book(\"The Colour of Magic\", \"Terry Pratchett\")\nfor book in (hobbit, rings, magic):\n    library.add_book(book)\n\nlent = library.remove_book(\"The Hobbit\")\nmissing = library.remove_book(\"Dune\")",
+   "hints": [
+    "remove_book: loop over self.books; when book.title == title, self.books.remove(book) and return book.",
+    "After the loop, return None.",
+    "books_by: [book.title for book in self.books if book.author == author]"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "lent is hobbit",
+     "name": "returns the removed object",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "missing is None",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "hobbit not in library.books and len(library.books) == 2",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "lent.title == 'The Hobbit'",
+     "name": "the book still exists",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "library.books_by('J. R. R. Tolkien') == ['The Fellowship of the Ring']",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "library.books_by('Nobody') == []",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "class Library:\n    def __init__(self, name):\n        self.name = name\n        self.books = []\n\n    def add_book(self, book):\n        self.books.append(book)\n\n    def list_books(self):\n        return [f\"{book.title} by {book.author}\" for book in self.books]\n\n    def remove_book(self, title):\n        for book in self.books:\n            if book.title == title:\n                self.books.remove(book)\n                return book\n        return None\n\n    def books_by(self, author):\n        return [book.title for book in self.books if book.author == author]\n\n\nclass Book:\n    def __init__(self, title, author):\n        self.title = title\n        self.author = author\n\n\nlibrary = Library(\"City Library\")\nhobbit = Book(\"The Hobbit\", \"J. R. R. Tolkien\")\nrings = Book(\"The Fellowship of the Ring\", \"J. R. R. Tolkien\")\nmagic = Book(\"The Colour of Magic\", \"Terry Pratchett\")\nfor book in (hobbit, rings, magic):\n    library.add_book(book)\n\nlent = library.remove_book(\"The Hobbit\")\nmissing = library.remove_book(\"Dune\")",
+   "explain": "Removing a book only removes the library's reference. The Book object lives on (lent and hobbit still point to it): the parts are independent of the whole. Returning immediately after remove() also avoids changing the list while looping on.",
+   "id": "py055-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Shared songs",
+   "objective": "Model parts that belong to several containers.",
+   "prompt": "Write `Song(title, seconds)` and `Playlist(name)` with:\n- `add(song)` stores the song\n- `titles()` returns the song titles in order\n- `total_duration()` returns the total length as `\"m:ss\"`, e.g. 215 seconds → `\"3:35\"`\n\nOne song can be in several playlists. Renaming the song must show up in all of them.",
+   "example_in": "Intro (90 s) + Outro (125 s)",
+   "example_out": "\"3:35\"",
+   "starter": "class Song:\n    pass\n\n\nclass Playlist:\n    pass\n\n\nintro = Song(\"Intro\", 90)\noutro = Song(\"Outro\", 125)\nroad_trip = Playlist(\"Road trip\")\nchill = Playlist(\"Chill\")\nroad_trip.add(intro)\nroad_trip.add(outro)\nchill.add(outro)\noutro.title = \"Finale\"",
+   "hints": [
+    "Playlist.__init__ stores the name and an empty songs list.",
+    "total_duration: add up song.seconds, then minutes = total // 60, seconds = total % 60.",
+    "Format with f\"{minutes}:{seconds:02d}\" so 5 seconds shows as 05."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "road_trip.titles() == ['Intro', 'Finale']",
+     "name": "rename visible in road_trip",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "chill.titles() == ['Finale']",
+     "name": "rename visible in chill",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "road_trip.total_duration() == '3:35'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "chill.total_duration() == '2:05'",
+     "name": "zero-padded seconds",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "road_trip.songs[1] is chill.songs[0]",
+     "name": "one shared Song object",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "Playlist('Empty').total_duration() == '0:00'",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "class Song:\n    def __init__(self, title, seconds):\n        self.title = title\n        self.seconds = seconds\n\n\nclass Playlist:\n    def __init__(self, name):\n        self.name = name\n        self.songs = []\n\n    def add(self, song):\n        self.songs.append(song)\n\n    def titles(self):\n        return [song.title for song in self.songs]\n\n    def total_duration(self):\n        total = 0\n        for song in self.songs:\n            total += song.seconds\n        return f\"{total // 60}:{total % 60:02d}\"\n\n\nintro = Song(\"Intro\", 90)\noutro = Song(\"Outro\", 125)\nroad_trip = Playlist(\"Road trip\")\nchill = Playlist(\"Chill\")\nroad_trip.add(intro)\nroad_trip.add(outro)\nchill.add(outro)\noutro.title = \"Finale\"",
+   "explain": "Both playlists reference the same Song object, so there's exactly one title to change. That shared, independent part is the hallmark of aggregation (a playlist can be deleted without deleting its songs).",
+   "id": "py055-e4"
+  }
+ ],
+ "video": {
+  "number": 55,
+  "id": "caXOUnQkD1o",
+  "duration": 398,
+  "title": "Learn Python AGGREGATION in 6 minutes!",
+  "url": "https://www.youtube.com/watch?v=caXOUnQkD1o&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "055_aggregation",
+ "notebook": "notebooks/python/055_aggregation.ipynb",
+ "phase": "p1",
+ "module": "p1m5",
+ "module_title": "Object-oriented programming"
+}

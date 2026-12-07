@@ -1,0 +1,319 @@
+{
+ "number": 61,
+ "summary": "A decorator is a function that extends the behaviour of another function without modifying that base\nfunction; the base function is passed to the decorator as an argument. The video's base function\nget_ice_cream() prints \"Here is your ice cream 🍨\". The decorator `add_sprinkles(func)` defines an\ninner `wrapper()` that prints \"You add sprinkles 🎊\" and then calls func(), and returns wrapper.\nWriting `@add_sprinkles` above the base function applies it. The wrapper is needed so the code only\nruns when the ice cream is actually requested, not at the moment the decorator is applied. A second\ndecorator `@add_fudge` stacks on top. When get_ice_cream gains a flavor parameter, the wrappers must\naccept `*args, **kwargs` and pass them on, giving \"Here is your vanilla ice cream\".",
+ "objectives": [
+  "Explain what a decorator does and why the base function stays unchanged",
+  "Write a decorator with an inner wrapper function that it returns",
+  "Apply one or more decorators with the @ syntax",
+  "Forward arguments through the wrapper with *args and **kwargs"
+ ],
+ "why": "Decorators add behaviour like logging, timing, access checks or caching to many functions without\nediting each of them. You've already used them (@staticmethod, @classmethod, @abstractmethod); now\nyou can write your own.",
+ "terms": [
+  "decorator",
+  "base function",
+  "wrapper",
+  "@ syntax",
+  "*args",
+  "**kwargs",
+  "higher-order function"
+ ],
+ "concepts": [
+  {
+   "term": "Functions are objects",
+   "text": "A function can be passed as an argument and returned from another function. Decorators rely on both."
+  },
+  {
+   "term": "The pattern",
+   "text": "def deco(func):\n    def wrapper(*args, **kwargs):\n        ...extra...\n        func(*args, **kwargs)\n    return wrapper"
+  },
+  {
+   "term": "@deco",
+   "text": "Writing @add_sprinkles above def get_ice_cream means get_ice_cream = add_sprinkles(get_ice_cream). From then on, calling get_ice_cream runs the wrapper."
+  },
+  {
+   "term": "Why the wrapper",
+   "text": "Without it, the decorator would run its code once, at decoration time. The wrapper delays everything until the decorated function is called."
+  },
+  {
+   "term": "Stacking",
+   "text": "@add_sprinkles above @add_fudge: sprinkles' wrapper runs first, then fudge's, then the base function."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Sprinkles and fudge",
+   "code": "def add_sprinkles(func):\n    def wrapper(*args, **kwargs):\n        print(\"*You add sprinkles 🎊*\")\n        func(*args, **kwargs)\n    return wrapper\n\n\ndef add_fudge(func):\n    def wrapper(*args, **kwargs):\n        print(\"*You add fudge 🍫*\")\n        func(*args, **kwargs)\n    return wrapper\n\n\n@add_sprinkles\n@add_fudge\ndef get_ice_cream(flavor):\n    print(f\"Here is your {flavor} ice cream 🍨\")\n\n\nget_ice_cream(\"vanilla\")",
+   "explain": "The base function never mentions sprinkles or fudge; the decorators add them.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "def deco(func):\n    def wrapper(*args, **kwargs):\n        func(*args, **kwargs)\n    return wrapper",
+   "meaning": "Decorator skeleton"
+  },
+  {
+   "code": "@deco\ndef f(): ...",
+   "meaning": "Apply a decorator"
+  },
+  {
+   "code": "@a\n@b\ndef f(): ...",
+   "meaning": "Stack decorators (a runs first)"
+  },
+  {
+   "code": "return func(*args, **kwargs)",
+   "meaning": "Pass the base function's return value on"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Returning wrapper() instead of wrapper.",
+   "fix": "wrapper() calls it immediately and returns its result. Return the function itself: return wrapper.",
+   "code": null
+  },
+  {
+   "mistake": "A wrapper without parameters.",
+   "fix": "If the base function takes arguments, wrapper() gives TypeError. Use wrapper(*args, **kwargs) and pass them to func.",
+   "code": null
+  },
+  {
+   "mistake": "Not returning the base function's result.",
+   "fix": "If the base function returns a value, write `return func(*args, **kwargs)` in the wrapper or the value is lost (you get None).",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "The video's base functions only print, so its wrappers don't return anything. For functions that return values, the wrapper must return func(*args, **kwargs).",
+  "functools.wraps(func) (applied to the wrapper) keeps the original function's name and docstring. Professional decorators usually use it."
+ ],
+ "guided": [
+  {
+   "prompt": "Apply the decorator so the program prints `Before` then `Hello`.",
+   "starter": "def announce(func):\n    def wrapper():\n        print(\"Before\")\n        func()\n    return ___\n\n\n___\ndef hello():\n    print(\"Hello\")\n\n\nhello()",
+   "solution": "def announce(func):\n    def wrapper():\n        print(\"Before\")\n        func()\n    return wrapper\n\n\n@announce\ndef hello():\n    print(\"Hello\")\n\n\nhello()",
+   "hint": "Return the inner function, and put @ plus the decorator name above the base function.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "A\nB\nbase",
+   "code": "def a(func):\n    def wrapper():\n        print(\"A\")\n        func()\n    return wrapper\n\ndef b(func):\n    def wrapper():\n        print(\"B\")\n        func()\n    return wrapper\n\n@a\n@b\ndef base():\n    print(\"base\")\n\nbase()"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "None",
+   "code": "def deco(func):\n    def wrapper(*args, **kwargs):\n        func(*args, **kwargs)\n    return wrapper\n\n@deco\ndef add(x, y):\n    return x + y\n\nprint(add(2, 3))"
+  },
+  {
+   "kind": "concept",
+   "question": "Why does a decorator define an inner wrapper function instead of running its code directly?",
+   "answer": "So the extra behaviour runs each time the decorated function is called, not once when the decorator is applied.",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "A decorator takes a function and returns a new (wrapper) function.",
+  "@deco above def applies it without changing the base function.",
+  "Wrappers use *args, **kwargs to accept any arguments.",
+  "Return func(...)'s result if the base function returns something."
+ ],
+ "cards": [
+  {
+   "kind": "concept",
+   "front": "What is a decorator?",
+   "back": "A function that takes another function and returns a wrapper that extends its behaviour, without modifying the original.",
+   "code": null,
+   "id": "py061-c1"
+  },
+  {
+   "kind": "syntax",
+   "front": "Write the skeleton of a decorator named log.",
+   "back": "def log(func):\n    def wrapper(*args, **kwargs):\n        return func(*args, **kwargs)\n    return wrapper",
+   "code": null,
+   "id": "py061-c2"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "*\nhi",
+   "code": "def star(func):\n    def wrapper():\n        print(\"*\")\n        func()\n    return wrapper\n\n@star\ndef greet():\n    print(\"hi\")\n\ngreet()",
+   "id": "py061-c3"
+  },
+  {
+   "kind": "debug",
+   "front": "Why does get_ice_cream(\"vanilla\") raise TypeError: wrapper() takes 0 positional arguments?",
+   "back": "The wrapper doesn't accept arguments. Use def wrapper(*args, **kwargs) and call func(*args, **kwargs).",
+   "code": "def add_sprinkles(func):\n    def wrapper():\n        func()\n    return wrapper",
+   "id": "py061-c4"
+  },
+  {
+   "kind": "explain",
+   "front": "What does @add_sprinkles above a function do, written without @?",
+   "back": "get_ice_cream = add_sprinkles(get_ice_cream): the name now refers to the wrapper.",
+   "code": null,
+   "id": "py061-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "You want to print 'Done!' after several different functions run. How?",
+   "back": "Write a decorator whose wrapper calls func(*args, **kwargs), prints 'Done!', and returns the result; apply it with @ to each function.",
+   "code": null,
+   "id": "py061-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Add sprinkles",
+   "objective": "Apply a decorator.",
+   "prompt": "Apply `add_sprinkles` to `get_ice_cream` (without changing either function body) so calling\nit prints:\n\n    You add sprinkles 🎊\n    Here is your ice cream 🍨",
+   "example_in": "(no input)",
+   "example_out": "You add sprinkles 🎊\nHere is your ice cream 🍨",
+   "starter": "def add_sprinkles(func):\n    def wrapper():\n        print(\"You add sprinkles 🎊\")\n        func()\n    return wrapper\n\n\ndef get_ice_cream():\n    print(\"Here is your ice cream 🍨\")\n\n\nget_ice_cream()",
+   "hints": [
+    "Use the @ syntax on the line above def get_ice_cream.",
+    "@add_sprinkles"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "You add sprinkles 🎊",
+      "Here is your ice cream 🍨"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "def add_sprinkles(func):\n    def wrapper():\n        print(\"You add sprinkles 🎊\")\n        func()\n    return wrapper\n\n\n@add_sprinkles\ndef get_ice_cream():\n    print(\"Here is your ice cream 🍨\")\n\n\nget_ice_cream()",
+   "explain": "@add_sprinkles replaces get_ice_cream with the wrapper, which adds its line and then calls the original.",
+   "id": "py061-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Pick a flavor",
+   "objective": "Forward arguments through stacked wrappers.",
+   "prompt": "get_ice_cream now takes a flavor, and the program crashes. Fix **both** decorators so it prints:\n\n    You add sprinkles 🎊\n    You add fudge 🍫\n    Here is your vanilla ice cream 🍨",
+   "example_in": "get_ice_cream(\"vanilla\")",
+   "example_out": "You add sprinkles 🎊\nYou add fudge 🍫\nHere is your vanilla ice cream 🍨",
+   "starter": "def add_sprinkles(func):\n    def wrapper():\n        print(\"You add sprinkles 🎊\")\n        func()\n    return wrapper\n\n\ndef add_fudge(func):\n    def wrapper():\n        print(\"You add fudge 🍫\")\n        func()\n    return wrapper\n\n\n@add_sprinkles\n@add_fudge\ndef get_ice_cream(flavor):\n    print(f\"Here is your {flavor} ice cream 🍨\")\n\n\nget_ice_cream(\"vanilla\")",
+   "hints": [
+    "Both wrappers must accept any arguments.",
+    "def wrapper(*args, **kwargs): ... func(*args, **kwargs)"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "You add sprinkles 🎊",
+      "You add fudge 🍫",
+      "Here is your vanilla ice cream 🍨"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "def add_sprinkles(func):\n    def wrapper(*args, **kwargs):\n        print(\"You add sprinkles 🎊\")\n        func(*args, **kwargs)\n    return wrapper\n\n\ndef add_fudge(func):\n    def wrapper(*args, **kwargs):\n        print(\"You add fudge 🍫\")\n        func(*args, **kwargs)\n    return wrapper\n\n\n@add_sprinkles\n@add_fudge\ndef get_ice_cream(flavor):\n    print(f\"Here is your {flavor} ice cream 🍨\")\n\n\nget_ice_cream(\"vanilla\")",
+   "explain": "The outer wrapper receives \"vanilla\" and passes it to the inner wrapper, which passes it to the base function. *args/**kwargs make the decorators work for any signature.",
+   "id": "py061-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Shout it",
+   "objective": "Write a decorator that changes a return value.",
+   "prompt": "Write a decorator `shout` that makes the decorated function's **returned** string uppercase.\nApply it to `greet(name)`, which returns `\"hello \" + name`.",
+   "example_in": "greet(\"bob\")",
+   "example_out": "HELLO BOB",
+   "starter": "def shout(func):\n    def wrapper(*args, **kwargs):\n        func(*args, **kwargs)\n    return wrapper\n\n\n@shout\ndef greet(name):\n    return \"hello \" + name",
+   "hints": [
+    "The wrapper currently throws the result away.",
+    "result = func(*args, **kwargs)",
+    "return result.upper()"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "greet('bob') == 'HELLO BOB'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "greet(name='ann') == 'HELLO ANN'",
+     "name": "keyword arguments",
+     "rand": null
+    }
+   ],
+   "solution": "def shout(func):\n    def wrapper(*args, **kwargs):\n        result = func(*args, **kwargs)\n        return result.upper()\n    return wrapper\n\n\n@shout\ndef greet(name):\n    return \"hello \" + name",
+   "explain": "A wrapper can post-process what the base function returns. It must return something, otherwise the caller gets None.",
+   "id": "py061-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Count the calls",
+   "objective": "Keep state in a decorator.",
+   "prompt": "Write a decorator `count_calls` that:\n- lets the function work normally (same arguments, same return value)\n- stores how many times it has been called in an attribute `calls` on the decorated function,\n  starting at 0",
+   "example_in": "add(1, 2); add(3, 4); add.calls",
+   "example_out": "2",
+   "starter": "def count_calls(func):\n    def wrapper(*args, **kwargs):\n        return func(*args, **kwargs)\n    return wrapper\n\n\n@count_calls\ndef add(x, y):\n    return x + y\n\n\n@count_calls\ndef say(text):\n    return text",
+   "hints": [
+    "Functions are objects, so you can give them attributes: wrapper.calls = 0 (before returning wrapper).",
+    "Inside the wrapper: wrapper.calls += 1, then return func(*args, **kwargs)."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "add.calls == 0",
+     "name": "starts at 0",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(add(1, 2), add(3, 4), add(x=5, y=6)) == (3, 7, 11) and add.calls == 3",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(say('hi'), say.calls)[1] == 1",
+     "name": "each function counts separately",
+     "rand": null
+    }
+   ],
+   "solution": "def count_calls(func):\n    def wrapper(*args, **kwargs):\n        wrapper.calls += 1\n        return func(*args, **kwargs)\n    wrapper.calls = 0\n    return wrapper\n\n\n@count_calls\ndef add(x, y):\n    return x + y\n\n\n@count_calls\ndef say(text):\n    return text",
+   "explain": "Each decoration creates a new wrapper function, and each wrapper carries its own calls attribute, so add and say count independently.",
+   "id": "py061-e4"
+  }
+ ],
+ "video": {
+  "number": 61,
+  "id": "U-G-mSd4KAE",
+  "duration": 442,
+  "title": "Learn Python DECORATORS in 7 minutes!",
+  "url": "https://www.youtube.com/watch?v=U-G-mSd4KAE&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "061_decorators",
+ "notebook": "notebooks/python/061_decorators.ipynb",
+ "phase": "p1",
+ "module": "p1m5",
+ "module_title": "Object-oriented programming"
+}

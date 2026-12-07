@@ -1,0 +1,317 @@
+{
+ "number": 24,
+ "summary": "Quiz game: a tuple of 5 questions, a 2D tuple of options (4 per question), a tuple of\nanswers, a list of guesses (we append), score and question_num. Loop over questions,\nprint options[question_num], read the guess with .upper(), compare with\nanswers[question_num], increment the score, then print the answers vs guesses and\nscore = int(score / len(questions) * 100).",
+ "objectives": [
+  "Keep several collections aligned with one index counter",
+  "Pick tuples for fixed data and a list for data that grows",
+  "Compute a percentage score"
+ ],
+ "why": "Quizzes model a very common data shape: records split across collections that share an\nindex. It's also a natural flashcard tool — the core idea behind this whole platform.",
+ "terms": [],
+ "concepts": [
+  {
+   "term": "Index counter",
+   "text": "question_num moves through questions, options and answers in lockstep."
+  },
+  {
+   "term": "2D tuple of options",
+   "text": "options[question_num] is the tuple of choices for the current question."
+  },
+  {
+   "term": "Percentage",
+   "text": "int(score / len(questions) * 100)."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Mini quiz",
+   "code": "questions = (\"How many elements are in the periodic table?: \",\n             \"Which planet in the solar system is the hottest?: \")\noptions = ((\"A. 116\", \"B. 117\", \"C. 118\", \"D. 119\"),\n           (\"A. Mercury\", \"B. Venus\", \"C. Earth\", \"D. Mars\"))\nanswers = (\"C\", \"B\")\nguesses = []\nscore = 0\nquestion_num = 0\n\nfor question in questions:\n    print(\"----------------------\")\n    print(question)\n    for option in options[question_num]:\n        print(option)\n    guess = input(\"Enter (A, B, C, D): \").upper()\n    guesses.append(guess)\n    if guess == answers[question_num]:\n        score += 1\n        print(\"CORRECT!\")\n    else:\n        print(\"INCORRECT!\")\n        print(f\"{answers[question_num]} is the correct answer\")\n    question_num += 1\n\nscore = int(score / len(questions) * 100)\nprint(f\"Your score is: {score}%\")",
+   "explain": "Venus is hottest (thick CO₂ atmosphere), not Mercury.",
+   "stdin": [
+    "c",
+    "a"
+   ],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "for q in questions: ... i += 1",
+   "meaning": "Walk collections in lockstep"
+  },
+  {
+   "code": "options[i]",
+   "meaning": "The options row for question i"
+  },
+  {
+   "code": "int(score / n * 100)",
+   "meaning": "Percentage"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Forgetting to increment question_num.",
+   "fix": "Every question then shows the first question's options and answer.",
+   "code": null
+  },
+  {
+   "mistake": "Not normalising the guess.",
+   "fix": "'c' != 'C'. Use .upper().",
+   "code": null
+  },
+  {
+   "mistake": "Computing int(score / len(questions)) * 100.",
+   "fix": "int() of a fraction is 0 — multiply BEFORE truncating.",
+   "code": null
+  }
+ ],
+ "accuracy": [],
+ "guided": [
+  {
+   "prompt": "Compute the percentage for 3 correct out of 5 (60).",
+   "starter": "score = 3\ntotal = 5\nprint(int(score ___ total ___ 100))",
+   "solution": "score = 3\ntotal = 5\nprint(int(score / total * 100))",
+   "hint": "Divide, multiply by 100, then truncate.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "0",
+   "code": "print(int(3 / 5) * 100)"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "60",
+   "code": "print(int(3 / 5 * 100))"
+  },
+  {
+   "kind": "concept",
+   "question": "Why is guesses a list while answers is a tuple?",
+   "answer": "guesses grows during play (append); answers is fixed data.",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "One counter can index several parallel collections.",
+  "Fixed data → tuples; growing data → list.",
+  "Order of operations matters for percentages."
+ ],
+ "cards": [
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "0",
+   "code": "print(int(2 / 3) * 100)",
+   "id": "py024-c1"
+  },
+  {
+   "kind": "debug",
+   "front": "Every question shows the same options. Why?",
+   "back": "question_num is never incremented, so options[question_num] is always options[0].",
+   "code": null,
+   "id": "py024-c2"
+  },
+  {
+   "kind": "concept",
+   "front": "What does options[question_num] return when options is a 2D tuple?",
+   "back": "The whole inner tuple of choices for that question.",
+   "code": null,
+   "id": "py024-c3"
+  },
+  {
+   "kind": "apply",
+   "front": "How could you shuffle the order of questions but keep answers matched?",
+   "back": "Shuffle a list of indexes (random.shuffle, lesson 27) and use the same index into questions, options and answers.",
+   "code": null,
+   "id": "py024-c4"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Two-question quiz",
+   "objective": "Rebuild the quiz loop.",
+   "prompt": "Use questions (\"2 + 2 = ?\", \"Capital of France?\"), options\n((\"A. 3\", \"B. 4\"), (\"A. Paris\", \"B. Rome\")) and answers (\"B\", \"A\").\nFor each question print it and its options, read a guess (case-insensitive),\nprint `CORRECT!` or `INCORRECT!`. Finally print `Score: <percent>%`.",
+   "example_in": "b\nb",
+   "example_out": "CORRECT!\nINCORRECT!\nScore: 50%",
+   "starter": "questions = (\"2 + 2 = ?\", \"Capital of France?\")\noptions = ((\"A. 3\", \"B. 4\"), (\"A. Paris\", \"B. Rome\"))\nanswers = (\"B\", \"A\")",
+   "hints": [
+    "question_num = 0 before the loop, += 1 at the end of each iteration.",
+    "guess = input(...).upper()",
+    "int(score / len(questions) * 100)"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "b",
+      "b"
+     ],
+     "expect": [
+      "CORRECT!",
+      "INCORRECT!",
+      "Score: 50%"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "B",
+      "a"
+     ],
+     "expect": [
+      "CORRECT!",
+      "CORRECT!",
+      "Score: 100%"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "questions = (\"2 + 2 = ?\", \"Capital of France?\")\noptions = ((\"A. 3\", \"B. 4\"), (\"A. Paris\", \"B. Rome\"))\nanswers = (\"B\", \"A\")\nscore = 0\nquestion_num = 0\nfor question in questions:\n    print(question)\n    for option in options[question_num]:\n        print(option)\n    guess = input(\"Answer: \").upper()\n    if guess == answers[question_num]:\n        score += 1\n        print(\"CORRECT!\")\n    else:\n        print(\"INCORRECT!\")\n    question_num += 1\nprint(f\"Score: {int(score / len(questions) * 100)}%\")",
+   "explain": "question_num keeps the three tuples aligned; uppercasing makes the comparison case-insensitive.",
+   "id": "py024-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Answer review",
+   "objective": "Store guesses and print a comparison afterwards.",
+   "prompt": "Same quiz, but don't print CORRECT/INCORRECT during play. Afterwards print\n`answers: B A` and `guesses: <g1> <g2>` (uppercase), then the score line.",
+   "example_in": "a\na",
+   "example_out": "answers: B A \nguesses: A A \nScore: 50%",
+   "starter": "questions = (\"2 + 2 = ?\", \"Capital of France?\")\noptions = ((\"A. 3\", \"B. 4\"), (\"A. Paris\", \"B. Rome\"))\nanswers = (\"B\", \"A\")",
+   "hints": [
+    "guesses = [] and append each guess.",
+    "print(\"answers: \", end=\"\") then each answer with end=\" \"",
+    "Count the score while playing or afterwards."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "a",
+      "a"
+     ],
+     "expect": [
+      "answers: B A",
+      "guesses: A A",
+      "Score: 50%"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "questions = (\"2 + 2 = ?\", \"Capital of France?\")\noptions = ((\"A. 3\", \"B. 4\"), (\"A. Paris\", \"B. Rome\"))\nanswers = (\"B\", \"A\")\nguesses = []\nscore = 0\nfor i in range(len(questions)):\n    print(questions[i])\n    for option in options[i]:\n        print(option)\n    guess = input(\"Answer: \").upper()\n    guesses.append(guess)\n    if guess == answers[i]:\n        score += 1\nprint(\"answers: \", end=\"\")\nfor a in answers:\n    print(a, end=\" \")\nprint()\nprint(\"guesses: \", end=\"\")\nfor g in guesses:\n    print(g, end=\" \")\nprint()\nprint(f\"Score: {int(score / len(questions) * 100)}%\")",
+   "explain": "Storing guesses in a list lets you review them after the game — the list grows, so it can't be a tuple.",
+   "id": "py024-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Reject invalid answers",
+   "objective": "Add an input-validation loop inside the quiz loop.",
+   "prompt": "Same two-question quiz with CORRECT!/INCORRECT!. If the guess isn't A or B,\nprint `Please enter A or B` and ask again for the SAME question.",
+   "example_in": "x\nb\nc\na",
+   "example_out": "Please enter A or B\nCORRECT!\nPlease enter A or B\nCORRECT!\nScore: 100%",
+   "starter": "questions = (\"2 + 2 = ?\", \"Capital of France?\")\noptions = ((\"A. 3\", \"B. 4\"), (\"A. Paris\", \"B. Rome\"))\nanswers = (\"B\", \"A\")",
+   "hints": [
+    "A while loop inside the for loop.",
+    "while guess not in (\"A\", \"B\"):",
+    "Ask once before the while, again inside it."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "x",
+      "b",
+      "c",
+      "a"
+     ],
+     "expect": [
+      "Please enter A or B",
+      "CORRECT!",
+      "Please enter A or B",
+      "CORRECT!",
+      "Score: 100%"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "questions = (\"2 + 2 = ?\", \"Capital of France?\")\noptions = ((\"A. 3\", \"B. 4\"), (\"A. Paris\", \"B. Rome\"))\nanswers = (\"B\", \"A\")\nscore = 0\nfor i in range(len(questions)):\n    print(questions[i])\n    for option in options[i]:\n        print(option)\n    guess = input(\"Answer: \").upper()\n    while guess not in (\"A\", \"B\"):\n        print(\"Please enter A or B\")\n        guess = input(\"Answer: \").upper()\n    if guess == answers[i]:\n        score += 1\n        print(\"CORRECT!\")\n    else:\n        print(\"INCORRECT!\")\nprint(f\"Score: {int(score / len(questions) * 100)}%\")",
+   "explain": "The validation loop sits inside the question loop, so an invalid answer doesn't advance to the next question.",
+   "id": "py024-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Weighted quiz",
+   "objective": "Extend the data model with a new parallel collection.",
+   "prompt": "Add points = (1, 3): question 2 is worth 3 points. Print `Points: <earned>/<possible>`\nand `Score: <int(earned / possible * 100)>%` after the quiz (print CORRECT!/INCORRECT! as you go).",
+   "example_in": "a\na",
+   "example_out": "INCORRECT!\nCORRECT!\nPoints: 3/4\nScore: 75%",
+   "starter": "questions = (\"2 + 2 = ?\", \"Capital of France?\")\noptions = ((\"A. 3\", \"B. 4\"), (\"A. Paris\", \"B. Rome\"))\nanswers = (\"B\", \"A\")\npoints = (1, 3)",
+   "hints": [
+    "Possible points = sum of the points tuple (loop or sum()).",
+    "Earned increases by points[i] when correct.",
+    "Use the same index i for all four tuples."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "a",
+      "a"
+     ],
+     "expect": [
+      "INCORRECT!",
+      "CORRECT!",
+      "Points: 3/4",
+      "Score: 75%"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "b",
+      "b"
+     ],
+     "expect": [
+      "Points: 1/4",
+      "Score: 25%"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "questions = (\"2 + 2 = ?\", \"Capital of France?\")\noptions = ((\"A. 3\", \"B. 4\"), (\"A. Paris\", \"B. Rome\"))\nanswers = (\"B\", \"A\")\npoints = (1, 3)\nearned = 0\npossible = 0\nfor i in range(len(questions)):\n    print(questions[i])\n    for option in options[i]:\n        print(option)\n    possible += points[i]\n    guess = input(\"Answer: \").upper()\n    if guess == answers[i]:\n        earned += points[i]\n        print(\"CORRECT!\")\n    else:\n        print(\"INCORRECT!\")\nprint(f\"Points: {earned}/{possible}\")\nprint(f\"Score: {int(earned / possible * 100)}%\")",
+   "explain": "Adding a feature meant adding one more aligned collection. (Later, dictionaries or classes keep a question's data together so nothing can fall out of sync.)",
+   "id": "py024-e4"
+  }
+ ],
+ "video": {
+  "number": 24,
+  "id": "zehwgTB0vV8",
+  "duration": 569,
+  "title": "Create a QUIZ GAME with Python",
+  "url": "https://www.youtube.com/watch?v=zehwgTB0vV8&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "024_create-a-quiz-game-with-python",
+ "notebook": "notebooks/python/024_create-a-quiz-game-with-python.ipynb",
+ "phase": "p1",
+ "module": "p1m3",
+ "module_title": "Collections & games"
+}

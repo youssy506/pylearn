@@ -1,0 +1,444 @@
+{
+ "number": 39,
+ "summary": "A match-case statement (called a switch in other languages) is a cleaner alternative to a long chain of\nelif statements: `match day:` then `case 1: return \"Sunday\"` and so on, with `case _:` as the wildcard\nthat runs when nothing else matches (like else). A second function, is_weekend(day), matches strings and\nthen shortens repeated cases with the or-pattern `|`: `case \"Saturday\" | \"Sunday\": return True`.",
+ "objectives": [
+  "Replace an if/elif chain with match-case",
+  "Use `case _:` as the catch-all",
+  "Match numbers and strings",
+  "Combine cases with `|`"
+ ],
+ "why": "When one value decides between many fixed options (menu choices, commands, status codes), match-case\nlists the options in a way that's easy to scan and hard to get wrong.",
+ "terms": [
+  "match",
+  "case",
+  "wildcard _",
+  "or-pattern |",
+  "switch"
+ ],
+ "concepts": [
+  {
+   "term": "match value:",
+   "text": "Starts the statement; each `case` below is compared with value, top to bottom. The first match runs, then the match statement ends."
+  },
+  {
+   "term": "case _:",
+   "text": "The wildcard. Matches anything, so it must come last; it plays the role of else."
+  },
+  {
+   "term": "case A | B:",
+   "text": "The or-pattern: matches if the value equals A or B. Groups cases with the same result."
+  },
+  {
+   "term": "No fall-through",
+   "text": "Unlike switch in C or Java, only one case runs and you don't need `break`."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Day number → name",
+   "code": "def day_of_week(day):\n    match day:\n        case 1:\n            return \"It is Sunday\"\n        case 2:\n            return \"It is Monday\"\n        case 7:\n            return \"It is Saturday\"\n        case _:\n            return \"Not a valid day\"\n\nprint(day_of_week(1))\nprint(day_of_week(\"pizza\"))",
+   "explain": "The video lists all seven days; three are enough to see the pattern. 'pizza' matches nothing, so the wildcard runs.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Grouping cases with |",
+   "code": "def is_weekend(day):\n    match day:\n        case \"Saturday\" | \"Sunday\":\n            return True\n        case \"Monday\" | \"Tuesday\" | \"Wednesday\" | \"Thursday\" | \"Friday\":\n            return False\n        case _:\n            return False\n\nprint(is_weekend(\"Sunday\"))\nprint(is_weekend(\"Friday\"))",
+   "explain": "Seven cases shrink to two (plus the wildcard) thanks to the or-pattern.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "match value:",
+   "meaning": "Start a match statement"
+  },
+  {
+   "code": "case 1:",
+   "meaning": "Run if value == 1"
+  },
+  {
+   "code": "case \"Sat\" | \"Sun\":",
+   "meaning": "Run if value equals either"
+  },
+  {
+   "code": "case _:",
+   "meaning": "Catch-all (else)"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Putting `case _:` first.",
+   "fix": "The wildcard matches everything, so cases after it never run (Python reports an error). Keep it last.",
+   "code": null
+  },
+  {
+   "mistake": "Using `or` instead of `|`.",
+   "fix": "Inside a case pattern use `|`. `case \"Sat\" or \"Sun\":` is a syntax error.",
+   "code": null
+  },
+  {
+   "mistake": "Expecting it to work on Python older than 3.10.",
+   "fix": "match-case was added in Python 3.10. Check with `python --version`.",
+   "code": null
+  },
+  {
+   "mistake": "Trying `case x > 5:`.",
+   "fix": "Cases match values/patterns, not comparisons. Use if/elif for ranges (or a guard: `case x if x > 5:`).",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "match-case needs Python 3.10 or newer.",
+  "A bare name in a case (e.g. `case day_name:`) is a *capture pattern*: it matches anything and assigns the value to that name. To compare against a constant, use literals like 1 or \"Monday\" (or dotted names)."
+ ],
+ "guided": [
+  {
+   "prompt": "Complete `size_name(code)`: S → Small, M → Medium, L → Large, anything else → Unknown.",
+   "starter": "def size_name(code):\n    match code:\n        case \"S\":\n            return \"Small\"\n        case \"M\":\n            return \"Medium\"\n        case ___:\n            return \"Large\"\n        case ___:\n            return \"Unknown\"\n\nprint(size_name(\"L\"))\nprint(size_name(\"XL\"))",
+   "solution": "def size_name(code):\n    match code:\n        case \"S\":\n            return \"Small\"\n        case \"M\":\n            return \"Medium\"\n        case \"L\":\n            return \"Large\"\n        case _:\n            return \"Unknown\"\n\nprint(size_name(\"L\"))\nprint(size_name(\"XL\"))",
+   "hint": "The third case matches the string \"L\"; the last one is the wildcard.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "medium",
+   "code": "size = 2\nmatch size:\n    case 1:\n        print(\"small\")\n    case 2 | 3:\n        print(\"medium\")\n    case _:\n        print(\"other\")"
+  },
+  {
+   "kind": "concept",
+   "question": "What does `case _:` do and where must it go?",
+   "answer": "It's the wildcard that matches anything (like else). It must be the last case.",
+   "code": null
+  },
+  {
+   "kind": "debug",
+   "question": "Why is this a SyntaxError?",
+   "answer": "Use the or-pattern `|`, not the keyword `or`: case \"Saturday\" | \"Sunday\":",
+   "code": "match day:\n    case \"Saturday\" or \"Sunday\":\n        print(\"weekend\")"
+  }
+ ],
+ "takeaways": [
+  "match-case replaces long if/elif chains that compare one value.",
+  "`case _:` is the else; put it last.",
+  "`|` combines several values into one case.",
+  "Only the first matching case runs; no break needed."
+ ],
+ "cards": [
+  {
+   "kind": "syntax",
+   "front": "What is the wildcard case in a match statement?",
+   "back": "case _:",
+   "code": null,
+   "id": "py039-c1"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "no match",
+   "code": "x = 5\nmatch x:\n    case 1 | 2:\n        print(\"small\")\n    case _:\n        print(\"no match\")",
+   "id": "py039-c2"
+  },
+  {
+   "kind": "debug",
+   "front": "Why does this never print 'two'?",
+   "back": "case _ matches everything and comes first. Move it to the end.",
+   "code": "match n:\n    case _:\n        print(\"other\")\n    case 2:\n        print(\"two\")",
+   "id": "py039-c3"
+  },
+  {
+   "kind": "explain",
+   "front": "Why can match-case be clearer than if/elif?",
+   "back": "Each option is listed as a simple value next to its action, without repeating `day ==` every line, so the choices are easy to scan.",
+   "code": null,
+   "id": "py039-c4"
+  },
+  {
+   "kind": "apply",
+   "front": "Write a case that handles both 'q' and 'quit'.",
+   "back": "case \"q\" | \"quit\":",
+   "code": null,
+   "id": "py039-c5"
+  },
+  {
+   "kind": "concept",
+   "front": "Which Python version introduced match-case?",
+   "back": "Python 3.10.",
+   "code": null,
+   "id": "py039-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Day of the week",
+   "objective": "Write a match statement with a wildcard.",
+   "prompt": "Write `day_of_week(day)` that returns `\"Sunday\"` for 1, `\"Monday\"` for 2 … `\"Saturday\"` for 7,\nand `\"Not a valid day\"` for anything else. Use match-case.",
+   "example_in": "day_of_week(3)",
+   "example_out": "\"Tuesday\"",
+   "starter": "def day_of_week(day):\n    if day == 1:\n        return \"Sunday\"\n    return \"Not a valid day\"",
+   "hints": [
+    "Start with `match day:` and one `case` per number.",
+    "The last case is `case _:`."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "day_of_week(1) == 'Sunday'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "day_of_week(3) == 'Tuesday'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "day_of_week(7) == 'Saturday'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "day_of_week('pizza') == 'Not a valid day'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "day_of_week(8) == 'Not a valid day'",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "def day_of_week(day):\n    match day:\n        case 1:\n            return \"Sunday\"\n        case 2:\n            return \"Monday\"\n        case 3:\n            return \"Tuesday\"\n        case 4:\n            return \"Wednesday\"\n        case 5:\n            return \"Thursday\"\n        case 6:\n            return \"Friday\"\n        case 7:\n            return \"Saturday\"\n        case _:\n            return \"Not a valid day\"",
+   "explain": "Each case compares day with one number; the first match returns its name. Anything else, including 'pizza' or 8, falls through to the wildcard.",
+   "id": "py039-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Weekend checker",
+   "objective": "Use the or-pattern `|`.",
+   "prompt": "Write `is_weekend(day)` that returns True for \"Saturday\" or \"Sunday\" and False for every other\nvalue. Use at most three cases.",
+   "example_in": "is_weekend(\"Sunday\")",
+   "example_out": "True",
+   "starter": "def is_weekend(day):\n    pass",
+   "hints": [
+    "case \"Saturday\" | \"Sunday\": return True",
+    "Everything else can be handled by `case _:`."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "is_weekend('Saturday') is True",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "is_weekend('Sunday') is True",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "is_weekend('Monday') is False",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "is_weekend('pizza') is False",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "def is_weekend(day):\n    match day:\n        case \"Saturday\" | \"Sunday\":\n            return True\n        case _:\n            return False",
+   "explain": "The or-pattern matches either weekend day; the wildcard handles all weekdays and invalid input together because they share the same result.",
+   "id": "py039-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Match calculator",
+   "objective": "Use match-case to pick an operation from user input.",
+   "prompt": "Ask for an operator (+ - * /), then two numbers. Print the result rounded to 2 decimals.\nFor any other operator print `Invalid operator`.",
+   "example_in": "*\n2.5\n4",
+   "example_out": "10.0",
+   "starter": "operator = input(\"Enter an operator (+ - * /): \")\nnum1 = float(input(\"Enter the 1st number: \"))\nnum2 = float(input(\"Enter the 2nd number: \"))",
+   "hints": [
+    "`match operator:` with a case for each symbol string, e.g. `case \"+\":`.",
+    "Each case prints round(num1 ? num2, 2).",
+    "case _:\n    print(\"Invalid operator\")"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "+",
+      "1.5",
+      "2"
+     ],
+     "expect": [
+      "3.5"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "*",
+      "2.5",
+      "4"
+     ],
+     "expect": [
+      "10.0"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "/",
+      "10",
+      "3"
+     ],
+     "expect": [
+      "3.33"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "-",
+      "5",
+      "8"
+     ],
+     "expect": [
+      "-3.0"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "%",
+      "1",
+      "2"
+     ],
+     "expect": [
+      "Invalid operator"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "operator = input(\"Enter an operator (+ - * /): \")\nnum1 = float(input(\"Enter the 1st number: \"))\nnum2 = float(input(\"Enter the 2nd number: \"))\n\nmatch operator:\n    case \"+\":\n        print(round(num1 + num2, 2))\n    case \"-\":\n        print(round(num1 - num2, 2))\n    case \"*\":\n        print(round(num1 * num2, 2))\n    case \"/\":\n        print(round(num1 / num2, 2))\n    case _:\n        print(\"Invalid operator\")",
+   "explain": "This is the lesson 7 calculator with the if/elif chain replaced by match-case: one case per operator string and the wildcard for anything else.",
+   "id": "py039-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "HTTP status messages",
+   "objective": "Group several values per case.",
+   "prompt": "Write `status_message(code)`:\n\n- 200 → `\"OK\"`\n- 404 → `\"Not Found\"`\n- 401 or 403 → `\"Access denied\"`\n- 500, 502 or 503 → `\"Server error\"`\n- anything else → `\"Unknown status\"`",
+   "example_in": "status_message(403)",
+   "example_out": "\"Access denied\"",
+   "starter": "def status_message(code):\n    pass",
+   "hints": [
+    "You need five cases including the wildcard.",
+    "case 500 | 502 | 503:"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "status_message(200) == 'OK'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "status_message(404) == 'Not Found'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "status_message(401) == status_message(403) == 'Access denied'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "status_message(502) == 'Server error'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "status_message(418) == 'Unknown status'",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "def status_message(code):\n    match code:\n        case 200:\n            return \"OK\"\n        case 404:\n            return \"Not Found\"\n        case 401 | 403:\n            return \"Access denied\"\n        case 500 | 502 | 503:\n            return \"Server error\"\n        case _:\n            return \"Unknown status\"",
+   "explain": "Or-patterns keep related codes together, which reads like documentation. You'll meet these HTTP codes again in the requests/API lesson and in web security.",
+   "id": "py039-e4"
+  }
+ ],
+ "video": {
+  "number": 39,
+  "id": "L7tT0NZF-Ag",
+  "duration": 355,
+  "title": "Learn Python MATCH-CASE STATEMENTS in 5 minutes!",
+  "url": "https://www.youtube.com/watch?v=L7tT0NZF-Ag&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "039_match-case-statements",
+ "notebook": "notebooks/python/039_match-case-statements.ipynb",
+ "phase": "p1",
+ "module": "p1m4",
+ "module_title": "Functions, scope & modules"
+}

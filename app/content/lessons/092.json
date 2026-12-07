@@ -1,0 +1,383 @@
+{
+ "number": 92,
+ "summary": "Generating QR codes in a few minutes. In a terminal, `pip install qrcode[pil]`: the square brackets install\nextras (additional dependencies), here Pillow (PIL), which adds image functionality. `import qrcode`. Two\npieces of information: a URL from `input(\"Enter the URL: \").strip()` (strip removes unnecessary\nwhitespace) and a file path, e.g. \"qr_code.png\" (a name and a file type; it's saved in the project folder) or\nan absolute path such as the desktop folder (copied from the folder's properties) with double backslashes.\nThen `qr = qrcode.QRCode()` creates a QR code object, `qr.add_data(url)` adds the URL, `img =\nqr.make_image()` generates the image and `img.save(file_path)` saves it. Print \"QR code was generated!\" as a\nconfirmation. Scanning the image with a phone opens the URL.",
+ "objectives": [
+  "Install a package with extras (qrcode[pil])",
+  "Clean user input with strip()",
+  "Create, fill and save a QR code with the qrcode library",
+  "Choose relative vs absolute file paths (with escaped backslashes)"
+ ],
+ "why": "QR codes link the physical world to URLs: posters, business cards, Wi-Fi details, tickets. It's also a nice\nexample of how a few lines with the right library solve a real task.",
+ "terms": [
+  "qrcode",
+  "pip extras",
+  "Pillow (PIL)",
+  "strip()",
+  "QRCode()",
+  "add_data",
+  "make_image",
+  "save",
+  "relative path",
+  "absolute path",
+  "escape sequence"
+ ],
+ "concepts": [
+  {
+   "term": "pip extras",
+   "text": "pip install qrcode[pil] installs qrcode plus the optional Pillow dependency it needs to create images."
+  },
+  {
+   "term": "strip()",
+   "text": "Removes leading and trailing whitespace from the input, a best practice for URLs and names."
+  },
+  {
+   "term": "QRCode object",
+   "text": "qr = qrcode.QRCode(); qr.add_data(url) stores the data to encode."
+  },
+  {
+   "term": "make_image and save",
+   "text": "img = qr.make_image() builds the image; img.save(file_path) writes it (PNG here)."
+  },
+  {
+   "term": "File paths",
+   "text": "\"qr_code.png\" saves next to your script; an absolute Windows path needs double backslashes (\"C:\\\\Users\\\\...\") or a raw string r\"C:\\Users\\...\"."
+  }
+ ],
+ "examples": [
+  {
+   "title": "The QR code generator",
+   "code": "import qrcode\n\nurl = input(\"Enter the URL: \").strip()\nfile_path = \"qr_code.png\"\n\nqr = qrcode.QRCode()\nqr.add_data(url)\n\nimg = qr.make_image()\nimg.save(file_path)\n\nprint(\"QR code was generated!\")",
+   "explain": "Run pip install qrcode[pil] first. Open qr_code.png and scan it with your phone.",
+   "stdin": [],
+   "desktop": "qrcode[pil]"
+  },
+  {
+   "title": "Input cleaning and paths (runs here)",
+   "code": "raw = \"   https://www.youtube.com/   \"\nurl = raw.strip()\nprint(repr(raw))\nprint(repr(url))\n\ndesktop = \"C:\\\\Users\\\\Bro\\\\Desktop\\\\qr_code.png\"\nsame = r\"C:\\Users\\Bro\\Desktop\\qr_code.png\"\nprint(desktop)\nprint(desktop == same)",
+   "explain": "strip() removes the spaces a user might paste. Doubling backslashes and using a raw string give the same path.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "pip install qrcode[pil]",
+   "meaning": "Install with the Pillow extra"
+  },
+  {
+   "code": "url = input(\"Enter the URL: \").strip()",
+   "meaning": "Clean input"
+  },
+  {
+   "code": "qr = qrcode.QRCode()",
+   "meaning": "Create a QR code object"
+  },
+  {
+   "code": "qr.add_data(url)",
+   "meaning": "Add the data"
+  },
+  {
+   "code": "img = qr.make_image()",
+   "meaning": "Generate the image"
+  },
+  {
+   "code": "img.save(file_path)",
+   "meaning": "Save it"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Installing qrcode without [pil].",
+   "fix": "make_image needs an image library; include the extra: pip install qrcode[pil].",
+   "code": null
+  },
+  {
+   "mistake": "Single backslashes in an absolute Windows path.",
+   "fix": "\\U, \\n... are escape sequences. Double them or use a raw string.",
+   "code": null
+  },
+  {
+   "mistake": "Forgetting the file extension.",
+   "fix": "Pick a type such as .png so the image opens properly.",
+   "code": null
+  },
+  {
+   "mistake": "Forgetting img.save(...).",
+   "fix": "The QR code only exists in memory until you save it.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "qrcode.make(url) (beyond the video) is a one-line shortcut for QRCode + add_data + make_image.",
+  "In many shells the square brackets need quotes: pip install \"qrcode[pil]\".",
+  "The exercises use a small stand-in for the qrcode library so they run in the browser; the calls are identical."
+ ],
+ "guided": [
+  {
+   "prompt": "Remove the spaces around the pasted URL. Expected output: `'https://example.com'`.",
+   "starter": "url = \"  https://example.com  \".___()\nprint(repr(url))",
+   "solution": "url = \"  https://example.com  \".strip()\nprint(repr(url))",
+   "hint": "Which string method removes whitespace at both ends?",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "True",
+   "code": "print(\"C:\\\\Desktop\\\\qr.png\" == r\"C:\\Desktop\\qr.png\")"
+  },
+  {
+   "kind": "concept",
+   "question": "What do the square brackets in pip install qrcode[pil] do?",
+   "answer": "They install extras: additional optional dependencies (here Pillow) that give the library more functionality.",
+   "code": null
+  },
+  {
+   "kind": "concept",
+   "question": "List the four qrcode steps from the video in order.",
+   "answer": "qr = qrcode.QRCode(); qr.add_data(url); img = qr.make_image(); img.save(file_path).",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "pip install qrcode[pil] (extras in square brackets).",
+  "input(...).strip() for clean URLs.",
+  "QRCode() -> add_data -> make_image -> save.",
+  "Absolute Windows paths: double backslashes or a raw string."
+ ],
+ "cards": [
+  {
+   "kind": "syntax",
+   "front": "Create and save a QR code for url to qr.png.",
+   "back": "qr = qrcode.QRCode()\nqr.add_data(url)\nimg = qr.make_image()\nimg.save(\"qr.png\")",
+   "code": null,
+   "id": "py092-c1"
+  },
+  {
+   "kind": "concept",
+   "front": "What are pip extras?",
+   "back": "Optional additional dependencies, requested with square brackets: pip install package[extra].",
+   "code": null,
+   "id": "py092-c2"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "5",
+   "code": "print(len(\"  hello  \".strip()))",
+   "id": "py092-c3"
+  },
+  {
+   "kind": "debug",
+   "front": "SyntaxError (unicode error) for this path. Fix?",
+   "back": "\\U starts an escape sequence. Use double backslashes or a raw string: r\"C:\\Users\\Bro\\Desktop\\qr.png\".",
+   "code": "file_path = \"C:\\Users\\Bro\\Desktop\\qr.png\"",
+   "id": "py092-c4"
+  },
+  {
+   "kind": "explain",
+   "front": "Why strip() the URL?",
+   "back": "Users often paste or type extra spaces or newlines; they'd become part of the QR code data and could break the link.",
+   "code": null,
+   "id": "py092-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "Save the QR code to your desktop on Windows.",
+   "back": "img.save(r\"C:\\Users\\<you>\\Desktop\\qr_code.png\")",
+   "code": null,
+   "id": "py092-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "QR code generator",
+   "objective": "Follow the qrcode steps with cleaned input.",
+   "prompt": "Ask `Enter the URL: `, strip it, create a QR code for it, save it to `qr_code.png` and print\n`QR code was generated!`. (The setup defines a stand-in `qrcode` with the same methods as the real\nlibrary.)",
+   "example_in": "https://www.youtube.com/  ",
+   "example_out": "QR code was generated!",
+   "starter": "# --- setup: stand-in for the qrcode library (same method names) ---\nclass _Image:\n    def __init__(self, data):\n        self.data = data\n    def save(self, path):\n        with open(path, \"w\") as f:\n            f.write(\"QR:\" + self.data)\n\nclass qrcode:\n    class QRCode:\n        def __init__(self):\n            self.data = \"\"\n        def add_data(self, data):\n            self.data += data\n        def make_image(self):\n            return _Image(self.data)\n# --- end of setup ---\n\nurl = input(\"Enter the URL: \")\nfile_path = \"qr_code.png\"\n\nprint(\"QR code was generated!\")",
+   "hints": [
+    "Add .strip() after input(...).",
+    "qr = qrcode.QRCode(), qr.add_data(url), img = qr.make_image(), img.save(file_path)"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "  https://www.youtube.com/  "
+     ],
+     "expect": [
+      "QR code was generated!"
+     ],
+     "absent": [],
+     "check": "open('qr_code.png').read() == 'QR:https://www.youtube.com/'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "https://example.com"
+     ],
+     "expect": [],
+     "absent": [],
+     "check": "open('qr_code.png').read() == 'QR:https://example.com'",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "# --- setup: stand-in for the qrcode library (same method names) ---\nclass _Image:\n    def __init__(self, data):\n        self.data = data\n    def save(self, path):\n        with open(path, \"w\") as f:\n            f.write(\"QR:\" + self.data)\n\nclass qrcode:\n    class QRCode:\n        def __init__(self):\n            self.data = \"\"\n        def add_data(self, data):\n            self.data += data\n        def make_image(self):\n            return _Image(self.data)\n# --- end of setup ---\n\nurl = input(\"Enter the URL: \").strip()\nfile_path = \"qr_code.png\"\n\nqr = qrcode.QRCode()\nqr.add_data(url)\nimg = qr.make_image()\nimg.save(file_path)\n\nprint(\"QR code was generated!\")",
+   "explain": "On your computer, delete the setup block and `import qrcode`; the remaining lines are exactly the video's program.",
+   "id": "py092-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Build the file path",
+   "objective": "Join folders and file names, adding a default extension.",
+   "prompt": "Write `qr_path(folder, name)`: add `.png` to name unless it already ends with .png (any case), then join\nit to the Windows folder with a single backslash (don't double a trailing backslash). If folder is \"\",\nreturn just the file name (relative path).",
+   "example_in": "qr_path(\"C:\\\\Users\\\\Bro\\\\Desktop\", \"qr_code\")",
+   "example_out": "'C:\\\\Users\\\\Bro\\\\Desktop\\\\qr_code.png'",
+   "starter": "def qr_path(folder, name):\n    return folder + name\n\n\nprint(qr_path(\"C:\\\\Users\\\\Bro\\\\Desktop\", \"qr_code\"))",
+   "hints": [
+    "if not name.lower().endswith(\".png\"): name += \".png\"",
+    "if folder == \"\": return name",
+    "return folder.rstrip(\"\\\\\") + \"\\\\\" + name"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "C:\\Users\\Bro\\Desktop\\qr_code.png"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "qr_path('C:\\\\Temp\\\\', 'code.PNG') == 'C:\\\\Temp\\\\code.PNG'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "qr_path('', 'qr_code') == 'qr_code.png'",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "def qr_path(folder, name):\n    if not name.lower().endswith(\".png\"):\n        name += \".png\"\n    if folder == \"\":\n        return name\n    return folder.rstrip(\"\\\\\") + \"\\\\\" + name\n\n\nprint(qr_path(\"C:\\\\Users\\\\Bro\\\\Desktop\", \"qr_code\"))",
+   "explain": "\"\\\\\" in code is one backslash in the string. rstrip avoids a double separator when the folder already ends with one.",
+   "id": "py092-e2"
+  },
+  {
+   "level": "problem",
+   "title": "A batch of QR codes",
+   "objective": "Generate several files in a loop and skip bad input.",
+   "prompt": "Write `make_all(urls)` that strips each URL, skips empty ones, saves a QR code for each remaining URL as\n`qr_1.png`, `qr_2.png`, ... (numbered in order of saved files) and returns the list of file names.",
+   "example_in": "make_all([\"https://a.com\", \"  \", \"https://b.com \"])",
+   "example_out": "['qr_1.png', 'qr_2.png']",
+   "starter": "# --- setup: stand-in for the qrcode library (same method names) ---\nclass _Image:\n    def __init__(self, data):\n        self.data = data\n    def save(self, path):\n        with open(path, \"w\") as f:\n            f.write(\"QR:\" + self.data)\n\nclass qrcode:\n    class QRCode:\n        def __init__(self):\n            self.data = \"\"\n        def add_data(self, data):\n            self.data += data\n        def make_image(self):\n            return _Image(self.data)\n# --- end of setup ---\n\n\ndef make_all(urls):\n    return []\n\n\nprint(make_all([\"https://a.com\", \"  \", \"https://b.com \"]))",
+   "hints": [
+    "cleaned = [u.strip() for u in urls if u.strip()]",
+    "for number, url in enumerate(cleaned, start=1): file_path = f\"qr_{number}.png\"",
+    "Make a new qrcode.QRCode() for each URL, then add_data, make_image, save, and append the path."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "['qr_1.png', 'qr_2.png']"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "make_all(['x', 'y', 'z'])[-1] == 'qr_3.png' and open('qr_2.png').read() == 'QR:y'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "make_all(['', '   ']) == []",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "# --- setup: stand-in for the qrcode library (same method names) ---\nclass _Image:\n    def __init__(self, data):\n        self.data = data\n    def save(self, path):\n        with open(path, \"w\") as f:\n            f.write(\"QR:\" + self.data)\n\nclass qrcode:\n    class QRCode:\n        def __init__(self):\n            self.data = \"\"\n        def add_data(self, data):\n            self.data += data\n        def make_image(self):\n            return _Image(self.data)\n# --- end of setup ---\n\n\ndef make_all(urls):\n    cleaned = [u.strip() for u in urls if u.strip()]\n    paths = []\n    for number, url in enumerate(cleaned, start=1):\n        file_path = f\"qr_{number}.png\"\n        qr = qrcode.QRCode()\n        qr.add_data(url)\n        img = qr.make_image()\n        img.save(file_path)\n        paths.append(file_path)\n    return paths\n\n\nprint(make_all([\"https://a.com\", \"  \", \"https://b.com \"]))",
+   "explain": "A fresh QRCode per URL matters: add_data adds to the existing data, so reusing one object would mix URLs together.",
+   "id": "py092-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "File names from URLs",
+   "objective": "Turn a URL into a safe file name with regular expressions.",
+   "prompt": "Write `safe_name(url)`: remove `http://` or `https://`, replace every run of characters that aren't\nletters or digits with a single `_`, strip `_` from both ends, cut to at most 40 characters, and add\n`.png`. If nothing is left, use `qr_code.png`.",
+   "example_in": "safe_name(\"https://www.youtube.com/@BroCodez\")",
+   "example_out": "'www_youtube_com_BroCodez.png'",
+   "starter": "import re\n\n\ndef safe_name(url):\n    return url + \".png\"\n\n\nprint(safe_name(\"https://www.youtube.com/@BroCodez\"))",
+   "hints": [
+    "name = re.sub(r\"^https?://\", \"\", url)",
+    "name = re.sub(r\"[^A-Za-z0-9]+\", \"_\", name).strip(\"_\")[:40]",
+    "return (name or \"qr_code\") + \".png\""
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "www_youtube_com_BroCodez.png"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "safe_name('http://example.com/a?b=1&c=2') == 'example_com_a_b_1_c_2.png' and safe_name('https://') == 'qr_code.png'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "len(safe_name('https://' + 'a' * 100)) == 44",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "import re\n\n\ndef safe_name(url):\n    name = re.sub(r\"^https?://\", \"\", url.strip())\n    name = re.sub(r\"[^A-Za-z0-9]+\", \"_\", name).strip(\"_\")[:40]\n    return (name or \"qr_code\") + \".png\"\n\n\nprint(safe_name(\"https://www.youtube.com/@BroCodez\"))",
+   "explain": "Characters like / ? : are not allowed in Windows file names; replacing them gives every QR code a readable, valid name.",
+   "id": "py092-e4"
+  }
+ ],
+ "video": {
+  "number": 92,
+  "id": "pJdTyvufOdg",
+  "duration": 251,
+  "title": "Create QR codes with Python in 4 minutes!",
+  "url": "https://www.youtube.com/watch?v=pJdTyvufOdg&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "092_create-qr-codes-with-python",
+ "notebook": "notebooks/python/092_create-qr-codes-with-python.ipynb",
+ "phase": "p2",
+ "module": "p2m6",
+ "module_title": "GUI applications (playlist)"
+}

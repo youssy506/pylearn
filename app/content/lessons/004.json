@@ -1,0 +1,394 @@
+{
+ "number": 4,
+ "summary": "Accepting user input with input(prompt), storing it in a variable, and the key rule that\ninput() always returns a string — so age + 1 raises a TypeError until you cast with int()\nor float(), ideally in one line: int(input(...)). Exercises: Mad Libs, rectangle area and\nvolume, and a shopping cart total rounded with round(total, 2).",
+ "objectives": [
+  "Read text from the keyboard with input()",
+  "Cast input to int or float in one line",
+  "Build small programs that combine input, arithmetic and f-strings",
+  "Round a result with round(value, digits)"
+ ],
+ "why": "Input makes programs interactive: the same code works for any user's numbers. Because the\nkeyboard only produces characters, Python hands you a string — converting it is your job.",
+ "terms": [],
+ "concepts": [
+  {
+   "term": "input(prompt)",
+   "text": "Shows the prompt, waits for the user to type and press Enter, then returns what they typed as a str."
+  },
+  {
+   "term": "Always a string",
+   "text": "Even if the user types 21, input() returns \"21\". Arithmetic needs int(...) or float(...)."
+  },
+  {
+   "term": "Casting inline",
+   "text": "age = int(input(\"Enter your age: \")) converts immediately, in one line."
+  },
+  {
+   "term": "round(x, n)",
+   "text": "Rounds x to n decimal places: round(44.910000001, 2) -> 44.91."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Greeting the user",
+   "code": "name = input(\"Enter your name: \")\nage = int(input(\"Enter your age: \"))\nage = age + 1\nprint(f\"Hello {name}!\")\nprint(f\"Next year you will be {age}\")",
+   "explain": "Without int(), age + 1 would raise: TypeError: can only concatenate str (not \"int\") to str.",
+   "stdin": [
+    "Bro",
+    "21"
+   ],
+   "desktop": null
+  },
+  {
+   "title": "Rectangle area",
+   "code": "length = float(input(\"Enter the length: \"))\nwidth = float(input(\"Enter the width: \"))\narea = length * width\nprint(f\"The area is: {area}cm²\")",
+   "explain": "float() lets the user type decimals like 2.5.",
+   "stdin": [
+    "9",
+    "15"
+   ],
+   "desktop": null
+  },
+  {
+   "title": "Shopping cart",
+   "code": "item = input(\"What item would you like to buy?: \")\nprice = float(input(\"What is the price?: \"))\nquantity = int(input(\"How many would you like?: \"))\ntotal = price * quantity\nprint(f\"You have bought {quantity} x {item}/s\")\nprint(f\"Your total is: ${round(total, 2)}\")",
+   "explain": "4.99 * 9 is 44.910000000000004 in floating point; round(total, 2) tidies it to 44.91.",
+   "stdin": [
+    "pizza",
+    "4.99",
+    "9"
+   ],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "x = input(\"Prompt: \")",
+   "meaning": "Read a line of text"
+  },
+  {
+   "code": "n = int(input(\"…\"))",
+   "meaning": "Read and convert to int"
+  },
+  {
+   "code": "f = float(input(\"…\"))",
+   "meaning": "Read and convert to float"
+  },
+  {
+   "code": "round(value, 2)",
+   "meaning": "Round to 2 decimal places"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Doing maths on raw input.",
+   "fix": "Cast first: int(input(...)) or float(input(...)).",
+   "code": "age = input(\"Age: \")\nprint(age + 1)   # TypeError"
+  },
+  {
+   "mistake": "Using int() for prices.",
+   "fix": "Prices have decimals; int(\"4.99\") raises ValueError. Use float().",
+   "code": null
+  },
+  {
+   "mistake": "Concatenating instead of adding.",
+   "fix": "\"9\" + \"15\" is \"915\". Convert to numbers to add.",
+   "code": null
+  },
+  {
+   "mistake": "Forgetting a space at the end of the prompt.",
+   "fix": "input(\"Name: \") looks better than input(\"Name:\") because the cursor isn't glued to the colon.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "Floats are stored in binary, so 4.99 * 9 prints as 44.910000000000004. That's normal, not a bug; round() or a format specifier (lesson 15) controls display."
+ ],
+ "guided": [
+  {
+   "prompt": "Ask for a width and height (decimals allowed) and print the area.",
+   "starter": "width = ___(input(\"Width: \"))\nheight = ___(input(\"Height: \"))\nprint(f\"Area: {___}\")",
+   "solution": "width = float(input(\"Width: \"))\nheight = float(input(\"Height: \"))\nprint(f\"Area: {width * height}\")",
+   "hint": "Use float because decimals are allowed. You can put an expression inside {}.",
+   "stdin": [
+    "2.5",
+    "4"
+   ]
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "The user types 5. What is printed?",
+   "answer": "55 — x is the string \"5\", and \"5\" * 2 repeats it.",
+   "code": "x = input(\"Number: \")\nprint(x * 2)"
+  },
+  {
+   "kind": "concept",
+   "question": "Why does input() return a string even when the user types digits?",
+   "answer": "The keyboard produces characters. input() can't know what you intend, so it hands you raw text to convert.",
+   "code": null
+  },
+  {
+   "kind": "debug",
+   "question": "This crashes when the user types 4.5. Why?",
+   "answer": "int() can't parse \"4.5\". Use float().",
+   "code": "price = int(input(\"Price: \"))"
+  }
+ ],
+ "takeaways": [
+  "input() pauses, then returns a str.",
+  "Convert immediately: int(input(...)) / float(input(...)).",
+  "Use float for prices/measurements, int for counts.",
+  "round(x, n) cleans up floating-point noise for display."
+ ],
+ "cards": [
+  {
+   "kind": "concept",
+   "front": "What data type does input() return?",
+   "back": "Always str, even if the user typed digits.",
+   "code": null,
+   "id": "py004-c1"
+  },
+  {
+   "kind": "predict",
+   "front": "The user types 3. What is printed?",
+   "back": "333",
+   "code": "n = input(\"n: \")\nprint(n * 3)",
+   "id": "py004-c2"
+  },
+  {
+   "kind": "debug",
+   "front": "Fix: this raises TypeError.",
+   "back": "age = int(input(\"Age: \"))  — cast before adding.",
+   "code": "age = input(\"Age: \")\nage = age + 1",
+   "id": "py004-c3"
+  },
+  {
+   "kind": "syntax",
+   "front": "Read a price from the user as a number in one line.",
+   "back": "price = float(input(\"Price: \"))",
+   "code": null,
+   "id": "py004-c4"
+  },
+  {
+   "kind": "apply",
+   "front": "Quantity of items vs weight in kg: which cast for each?",
+   "back": "int for a quantity (whole items), float for weight (can have decimals).",
+   "code": null,
+   "id": "py004-c5"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "44.91",
+   "code": "print(round(4.99 * 9, 2))",
+   "id": "py004-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Hello, next year",
+   "objective": "Read text and a number, then use both.",
+   "prompt": "Ask for a name and an age. Print `Hello <name>!` and then\n`Next year you will be <age + 1>`.",
+   "example_in": "Bro\n21",
+   "example_out": "Hello Bro!\nNext year you will be 22",
+   "starter": "name = input(\"Enter your name: \")",
+   "hints": [
+    "The age must be converted before adding 1.",
+    "age = int(input(\"Enter your age: \"))",
+    "print(f\"Next year you will be {age + 1}\")"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "Bro",
+      "21"
+     ],
+     "expect": [
+      "Hello Bro!",
+      "Next year you will be 22"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "Ada",
+      "35"
+     ],
+     "expect": [
+      "Hello Ada!",
+      "Next year you will be 36"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "name = input(\"Enter your name: \")\nage = int(input(\"Enter your age: \"))\nprint(f\"Hello {name}!\")\nprint(f\"Next year you will be {age + 1}\")",
+   "explain": "input() gives two strings; only the age needs int() because only it is used in arithmetic.",
+   "id": "py004-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Area and volume",
+   "objective": "Cast several inputs to float and compute derived values.",
+   "prompt": "Ask for length, width and height (decimals allowed). Print:\n\n    Area: <length*width>\n    Volume: <length*width*height>",
+   "example_in": "9\n15\n7",
+   "example_out": "Area: 135.0\nVolume: 945.0",
+   "starter": "",
+   "hints": [
+    "Three float(input(...)) lines.",
+    "Volume reuses length * width.",
+    "print(f\"Area: {area}\")"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "9",
+      "15",
+      "7"
+     ],
+     "expect": [
+      "Area: 135.0",
+      "Volume: 945.0"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "2.5",
+      "4",
+      "2"
+     ],
+     "expect": [
+      "Area: 10.0",
+      "Volume: 20.0"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "length = float(input(\"Length: \"))\nwidth = float(input(\"Width: \"))\nheight = float(input(\"Height: \"))\narea = length * width\nvolume = area * height\nprint(f\"Area: {area}\")\nprint(f\"Volume: {volume}\")",
+   "explain": "Because the inputs are floats the results print with .0. Computing area once and reusing it for volume avoids repeating work.",
+   "id": "py004-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Shopping cart total",
+   "objective": "Design a small program from a description.",
+   "prompt": "Ask for an item, its price and the quantity. Print:\n\n    You bought <quantity> x <item>\n    Total: $<total rounded to 2 decimals>",
+   "example_in": "pizza\n4.99\n9",
+   "example_out": "You bought 9 x pizza\nTotal: $44.91",
+   "starter": "",
+   "hints": [
+    "Which values need casting, and to which type?",
+    "price -> float, quantity -> int, item stays a string.",
+    "round(price * quantity, 2)"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "pizza",
+      "4.99",
+      "9"
+     ],
+     "expect": [
+      "You bought 9 x pizza",
+      "Total: $44.91"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "soda",
+      "1.25",
+      "4"
+     ],
+     "expect": [
+      "You bought 4 x soda",
+      "Total: $5.0"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "item = input(\"Item: \")\nprice = float(input(\"Price: \"))\nquantity = int(input(\"Quantity: \"))\ntotal = round(price * quantity, 2)\nprint(f\"You bought {quantity} x {item}\")\nprint(f\"Total: ${total}\")",
+   "explain": "Each input gets the type that matches its meaning. round(..., 2) removes floating-point noise such as 44.910000000000004.",
+   "id": "py004-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Tip calculator",
+   "objective": "Turn a percentage into a multiplier — a step the lesson didn't show.",
+   "prompt": "Ask for a bill amount and a tip percentage (e.g. 15 means 15%). Print:\n\n    Tip: <tip rounded to 2>\n    Total: <bill + tip rounded to 2>",
+   "example_in": "50\n15",
+   "example_out": "Tip: 7.5\nTotal: 57.5",
+   "starter": "",
+   "hints": [
+    "15% of a number is number * 15 / 100.",
+    "tip = bill * percent / 100",
+    "Round both values when printing."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "50",
+      "15"
+     ],
+     "expect": [
+      "Tip: 7.5",
+      "Total: 57.5"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "23.80",
+      "20"
+     ],
+     "expect": [
+      "Tip: 4.76",
+      "Total: 28.56"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "bill = float(input(\"Bill: \"))\npercent = float(input(\"Tip %: \"))\ntip = bill * percent / 100\nprint(f\"Tip: {round(tip, 2)}\")\nprint(f\"Total: {round(bill + tip, 2)}\")",
+   "explain": "A percentage is a fraction of 100, so dividing by 100 converts 15 into 0.15. Rounding at display time keeps the stored values precise.",
+   "id": "py004-e4"
+  }
+ ],
+ "video": {
+  "number": 4,
+  "id": "nMCOB8KElwo",
+  "duration": 784,
+  "title": "User input in Python is easy + exercises",
+  "url": "https://www.youtube.com/watch?v=nMCOB8KElwo&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "004_user-input-in-python-is-easy-exercises",
+ "notebook": "notebooks/python/004_user-input-in-python-is-easy-exercises.ipynb",
+ "phase": "p1",
+ "module": "p1m1",
+ "module_title": "First programs & decisions"
+}

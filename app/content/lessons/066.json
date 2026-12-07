@@ -1,0 +1,384 @@
+{
+ "number": 66,
+ "summary": "Recursion is a function that calls itself from within. It breaks a complex problem into repeatable\nbasic steps, which can be solved either iteratively (for/while loops) or recursively. Walking is\ntaking a single step many times: the iterative walk(steps) uses a for loop; the recursive version\ncalls walk(steps - 1). Without a base condition it raises RecursionError (maximum recursion depth\nexceeded), so `if steps == 0: return` stops it, and printing after the recursive call makes the\nsteps count up. Each call adds a frame to the call stack; the frames are resolved from the top once\nthe base condition is met, and too many frames (walk(1000)) exceed the limit. Recursion tends to be\nslower but can be simpler to write: factorial iteratively (result *= y in a loop) versus recursively\n(if x == 1 return 1, else return x * factorial(x - 1)); factorial(10) = 3628800.",
+ "objectives": [
+  "Explain recursion as a function that calls itself",
+  "Write a base condition that stops the recursion",
+  "Describe how the call stack grows and unwinds",
+  "Solve the same problem iteratively and recursively and compare them"
+ ],
+ "why": "Trees, folders inside folders, divide-and-conquer sorting and many interview problems are naturally\nrecursive. The video notes that in data structures and algorithms recursion becomes your best friend.",
+ "terms": [
+  "recursion",
+  "base condition",
+  "recursive case",
+  "call stack",
+  "frame",
+  "RecursionError",
+  "iterative"
+ ],
+ "concepts": [
+  {
+   "term": "Recursive function",
+   "text": "A function that calls itself with a smaller version of the problem, e.g. walk(steps - 1)."
+  },
+  {
+   "term": "Base condition",
+   "text": "The case that stops the recursion (if steps == 0: return). Without it the calls never end."
+  },
+  {
+   "term": "Call stack",
+   "text": "Each call adds a frame on top of a stack. When the base condition is reached, frames are resolved from the top down, like taking CDs off a stack."
+  },
+  {
+   "term": "RecursionError",
+   "text": "Python limits how many frames can be on the call stack (about 1000 by default). Too deep: maximum recursion depth exceeded."
+  },
+  {
+   "term": "Iterative vs recursive",
+   "text": "Loops are usually faster and don't hit the depth limit; recursion can be shorter and clearer for problems like factorial or trees."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Walking: iterative and recursive",
+   "code": "def walk_iterative(steps):\n    for step in range(1, steps + 1):\n        print(f\"You take step #{step}\")\n\n\ndef walk_recursive(steps):\n    if steps == 0:\n        return\n    walk_recursive(steps - 1)\n    print(f\"You take step #{steps}\")\n\n\nwalk_iterative(3)\nwalk_recursive(3)",
+   "explain": "Printing after the recursive call means step 1 prints first, as the stack unwinds.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Factorial both ways",
+   "code": "def factorial_iterative(x):\n    result = 1\n    if x > 0:\n        for y in range(1, x + 1):\n            result *= y\n    return result\n\n\ndef factorial_recursive(x):\n    if x == 1:\n        return 1\n    else:\n        return x * factorial_recursive(x - 1)\n\n\nprint(factorial_iterative(10))\nprint(factorial_recursive(10))",
+   "explain": "factorial(10) = 10 * 9 * ... * 1 = 3628800 either way.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Watching the call stack",
+   "code": "def countdown(n, depth=0):\n    print(\"  \" * depth + f\"call countdown({n})\")\n    if n == 0:\n        print(\"  \" * depth + \"base condition reached\")\n        return\n    countdown(n - 1, depth + 1)\n    print(\"  \" * depth + f\"back in countdown({n})\")\n\n\ncountdown(3)",
+   "explain": "Indentation shows the stack growing, then unwinding from the top.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "def f(n):\n    if n == 0:\n        return\n    f(n - 1)",
+   "meaning": "Base condition first, then the recursive call"
+  },
+  {
+   "code": "return x * factorial(x - 1)",
+   "meaning": "Recursive case that builds a result"
+  },
+  {
+   "code": "RecursionError",
+   "meaning": "Raised when the call stack gets too deep"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Forgetting the base condition.",
+   "fix": "The function calls itself forever until RecursionError. Always decide first: when do I stop?",
+   "code": "def walk(steps):\n    print(steps)\n    walk(steps - 1)"
+  },
+  {
+   "mistake": "Not moving toward the base condition.",
+   "fix": "Calling walk(steps) instead of walk(steps - 1) never gets smaller, so it never stops.",
+   "code": null
+  },
+  {
+   "mistake": "Forgetting to return the recursive result.",
+   "fix": "`x * factorial(x - 1)` must be returned; without return the function gives None.",
+   "code": null
+  },
+  {
+   "mistake": "Using recursion for very deep problems.",
+   "fix": "walk(1000) hits the recursion limit. Use a loop for long, simple repetition.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "The video's recursive factorial uses `if x == 1`. factorial(0) (which is 1 by definition) would then recurse past 0 forever; `if x <= 1: return 1` handles 0 too.",
+  "The default recursion limit is about 1000 frames (sys.getrecursionlimit()). Raising it is possible but rarely the right fix."
+ ],
+ "guided": [
+  {
+   "prompt": "Add the base condition so the recursion stops. Expected output: `3`, `2`, `1`.",
+   "starter": "def countdown(n):\n    if n == ___:\n        return\n    print(n)\n    countdown(n - 1)\n\ncountdown(3)",
+   "solution": "def countdown(n):\n    if n == 0:\n        return\n    print(n)\n    countdown(n - 1)\n\ncountdown(3)",
+   "hint": "Stop when there's nothing left to count.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "1\n2\n3",
+   "code": "def walk(steps):\n    if steps == 0:\n        return\n    walk(steps - 1)\n    print(steps)\n\nwalk(3)"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "120",
+   "code": "def factorial(x):\n    if x == 1:\n        return 1\n    return x * factorial(x - 1)\n\nprint(factorial(5))"
+  },
+  {
+   "kind": "concept",
+   "question": "What happens if a recursive function has no base condition?",
+   "answer": "It keeps calling itself, adding frames to the call stack, until Python raises RecursionError: maximum recursion depth exceeded.",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "Recursion = a function calling itself on a smaller problem.",
+  "Every recursive function needs a base condition.",
+  "Each call is a frame on the call stack; too many frames -> RecursionError.",
+  "Loops are usually faster; recursion can be simpler to write."
+ ],
+ "cards": [
+  {
+   "kind": "concept",
+   "front": "What is recursion?",
+   "back": "A function that calls itself from within, breaking a problem into repeatable basic steps.",
+   "code": null,
+   "id": "py066-c1"
+  },
+  {
+   "kind": "concept",
+   "front": "What is a base condition?",
+   "back": "The case where a recursive function stops calling itself and returns, e.g. if steps == 0: return.",
+   "code": null,
+   "id": "py066-c2"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "3\n2\n1",
+   "code": "def walk(steps):\n    if steps == 0:\n        return\n    print(steps)\n    walk(steps - 1)\n\nwalk(3)",
+   "id": "py066-c3"
+  },
+  {
+   "kind": "syntax",
+   "front": "Write the recursive case of factorial(x).",
+   "back": "return x * factorial(x - 1)",
+   "code": null,
+   "id": "py066-c4"
+  },
+  {
+   "kind": "debug",
+   "front": "Why does this crash with RecursionError?",
+   "back": "There's no base condition, so walk keeps calling itself (and goes negative) until the call stack is full.",
+   "code": "def walk(steps):\n    walk(steps - 1)\n    print(steps)",
+   "id": "py066-c5"
+  },
+  {
+   "kind": "explain",
+   "front": "Why might you choose a loop instead of recursion for walking 1000 steps?",
+   "back": "Recursion is usually slower and 1000 calls exceed Python's recursion limit; a loop has neither problem.",
+   "code": null,
+   "id": "py066-c6"
+  },
+  {
+   "kind": "apply",
+   "front": "Write a recursive sum_to(n) that returns 1 + 2 + ... + n.",
+   "back": "def sum_to(n):\n    if n == 0:\n        return 0\n    return n + sum_to(n - 1)",
+   "code": null,
+   "id": "py066-c7"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Walk recursively",
+   "objective": "Turn a loop into a recursive function with a base condition.",
+   "prompt": "Rewrite `walk(steps)` so it calls itself instead of using a loop. It must still print\n`You take step #1` up to `You take step #5`, counting up.",
+   "example_in": "walk(5)",
+   "example_out": "You take step #1\n...\nYou take step #5",
+   "starter": "def walk(steps):\n    for step in range(1, steps + 1):\n        print(f\"You take step #{step}\")\n\n\nwalk(5)",
+   "hints": [
+    "Base condition: if steps == 0: return",
+    "Call walk(steps - 1) first, then print step #steps, so the steps count up."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "You take step #1",
+      "You take step #2",
+      "You take step #5"
+     ],
+     "absent": [
+      "#0",
+      "#6",
+      "#-"
+     ],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "'walk' in walk.__code__.co_names",
+     "name": "walk calls itself",
+     "rand": null
+    }
+   ],
+   "solution": "def walk(steps):\n    if steps == 0:\n        return\n    walk(steps - 1)\n    print(f\"You take step #{steps}\")\n\n\nwalk(5)",
+   "explain": "walk(5) waits for walk(4) ... down to walk(0), which returns. Then each frame prints as the stack unwinds: 1, 2, 3, 4, 5.",
+   "id": "py066-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Recursive factorial",
+   "objective": "Return a value built from recursive calls.",
+   "prompt": "Rewrite `factorial(x)` recursively. factorial(0) is 1 by definition, so make your base condition\nhandle both 0 and 1.",
+   "example_in": "factorial(10)",
+   "example_out": "3628800",
+   "starter": "def factorial(x):\n    result = 1\n    for y in range(1, x + 1):\n        result *= y\n    return result\n\n\nprint(factorial(10))",
+   "hints": [
+    "Base condition: if x <= 1: return 1",
+    "Recursive case: return x * factorial(x - 1)"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "3628800"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "factorial(1) == 1 and factorial(0) == 1 and factorial(5) == 120",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "'factorial' in factorial.__code__.co_names",
+     "name": "factorial calls itself",
+     "rand": null
+    }
+   ],
+   "solution": "def factorial(x):\n    if x <= 1:\n        return 1\n    return x * factorial(x - 1)\n\n\nprint(factorial(10))",
+   "explain": "factorial(10) = 10 * factorial(9) = ... = 10 * 9 * ... * 1. The base condition returns 1 and the products are built on the way back up.",
+   "id": "py066-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Fix the endless countdown",
+   "objective": "Find and add a missing base condition.",
+   "prompt": "This countdown crashes with RecursionError. Fix it so countdown(3) prints `3`, `2`, `1` and then\n`Liftoff!` (printed by the base condition), and never prints 0 or negative numbers.",
+   "example_in": "countdown(3)",
+   "example_out": "3\n2\n1\nLiftoff!",
+   "starter": "def countdown(n):\n    print(n)\n    countdown(n - 1)\n\n\ncountdown(3)",
+   "hints": [
+    "At the top: if n == 0:",
+    "Inside it: print(\"Liftoff!\") and return."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "3",
+      "2",
+      "1",
+      "Liftoff!"
+     ],
+     "absent": [
+      "0",
+      "-1"
+     ],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "'countdown' in countdown.__code__.co_names",
+     "name": "still recursive",
+     "rand": null
+    }
+   ],
+   "solution": "def countdown(n):\n    if n == 0:\n        print(\"Liftoff!\")\n        return\n    print(n)\n    countdown(n - 1)\n\n\ncountdown(3)",
+   "explain": "The base condition stops the chain at 0 and prints the final message instead of a number.",
+   "id": "py066-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Recursive toolkit",
+   "objective": "Design recursive functions for numbers and strings.",
+   "prompt": "Write these recursively (each must call itself; no loops):\n- `sum_digits(n)`: sum of the digits of a non-negative int, e.g. 1234 -> 10\n- `reverse(text)`: the string backwards, e.g. \"pizza\" -> \"azzip\"\n- `is_palindrome(text)`: True if text reads the same backwards (you may use reverse)",
+   "example_in": "reverse(\"pizza\")",
+   "example_out": "'azzip'",
+   "starter": "def sum_digits(n):\n    pass\n\n\ndef reverse(text):\n    pass\n\n\ndef is_palindrome(text):\n    pass",
+   "hints": [
+    "sum_digits: base condition n < 10 -> return n; otherwise n % 10 + sum_digits(n // 10).",
+    "reverse: base condition text == \"\" -> return \"\"; otherwise reverse(text[1:]) + text[0].",
+    "is_palindrome can simply return text == reverse(text)."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "sum_digits(1234) == 10 and sum_digits(7) == 7 and sum_digits(0) == 0",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "reverse('pizza') == 'azzip' and reverse('') == '' and reverse('a') == 'a'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "is_palindrome('racecar') and not is_palindrome('pizza')",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "'sum_digits' in sum_digits.__code__.co_names and 'reverse' in reverse.__code__.co_names",
+     "name": "both are recursive",
+     "rand": null
+    }
+   ],
+   "solution": "def sum_digits(n):\n    if n < 10:\n        return n\n    return n % 10 + sum_digits(n // 10)\n\n\ndef reverse(text):\n    if text == \"\":\n        return \"\"\n    return reverse(text[1:]) + text[0]\n\n\ndef is_palindrome(text):\n    return text == reverse(text)",
+   "explain": "Each call handles one piece (the last digit, the first character) and hands a smaller problem to the next call until the base condition.",
+   "id": "py066-e4"
+  }
+ ],
+ "video": {
+  "number": 66,
+  "id": "ivl5-snqul8",
+  "duration": 359,
+  "title": "Learn RECURSION in 5 minutes!",
+  "url": "https://www.youtube.com/watch?v=ivl5-snqul8&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "066_recursion",
+ "notebook": "notebooks/python/066_recursion.ipynb",
+ "phase": "p1",
+ "module": "p1m6",
+ "module_title": "Advanced Python & libraries"
+}

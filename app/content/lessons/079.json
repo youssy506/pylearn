@@ -1,0 +1,398 @@
+{
+ "number": 79,
+ "summary": "Connecting to an API with Python, using the PokeAPI to get information about a Pokémon. The requests\nlibrary isn't part of the standard Python download (ModuleNotFoundError: No module named 'requests'),\nso install it with pip, Python's package manager: `pip install requests`. Store the base URL\n(\"https://pokeapi.co/api/v2\") and write a function get_pokemon_info(name) that builds the full URL with\nan f-string, `f\"{base_url}/pokemon/{name}\"`, and calls `response = requests.get(url)`. The response\nobject has a status_code: 200 means OK (404 means not found). If it's 200, `response.json()` converts\nthe JSON into a Python dictionary which the function returns; otherwise print \"Failed to retrieve\ndata\" with the status code. Then read values by key: name, id (Pikachu is 25), height (4) and weight\n(60). Pokémon names must be lowercase in the URL; `.capitalize()` makes them look nice when printed\n(Typhlosion: ID 157, height 17, weight 795).",
+ "objectives": [
+  "Install a third-party package with pip",
+  "Build a request URL with an f-string and call requests.get",
+  "Check status_code before using the response",
+  "Convert JSON to a dictionary with response.json() and read values by key"
+ ],
+ "why": "APIs are how programs talk to other services: weather, maps, payments, AI models. Requesting data and\nhandling the response safely is a core skill for any Python developer (and for security testing of\nweb applications later on).",
+ "terms": [
+  "API",
+  "requests",
+  "pip",
+  "package",
+  "ModuleNotFoundError",
+  "URL",
+  "requests.get",
+  "response object",
+  "HTTP status code",
+  "200",
+  "404",
+  "JSON",
+  "response.json()"
+ ],
+ "concepts": [
+  {
+   "term": "API",
+   "text": "An Application Programming Interface: a URL your program can call to get (or send) data in a structured format, usually JSON."
+  },
+  {
+   "term": "pip install requests",
+   "text": "requests is a third-party package. pip downloads it into your environment's site-packages folder; then `import requests` works."
+  },
+  {
+   "term": "requests.get(url)",
+   "text": "Sends an HTTP GET request and returns a Response object."
+  },
+  {
+   "term": "status_code",
+   "text": "The HTTP status code of the response. 200 = OK, 404 = Not Found, others signal different problems. Check it before using the data."
+  },
+  {
+   "term": "response.json()",
+   "text": "Parses the JSON text of the response into Python data: here a (very large) dictionary."
+  },
+  {
+   "term": "Lowercase names",
+   "text": "The PokeAPI expects lowercase names in the URL; a capitalised name gives a failed request. .lower() before, .capitalize() for display."
+  }
+ ],
+ "examples": [
+  {
+   "title": "The video's program",
+   "code": "import requests\n\nbase_url = \"https://pokeapi.co/api/v2\"\n\n\ndef get_pokemon_info(name):\n    url = f\"{base_url}/pokemon/{name}\"\n    response = requests.get(url)\n\n    if response.status_code == 200:\n        pokemon_data = response.json()\n        return pokemon_data\n    else:\n        print(f\"Failed to retrieve data {response.status_code}\")\n\n\npokemon_name = \"pikachu\"\npokemon_info = get_pokemon_info(pokemon_name)\n\nif pokemon_info:\n    print(f\"Name: {pokemon_info['name'].capitalize()}\")\n    print(f\"Id: {pokemon_info['id']}\")\n    print(f\"Height: {pokemon_info['height']}\")\n    print(f\"Weight: {pokemon_info['weight']}\")",
+   "explain": "Needs internet and the requests package, so run it on your computer. Expected output: Name: Pikachu, Id: 25, Height: 4, Weight: 60.",
+   "stdin": [],
+   "desktop": "requests"
+  },
+  {
+   "title": "Same logic with a stand-in response (runs here)",
+   "code": "class FakeResponse:\n    \"\"\"Behaves like the requests Response object for this example.\"\"\"\n    def __init__(self, status_code, data=None):\n        self.status_code = status_code\n        self._data = data\n\n    def json(self):\n        return self._data\n\n\ndef fake_get(url):\n    if url.endswith(\"/pokemon/pikachu\"):\n        return FakeResponse(200, {\"name\": \"pikachu\", \"id\": 25, \"height\": 4, \"weight\": 60})\n    return FakeResponse(404)\n\n\nbase_url = \"https://pokeapi.co/api/v2\"\nfor name in [\"pikachu\", \"Pikachu\"]:\n    response = fake_get(f\"{base_url}/pokemon/{name}\")\n    if response.status_code == 200:\n        info = response.json()\n        print(f\"Name: {info['name'].capitalize()}  Id: {info['id']}\")\n    else:\n        print(f\"Failed to retrieve data {response.status_code}\")",
+   "explain": "The browser can't use requests, so this fake shows the same flow: status code first, then .json(). Note \"Pikachu\" with a capital P fails, just like in the video.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "pip install requests",
+   "meaning": "Install the package (in a terminal)"
+  },
+  {
+   "code": "import requests",
+   "meaning": "Import it"
+  },
+  {
+   "code": "url = f\"{base_url}/pokemon/{name}\"",
+   "meaning": "Build the URL"
+  },
+  {
+   "code": "response = requests.get(url)",
+   "meaning": "Make the request"
+  },
+  {
+   "code": "if response.status_code == 200:",
+   "meaning": "Check it worked"
+  },
+  {
+   "code": "data = response.json()",
+   "meaning": "JSON -> dictionary"
+  },
+  {
+   "code": "data['name'], data['id']",
+   "meaning": "Read values by key"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "import requests before installing it.",
+   "fix": "ModuleNotFoundError: No module named 'requests'. Run pip install requests in the terminal of the same environment.",
+   "code": null
+  },
+  {
+   "mistake": "Using the data without checking status_code.",
+   "fix": "A 404 response has no Pokémon data, so your key lookups fail. Check for 200 first.",
+   "code": null
+  },
+  {
+   "mistake": "Capitalised names in the URL.",
+   "fix": "The API wants lowercase: use name.lower() in the URL and .capitalize() only when printing.",
+   "code": null
+  },
+  {
+   "mistake": "Printing the whole dictionary to find things.",
+   "fix": "It's huge. Look at the keys (data.keys()) or the API documentation and pick the ones you need.",
+   "code": null
+  },
+  {
+   "mistake": "Forgetting the parentheses on json.",
+   "fix": "response.json is a method: call response.json().",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "PokeAPI's height is in decimetres and weight in hectograms (so Pikachu is 0.4 m and 6 kg); the video wasn't sure about the units.",
+  "requests.get can raise exceptions (no internet, timeouts); lesson 91 handles those with try/except. Passing timeout=5 to requests.get is a good habit (beyond the video).",
+  "In the exercises below the network call is passed in as a function (dependency injection), so they can be tested without internet; in a real program you pass requests.get."
+ ],
+ "guided": [
+  {
+   "prompt": "Read Pikachu's id from the JSON dictionary. Expected output: `Id: 25`.",
+   "starter": "pokemon_info = {\"name\": \"pikachu\", \"id\": 25, \"height\": 4, \"weight\": 60}\n\nprint(f\"Id: {pokemon_info[___]}\")",
+   "solution": "pokemon_info = {\"name\": \"pikachu\", \"id\": 25, \"height\": 4, \"weight\": 60}\n\nprint(f\"Id: {pokemon_info['id']}\")",
+   "hint": "Use the key as a string inside the square brackets (single quotes inside the f-string).",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "https://pokeapi.co/api/v2/pokemon/typhlosion",
+   "code": "base_url = \"https://pokeapi.co/api/v2\"\nname = \"Typhlosion\"\nprint(f\"{base_url}/pokemon/{name.lower()}\")"
+  },
+  {
+   "kind": "concept",
+   "question": "What does an HTTP status code of 200 mean, and what about 404?",
+   "answer": "200 means the request was successful (OK); 404 means the resource was not found.",
+   "code": null
+  },
+  {
+   "kind": "concept",
+   "question": "What does response.json() return for the PokeAPI?",
+   "answer": "A Python dictionary built from the JSON response, so you can access values by key such as data['name'].",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "pip install requests, then import requests.",
+  "requests.get(url) returns a Response.",
+  "Check response.status_code == 200 before using the data.",
+  "response.json() gives a dictionary you read by key."
+ ],
+ "cards": [
+  {
+   "kind": "concept",
+   "front": "Why do you get ModuleNotFoundError: No module named 'requests'?",
+   "back": "requests isn't included with Python. Install it with pip install requests.",
+   "code": null,
+   "id": "py079-c1"
+  },
+  {
+   "kind": "syntax",
+   "front": "Get a URL and convert the JSON response to a dictionary.",
+   "back": "response = requests.get(url)\ndata = response.json()",
+   "code": null,
+   "id": "py079-c2"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "Typhlosion",
+   "code": "print(\"typhlosion\".capitalize())",
+   "id": "py079-c3"
+  },
+  {
+   "kind": "debug",
+   "front": "This crashes with KeyError: 'name' for some Pokémon. What's missing?",
+   "back": "A status_code check: when the request fails (e.g. 404) there's no Pokémon data. Only read keys if status_code == 200.",
+   "code": "data = requests.get(url).json()\nprint(data['name'])",
+   "id": "py079-c4"
+  },
+  {
+   "kind": "explain",
+   "front": "Why lowercase the Pokémon name before building the URL?",
+   "back": "The PokeAPI expects lowercase names; a capitalised name returns a failed (404) response.",
+   "code": null,
+   "id": "py079-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "Print 'Failed to retrieve data' and the code when a request isn't OK.",
+   "back": "if response.status_code != 200:\n    print(f\"Failed to retrieve data {response.status_code}\")",
+   "code": null,
+   "id": "py079-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Build the URL",
+   "objective": "Construct an API URL with an f-string.",
+   "prompt": "Write `build_url(base_url, pokemon_name)` that returns `<base_url>/pokemon/<name>` with the name in\nlowercase.",
+   "example_in": "build_url(\"https://pokeapi.co/api/v2\", \"Pikachu\")",
+   "example_out": "'https://pokeapi.co/api/v2/pokemon/pikachu'",
+   "starter": "base_url = \"https://pokeapi.co/api/v2\"\n\n\ndef build_url(base_url, pokemon_name):\n    return base_url\n\n\nprint(build_url(base_url, \"Pikachu\"))",
+   "hints": [
+    "Use an f-string: f\"{base_url}/pokemon/{...}\"",
+    "pokemon_name.lower() makes it lowercase."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "https://pokeapi.co/api/v2/pokemon/pikachu"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "build_url('https://pokeapi.co/api/v2', 'TYPHLOSION') == 'https://pokeapi.co/api/v2/pokemon/typhlosion'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "build_url('http://x', 'mew') == 'http://x/pokemon/mew'",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "base_url = \"https://pokeapi.co/api/v2\"\n\n\ndef build_url(base_url, pokemon_name):\n    return f\"{base_url}/pokemon/{pokemon_name.lower()}\"\n\n\nprint(build_url(base_url, \"Pikachu\"))",
+   "explain": "The PokeAPI's URL pattern is base URL, /pokemon/, then the lowercase name.",
+   "id": "py079-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Check the status code",
+   "objective": "Use status_code and .json() on a response.",
+   "prompt": "Write `handle_response(response)`: if `response.status_code` is 200 return `response.json()`;\notherwise print `Failed to retrieve data <code>` and return None.\n(FakeResponse behaves like the Response object from requests.)",
+   "example_in": "handle_response(FakeResponse(404))",
+   "example_out": "Failed to retrieve data 404\n(returns None)",
+   "starter": "class FakeResponse:                      # setup: stands in for requests' Response\n    def __init__(self, status_code, data=None):\n        self.status_code = status_code\n        self._data = data\n\n    def json(self):\n        return self._data\n\n\ndef handle_response(response):\n    return response.json()\n\n\nprint(handle_response(FakeResponse(200, {\"name\": \"pikachu\", \"id\": 25})))\nprint(handle_response(FakeResponse(404)))",
+   "hints": [
+    "if response.status_code == 200: return response.json()",
+    "else: print(f\"Failed to retrieve data {response.status_code}\") (the function then returns None)"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "{'name': 'pikachu', 'id': 25}",
+      "Failed to retrieve data 404",
+      "None"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "handle_response(FakeResponse(500)) is None and handle_response(FakeResponse(200, {'a': 1})) == {'a': 1}",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "class FakeResponse:                      # setup: stands in for requests' Response\n    def __init__(self, status_code, data=None):\n        self.status_code = status_code\n        self._data = data\n\n    def json(self):\n        return self._data\n\n\ndef handle_response(response):\n    if response.status_code == 200:\n        return response.json()\n    else:\n        print(f\"Failed to retrieve data {response.status_code}\")\n\n\nprint(handle_response(FakeResponse(200, {\"name\": \"pikachu\", \"id\": 25})))\nprint(handle_response(FakeResponse(404)))",
+   "explain": "Only a 200 response carries the data you want; anything else is reported instead of crashing later.",
+   "id": "py079-e2"
+  },
+  {
+   "level": "problem",
+   "title": "get_pokemon_info",
+   "objective": "Put URL, request, status check and JSON together.",
+   "prompt": "Write `get_pokemon_info(name, get)`. `get` is the function that makes the request: in a real program\nyou'd pass `requests.get`; here the tests pass `fake_get`. Build the URL from base_url and the\nlowercase name, call get(url), and return the dictionary if the status is 200, otherwise print\n`Failed to retrieve data <code>` and return None. Then print Name (capitalised), Id, Height, Weight.",
+   "example_in": "get_pokemon_info(\"Typhlosion\", fake_get)",
+   "example_out": "{'name': 'typhlosion', 'id': 157, 'height': 17, 'weight': 795}",
+   "starter": "class FakeResponse:                      # setup: a pretend PokeAPI\n    def __init__(self, status_code, data=None):\n        self.status_code = status_code\n        self._data = data\n\n    def json(self):\n        return self._data\n\n\nPOKEDEX = {\"pikachu\": {\"name\": \"pikachu\", \"id\": 25, \"height\": 4, \"weight\": 60},\n           \"typhlosion\": {\"name\": \"typhlosion\", \"id\": 157, \"height\": 17, \"weight\": 795}}\n\n\ndef fake_get(url):\n    name = url.split(\"/pokemon/\")[-1]\n    return FakeResponse(200, POKEDEX[name]) if name in POKEDEX else FakeResponse(404)\n\n\nbase_url = \"https://pokeapi.co/api/v2\"\n\n\ndef get_pokemon_info(name, get):\n    pass\n\n\npokemon_info = get_pokemon_info(\"Typhlosion\", fake_get)\nif pokemon_info:\n    print(f\"Name: {pokemon_info['name'].capitalize()}\")",
+   "hints": [
+    "url = f\"{base_url}/pokemon/{name.lower()}\" and response = get(url)",
+    "if response.status_code == 200: return response.json()",
+    "Add the Id, Height and Weight prints after the Name print."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Name: Typhlosion",
+      "Id: 157",
+      "Height: 17",
+      "Weight: 795"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "get_pokemon_info('PIKACHU', fake_get)['id'] == 25",
+     "name": "name is lowercased",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "get_pokemon_info('missingno', fake_get) is None",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda seen: (get_pokemon_info('Pikachu', lambda u: seen.append(u) or FakeResponse(404)), seen)[1])([]) == ['https://pokeapi.co/api/v2/pokemon/pikachu']",
+     "name": "requests the right URL",
+     "rand": null
+    }
+   ],
+   "solution": "class FakeResponse:                      # setup: a pretend PokeAPI\n    def __init__(self, status_code, data=None):\n        self.status_code = status_code\n        self._data = data\n\n    def json(self):\n        return self._data\n\n\nPOKEDEX = {\"pikachu\": {\"name\": \"pikachu\", \"id\": 25, \"height\": 4, \"weight\": 60},\n           \"typhlosion\": {\"name\": \"typhlosion\", \"id\": 157, \"height\": 17, \"weight\": 795}}\n\n\ndef fake_get(url):\n    name = url.split(\"/pokemon/\")[-1]\n    return FakeResponse(200, POKEDEX[name]) if name in POKEDEX else FakeResponse(404)\n\n\nbase_url = \"https://pokeapi.co/api/v2\"\n\n\ndef get_pokemon_info(name, get):\n    url = f\"{base_url}/pokemon/{name.lower()}\"\n    response = get(url)\n    if response.status_code == 200:\n        return response.json()\n    else:\n        print(f\"Failed to retrieve data {response.status_code}\")\n\n\npokemon_info = get_pokemon_info(\"Typhlosion\", fake_get)\nif pokemon_info:\n    print(f\"Name: {pokemon_info['name'].capitalize()}\")\n    print(f\"Id: {pokemon_info['id']}\")\n    print(f\"Height: {pokemon_info['height']}\")\n    print(f\"Weight: {pokemon_info['weight']}\")",
+   "explain": "Passing the request function in lets the same code use requests.get on your computer and a fake in tests.",
+   "id": "py079-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Dig into nested JSON",
+   "objective": "Read values from nested dictionaries and lists in an API response.",
+   "prompt": "Real PokeAPI data is nested. Write `summary(data)` that returns a string like\n`Pikachu (#25): static, lightning-rod | 0.4 m, 6.0 kg`\n- abilities come from `data[\"abilities\"]`, a list of dictionaries; each name is at\n  `item[\"ability\"][\"name\"]`, joined with \", \"\n- height is in decimetres (divide by 10) and weight in hectograms (divide by 10)",
+   "example_in": "summary(pikachu)",
+   "example_out": "'Pikachu (#25): static, lightning-rod | 0.4 m, 6.0 kg'",
+   "starter": "pikachu = {\n    \"name\": \"pikachu\", \"id\": 25, \"height\": 4, \"weight\": 60,\n    \"abilities\": [\n        {\"ability\": {\"name\": \"static\", \"url\": \"https://pokeapi.co/api/v2/ability/9/\"}, \"is_hidden\": False, \"slot\": 1},\n        {\"ability\": {\"name\": \"lightning-rod\", \"url\": \"https://pokeapi.co/api/v2/ability/31/\"}, \"is_hidden\": True, \"slot\": 3},\n    ],\n}\n\n\ndef summary(data):\n    return data[\"name\"]\n\n\nprint(summary(pikachu))",
+   "hints": [
+    "names = [item[\"ability\"][\"name\"] for item in data[\"abilities\"]]",
+    "\", \".join(names) makes \"static, lightning-rod\"",
+    "f\"{data['name'].capitalize()} (#{data['id']}): ... | {data['height'] / 10} m, {data['weight'] / 10} kg\""
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Pikachu (#25): static, lightning-rod | 0.4 m, 6.0 kg"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "summary({'name': 'typhlosion', 'id': 157, 'height': 17, 'weight': 795, 'abilities': [{'ability': {'name': 'blaze'}}, {'ability': {'name': 'flash-fire'}}]}) == 'Typhlosion (#157): blaze, flash-fire | 1.7 m, 79.5 kg'",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "pikachu = {\n    \"name\": \"pikachu\", \"id\": 25, \"height\": 4, \"weight\": 60,\n    \"abilities\": [\n        {\"ability\": {\"name\": \"static\", \"url\": \"https://pokeapi.co/api/v2/ability/9/\"}, \"is_hidden\": False, \"slot\": 1},\n        {\"ability\": {\"name\": \"lightning-rod\", \"url\": \"https://pokeapi.co/api/v2/ability/31/\"}, \"is_hidden\": True, \"slot\": 3},\n    ],\n}\n\n\ndef summary(data):\n    names = [item[\"ability\"][\"name\"] for item in data[\"abilities\"]]\n    return (f\"{data['name'].capitalize()} (#{data['id']}): {', '.join(names)} | \"\n            f\"{data['height'] / 10} m, {data['weight'] / 10} kg\")\n\n\nprint(summary(pikachu))",
+   "explain": "JSON nests dictionaries in lists in dictionaries; you follow the path one key or index at a time.",
+   "id": "py079-e4"
+  }
+ ],
+ "video": {
+  "number": 79,
+  "id": "JVQNywo4AbU",
+  "duration": 514,
+  "title": "Request API data using Python in 8 minutes!",
+  "url": "https://www.youtube.com/watch?v=JVQNywo4AbU&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "079_request-api-data-using-python",
+ "notebook": "notebooks/python/079_request-api-data-using-python.ipynb",
+ "phase": "p1",
+ "module": "p1m6",
+ "module_title": "Advanced Python & libraries"
+}

@@ -1,0 +1,130 @@
+# 001 Start coding with PYTHON in 5 minutes! (https://youtu.be/Sg4GMVMdOPo)
+[00:00] what's up everybody in this video I'm
+[00:02] going to teach you everything you need
+[00:03] to know to start coding with python I've
+[00:06] also included 20 different Hands-On
+[00:08] projects to help you learn you can find
+[00:10] the entire list in the description of
+[00:12] this video our final project will be a
+[00:15] weather app that fetches real-time
+[00:16] weather data from an API even if you've
+[00:19] never coded anything in your life before
+[00:21] I'll walk you through the basics the
+[00:23] ABCs of programming if that sounds good
+[00:25] to you then I encourage you to sit back
+[00:28] relax and enjoy the
+[00:32] show this course doesn't cost you
+[00:34] anything but if you would like to help
+[00:36] me out you can help increase its reach
+[00:38] by hitting the like button leave a
+[00:40] random comment down below and subscribe
+[00:42] if you'd like to be a fellow bro thank
+[00:44] you I appreciate it I don't like boring
+[00:47] introductions so I say we just jump
+[00:49] right in there's two things we'll need
+[00:51] to download the first is a python
+[00:53] interpreter to convert our written code
+[00:56] to machine code we're going to head to
+[00:59] python.org or go to
+[01:02] downloads and download the latest
+[01:05] version we will open this
+[01:09] executable if you're on Windows you'll
+[01:11] want to check this checkbox add python
+[01:14] exe to path and we will install
+[01:21] now the setup was successful and that's
+[01:24] all you need to do to download the
+[01:26] python
+[01:27] interpreter the second download we'll
+[01:30] need is an IDE an integrated development
+[01:33] environment basically a place where we
+[01:35] can write code for idees there's two
+[01:38] popular choices when writing python code
+[01:41] pycharm and vs code if you already use
+[01:44] vs code you can stick with that just be
+[01:47] sure to download the python extension I
+[01:49] find pycharm more beginner friendly if
+[01:52] you've never coded before if you would
+[01:54] like to use pycharm go to jetb
+[01:55] brains.com pycharm
+[02:00] and we will click this green download
+[02:02] button there's two versions of py charm
+[02:06] the professional version and the
+[02:08] community version the professional
+[02:10] version is paid for I would not
+[02:12] recommend using it only because there's
+[02:14] plenty of free Ides on the market we'll
+[02:16] use the Community Edition the free one
+[02:19] because I don't like to pay for things
+[02:21] and I'm sure you don't either select the
+[02:23] correct download for your operating
+[02:25] system I'm running Windows I will
+[02:27] download pycharm
+[02:31] we will open this
+[02:33] executable click next you could select a
+[02:37] destination folder I'll keep it as is
+[02:41] next I'll create a desktop
+[02:43] shortcut but you don't necessarily need
+[02:46] to click next install and we'll just
+[02:50] have to give it a
+[02:53] moment okay the setup is now complete
+[02:57] I'll check this check box to run py
+[02:59] charm when we click close this
+[03:01] window after opening py charm we're
+[03:04] going to create a new
+[03:06] project you can rename your python
+[03:08] project I'll keep it as is you can
+[03:11] select a location again I won't change
+[03:14] that you can create a sample welcome
+[03:16] script but for this tutorial we won't
+[03:19] let's select the latest python
+[03:22] version and create our new
+[03:25] project in the menu to the left we're
+[03:28] going to create a new python file file
+[03:30] file new python
+[03:34] file let's name this file
+[03:37] main but really you can name it anything
+[03:40] and select python
+[03:43] file python files end with the py file
+[03:49] extension we should have our main python
+[03:51] file within our python project folder
+[03:54] now we're going to print something to
+[03:55] the console window within our main
+[03:58] python file we're going to write a print
+[04:00] statement so type print add a set of
+[04:04] parentheses between the set of
+[04:06] parentheses we will add a set of double
+[04:08] quotes to print something or single
+[04:11] quotes either one my own preference is
+[04:14] double quotes normally in a programming
+[04:17] tutorial the instructor would tell you
+[04:19] to print something such as hello world
+[04:22] but we like to be different
+[04:24] here instead think of your favorite food
+[04:28] in this case I like pizza
+[04:30] I will print I like
+[04:34] pizza to run our Python program we will
+[04:37] click the screen Arrow to run our main
+[04:40] python
+[04:42] file we should have a console window
+[04:45] that displays our output I like pizza or
+[04:48] whatever your favorite food is let's
+[04:51] print another line of
+[04:53] code let's
+[04:56] print it's really
+[05:01] good by adding a second print statement
+[05:04] we are printing a second line of
+[05:07] code now we'll discuss
+[05:10] comments the python interpreter doesn't
+[05:12] output comments to write a comment you
+[05:15] use a pound sign I like to call this a
+[05:18] hashtag my comment will be this is my
+[05:23] first Python
+[05:25] program comments are used as notes for
+[05:28] yourself or for other people reading
+[05:30] this code if I were to run this code
+[05:33] again this comment is not displayed to
+[05:35] the output we still have I like pizza
+[05:39] it's really good all right everybody so
+[05:41] that is your very first Python program
+[05:44] and in the next topic we'll discuss
+[05:46] variables

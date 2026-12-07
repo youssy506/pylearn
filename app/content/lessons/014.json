@@ -1,0 +1,316 @@
+{
+ "number": 14,
+ "summary": "Email slicer: read an email like bro123@gmail.com, find the @ with the string method\n.index(), slice email[:index] for the username and email[index + 1:] for the domain\n(the + 1 skips the @), and optionally inline the index() call (shorter but less readable).",
+ "objectives": [
+  "Locate a separator with index()",
+  "Split a string into two parts with slices",
+  "Explain why the domain slice starts at index + 1"
+ ],
+ "why": "'Find the separator, slice around it' is one of the most common text-processing patterns:\nemails, URLs, key=value pairs, file paths.",
+ "terms": [],
+ "concepts": [
+  {
+   "term": "str.index(x)",
+   "text": "Like find(), returns the first index of x — but raises ValueError if x is missing instead of returning -1."
+  },
+  {
+   "term": "Slicing around a separator",
+   "text": "before = s[:i], after = s[i + 1:] where i is the separator's index."
+  },
+  {
+   "term": "Readability vs brevity",
+   "text": "email[:email.index('@')] works, but a named variable `index` is easier to read and debug."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Email slicer",
+   "code": "email = input(\"Enter your email: \")\nindex = email.index(\"@\")\nusername = email[:index]\ndomain = email[index + 1:]\nprint(f\"Your username is {username} and domain is {domain}\")",
+   "explain": "Without + 1 the domain would start with '@'.",
+   "stdin": [
+    "bro123@gmail.com"
+   ],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "i = s.index(\"@\")",
+   "meaning": "Index of first @ (ValueError if missing)"
+  },
+  {
+   "code": "s[:i]  s[i + 1:]",
+   "meaning": "Text before / after position i"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Starting the domain slice at index.",
+   "fix": "That includes the @. Start at index + 1.",
+   "code": null
+  },
+  {
+   "mistake": "Using index() on input that might not contain @.",
+   "fix": "It raises ValueError. Check with find() != -1 (or '@' in email) first.",
+   "code": null
+  }
+ ],
+ "accuracy": [],
+ "guided": [
+  {
+   "prompt": "Split \"key=value\" into key and value.",
+   "starter": "pair = \"color=blue\"\ni = pair.index(___)\nkey = pair[___]\nvalue = pair[___]\nprint(key, value)",
+   "solution": "pair = \"color=blue\"\ni = pair.index(\"=\")\nkey = pair[:i]\nvalue = pair[i + 1:]\nprint(key, value)",
+   "hint": "Same pattern as the email slicer with = instead of @.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "@gmail.com — the slice starts AT the @.",
+   "code": "email = \"bo@gmail.com\"\ni = email.index(\"@\")\nprint(email[i:])"
+  },
+  {
+   "kind": "concept",
+   "question": "Difference between find() and index() when the text is missing?",
+   "answer": "find() returns -1; index() raises ValueError.",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "index() finds a separator (or raises ValueError).",
+  "before = s[:i], after = s[i+1:].",
+  "Prefer clarity (a named index) over one-liners."
+ ],
+ "cards": [
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "gmail.com",
+   "code": "email = \"bro@gmail.com\"\ni = email.index(\"@\")\nprint(email[i + 1:])",
+   "id": "py014-c1"
+  },
+  {
+   "kind": "concept",
+   "front": "find() vs index() when the character is missing?",
+   "back": "find returns -1; index raises ValueError.",
+   "code": null,
+   "id": "py014-c2"
+  },
+  {
+   "kind": "debug",
+   "front": "Why does domain start with '@'?",
+   "back": "The slice starts at the @ itself. Use email[index + 1:].",
+   "code": "index = email.index(\"@\")\ndomain = email[index:]",
+   "id": "py014-c3"
+  },
+  {
+   "kind": "apply",
+   "front": "Get the file name without extension from 'report.pdf'.",
+   "back": "name[:name.index(\".\")]  (or rfind for names with several dots)",
+   "code": null,
+   "id": "py014-c4"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Email slicer",
+   "objective": "Rebuild the video's program.",
+   "prompt": "Ask for an email and print `Username: <user>` and `Domain: <domain>`.",
+   "example_in": "bro123@gmail.com",
+   "example_out": "Username: bro123\nDomain: gmail.com",
+   "starter": "",
+   "hints": [
+    "index = email.index(\"@\")",
+    "username = email[:index]",
+    "domain = email[index + 1:]"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "bro123@gmail.com"
+     ],
+     "expect": [
+      "Username: bro123",
+      "Domain: gmail.com"
+     ],
+     "absent": [
+      "@"
+     ],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "a@b.org"
+     ],
+     "expect": [
+      "Username: a",
+      "Domain: b.org"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "email = input(\"Email: \")\nindex = email.index(\"@\")\nprint(f\"Username: {email[:index]}\")\nprint(f\"Domain: {email[index + 1:]}\")",
+   "explain": "The @ splits the address; the +1 keeps it out of the domain. The test checks that no @ is printed.",
+   "id": "py014-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Safe slicer",
+   "objective": "Avoid a crash on invalid input.",
+   "prompt": "Same as before, but if the input has no @ print `Invalid email` instead of crashing.",
+   "example_in": "not-an-email",
+   "example_out": "Invalid email",
+   "starter": "",
+   "hints": [
+    "find() returns -1 instead of crashing.",
+    "Check before slicing.",
+    "if email.find(\"@\") == -1:"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "not-an-email"
+     ],
+     "expect": [
+      "Invalid email"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "me@site.io"
+     ],
+     "expect": [
+      "Username: me",
+      "Domain: site.io"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "email = input(\"Email: \")\nindex = email.find(\"@\")\nif index == -1:\n    print(\"Invalid email\")\nelse:\n    print(f\"Username: {email[:index]}\")\n    print(f\"Domain: {email[index + 1:]}\")",
+   "explain": "Using find() lets you test for the 'missing' case with a simple comparison before slicing.",
+   "id": "py014-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Domain parts",
+   "objective": "Apply the separator pattern twice.",
+   "prompt": "Ask for an email like bro123@gmail.com. Print the username, then the domain name\nwithout its ending, then the ending:\n\n    bro123\n    gmail\n    com",
+   "example_in": "bro123@gmail.com",
+   "example_out": "bro123\ngmail\ncom",
+   "starter": "",
+   "hints": [
+    "First split at @, then split the domain at its LAST dot.",
+    "dot = domain.rfind(\".\")",
+    "domain[:dot] and domain[dot + 1:]"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "bro123@gmail.com"
+     ],
+     "expect": [
+      "bro123\n",
+      "gmail\n",
+      "com"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "ada@mail.co.uk"
+     ],
+     "expect": [
+      "ada\n",
+      "mail.co\n",
+      "uk"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "email = input(\"Email: \")\nat = email.index(\"@\")\nuser = email[:at]\ndomain = email[at + 1:]\ndot = domain.rfind(\".\")\nprint(user)\nprint(domain[:dot])\nprint(domain[dot + 1:])",
+   "explain": "Once you have the domain as its own string, the same 'find separator, slice around it' pattern applies again — with rfind so mail.co.uk splits at the final dot.",
+   "id": "py014-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "URL parts",
+   "objective": "Transfer the pattern to an unfamiliar format.",
+   "prompt": "Ask for a URL like https://www.example.com/docs/page. Print the scheme (before ://),\nthe host (between :// and the next /), and the path (from that / to the end):\n\n    https\n    www.example.com\n    /docs/page",
+   "example_in": "https://www.example.com/docs/page",
+   "example_out": "https\nwww.example.com\n/docs/page",
+   "starter": "",
+   "hints": [
+    "The scheme ends where :// starts.",
+    "Remove the 'scheme://' part first: rest = url[i + 3:]",
+    "Then find the first / in rest."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "https://www.example.com/docs/page"
+     ],
+     "expect": [
+      "https\n",
+      "www.example.com\n",
+      "/docs/page"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "http://localhost/x"
+     ],
+     "expect": [
+      "http\n",
+      "localhost\n",
+      "/x"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "url = input(\"URL: \")\ni = url.index(\"://\")\nscheme = url[:i]\nrest = url[i + 3:]\nslash = rest.index(\"/\")\nprint(scheme)\nprint(rest[:slash])\nprint(rest[slash:])",
+   "explain": "A separator can be several characters (://), so you skip its full length (+3). Splitting progressively — scheme first, then host/path from the remainder — keeps each step simple.",
+   "id": "py014-e4"
+  }
+ ],
+ "video": {
+  "number": 14,
+  "id": "6MAufQ6vGtI",
+  "duration": 226,
+  "title": "Python email slicer program",
+  "url": "https://www.youtube.com/watch?v=6MAufQ6vGtI&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "014_python-email-slicer-program",
+ "notebook": "notebooks/python/014_python-email-slicer-program.ipynb",
+ "phase": "p1",
+ "module": "p1m2",
+ "module_title": "Strings & loops"
+}

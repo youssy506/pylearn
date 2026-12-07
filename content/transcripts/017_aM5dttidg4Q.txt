@@ -1,0 +1,165 @@
+# 017 Code an interest calculator in 7 minutes! (https://youtu.be/aM5dttidg4Q)
+[00:00] why hello everybody in today's video
+[00:01] we'll be creating a compound interest
+[00:03] calculator in Python for those that
+[00:05] don't know interest is a charge for the
+[00:08] privilege of borrowing money to some
+[00:10] individual or organization when you
+[00:12] place money in a bank account you
+[00:14] typically acrew interest will create a
+[00:16] program to tell you what your new
+[00:17] balance will be after AC crewing
+[00:19] interest for so many years but the user
+[00:22] is going to decide the initial principle
+[00:24] that's the investment the rate of
+[00:26] interest and the time and years that
+[00:28] this balance has been acur interest so
+[00:30] let's begin let's declare three
+[00:32] variables a principle a rate that is
+[00:35] rate of interest and time time will be
+[00:38] in years we've recently learned about
+[00:40] while Loops I would like to include
+[00:42] those within this program just so we get
+[00:44] the hang of using them we will ask the
+[00:46] user to type in an initial principal
+[00:48] investment we will continue to prompt
+[00:50] the user to type in a principal that's
+[00:52] above zero our condition will be while
+[00:56] principal is less than or equal to zero
+[01:00] we will take our principal assign it
+[01:03] some user
+[01:04] input enter the principle
+[01:10] amount then we would like to typ cast
+[01:12] our input as a floating Point
+[01:16] number if our user input principal is
+[01:20] less than or equal to zero we need to
+[01:23] inform the
+[01:26] user
+[01:27] principle can't be less than or equal to
+[01:36] Z so I'm going to test my program by
+[01:38] printing the principal at the end just
+[01:42] temporarily enter the principal amount I
+[01:45] can't type A negative number and
+[01:47] continue what if my investment was
+[01:50] $1,000 principal can't be less than or
+[01:53] equal to zero how about zero nope can't
+[01:56] do that either is a th000 okay yep 1,000
+[01:59] works works that is for the principle
+[02:02] let's copy this while loop paste it
+[02:05] replace principle with rate this is the
+[02:08] rate of
+[02:09] interest enter the interest
+[02:15] rate interest rate can't be less than or
+[02:18] equal to
+[02:20] zero and let's copy this again paste it
+[02:24] change rate to time
+[02:31] let's typ cast our input as an integer
+[02:34] because we're working with whole years
+[02:36] enter the time in
+[02:41] years time can be less than or equal to
+[02:45] zero I'm going to print my principal
+[02:48] rate and
+[02:51] time we have
+[02:54] principal rate
+[02:58] time okay we know that principle
+[03:02] Works enter the interest rate can my
+[03:04] interest rate
+[03:05] be1 no it can't can it be zero nope how
+[03:09] about 10 10% all right that works time
+[03:13] can time be zero no it can't can my time
+[03:16] be negative 1 no it can't what about 3
+[03:20] years all right so we know that our
+[03:22] while Loops are working now here's the
+[03:24] formula to calculate
+[03:26] interest let's say our total that that's
+[03:29] our total balance equals our principle
+[03:35] Time 1 + our rate / 100 I'm going to
+[03:41] enclose this function with the set of
+[03:43] parentheses this portion of our function
+[03:46] will take our interest rate which is a
+[03:47] whole number then create a decimal
+[03:50] enclose this function within the power
+[03:53] function raise this function to the
+[03:55] power of
+[03:57] time and that is how to calculate
+[03:59] compound
+[04:00] interest then we will print the New
+[04:03] Balance I'll use an FST
+[04:06] string balance after our variable
+[04:11] time the word
+[04:14] years I'll add a placeholder we will add
+[04:17] our
+[04:19] total then I'll include a dollar sign
+[04:21] maybe this will be in dollars but pick
+[04:23] any unit of currency you would like I
+[04:25] will format this variable with the
+[04:27] format specifier we will display two
+[04:29] decimal places
+[04:32] 2f okay let's try this enter the
+[04:35] principal amount I invest $1,00 into
+[04:38] maybe the stock
+[04:40] market the interest rate is maybe 10%
+[04:43] this year the time in years will be
+[04:46] one so after one year at 10% interest my
+[04:51] new balance is
+[04:53] $1,100 let's try it one more time for
+[04:55] good measure maybe $500 with an interest
+[04:58] rate of s over 2 years your new balance
+[05:01] would be
+[05:02] $572
+[05:04] 45 all right now there is another way of
+[05:06] writing this program what if we would
+[05:08] like to allow the user to enter in
+[05:10] values that are equal to zero while
+[05:13] principal is less than Z if principal is
+[05:18] less than zero principal can't be less
+[05:21] than Zer let's do that for
+[05:25] rate interest can't be less than zero
+[05:32] time time can't be less than zero here's
+[05:36] what happens to our program remember
+[05:38] that we're declaring our variables at
+[05:40] the
+[05:41] top uh nothing happens we go straight to
+[05:43] the
+[05:44] results so the reason that this is
+[05:46] happening is that when we reach the
+[05:48] while Loops this condition is false from
+[05:51] the beginning we never end up entering
+[05:53] these while Loops we skip over them
+[05:55] because these three conditions are all
+[05:58] false we can write a different variation
+[06:00] of this while loop where we could say
+[06:03] while true true is a Boolean that means
+[06:07] this while loop will continue forever
+[06:09] unless we explicitly break out of the
+[06:11] while loop we're going to add an else
+[06:15] Clause else we will break break will
+[06:18] break out of a
+[06:20] loop with our second while loop change
+[06:23] rate is less than zero to while true
+[06:26] then we will add an else
+[06:28] clause else break out of the
+[06:31] loop while
+[06:35] true
+[06:37] else break out of the
+[06:39] loop we should be able to enter zero
+[06:42] values in
+[06:43] now enter the principal amount 0 0 0
+[06:48] balance after 0 years is
+[06:51] 0 this should work the same as before
+[06:54] but we should be allowed to enter in
+[06:55] zero values $1,000
+[06:59] rate of zero after one year is still
+[07:04] $1,000 well okay then everybody I
+[07:06] thought that would be an interesting
+[07:07] project to create now that we know how
+[07:09] while loops work you could write either
+[07:11] a standard while loop with a condition
+[07:13] such as principal is less than or equal
+[07:16] to zero or you could say while true this
+[07:19] Loop would continue forever you would
+[07:21] need to explicitly break out of the
+[07:24] while loop using this break keyword
+[07:26] which we'll cover again in four Loops
+[07:28] but yeah that is is a compound interest
+[07:31] calculator in Python

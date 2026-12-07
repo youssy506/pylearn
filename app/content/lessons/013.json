@@ -1,0 +1,379 @@
+{
+ "number": 13,
+ "summary": "String indexing and slicing with the indexing operator [start:end:step] on a credit-card\nnumber: index 0 is the first character; [0:4] (or [:4]) gives the first four digits\n(start inclusive, end exclusive); [5:] gives everything from 5 on; negative indexes count\nfrom the end; a step of 2 or 3 skips characters; [-4:] gets the last four digits and\n[::-1] reverses the string.",
+ "objectives": [
+  "Access single characters with positive and negative indexes",
+  "Slice with start:end and explain why end is exclusive",
+  "Use a step, including -1 to reverse"
+ ],
+ "why": "Text often has structure: the area code is the first 3 digits, a file extension follows the\nlast dot, the last 4 card digits are safe to display. Slicing extracts those parts.",
+ "terms": [],
+ "concepts": [
+  {
+   "term": "Index",
+   "text": "Position of a character, starting at 0. s[0] is the first character."
+  },
+  {
+   "term": "Negative index",
+   "text": "Counts from the end: s[-1] is the last character, s[-2] the one before."
+  },
+  {
+   "term": "Slice s[start:end]",
+   "text": "Characters from start up to but NOT including end. Omitted start = beginning, omitted end = to the end."
+  },
+  {
+   "term": "Step",
+   "text": "s[::2] takes every 2nd character; s[::-1] walks backwards, reversing the string."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Slicing a card number",
+   "code": "credit_number = \"1234-5678-9012-3456\"\nprint(credit_number[0])      # 1\nprint(credit_number[:4])     # 1234\nprint(credit_number[5:9])    # 5678\nprint(credit_number[5:])     # 5678-9012-3456\nprint(credit_number[-1])     # 6\nprint(credit_number[::3])    # every 3rd character",
+   "explain": "End indexes are exclusive: [:4] stops before index 4 (the dash).",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Masking and reversing",
+   "code": "credit_number = \"1234-5678-9012-3456\"\nlast_digits = credit_number[-4:]\nprint(f\"XXXX-XXXX-XXXX-{last_digits}\")\nprint(credit_number[::-1])",
+   "explain": "[-4:] = from the 4th-last character to the end.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "s[i]",
+   "meaning": "Character at index i"
+  },
+  {
+   "code": "s[-1]",
+   "meaning": "Last character"
+  },
+  {
+   "code": "s[a:b]",
+   "meaning": "From a up to (not including) b"
+  },
+  {
+   "code": "s[a:]  s[:b]",
+   "meaning": "To the end / from the start"
+  },
+  {
+   "code": "s[::step]",
+   "meaning": "Every step-th character"
+  },
+  {
+   "code": "s[::-1]",
+   "meaning": "Reversed string"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Off-by-one with the end index.",
+   "fix": "s[0:4] has 4 characters: indexes 0,1,2,3. The end is exclusive.",
+   "code": null
+  },
+  {
+   "mistake": "Index out of range.",
+   "fix": "s[len(s)] raises IndexError (last valid index is len(s)-1). Slices never raise — they just stop at the end.",
+   "code": null
+  },
+  {
+   "mistake": "Trying to change a character: s[0] = 'X'.",
+   "fix": "Strings are immutable. Build a new string: 'X' + s[1:].",
+   "code": null
+  }
+ ],
+ "accuracy": [],
+ "guided": [
+  {
+   "prompt": "Print the file extension of filename (everything after the last dot): `py`.",
+   "starter": "filename = \"lesson.notes.py\"\ndot = filename.___(\".\")\nprint(filename[___:])",
+   "solution": "filename = \"lesson.notes.py\"\ndot = filename.rfind(\".\")\nprint(filename[dot + 1:])",
+   "hint": "rfind gives the LAST dot; start one character after it.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "Pyt n hon",
+   "code": "s = \"Python\"\nprint(s[:3], s[-1], s[3:])"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "nohtyP",
+   "code": "s = \"Python\"\nprint(s[::-1])"
+  },
+  {
+   "kind": "concept",
+   "question": "Why does s[0:4] contain 4 characters, not 5?",
+   "answer": "The end index is exclusive: it takes 0,1,2,3. Length of a slice = end - start.",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "Indexes start at 0; -1 is the last.",
+  "s[start:end] includes start, excludes end.",
+  "Omit start/end for 'from beginning'/'to end'.",
+  "[::-1] reverses."
+ ],
+ "cards": [
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "1234",
+   "code": "card = \"1234-5678\"\nprint(card[:4])",
+   "id": "py013-c1"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "5678",
+   "code": "card = \"1234-5678\"\nprint(card[-4:])",
+   "id": "py013-c2"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "olleh",
+   "code": "print(\"hello\"[::-1])",
+   "id": "py013-c3"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "ace",
+   "code": "print(\"abcdef\"[::2])",
+   "id": "py013-c4"
+  },
+  {
+   "kind": "concept",
+   "front": "In s[2:5], which indexes are included?",
+   "back": "2, 3 and 4. Start is inclusive, end is exclusive.",
+   "code": null,
+   "id": "py013-c5"
+  },
+  {
+   "kind": "debug",
+   "front": "Why does this crash?",
+   "back": "Strings are immutable. Use s = \"J\" + s[1:].",
+   "code": "s = \"java\"\ns[0] = \"J\"",
+   "id": "py013-c6"
+  },
+  {
+   "kind": "apply",
+   "front": "Get the area code (first 3 digits) from phone = \"5551234567\".",
+   "back": "phone[:3]",
+   "code": null,
+   "id": "py013-c7"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Card mask",
+   "objective": "Slice the last characters of a string.",
+   "prompt": "Ask for a card number like 1234-5678-9012-3456. Print `XXXX-XXXX-XXXX-` followed by its last four characters.",
+   "example_in": "1234-5678-9012-3456",
+   "example_out": "XXXX-XXXX-XXXX-3456",
+   "starter": "",
+   "hints": [
+    "Negative indexes count from the end.",
+    "number[-4:]",
+    "print(f\"XXXX-XXXX-XXXX-{last}\")"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "1234-5678-9012-3456"
+     ],
+     "expect": [
+      "XXXX-XXXX-XXXX-3456"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "9999-0000-1111-2468"
+     ],
+     "expect": [
+      "XXXX-XXXX-XXXX-2468"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "number = input(\"Card: \")\nlast = number[-4:]\nprint(f\"XXXX-XXXX-XXXX-{last}\")",
+   "explain": "[-4:] starts four characters from the end and runs to the end, regardless of the string's length.",
+   "id": "py013-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Palindrome check",
+   "objective": "Use [::-1] to compare a string with its reverse.",
+   "prompt": "Ask for a word. Print `Palindrome` if it reads the same backwards (ignore capitals), otherwise `Not a palindrome`.",
+   "example_in": "Racecar",
+   "example_out": "Palindrome",
+   "starter": "",
+   "hints": [
+    "Lowercase first so R and r match.",
+    "word[::-1] is the reverse.",
+    "if word == word[::-1]:"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "Racecar"
+     ],
+     "expect": [
+      "Palindrome"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "level"
+     ],
+     "expect": [
+      "Palindrome"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "python"
+     ],
+     "expect": [
+      "Not a palindrome"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "word = input(\"Word: \").lower()\nif word == word[::-1]:\n    print(\"Palindrome\")\nelse:\n    print(\"Not a palindrome\")",
+   "explain": "Normalising case first means 'Racecar' and its reverse 'racecaR' compare equal once both are lowercase.",
+   "id": "py013-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Date parts",
+   "objective": "Extract fixed-position fields with slices.",
+   "prompt": "Ask for a date in the form YYYY-MM-DD (e.g. 2026-12-05). Print:\n\n    Year: 2026\n    Month: 12\n    Day: 05",
+   "example_in": "2026-12-05",
+   "example_out": "Year: 2026\nMonth: 12\nDay: 05",
+   "starter": "",
+   "hints": [
+    "Write the indexes under each character on paper first.",
+    "Year is [0:4]. The dash is at index 4.",
+    "Month [5:7], day [8:10] (or [8:])"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "2026-12-05"
+     ],
+     "expect": [
+      "Year: 2026",
+      "Month: 12",
+      "Day: 05"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "1999-01-31"
+     ],
+     "expect": [
+      "Year: 1999",
+      "Month: 01",
+      "Day: 31"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "date = input(\"Date (YYYY-MM-DD): \")\nprint(f\"Year: {date[:4]}\")\nprint(f\"Month: {date[5:7]}\")\nprint(f\"Day: {date[8:]}\")",
+   "explain": "Because the format is fixed, each field always lives at the same indexes. Drawing the indexes out is the reliable way to find slice bounds.",
+   "id": "py013-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Every other character from the end",
+   "objective": "Combine negative steps with a start position.",
+   "prompt": "Ask for a message. Print the characters at odd positions (index 1, 3, 5…) and then,\non a second line, the whole message reversed but taking only every 2nd character\nstarting from the last one.",
+   "example_in": "abcdefg",
+   "example_out": "bdf\ngeca",
+   "starter": "",
+   "hints": [
+    "Odd positions start at index 1 with step 2: s[1::2]",
+    "Reverse every 2nd: s[::-2]",
+    "Check: 'abcdefg'[::-2] is 'geca'."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "abcdefg"
+     ],
+     "expect": [
+      "bdf\n",
+      "geca"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "Python!"
+     ],
+     "expect": [
+      "yhn\n",
+      "!otP"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "msg = input(\"Message: \")\nprint(msg[1::2])\nprint(msg[::-2])",
+   "explain": "A slice's start defaults to the beginning for positive steps and to the END for negative steps, which is why [::-2] begins at the last character.",
+   "id": "py013-e4"
+  }
+ ],
+ "video": {
+  "number": 13,
+  "id": "7pXf1DUuaIo",
+  "duration": 448,
+  "title": "String indexing in Python is easy",
+  "url": "https://www.youtube.com/watch?v=7pXf1DUuaIo&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "013_string-indexing-in-python-is-easy",
+ "notebook": "notebooks/python/013_string-indexing-in-python-is-easy.ipynb",
+ "phase": "p1",
+ "module": "p1m2",
+ "module_title": "Strings & loops"
+}

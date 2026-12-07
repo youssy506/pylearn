@@ -1,0 +1,32 @@
+# 092 Create QR codes with Python in 4 minutes! (https://youtu.be/pJdTyvufOdg)
+[00:00] Hey everybody. In this video, I'm going to show you how we can use Python to generate QR codes in just a few minutes.
+[00:06] Within your IDE of choice, go to a terminal.
+[00:10] We're going to use pip to install the library of QR code.
+[00:20] Shut up. You can install additional dependencies, meaning extras, if you add a set of square brackets after the library name. We're going to install the
+[00:29] pillow dependency pil. It's going to provide additional functionality. Then we hit enter. Then we just have to wait
+[00:36] for the package to install and we're done. At the top of our IDE, we will import the library of QR code.
+[00:48] There's two pieces of information we'll need. One is a URL. We'll accept some user input.
+[00:56] We'll call the input function. We'll need a prompt. Enter the URL colon
+[01:03] space. And then just as a best practice, I'm going to method chain the strip function to strip any unnecessary white
+[01:11] space. All right, a user should be able to enter in a URL.
+[01:16] For this demonstration, I'll use my YouTube channel. I'll copy and paste the URL,
+[01:23] but we're not doing anything with it quite yet. We'll also need a file path. Where do we want to save our file to?
+[01:31] File path equals a string. You'll need a file name at least. For example, I'll
+[01:38] name this file QR code and then pick a file type. I'll set my QR code to be a PNG. The QR code is going to appear in
+[01:47] your project folder. If I would like it someplace else, I would have to use an absolute file path. For convenience, I'll save it to my desktop. I just need
+[01:56] the file path. I can click on one of these folders, go to properties, then copy this location.
+[02:05] So, I will paste that absolute file path, use double backslashes.
+[02:12] When we save our image, it's going to be at this location with this name and file extension. All right, we have a URL and
+[02:20] a file path. Now, we're going to generate a QR code Python object. I'll name this object QR. QR equals access
+[02:30] the library of QR code. Call the QR code constructor.
+[02:38] We need to add our data, our URL to this QR code object. Access QR call the add data method. Then pass in our URL.
+[02:52] To generate the QR code image, we will assign an image object which I will name img equal to access the QR code object.
+[03:03] Call the make image method.
+[03:06] This will generate the actual QR code image, but then we have to save it.
+[03:11] We'll access our image object, call it save method, then pass in that file path.
+[03:20] This next part isn't necessary, but I like to print a confirmation message. We'll say QR code was generated.
+[03:30] And if I were to run this, I need to enter the URL. I will pick my YouTube channel again, but feel free to pick a URL of your choosing. Hit enter.
+[03:42] QR code was generated. And at this file location, I should have an image with this name with this file extension.
+[03:50] And here it is.
+[03:53] So, if you were to use your phone to scan this QR code, it should take you to my YouTube channel. And if you were to scan this one, it's going to take you to
+[04:01] a mystery YouTube video. And well everybody, that is how to generate QR codes with Python in just a few minutes.

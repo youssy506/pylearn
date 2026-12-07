@@ -1,0 +1,382 @@
+{
+ "number": 72,
+ "summary": "An introduction to dates and times with the datetime module (which uses your computer's clock).\n`datetime.date(2025, 1, 2)` creates a date (year, numeric month, day); `datetime.date.today()` returns\ntoday's date. `datetime.time(12, 30, 0)` creates a time (hours, minutes, seconds).\n`datetime.datetime.now()` (module, then the datetime class, then the now method) returns the current\ndate and time. `now.strftime(...)` formats it with format specifiers from the documentation: %H hours,\n%M minutes, %S seconds, %m month, %d day, %Y year, e.g. \"%H:%M:%S %m-%d-%Y\" (or day first, depending on\nyour country). Exercise: create `target_datetime = datetime.datetime(2030, 1, 2, 12, 30, 1)`, get\n`current_datetime = datetime.datetime.now()`, and if target < current print \"Target date has passed\",\nelse \"Target date has not passed\".",
+ "objectives": [
+  "Create date, time and datetime objects",
+  "Get today's date and the current date and time",
+  "Format dates and times with strftime and format specifiers",
+  "Compare datetimes to see whether a moment has passed"
+ ],
+ "why": "Timestamps in logs, deadlines, expiry dates, scheduling and alarms (next video) all need dates and\ntimes. Comparing and formatting them correctly avoids a classic source of bugs.",
+ "terms": [
+  "datetime module",
+  "date",
+  "time",
+  "datetime",
+  "today()",
+  "now()",
+  "strftime",
+  "format specifier"
+ ],
+ "concepts": [
+  {
+   "term": "date",
+   "text": "datetime.date(year, month, day). Months are numbers: 1 = January. Printing gives YYYY-MM-DD."
+  },
+  {
+   "term": "time",
+   "text": "datetime.time(hour, minute, second). Printing gives HH:MM:SS."
+  },
+  {
+   "term": "datetime",
+   "text": "datetime.datetime(year, month, day, hour, minute, second) holds both. datetime.datetime.now() is the current moment from the system clock."
+  },
+  {
+   "term": "strftime",
+   "text": "String-format-time: turns a date/datetime into text using specifiers like %H %M %S %m %d %Y."
+  },
+  {
+   "term": "Comparing",
+   "text": "Datetimes compare with < and >: earlier is smaller. target < now means the target has passed."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Dates and times",
+   "code": "import datetime\n\ndate = datetime.date(2025, 1, 2)\nprint(date)\ntoday = datetime.date.today()\nprint(type(today).__name__)\n\ntime = datetime.time(12, 30, 0)\nprint(time)\n\nnow = datetime.datetime.now()\nprint(type(now).__name__)",
+   "explain": "today() and now() depend on your clock, so we only print their types here; try printing them yourself.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Formatting with strftime",
+   "code": "import datetime\n\nmoment = datetime.datetime(2024, 7, 14, 9, 5, 30)\nprint(moment)\nprint(moment.strftime(\"%H:%M:%S\"))\nprint(moment.strftime(\"%H:%M:%S %m-%d-%Y\"))\nprint(moment.strftime(\"%H:%M:%S %d-%m-%Y\"))",
+   "explain": "Same moment, different text. Day-first or month-first depends on your country.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Has the target passed?",
+   "code": "import datetime\n\ntarget_datetime = datetime.datetime(2030, 1, 2, 12, 30, 1)\ncurrent_datetime = datetime.datetime.now()\n\nif target_datetime < current_datetime:\n    print(\"Target date has passed\")\nelse:\n    print(\"Target date has not passed\")",
+   "explain": "Change the year to 2020 and it has passed.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "import datetime",
+   "meaning": "Import the module"
+  },
+  {
+   "code": "datetime.date(2025, 1, 2)",
+   "meaning": "A date"
+  },
+  {
+   "code": "datetime.date.today()",
+   "meaning": "Today's date"
+  },
+  {
+   "code": "datetime.time(12, 30, 0)",
+   "meaning": "A time"
+  },
+  {
+   "code": "datetime.datetime.now()",
+   "meaning": "Current date and time"
+  },
+  {
+   "code": "now.strftime(\"%H:%M:%S %m-%d-%Y\")",
+   "meaning": "Format as text"
+  },
+  {
+   "code": "target < current",
+   "meaning": "Earlier datetimes are smaller"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Writing datetime.now().",
+   "fix": "now() lives on the datetime class inside the datetime module: datetime.datetime.now().",
+   "code": null
+  },
+  {
+   "mistake": "Mixing up %m and %M.",
+   "fix": "%m is the month, %M is minutes. Likewise %d day, %H hours, %S seconds, %Y four-digit year.",
+   "code": null
+  },
+  {
+   "mistake": "Comparing a datetime with a string.",
+   "fix": "Compare datetime objects with each other; '2030-01-02' is just text.",
+   "code": null
+  },
+  {
+   "mistake": "Naming a variable time or datetime when you also import that module.",
+   "fix": "It hides the module. The video's `time = datetime.time(...)` is fine only because the time module isn't imported there.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "datetime.now() uses your computer's local time; it doesn't know about time zones unless you add them (beyond the video).",
+  "%I gives a 12-hour clock and %p adds AM/PM if you prefer that over 24-hour (military) time."
+ ],
+ "guided": [
+  {
+   "prompt": "Format the moment as `09:05:30`.",
+   "starter": "import datetime\n\nmoment = datetime.datetime(2024, 7, 14, 9, 5, 30)\nprint(moment.strftime(\"___\"))",
+   "solution": "import datetime\n\nmoment = datetime.datetime(2024, 7, 14, 9, 5, 30)\nprint(moment.strftime(\"%H:%M:%S\"))",
+   "hint": "Hours, minutes and seconds: %H, %M and %S separated by colons.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "2025-01-02\n12:30:00",
+   "code": "import datetime\nprint(datetime.date(2025, 1, 2))\nprint(datetime.time(12, 30, 0))"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "Target date has passed",
+   "code": "import datetime\ntarget = datetime.datetime(2020, 1, 2, 12, 30, 1)\ncurrent = datetime.datetime(2024, 7, 14, 9, 0, 0)\nif target < current:\n    print(\"Target date has passed\")\nelse:\n    print(\"Target date has not passed\")"
+  },
+  {
+   "kind": "concept",
+   "question": "What do %m and %M stand for in strftime?",
+   "answer": "%m is the month (01-12) and %M is minutes (00-59).",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "date(y, m, d), time(h, m, s), datetime(y, m, d, h, m, s).",
+  "date.today() and datetime.datetime.now() read the system clock.",
+  "strftime with %H %M %S %m %d %Y formats them as text.",
+  "Compare datetimes with < and > to see if a moment has passed."
+ ],
+ "cards": [
+  {
+   "kind": "concept",
+   "front": "How do you get the current date and time?",
+   "back": "datetime.datetime.now()  (module datetime, class datetime, method now).",
+   "code": null,
+   "id": "py072-c1"
+  },
+  {
+   "kind": "syntax",
+   "front": "Format now as hours:minutes:seconds.",
+   "back": "now.strftime(\"%H:%M:%S\")",
+   "code": null,
+   "id": "py072-c2"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "14-07-2024",
+   "code": "import datetime\nmoment = datetime.datetime(2024, 7, 14, 9, 0, 0)\nprint(moment.strftime(\"%d-%m-%Y\"))",
+   "id": "py072-c3"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "True",
+   "code": "import datetime\nprint(datetime.date(2020, 1, 1) < datetime.date(2030, 1, 1))",
+   "id": "py072-c4"
+  },
+  {
+   "kind": "debug",
+   "front": "Why does this show the minutes where the month should be?",
+   "back": "%M is minutes. Use %m for the month.",
+   "code": "now.strftime(\"%M-%d-%Y\")",
+   "id": "py072-c5"
+  },
+  {
+   "kind": "explain",
+   "front": "Why does target < current mean the target has passed?",
+   "back": "Datetimes are compared in time order: an earlier moment is smaller, so a target before now is in the past.",
+   "code": null,
+   "id": "py072-c6"
+  },
+  {
+   "kind": "apply",
+   "front": "Check whether a coupon expiring 2025-12-31 23:59:59 has expired.",
+   "back": "expiry = datetime.datetime(2025, 12, 31, 23, 59, 59)\nif expiry < datetime.datetime.now():\n    print(\"Expired\")",
+   "code": null,
+   "id": "py072-c7"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Make a date and a time",
+   "objective": "Create date and time objects.",
+   "prompt": "Create `date` for January 2nd 2025 and `time` for 12:30:00 with the datetime module, and print\nboth.",
+   "example_in": "(no input)",
+   "example_out": "2025-01-02\n12:30:00",
+   "starter": "import datetime\n\ndate = None\ntime = None\n\nprint(date)\nprint(time)",
+   "hints": [
+    "datetime.date(2025, 1, 2)",
+    "datetime.time(12, 30, 0)"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "2025-01-02",
+      "12:30:00"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "isinstance(date, datetime.date) and isinstance(time, datetime.time)",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "import datetime\n\ndate = datetime.date(2025, 1, 2)\ntime = datetime.time(12, 30, 0)\n\nprint(date)\nprint(time)",
+   "explain": "date takes year, numeric month and day; time takes hours, minutes and seconds.",
+   "id": "py072-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Format a timestamp",
+   "objective": "Use strftime with format specifiers.",
+   "prompt": "From `moment`, create `us_style` = `09:05:30 07-14-2024` and `day_first` = `09:05:30 14-07-2024`\nusing strftime, and print both.",
+   "example_in": "(no input)",
+   "example_out": "09:05:30 07-14-2024\n09:05:30 14-07-2024",
+   "starter": "import datetime\n\nmoment = datetime.datetime(2024, 7, 14, 9, 5, 30)\n\nus_style = str(moment)\nday_first = str(moment)\n\nprint(us_style)\nprint(day_first)",
+   "hints": [
+    "%H:%M:%S for the time part.",
+    "%m-%d-%Y is month-day-year; %d-%m-%Y is day-month-year."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "09:05:30 07-14-2024",
+      "09:05:30 14-07-2024"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "us_style == '09:05:30 07-14-2024' and day_first == '09:05:30 14-07-2024'",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "import datetime\n\nmoment = datetime.datetime(2024, 7, 14, 9, 5, 30)\n\nus_style = moment.strftime(\"%H:%M:%S %m-%d-%Y\")\nday_first = moment.strftime(\"%H:%M:%S %d-%m-%Y\")\n\nprint(us_style)\nprint(day_first)",
+   "explain": "strftime replaces each specifier with the matching part of the datetime, zero-padded.",
+   "id": "py072-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Has it passed?",
+   "objective": "Compare two datetimes.",
+   "prompt": "Write `check_target(target, current)` that returns `\"Target date has passed\"` if target is\nearlier than current, otherwise `\"Target date has not passed\"`. (Taking `current` as a parameter\nmakes the function testable; in a real program you'd pass datetime.datetime.now().)",
+   "example_in": "check_target(datetime(2020, 1, 2), datetime(2024, 7, 14))",
+   "example_out": "'Target date has passed'",
+   "starter": "import datetime\n\n\ndef check_target(target, current):\n    return \"Target date has not passed\"\n\n\ntarget_datetime = datetime.datetime(2030, 1, 2, 12, 30, 1)\nprint(check_target(target_datetime, datetime.datetime.now()))",
+   "hints": [
+    "Datetimes compare with < : an earlier moment is smaller.",
+    "if target < current: return \"Target date has passed\"",
+    "else: return \"Target date has not passed\""
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "check_target(datetime.datetime(2020, 1, 2, 12, 30, 1), datetime.datetime(2024, 7, 14, 9, 0)) == 'Target date has passed'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "check_target(datetime.datetime(2030, 1, 2, 12, 30, 1), datetime.datetime(2024, 7, 14, 9, 0)) == 'Target date has not passed'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "check_target(datetime.datetime(2024, 7, 14, 9, 0, 1), datetime.datetime(2024, 7, 14, 9, 0, 0)) == 'Target date has not passed'",
+     "name": "one second in the future",
+     "rand": null
+    }
+   ],
+   "solution": "import datetime\n\n\ndef check_target(target, current):\n    if target < current:\n        return \"Target date has passed\"\n    else:\n        return \"Target date has not passed\"\n\n\ntarget_datetime = datetime.datetime(2030, 1, 2, 12, 30, 1)\nprint(check_target(target_datetime, datetime.datetime.now()))",
+   "explain": "Datetimes compare chronologically, down to the second.",
+   "id": "py072-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Time left until...",
+   "objective": "Subtract datetimes and format the difference.",
+   "prompt": "Write `time_left(target, current)` that returns `\"Target date has passed\"` if target is earlier than\ncurrent, otherwise a string like `\"3 days, 4 hours, 5 minutes\"`.\nSubtracting two datetimes gives a timedelta with `.days` and `.seconds` (beyond the video).",
+   "example_in": "time_left(datetime(2025, 1, 5, 16, 5), datetime(2025, 1, 2, 12, 0))",
+   "example_out": "'3 days, 4 hours, 5 minutes'",
+   "starter": "import datetime\n\n\ndef time_left(target, current):\n    pass",
+   "hints": [
+    "difference = target - current",
+    "hours = difference.seconds // 3600, minutes = (difference.seconds % 3600) // 60",
+    "return f\"{difference.days} days, {hours} hours, {minutes} minutes\""
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "time_left(datetime.datetime(2025, 1, 5, 16, 5), datetime.datetime(2025, 1, 2, 12, 0)) == '3 days, 4 hours, 5 minutes'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "time_left(datetime.datetime(2025, 1, 2, 12, 59, 59), datetime.datetime(2025, 1, 2, 12, 0)) == '0 days, 0 hours, 59 minutes'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "time_left(datetime.datetime(2020, 1, 1), datetime.datetime(2025, 1, 1)) == 'Target date has passed'",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "import datetime\n\n\ndef time_left(target, current):\n    if target < current:\n        return \"Target date has passed\"\n    difference = target - current\n    hours = difference.seconds // 3600\n    minutes = (difference.seconds % 3600) // 60\n    return f\"{difference.days} days, {hours} hours, {minutes} minutes\"",
+   "explain": "A timedelta stores whole days plus leftover seconds; integer division and modulus split the seconds into hours and minutes.",
+   "id": "py072-e4"
+  }
+ ],
+ "video": {
+  "number": 72,
+  "id": "DwBDHsdX6XQ",
+  "duration": 378,
+  "title": "Learn Python DATES & TIMES in 6 minutes!",
+  "url": "https://www.youtube.com/watch?v=DwBDHsdX6XQ&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "072_dates-times",
+ "notebook": "notebooks/python/072_dates-times.ipynb",
+ "phase": "p1",
+ "module": "p1m6",
+ "module_title": "Advanced Python & libraries"
+}

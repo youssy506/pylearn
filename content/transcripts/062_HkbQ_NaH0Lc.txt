@@ -1,0 +1,200 @@
+# 062 Learn Python @property in 7 minutes! (https://youtu.be/HkbQ_NaH0Lc)
+[00:00] Hey everybody. So, in today's video, I
+[00:01] got to talk about the property decorator
+[00:03] in Python. The property decorator allows
+[00:06] us to define a method as a property. We
+[00:08] can access it like it's an attribute.
+[00:11] One of the benefits is that when
+[00:12] reading, writing, or deleting
+[00:14] attributes, we can add additional logic.
+[00:17] The property decorator gives us a getter
+[00:19] method to read, a setter method to
+[00:21] write, and a deleter method to delete
+[00:24] when working with attributes. In this
+[00:26] example, we'll create a class of
+[00:27] rectangle.
+[00:30] We need a constructor. Let's define
+[00:31] that.
+[00:33] When constructing a rectangle object, we
+[00:36] will need a width
+[00:37] and a height.
+[00:39] We will assign
+[00:41] the attribute of width equal to the
+[00:43] width that we receive when constructing
+[00:45] this object. self.height
+[00:49] = height
+[00:51] Let's construct a rectangle object.
+[00:53] rectangle = rectangle
+[00:58] We need to pass in a width and a height.
+[01:01] Then, I will print
+[01:03] my rectangle's width, rectangle.width
+[01:06] and the height,
+[01:08] rectangle.height.
+[01:11] With my rectangle, the width is three,
+[01:13] the height is four.
+[01:15] Using the property decorator, when
+[01:17] reading these attributes of width or
+[01:19] height, I can write some additional
+[01:21] logic. Let's say that when accessing the
+[01:23] width or the height, I would like to
+[01:25] display one digit after the decimal,
+[01:28] then add centimeters. Here's one way in
+[01:30] which I can do that.
+[01:32] For each of these attributes, I'm going
+[01:34] to create a method. We will define a
+[01:36] method of width.
+[01:38] No parameters besides self.
+[01:40] For now, I'll write pass.
+[01:42] And define
+[01:44] height.
+[01:46] Preceding each of these methods, I will
+[01:48] use the property decorator.
+[01:51] So, @property
+[01:54] Now, when accessing the width or the
+[01:56] height, will be returned with whatever's
+[01:58] within these methods of width and
+[02:00] height.
+[02:01] But there's one change we're going to
+[02:02] make to these attributes.
+[02:04] We'll set these attributes to be
+[02:05] private. Prefix each of these attributes
+[02:08] with an underscore.
+[02:11] This tells you and other developers that
+[02:13] these attributes, they're meant to be
+[02:15] protected. They're internal. We
+[02:17] shouldn't access the width or the height
+[02:19] directly outside of this class.
+[02:22] Technically, we could. I will access the
+[02:24] internal version of width and height.
+[02:27] We get three and four, but we do have a
+[02:29] warning. Access to a protected member
+[02:32] width of a class. That applies to height
+[02:34] as well.
+[02:35] Our width and our height are only meant
+[02:37] to be used inside of this class. If we
+[02:40] need to get the width and the height,
+[02:42] we will do so through these getter
+[02:43] methods provided by the property
+[02:45] decorator.
+[02:47] So, when accessing the width, let's
+[02:49] return an F-string.
+[02:53] I will access self {dot}
+[02:56] private width.
+[02:58] Add a format specifier
+[03:00] to display one digit after the decimal,
+[03:02] {point} 1f, followed by centimeters.
+[03:06] We'll do this with the height as well.
+[03:09] We will return self {dot} private
+[03:11] height.
+[03:15] So, now when we access the width or the
+[03:17] height,
+[03:19] we will do so using these getter
+[03:20] methods.
+[03:22] If I access these private width and
+[03:23] height attributes instead,
+[03:28] again, they will be three and four. It's
+[03:30] kind of like they're raw. These
+[03:32] attributes are meant to be used
+[03:33] internally inside of the class. So,
+[03:36] that's the point of a getter method. We
+[03:38] can add additional logic when reading
+[03:40] one of these attributes, when we try to
+[03:42] get them.
+[03:44] We can also add setter methods if we
+[03:46] would like to set or write these
+[03:47] attributes. Here's how.
+[03:50] Let's take our width. We will create a
+[03:52] decorator of at width.setter.
+[03:57] When attempting to set the width, we
+[03:58] will do so using this method. We will
+[04:00] define our method name of width.
+[04:03] We will have one parameter, a new
+[04:06] width. We don't want the parameter name
+[04:08] to be the same as the method name.
+[04:10] That's why we're naming it something
+[04:11] different.
+[04:14] When setting the width, let's check to
+[04:15] see if the new width is greater than
+[04:19] zero.
+[04:21] If so, we will take self.private_width
+[04:25] equals our new width.
+[04:28] Else, let's print something.
+[04:31] Let's print
+[04:33] "Width must be greater than zero."
+[04:40] And let's do this with the height.
+[04:45] height.setter
+[04:47] define
+[04:48] height
+[04:49] passing a new
+[04:52] height. If our new height is greater
+[04:55] than zero,
+[04:56] assign self.private_height
+[04:59] equals the new height.
+[05:01] Else, print "Height must be greater than
+[05:04] zero."
+[05:07] Before printing the width and the
+[05:08] height, let's take our rectangle's
+[05:12] width, set it to be zero, then see what
+[05:14] happens.
+[05:16] Well, we get that message,
+[05:18] "Width must be greater than zero."
+[05:21] If I were to set width to be five,
+[05:24] well, that does work. Our width is now
+[05:26] five.
+[05:27] Let's change to the height.
+[05:29] rectangle.height
+[05:33] I will set this to be negative one.
+[05:36] "Height must be greater than zero." And
+[05:38] the height hasn't changed.
+[05:39] What about six?
+[05:41] Six does work.
+[05:44] When using these setter methods, we can
+[05:46] add additional logic when writing or
+[05:48] changing one of these attributes.
+[05:51] These are setter methods.
+[05:53] Now, if you need to delete an attribute,
+[05:55] here's how.
+[05:58] There is a delete keyword. We will
+[06:00] delete our rectangle's width
+[06:03] and delete our rectangle's height. In
+[06:05] this series, we really won't be using
+[06:07] the delete keyword, but you should still
+[06:09] know that it exists.
+[06:11] So, we will create a deleter method
+[06:14] at take one of the attributes, in this
+[06:17] example width,
+[06:18] we will create a deleter method.
+[06:21] The method name will be width,
+[06:24] the name of the attribute.
+[06:26] There will be no parameters besides
+[06:28] self.
+[06:30] We will delete
+[06:32] self.private_width.
+[06:36] Then, let's print something just to
+[06:37] confirm that this was deleted.
+[06:41] Width has been deleted.
+[06:44] Same thing applies to height.
+[06:48] Take the attribute
+[06:49] of height,
+[06:51] define
+[06:52] height,
+[06:54] delete private_height.
+[06:59] Height has been deleted.
+[07:03] When deleting our width or our height,
+[07:06] we get that confirmation message. Width
+[07:08] has been deleted and height has been
+[07:10] deleted.
+[07:12] All right, everybody. So, that is the
+[07:13] property decorator. We can define a
+[07:15] method as a property, meaning it can be
+[07:18] accessed as if it was an attribute. One
+[07:21] of the benefits is that we can add
+[07:22] additional logic when we read, write, or
+[07:25] delete attributes.
+[07:27] The property decorator gives us a
+[07:29] getter, setter, and deleter method.
+[07:31] Getter methods to read, setter methods
+[07:34] to write,
+[07:35] and deleter methods to delete. And well,
+[07:37] everybody, that is the property
+[07:39] decorator in Python.

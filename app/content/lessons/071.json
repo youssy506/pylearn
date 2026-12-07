@@ -1,0 +1,366 @@
+{
+ "number": 71,
+ "summary": "To measure execution time, record the time before and after the code and take the difference.\n`import time`, then `start_time = time.perf_counter()` before the code and `end_time =\ntime.perf_counter()` after it. perf_counter returns an arbitrary point in time, so only the\ndifference means something: `elapsed_time = end_time - start_time`, printed with an f-string like\n\"Elapsed time: ... seconds\". With no code in between the result is tiny (5.2e-06). Measuring a loop\nthat just passes: 1 million iterations took about 0.06 seconds and 100 million about 6.8 seconds; a\nformat specifier `:.1f` shows one digit after the decimal point.",
+ "objectives": [
+  "Measure elapsed time with time.perf_counter()",
+  "Explain why only the difference between two perf_counter values matters",
+  "Format a duration with a format specifier",
+  "Compare how long different pieces of code take"
+ ],
+ "why": "When a program feels slow you need numbers, not guesses. Timing code is the first step of\nperformance work and of comparing algorithms (a big theme in computer science).",
+ "terms": [
+  "execution time",
+  "time.perf_counter()",
+  "start time",
+  "end time",
+  "elapsed time",
+  "format specifier"
+ ],
+ "concepts": [
+  {
+   "term": "perf_counter()",
+   "text": "Returns a high-resolution counter value in seconds from an arbitrary starting point. Great for measuring short durations."
+  },
+  {
+   "term": "Elapsed time",
+   "text": "end_time - start_time. The single readings mean nothing on their own; the difference is the duration."
+  },
+  {
+   "term": "Format specifier",
+   "text": "f\"{elapsed_time:.1f}\" rounds to one decimal place; :.4f gives four."
+  },
+  {
+   "term": "Results vary",
+   "text": "Timings change from run to run and machine to machine. Measure a few times before drawing conclusions."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Timing a loop",
+   "code": "import time\n\nstart_time = time.perf_counter()\n\nfor i in range(1_000_000):\n    pass\n\nend_time = time.perf_counter()\nelapsed_time = end_time - start_time\nprint(f\"Elapsed time: {elapsed_time:.4f} seconds\")",
+   "explain": "Your number will differ: it depends on your computer (and the browser runs Python more slowly).",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Comparing two approaches",
+   "code": "import time\n\nstart_time = time.perf_counter()\ntotal = 0\nfor i in range(1_000_000):\n    total += i\nloop_time = time.perf_counter() - start_time\n\nstart_time = time.perf_counter()\ntotal2 = sum(range(1_000_000))\nsum_time = time.perf_counter() - start_time\n\nprint(total == total2)\nprint(f\"loop: {loop_time:.4f} s, sum(): {sum_time:.4f} s\")",
+   "explain": "Same answer, different speed: built-in functions are usually faster than a hand-written loop.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "import time",
+   "meaning": "Import the time module"
+  },
+  {
+   "code": "start_time = time.perf_counter()",
+   "meaning": "Before the code"
+  },
+  {
+   "code": "end_time = time.perf_counter()",
+   "meaning": "After the code"
+  },
+  {
+   "code": "elapsed_time = end_time - start_time",
+   "meaning": "Duration in seconds"
+  },
+  {
+   "code": "f\"{elapsed_time:.1f} seconds\"",
+   "meaning": "One decimal place"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Printing perf_counter() on its own as 'the time'.",
+   "fix": "It's an arbitrary point; only the difference between two readings is meaningful.",
+   "code": null
+  },
+  {
+   "mistake": "Subtracting the wrong way round.",
+   "fix": "end_time - start_time, otherwise you get a negative number.",
+   "code": null
+  },
+  {
+   "mistake": "Taking the start time after the code.",
+   "fix": "Record start_time right before the code you want to measure.",
+   "code": null
+  },
+  {
+   "mistake": "Trusting a single tiny measurement.",
+   "fix": "Very short code is affected by noise. Repeat it many times (like the loop) or measure several runs.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "time.time() gives the wall-clock time and can jump if the system clock changes; perf_counter is the right tool for durations.",
+  "The timeit module (beyond the video) repeats code many times automatically for more reliable results."
+ ],
+ "guided": [
+  {
+   "prompt": "Complete the elapsed-time line.",
+   "starter": "import time\n\nstart_time = time.perf_counter()\nfor i in range(100_000):\n    pass\nend_time = time.perf_counter()\n\nelapsed_time = ___\nprint(f\"Elapsed time: {elapsed_time:.1f} seconds\")",
+   "solution": "import time\n\nstart_time = time.perf_counter()\nfor i in range(100_000):\n    pass\nend_time = time.perf_counter()\n\nelapsed_time = end_time - start_time\nprint(f\"Elapsed time: {elapsed_time:.1f} seconds\")",
+   "hint": "How much time has passed between the two readings?",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "True",
+   "code": "import time\nstart_time = time.perf_counter()\nend_time = time.perf_counter()\nprint(end_time - start_time >= 0)"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "6.8 seconds",
+   "code": "elapsed_time = 6.7891\nprint(f\"{elapsed_time:.1f} seconds\")"
+  },
+  {
+   "kind": "concept",
+   "question": "Why can't you use a single time.perf_counter() value as a duration?",
+   "answer": "It returns an arbitrary point in time. Only the difference between two readings (end - start) tells you how long something took.",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "start = perf_counter() before, end = perf_counter() after.",
+  "elapsed = end - start, in seconds.",
+  "Format with :.1f (or more decimals for short code).",
+  "Timings vary: compare under the same conditions."
+ ],
+ "cards": [
+  {
+   "kind": "concept",
+   "front": "Which function does the video use to measure execution time?",
+   "back": "time.perf_counter(), called before and after the code.",
+   "code": null,
+   "id": "py071-c1"
+  },
+  {
+   "kind": "syntax",
+   "front": "Compute and print elapsed time with 1 decimal.",
+   "back": "elapsed_time = end_time - start_time\nprint(f\"Elapsed time: {elapsed_time:.1f} seconds\")",
+   "code": null,
+   "id": "py071-c2"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "0.06",
+   "code": "elapsed_time = 0.0612\nprint(f\"{elapsed_time:.2f}\")",
+   "id": "py071-c3"
+  },
+  {
+   "kind": "debug",
+   "front": "Why is the elapsed time negative?",
+   "back": "The subtraction is the wrong way round. Use end_time - start_time.",
+   "code": "elapsed_time = start_time - end_time",
+   "id": "py071-c4"
+  },
+  {
+   "kind": "explain",
+   "front": "Why does measuring 100 million loop iterations take seconds even though the loop body is just pass?",
+   "back": "Each iteration still has overhead (advancing range, assigning i); 100 million small costs add up.",
+   "code": null,
+   "id": "py071-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "You want to know if your new sorting function is faster than sorted(). What do you do?",
+   "back": "Time both with perf_counter on the same data (ideally several runs) and compare the elapsed times.",
+   "code": null,
+   "id": "py071-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Time a loop",
+   "objective": "Use perf_counter before and after code.",
+   "prompt": "Measure how long the loop takes. Store `start_time`, `end_time` and `elapsed_time`, then print\n`Elapsed time: X.XXXX seconds` (4 decimals).",
+   "example_in": "(no input)",
+   "example_out": "Elapsed time: 0.0123 seconds",
+   "starter": "import time\n\n# start_time = ...\n\nfor i in range(100_000):\n    pass\n\n# end_time = ...\n# elapsed_time = ...",
+   "hints": [
+    "start_time = time.perf_counter()",
+    "elapsed_time = end_time - start_time",
+    "print(f\"Elapsed time: {elapsed_time:.4f} seconds\")"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Elapsed time: ",
+      " seconds"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "end_time >= start_time and abs(elapsed_time - (end_time - start_time)) < 1e-9 and isinstance(elapsed_time, float)",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "import time\n\nstart_time = time.perf_counter()\n\nfor i in range(100_000):\n    pass\n\nend_time = time.perf_counter()\nelapsed_time = end_time - start_time\nprint(f\"Elapsed time: {elapsed_time:.4f} seconds\")",
+   "explain": "The two perf_counter readings bracket the loop; their difference is the loop's duration.",
+   "id": "py071-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "A reusable measure()",
+   "objective": "Wrap timing in a function.",
+   "prompt": "Write `measure(func, value)` that calls func(value), times it with perf_counter, and returns a\ntuple `(result, elapsed_seconds)`.",
+   "example_in": "measure(sum, [1, 2, 3])",
+   "example_out": "(6, 1.2e-06)",
+   "starter": "import time\n\n\ndef measure(func, value):\n    return func(value), 0",
+   "hints": [
+    "start = time.perf_counter() before calling func(value).",
+    "Store the result, take the end time, return (result, end - start)."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "measure(sum, [1, 2, 3])[0] == 6 and measure(len, 'pizza')[0] == 5",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "isinstance(measure(sum, range(1000))[1], float) and measure(sum, range(1000))[1] >= 0",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "'perf_counter' in measure.__code__.co_names",
+     "name": "uses perf_counter",
+     "rand": null
+    }
+   ],
+   "solution": "import time\n\n\ndef measure(func, value):\n    start_time = time.perf_counter()\n    result = func(value)\n    end_time = time.perf_counter()\n    return result, end_time - start_time",
+   "explain": "Functions can be passed as arguments, so one measure() can time any single-argument function.",
+   "id": "py071-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Which is faster?",
+   "objective": "Time two approaches and report the winner.",
+   "prompt": "Write `loop_total(n)` (adds 0..n-1 with a for loop) and `compare(n)` which times\nloop_total(n) and sum(range(n)) and returns `\"loop\"` or `\"sum\"` (whichever took less time).\nPrint `Faster: <winner>` for n = 1_000_000.",
+   "example_in": "compare(1_000_000)",
+   "example_out": "'sum'",
+   "starter": "import time\n\n\ndef loop_total(n):\n    pass\n\n\ndef compare(n):\n    pass",
+   "hints": [
+    "loop_total: total = 0; for i in range(n): total += i; return total",
+    "Time each approach with its own start/end readings.",
+    "return \"loop\" if loop_time < sum_time else \"sum\""
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "loop_total(10) == 45 and loop_total(0) == 0",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "compare(10_000) in ('loop', 'sum')",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "'perf_counter' in compare.__code__.co_names",
+     "name": "uses perf_counter",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [
+      "Faster: "
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "import time\n\n\ndef loop_total(n):\n    total = 0\n    for i in range(n):\n        total += i\n    return total\n\n\ndef compare(n):\n    start_time = time.perf_counter()\n    loop_total(n)\n    loop_time = time.perf_counter() - start_time\n\n    start_time = time.perf_counter()\n    sum(range(n))\n    sum_time = time.perf_counter() - start_time\n\n    return \"loop\" if loop_time < sum_time else \"sum\"\n\n\nprint(f\"Faster: {compare(1_000_000)}\")",
+   "explain": "Both give the same total; timing shows the built-in sum() is usually faster than a Python-level loop.",
+   "id": "py071-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "A @timer decorator",
+   "objective": "Combine decorators (lesson 61) with perf_counter.",
+   "prompt": "Write a decorator `timer` that runs the function, prints `<function name> took X.XXXX seconds`\nand returns the function's result unchanged. Decorate `slow_add(a, b)` with it.",
+   "example_in": "slow_add(2, 3)",
+   "example_out": "slow_add took 0.0012 seconds\n(returns 5)",
+   "starter": "import time\n\n\ndef timer(func):\n    return func\n\n\n@timer\ndef slow_add(a, b):\n    for i in range(100_000):\n        pass\n    return a + b\n\n\nprint(slow_add(2, 3))",
+   "hints": [
+    "Inside timer, define wrapper(*args, **kwargs) and return wrapper.",
+    "In wrapper: start, result = func(*args, **kwargs), end, print, return result.",
+    "func.__name__ gives \"slow_add\"."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "slow_add took ",
+      " seconds",
+      "5"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "slow_add(10, 20) == 30",
+     "name": "result passes through",
+     "rand": null
+    }
+   ],
+   "solution": "import time\n\n\ndef timer(func):\n    def wrapper(*args, **kwargs):\n        start_time = time.perf_counter()\n        result = func(*args, **kwargs)\n        end_time = time.perf_counter()\n        print(f\"{func.__name__} took {end_time - start_time:.4f} seconds\")\n        return result\n    return wrapper\n\n\n@timer\ndef slow_add(a, b):\n    for i in range(100_000):\n        pass\n    return a + b\n\n\nprint(slow_add(2, 3))",
+   "explain": "The wrapper brackets the real call with two perf_counter readings, so any decorated function reports its own execution time.",
+   "id": "py071-e4"
+  }
+ ],
+ "video": {
+  "number": 71,
+  "id": "FblABqaKz_U",
+  "duration": 181,
+  "title": "How to measure EXECUTION TIME in Python",
+  "url": "https://www.youtube.com/watch?v=FblABqaKz_U&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "071_how-to-measure-execution-time-in-python",
+ "notebook": "notebooks/python/071_how-to-measure-execution-time-in-python.ipynb",
+ "phase": "p1",
+ "module": "p1m6",
+ "module_title": "Advanced Python & libraries"
+}

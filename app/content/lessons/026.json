@@ -1,0 +1,325 @@
+{
+ "number": 26,
+ "summary": "Concession stand: a menu dictionary (item → price), an empty cart list and a total.\nPrint the menu with `for key, value in menu.items()` using f\"{key:10}: ${value:.2f}\",\nloop with while True asking for an item (q quits, .lower()), append only items where\n`menu.get(food) is not None`, then print the cart and add up\n`total += menu.get(food)`, displaying `Total is: ${total:.2f}`.",
+ "objectives": [
+  "Use a dictionary as a price lookup table",
+  "Validate input against dictionary keys",
+  "Format a menu with width and precision specifiers",
+  "Compute a total by looking up each cart item"
+ ],
+ "why": "Combining a dict (catalogue) with a list (orders) is the skeleton of every shop, inventory\nand point-of-sale system.",
+ "terms": [],
+ "concepts": [
+  {
+   "term": "Lookup table",
+   "text": "menu[\"pizza\"] (or menu.get(\"pizza\")) gives the price directly."
+  },
+  {
+   "term": "Validation with get",
+   "text": "menu.get(food) is not None → the item exists on the menu."
+  },
+  {
+   "term": "Formatted menu",
+   "text": "f\"{key:10}: ${value:.2f}\" aligns names in 10 characters and shows money with 2 decimals."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Concession stand",
+   "code": "menu = {\"pizza\": 3.00, \"nachos\": 4.50, \"popcorn\": 6.00, \"fries\": 2.50,\n        \"chips\": 1.00, \"pretzel\": 3.50, \"soda\": 3.00, \"lemonade\": 4.25}\ncart = []\ntotal = 0\n\nprint(\"--------- MENU ---------\")\nfor key, value in menu.items():\n    print(f\"{key:10}: ${value:.2f}\")\nprint(\"------------------------\")\n\nwhile True:\n    food = input(\"Select an item (q to quit): \").lower()\n    if food == \"q\":\n        break\n    elif menu.get(food) is not None:\n        cart.append(food)\n\nprint(\"------ YOUR ORDER ------\")\nfor food in cart:\n    total += menu.get(food)\n    print(food, end=\" \")\nprint()\nprint(f\"Total is: ${total:.2f}\")",
+   "explain": "potato isn't on the menu, so it never enters the cart.",
+   "stdin": [
+    "popcorn",
+    "pretzel",
+    "soda",
+    "potato",
+    "q"
+   ],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "for k, v in menu.items():",
+   "meaning": "Print a menu"
+  },
+  {
+   "code": "f\"{k:10}: ${v:.2f}\"",
+   "meaning": "Aligned price line"
+  },
+  {
+   "code": "menu.get(x) is not None",
+   "meaning": "Is x on the menu?"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Appending invalid items and crashing later.",
+   "fix": "total += menu.get('potato') is total += None → TypeError. Validate before appending.",
+   "code": null
+  },
+  {
+   "mistake": "Forgetting .lower() on input.",
+   "fix": "\"Pizza\" isn't a key; keys are lowercase.",
+   "code": null
+  },
+  {
+   "mistake": "Using `if menu.get(food):` with free items.",
+   "fix": "A price of 0 is falsy. `is not None` (or `food in menu`) is safer.",
+   "code": null
+  }
+ ],
+ "accuracy": [],
+ "guided": [
+  {
+   "prompt": "Only add the item to cart if it's on the menu.",
+   "starter": "menu = {\"soda\": 3.0}\ncart = []\nfood = \"soda\"\nif ___ in menu:\n    cart.___(food)\nprint(cart)",
+   "solution": "menu = {\"soda\": 3.0}\ncart = []\nfood = \"soda\"\nif food in menu:\n    cart.append(food)\nprint(cart)",
+   "hint": "`in` on a dict checks keys.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "pizza    : $3.00",
+   "code": "print(f\"{'pizza':9}: ${3:.2f}\")"
+  },
+  {
+   "kind": "concept",
+   "question": "Why store the cart as a list of names rather than prices?",
+   "answer": "You can print what was ordered and still look up each price in the menu dict when totalling.",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "Dict = catalogue, list = order.",
+  "Validate keys with get()/in before using them.",
+  "Format specifiers make tables readable."
+ ],
+ "cards": [
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "True False",
+   "code": "menu = {\"soda\": 3.0}\nprint(\"soda\" in menu, \"potato\" in menu)",
+   "id": "py026-c1"
+  },
+  {
+   "kind": "debug",
+   "front": "Why TypeError when totalling?",
+   "back": "An item not on the menu was appended; menu.get returns None and total += None fails. Validate before appending.",
+   "code": null,
+   "id": "py026-c2"
+  },
+  {
+   "kind": "syntax",
+   "front": "Print 'soda' padded to 10 chars followed by its price with 2 decimals.",
+   "back": "f\"{'soda':10}: ${3:.2f}\"",
+   "code": null,
+   "id": "py026-c3"
+  },
+  {
+   "kind": "apply",
+   "front": "How would you let users order a quantity (e.g. 3 sodas)?",
+   "back": "Store quantities in a dict cart {item: qty}; total += menu[item] * qty.",
+   "code": null,
+   "id": "py026-c4"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Order total",
+   "objective": "Rebuild the concession stand.",
+   "prompt": "menu = {\"pizza\": 3.00, \"nachos\": 4.50, \"popcorn\": 6.00, \"soda\": 3.00}.\nRead items until q (case-insensitive), ignoring items not on the menu.\nPrint the ordered items on one line and then `Total is: $<total:.2f>`.",
+   "example_in": "popcorn\nSODA\npotato\nq",
+   "example_out": "popcorn soda \nTotal is: $9.00",
+   "starter": "menu = {\"pizza\": 3.00, \"nachos\": 4.50, \"popcorn\": 6.00, \"soda\": 3.00}\ncart = []\ntotal = 0",
+   "hints": [
+    "food = input(...).lower()",
+    "elif menu.get(food) is not None: cart.append(food)",
+    "total += menu.get(food) for each item in cart"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "popcorn",
+      "SODA",
+      "potato",
+      "q"
+     ],
+     "expect": [
+      "popcorn soda",
+      "Total is: $9.00"
+     ],
+     "absent": [
+      "potato"
+     ],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "Q"
+     ],
+     "expect": [
+      "Total is: $0.00"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "menu = {\"pizza\": 3.00, \"nachos\": 4.50, \"popcorn\": 6.00, \"soda\": 3.00}\ncart = []\ntotal = 0\nwhile True:\n    food = input(\"Select an item (q to quit): \").lower()\n    if food == \"q\":\n        break\n    elif menu.get(food) is not None:\n        cart.append(food)\nfor food in cart:\n    total += menu.get(food)\n    print(food, end=\" \")\nprint()\nprint(f\"Total is: ${total:.2f}\")",
+   "explain": "Validating at the moment of input keeps the cart clean, so the totalling loop can trust every item.",
+   "id": "py026-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Printed menu",
+   "objective": "Format a dictionary as an aligned table.",
+   "prompt": "Print the menu {\"pizza\": 3.0, \"nachos\": 4.5, \"lemonade\": 4.25} as lines of the form\nf\"{item:10}: ${price:.2f}\" between two lines of 20 dashes.",
+   "example_in": "(no input)",
+   "example_out": "--------------------\npizza     : $3.00\nnachos    : $4.50\nlemonade  : $4.25\n--------------------",
+   "starter": "menu = {\"pizza\": 3.0, \"nachos\": 4.5, \"lemonade\": 4.25}",
+   "hints": [
+    "\"-\" * 20 makes 20 dashes.",
+    "for item, price in menu.items():",
+    "f\"{item:10}: ${price:.2f}\""
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "--------------------\npizza     : $3.00\nnachos    : $4.50\nlemonade  : $4.25\n--------------------"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "menu = {\"pizza\": 3.0, \"nachos\": 4.5, \"lemonade\": 4.25}\nprint(\"-\" * 20)\nfor item, price in menu.items():\n    print(f\"{item:10}: ${price:.2f}\")\nprint(\"-\" * 20)",
+   "explain": "Width 10 pads every name to the same length so the colons line up.",
+   "id": "py026-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Quantities",
+   "objective": "Track quantities in a dict instead of a list.",
+   "prompt": "Same menu as the beginner exercise. Read items until q; count how many of each were\nordered. Print `<qty> x <item>` lines (in order of first order) and `Total is: $<total:.2f>`.",
+   "example_in": "soda\npizza\nsoda\nq",
+   "example_out": "2 x soda\n1 x pizza\nTotal is: $9.00",
+   "starter": "menu = {\"pizza\": 3.00, \"nachos\": 4.50, \"popcorn\": 6.00, \"soda\": 3.00}",
+   "hints": [
+    "cart = {} mapping item -> quantity",
+    "cart[food] = cart.get(food, 0) + 1",
+    "total += menu[item] * qty"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "soda",
+      "pizza",
+      "soda",
+      "q"
+     ],
+     "expect": [
+      "2 x soda",
+      "1 x pizza",
+      "Total is: $9.00"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "burger",
+      "q"
+     ],
+     "expect": [
+      "Total is: $0.00"
+     ],
+     "absent": [
+      "burger"
+     ],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "menu = {\"pizza\": 3.00, \"nachos\": 4.50, \"popcorn\": 6.00, \"soda\": 3.00}\ncart = {}\nwhile True:\n    food = input(\"Item (q to quit): \").lower()\n    if food == \"q\":\n        break\n    if food in menu:\n        cart[food] = cart.get(food, 0) + 1\ntotal = 0\nfor item, qty in cart.items():\n    print(f\"{qty} x {item}\")\n    total += menu[item] * qty\nprint(f\"Total is: ${total:.2f}\")",
+   "explain": "A dict counter compresses repeated orders into quantities — the same counting pattern as the word counter in lesson 25.",
+   "id": "py026-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Combo discount",
+   "objective": "Apply a business rule over the order data.",
+   "prompt": "Same as the problem exercise, but every pizza + soda PAIR gets $1.00 off\n(2 pizzas and 3 sodas = 2 pairs = $2.00 off). Print `Discount: $<d:.2f>` and\n`Total is: $<total:.2f>` (no item lines needed).",
+   "example_in": "pizza\npizza\nsoda\nsoda\nsoda\nq",
+   "example_out": "Discount: $2.00\nTotal is: $13.00",
+   "starter": "menu = {\"pizza\": 3.00, \"nachos\": 4.50, \"popcorn\": 6.00, \"soda\": 3.00}",
+   "hints": [
+    "Number of pairs = the smaller of the two quantities.",
+    "min(cart.get(\"pizza\", 0), cart.get(\"soda\", 0))",
+    "Subtract pairs * 1.00 from the total."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "pizza",
+      "pizza",
+      "soda",
+      "soda",
+      "soda",
+      "q"
+     ],
+     "expect": [
+      "Discount: $2.00",
+      "Total is: $13.00"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "nachos",
+      "q"
+     ],
+     "expect": [
+      "Discount: $0.00",
+      "Total is: $4.50"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "menu = {\"pizza\": 3.00, \"nachos\": 4.50, \"popcorn\": 6.00, \"soda\": 3.00}\ncart = {}\nwhile True:\n    food = input(\"Item (q to quit): \").lower()\n    if food == \"q\":\n        break\n    if food in menu:\n        cart[food] = cart.get(food, 0) + 1\ntotal = 0\nfor item, qty in cart.items():\n    total += menu[item] * qty\npairs = min(cart.get(\"pizza\", 0), cart.get(\"soda\", 0))\ndiscount = pairs * 1.00\nprint(f\"Discount: ${discount:.2f}\")\nprint(f\"Total is: ${total - discount:.2f}\")",
+   "explain": "Once quantities live in a dict, a rule like 'per pair' is just arithmetic on two lookups; get(..., 0) handles items that were never ordered.",
+   "id": "py026-e4"
+  }
+ ],
+ "video": {
+  "number": 26,
+  "id": "PbkIzW_70EI",
+  "duration": 490,
+  "title": "Python concession stand program",
+  "url": "https://www.youtube.com/watch?v=PbkIzW_70EI&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "026_python-concession-stand-program",
+ "notebook": "notebooks/python/026_python-concession-stand-program.ipynb",
+ "phase": "p1",
+ "module": "p1m3",
+ "module_title": "Collections & games"
+}

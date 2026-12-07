@@ -1,0 +1,377 @@
+{
+ "number": 53,
+ "summary": "Polymorphism (Greek for \"many forms\") means an object can take one of many forms. There are two ways\nto get it in Python: inheritance (an object can be treated as its parent type) and duck typing (next\nvideo). A Circle that inherits from Shape is both a circle and a shape, but not a square. The video\nmakes Shape abstract with an abstract area() method; Circle (3.14 × radius²), Square (side²) and\nTriangle (base × height × 0.5) implement it. A list `shapes` holds one of each, and a single loop calls\n`shape.area()` on every one. An unrelated Pizza class in the list raises AttributeError (no area). Once\nPizza inherits from Circle and passes its radius to `super().__init__(radius)`, it works: a pizza is a\npizza, a circle *and* a shape, three forms.",
+ "objectives": [
+  "Explain polymorphism and the two ways Python achieves it",
+  "Store different subclasses in one list and treat them all as the parent type",
+  "Call the same method on each object and get class-specific results",
+  "Make a new class fit an existing loop by inheriting from the right parent"
+ ],
+ "why": "Polymorphism lets you write code against a *general* type (any Shape) and have it work for types that\ndon't even exist yet. The loop never changes when you add a Hexagon class; that's what makes large\nprograms extensible.",
+ "terms": [
+  "polymorphism",
+  "many forms",
+  "abstract method",
+  "isinstance()",
+  "AttributeError"
+ ],
+ "concepts": [
+  {
+   "term": "Many forms",
+   "text": "A Circle object is a Circle and a Shape. A Pizza that inherits Circle is a Pizza, a Circle and a Shape. isinstance() is True for each of those forms."
+  },
+  {
+   "term": "One interface, many implementations",
+   "text": "Every Shape has area(), but each class calculates it differently. The loop just calls `shape.area()`; Python runs the right version for each object."
+  },
+  {
+   "term": "The abstract method guarantees it",
+   "text": "Because Shape.area is abstract, every concrete shape must implement it, so the loop can safely call it."
+  },
+  {
+   "term": "Fitting in",
+   "text": "Pizza(topping, radius) gets area() by inheriting Circle and passing the radius to super().__init__ — no new area code needed."
+  }
+ ],
+ "examples": [
+  {
+   "title": "One loop, many shapes",
+   "code": "from abc import ABC, abstractmethod\n\n\nclass Shape(ABC):\n    @abstractmethod\n    def area(self):\n        pass\n\n\nclass Circle(Shape):\n    def __init__(self, radius):\n        self.radius = radius\n\n    def area(self):\n        return 3.14 * self.radius ** 2\n\n\nclass Square(Shape):\n    def __init__(self, side):\n        self.side = side\n\n    def area(self):\n        return self.side ** 2\n\n\nclass Triangle(Shape):\n    def __init__(self, base, height):\n        self.base = base\n        self.height = height\n\n    def area(self):\n        return self.base * self.height * 0.5\n\n\nclass Pizza(Circle):\n    def __init__(self, topping, radius):\n        super().__init__(radius)\n        self.topping = topping\n\n\nshapes = [Circle(4), Square(5), Triangle(6, 7), Pizza(\"pepperoni\", 15)]\n\nfor shape in shapes:\n    print(f\"{shape.area()}cm²\")",
+   "explain": "The loop doesn't know or care which kind of shape it has. Each object answers area() in its own way.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Checking the forms with isinstance()",
+   "code": "from abc import ABC, abstractmethod\n\n\nclass Shape(ABC):\n    @abstractmethod\n    def area(self):\n        pass\n\n\nclass Circle(Shape):\n    def __init__(self, radius):\n        self.radius = radius\n\n    def area(self):\n        return 3.14 * self.radius ** 2\n\n\nclass Square(Shape):\n    def __init__(self, side):\n        self.side = side\n\n    def area(self):\n        return self.side ** 2\n\n\nclass Triangle(Shape):\n    def __init__(self, base, height):\n        self.base = base\n        self.height = height\n\n    def area(self):\n        return self.base * self.height * 0.5\n\n\nclass Pizza(Circle):\n    def __init__(self, topping, radius):\n        super().__init__(radius)\n        self.topping = topping\n\n\npizza = Pizza(\"pepperoni\", 15)\nprint(isinstance(pizza, Pizza))\nprint(isinstance(pizza, Circle))\nprint(isinstance(pizza, Shape))\nprint(isinstance(pizza, Square))",
+   "explain": "The pizza has three forms (Pizza, Circle, Shape) but is not a Square.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "for shape in shapes:\n    shape.area()",
+   "meaning": "Same call, class-specific behaviour"
+  },
+  {
+   "code": "isinstance(obj, Shape)",
+   "meaning": "Is obj a Shape (or a subclass of it)?"
+  },
+  {
+   "code": "class Pizza(Circle):",
+   "meaning": "Join an existing family of types"
+  },
+  {
+   "code": "super().__init__(radius)",
+   "meaning": "Let the parent store what it needs"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Putting an unrelated object in the list.",
+   "fix": "If it lacks area(), the loop crashes with AttributeError. Make it inherit from Shape (or a subclass).",
+   "code": null
+  },
+  {
+   "mistake": "Checking the type before every call.",
+   "fix": "`if type(shape) == Circle: ... elif ...` defeats polymorphism. Give each class its own method and just call it.",
+   "code": null
+  },
+  {
+   "mistake": "Re-implementing area() in Pizza.",
+   "fix": "It's already a Circle; inherit the formula and pass the radius up with super().",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "`type(x) == Circle` is False for a Pizza, while `isinstance(x, Circle)` is True. isinstance respects inheritance, which is usually what you want.",
+  "Polymorphism also appears in built-ins: len() works on strings, lists and dicts, and + adds numbers but joins strings. Same operation, many forms."
+ ],
+ "guided": [
+  {
+   "prompt": "Make the loop print every animal's sound: `Woof` then `Meow`.",
+   "starter": "class Animal:\n    def sound(self):\n        return \"...\"\n\n\nclass Dog(Animal):\n    def sound(self):\n        return \"Woof\"\n\n\nclass Cat(Animal):\n    def ___(self):\n        return \"Meow\"\n\n\nfor animal in [Dog(), Cat()]:\n    print(animal.___())",
+   "solution": "class Animal:\n    def sound(self):\n        return \"...\"\n\n\nclass Dog(Animal):\n    def sound(self):\n        return \"Woof\"\n\n\nclass Cat(Animal):\n    def sound(self):\n        return \"Meow\"\n\n\nfor animal in [Dog(), Cat()]:\n    print(animal.sound())",
+   "hint": "Every class uses the same method name; the loop calls that name.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "True\nTrue\nFalse",
+   "code": "class Shape:\n    pass\n\nclass Circle(Shape):\n    pass\n\nclass Pizza(Circle):\n    pass\n\np = Pizza()\nprint(isinstance(p, Circle))\nprint(isinstance(p, Shape))\nprint(type(p) == Circle)"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "25\n21.0",
+   "code": "class Square:\n    def __init__(self, side):\n        self.side = side\n    def area(self):\n        return self.side ** 2\n\nclass Triangle:\n    def __init__(self, base, height):\n        self.base = base\n        self.height = height\n    def area(self):\n        return self.base * self.height * 0.5\n\nfor s in [Square(5), Triangle(6, 7)]:\n    print(s.area())"
+  },
+  {
+   "kind": "concept",
+   "question": "What does 'polymorphism' mean, and what are Python's two ways to achieve it?",
+   "answer": "'Many forms': one object can be treated as several types. Through inheritance (a child is also its parent type) and through duck typing (any object with the needed methods works).",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "Polymorphism = many forms: a child object is also its parent type.",
+  "Write loops against the parent's interface (shape.area()).",
+  "Each subclass supplies its own implementation.",
+  "New classes join by inheriting, without changing existing code."
+ ],
+ "cards": [
+  {
+   "kind": "concept",
+   "front": "What does polymorphism mean?",
+   "back": "'Many forms': an object can be treated as more than one type, e.g. a Circle is also a Shape, so code written for Shapes works with it.",
+   "code": null,
+   "id": "py053-c1"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "50.24",
+   "code": "class Circle:\n    def __init__(self, radius):\n        self.radius = radius\n    def area(self):\n        return 3.14 * self.radius ** 2\n\nprint(Circle(4).area())",
+   "id": "py053-c2"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "True\nFalse",
+   "code": "class Shape:\n    pass\n\nclass Square(Shape):\n    pass\n\nprint(isinstance(Square(), Shape))\nprint(isinstance(Shape(), Square))",
+   "id": "py053-c3"
+  },
+  {
+   "kind": "debug",
+   "front": "The loop crashes with AttributeError: 'Pizza' object has no attribute 'area'. Fix it without writing a new area method.",
+   "back": "Make Pizza inherit from Circle and call super().__init__(radius) in its constructor.",
+   "code": "class Pizza:\n    def __init__(self, topping, radius):\n        self.topping = topping\n        self.radius = radius",
+   "id": "py053-c4"
+  },
+  {
+   "kind": "explain",
+   "front": "Why is `for shape in shapes: shape.area()` better than checking each object's type with if/elif?",
+   "back": "Each class knows its own formula. The loop never changes when new shapes are added, while an if/elif chain must be edited for every new type.",
+   "code": null,
+   "id": "py053-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "You add a Hexagon class. What does it need so the existing shapes loop keeps working?",
+   "back": "Inherit from Shape and implement area() (the abstract method makes sure you don't forget).",
+   "code": null,
+   "id": "py053-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Loop over the shapes",
+   "objective": "Call the same method on different objects.",
+   "prompt": "Using the classes provided, print the area of each shape in `shapes` followed by `cm²`:\n\n    50.24cm²\n    25cm²\n    21.0cm²",
+   "example_in": "(no input)",
+   "example_out": "50.24cm²\n25cm²\n21.0cm²",
+   "starter": "from abc import ABC, abstractmethod\n\n\nclass Shape(ABC):\n    @abstractmethod\n    def area(self):\n        pass\n\n\nclass Circle(Shape):\n    def __init__(self, radius):\n        self.radius = radius\n\n    def area(self):\n        return 3.14 * self.radius ** 2\n\n\nclass Square(Shape):\n    def __init__(self, side):\n        self.side = side\n\n    def area(self):\n        return self.side ** 2\n\n\nclass Triangle(Shape):\n    def __init__(self, base, height):\n        self.base = base\n        self.height = height\n\n    def area(self):\n        return self.base * self.height * 0.5\n\n\nclass Pizza(Circle):\n    def __init__(self, topping, radius):\n        super().__init__(radius)\n        self.topping = topping\n\n\nshapes = [Circle(4), Square(5), Triangle(6, 7)]",
+   "hints": [
+    "for shape in shapes:",
+    "print(f\"{shape.area()}cm²\")"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "50.24cm²",
+      "25cm²",
+      "21.0cm²"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "from abc import ABC, abstractmethod\n\n\nclass Shape(ABC):\n    @abstractmethod\n    def area(self):\n        pass\n\n\nclass Circle(Shape):\n    def __init__(self, radius):\n        self.radius = radius\n\n    def area(self):\n        return 3.14 * self.radius ** 2\n\n\nclass Square(Shape):\n    def __init__(self, side):\n        self.side = side\n\n    def area(self):\n        return self.side ** 2\n\n\nclass Triangle(Shape):\n    def __init__(self, base, height):\n        self.base = base\n        self.height = height\n\n    def area(self):\n        return self.base * self.height * 0.5\n\n\nclass Pizza(Circle):\n    def __init__(self, topping, radius):\n        super().__init__(radius)\n        self.topping = topping\n\n\nshapes = [Circle(4), Square(5), Triangle(6, 7)]\n\nfor shape in shapes:\n    print(f\"{shape.area()}cm²\")",
+   "explain": "The same expression shape.area() runs three different methods, chosen by each object's class.",
+   "id": "py053-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "A pizza is a circle",
+   "objective": "Make a class polymorphic by inheriting.",
+   "prompt": "The pizza breaks the loop. Make `Pizza(topping, radius)` inherit from Circle and use\nsuper() to store the radius, so the loop prints `706.5cm²` for it. Don't write an area()\nmethod in Pizza.",
+   "example_in": "(no input)",
+   "example_out": "50.24cm²\n706.5cm²",
+   "starter": "class Shape:\n    def area(self):\n        pass\n\n\nclass Circle(Shape):\n    def __init__(self, radius):\n        self.radius = radius\n\n    def area(self):\n        return 3.14 * self.radius ** 2\n\n\nclass Pizza:\n    def __init__(self, topping, radius):\n        self.topping = topping\n        self.radius = radius\n\n\npizza = Pizza(\"pepperoni\", 15)\nfor shape in [Circle(4), pizza]:\n    print(f\"{shape.area()}cm²\")",
+   "hints": [
+    "class Pizza(Circle):",
+    "Replace `self.radius = radius` with super().__init__(radius)."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "50.24cm²",
+      "706.5cm²"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "isinstance(pizza, Shape) and pizza.topping == 'pepperoni'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "'area' not in vars(Pizza)",
+     "name": "area is inherited",
+     "rand": null
+    }
+   ],
+   "solution": "class Shape:\n    def area(self):\n        pass\n\n\nclass Circle(Shape):\n    def __init__(self, radius):\n        self.radius = radius\n\n    def area(self):\n        return 3.14 * self.radius ** 2\n\n\nclass Pizza(Circle):\n    def __init__(self, topping, radius):\n        super().__init__(radius)\n        self.topping = topping\n\n\npizza = Pizza(\"pepperoni\", 15)\nfor shape in [Circle(4), pizza]:\n    print(f\"{shape.area()}cm²\")",
+   "explain": "As a Circle, Pizza inherits area(); super().__init__ stores the radius where Circle's area() expects it. The pizza now has three forms: Pizza, Circle and Shape.",
+   "id": "py053-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Shape statistics",
+   "objective": "Write functions that work for any Shape.",
+   "prompt": "Write two functions that work for **any** list of shapes:\n- `total_area(shapes)` returns the sum of all areas, rounded to 2 decimals\n- `largest(shapes)` returns the shape **object** with the biggest area",
+   "example_in": "[Circle(1), Square(3), Triangle(4, 5)]",
+   "example_out": "total_area → 22.14, largest → the Triangle",
+   "starter": "from abc import ABC, abstractmethod\n\n\nclass Shape(ABC):\n    @abstractmethod\n    def area(self):\n        pass\n\n\nclass Circle(Shape):\n    def __init__(self, radius):\n        self.radius = radius\n\n    def area(self):\n        return 3.14 * self.radius ** 2\n\n\nclass Square(Shape):\n    def __init__(self, side):\n        self.side = side\n\n    def area(self):\n        return self.side ** 2\n\n\nclass Triangle(Shape):\n    def __init__(self, base, height):\n        self.base = base\n        self.height = height\n\n    def area(self):\n        return self.base * self.height * 0.5\n\n\nclass Pizza(Circle):\n    def __init__(self, topping, radius):\n        super().__init__(radius)\n        self.topping = topping\n\n\ndef total_area(shapes):\n    return 0\n\n\ndef largest(shapes):\n    return shapes[0]\n\n\nshapes = [Circle(1), Square(3), Triangle(4, 5)]",
+   "hints": [
+    "total_area: add up shape.area() in a loop, then round(total, 2).",
+    "largest: remember the best shape so far; replace it when another has a bigger area.",
+    "(max(shapes, key=...) is a shortcut you'll meet in the lambda lesson.)"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "total_area(shapes) == 22.14",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "largest(shapes) is shapes[2]",
+     "name": "returns the triangle object",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "largest([Square(2), Circle(2)]).radius == 2",
+     "name": "works for any mix",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "total_area([]) == 0",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "from abc import ABC, abstractmethod\n\n\nclass Shape(ABC):\n    @abstractmethod\n    def area(self):\n        pass\n\n\nclass Circle(Shape):\n    def __init__(self, radius):\n        self.radius = radius\n\n    def area(self):\n        return 3.14 * self.radius ** 2\n\n\nclass Square(Shape):\n    def __init__(self, side):\n        self.side = side\n\n    def area(self):\n        return self.side ** 2\n\n\nclass Triangle(Shape):\n    def __init__(self, base, height):\n        self.base = base\n        self.height = height\n\n    def area(self):\n        return self.base * self.height * 0.5\n\n\nclass Pizza(Circle):\n    def __init__(self, topping, radius):\n        super().__init__(radius)\n        self.topping = topping\n\n\ndef total_area(shapes):\n    total = 0\n    for shape in shapes:\n        total += shape.area()\n    return round(total, 2)\n\n\ndef largest(shapes):\n    best = shapes[0]\n    for shape in shapes:\n        if shape.area() > best.area():\n            best = shape\n    return best\n\n\nshapes = [Circle(1), Square(3), Triangle(4, 5)]",
+   "explain": "Neither function mentions Circle, Square or Triangle. They only rely on every Shape having area(), so they'll keep working for shapes added later.",
+   "id": "py053-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Rectangles and squares",
+   "objective": "Use inheritance between concrete shapes and extend the abstract interface.",
+   "prompt": "Extend the family:\n- `Shape` gets a second abstract method, `perimeter()`\n- add `Rectangle(width, height)` with area and perimeter\n- `Square(side)` becomes a **Rectangle** with equal sides: call `super().__init__(side, side)`\n  and don't write area() or perimeter() in it\n- `Circle(radius)`: perimeter is 2 × 3.14 × radius",
+   "example_in": "Square(3).perimeter()",
+   "example_out": "12",
+   "starter": "from abc import ABC, abstractmethod\n\n\nclass Shape(ABC):\n    @abstractmethod\n    def area(self):\n        pass\n\n\nclass Circle(Shape):\n    def __init__(self, radius):\n        self.radius = radius\n\n    def area(self):\n        return 3.14 * self.radius ** 2\n\n\nclass Square(Shape):\n    def __init__(self, side):\n        self.side = side\n\n    def area(self):\n        return self.side ** 2",
+   "hints": [
+    "Add @abstractmethod def perimeter(self): pass to Shape. Now Circle must implement it too.",
+    "Rectangle: area = width * height, perimeter = 2 * (width + height).",
+    "class Square(Rectangle): with only __init__ calling super().__init__(side, side)."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "raises(TypeError, Shape)",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "Rectangle(2, 5).area() == 10 and Rectangle(2, 5).perimeter() == 14",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "Square(3).area() == 9 and Square(3).perimeter() == 12",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "isinstance(Square(3), Rectangle) and isinstance(Square(3), Shape)",
+     "name": "a square is a rectangle",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "'area' not in vars(Square) and 'perimeter' not in vars(Square)",
+     "name": "Square inherits the formulas",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "Circle(1).perimeter() == 6.28 and Circle(1).area() == 3.14",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "from abc import ABC, abstractmethod\n\n\nclass Shape(ABC):\n    @abstractmethod\n    def area(self):\n        pass\n\n    @abstractmethod\n    def perimeter(self):\n        pass\n\n\nclass Circle(Shape):\n    def __init__(self, radius):\n        self.radius = radius\n\n    def area(self):\n        return 3.14 * self.radius ** 2\n\n    def perimeter(self):\n        return 2 * 3.14 * self.radius\n\n\nclass Rectangle(Shape):\n    def __init__(self, width, height):\n        self.width = width\n        self.height = height\n\n    def area(self):\n        return self.width * self.height\n\n    def perimeter(self):\n        return 2 * (self.width + self.height)\n\n\nclass Square(Rectangle):\n    def __init__(self, side):\n        super().__init__(side, side)",
+   "explain": "A square really is a rectangle whose sides are equal, so it inherits both formulas and only adapts the constructor. The new abstract perimeter() forces every shape, including the old Circle, to support it.",
+   "id": "py053-e4"
+  }
+ ],
+ "video": {
+  "number": 53,
+  "id": "tHN8I_4FIt8",
+  "duration": 486,
+  "title": "Learn polymorphism in 8 minutes!",
+  "url": "https://www.youtube.com/watch?v=tHN8I_4FIt8&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "053_polymorphism",
+ "notebook": "notebooks/python/053_polymorphism.ipynb",
+ "phase": "p1",
+ "module": "p1m5",
+ "module_title": "Object-oriented programming"
+}

@@ -1,0 +1,343 @@
+{
+ "number": 58,
+ "summary": "A static method belongs to a class rather than to any object created from it. Instance methods\n(like get_info, which returns f\"{self.name} = {self.position}\") work on individual objects and take\nself. Static methods are best for general utility functions inside a class that don't need the\nclass's data. They're marked with the `@staticmethod` decorator and have no self parameter. The video's\n`Employee.is_valid_position(position)` checks with `in` whether a position is one of Manager,\nCashier, Cook or Janitor at the Krusty Krab. It's called on the class itself (`Employee.is_valid_position(\"Cook\")`\n→ True, \"Rocket Scientist\" → False) without creating any employee, whereas get_info is called on\nemployee objects.",
+ "objectives": [
+  "Write a static method with @staticmethod and no self",
+  "Call a static method on the class without creating an object",
+  "Choose between an instance method and a static method"
+ ],
+ "why": "Some helpers are related to a class but don't need any object: validating input, converting units,\nparsing text. Putting them in the class as static methods keeps them next to the code they serve.",
+ "terms": [
+  "static method",
+  "@staticmethod",
+  "instance method",
+  "utility function",
+  "decorator"
+ ],
+ "concepts": [
+  {
+   "term": "Instance methods",
+   "text": "Take self and work with one object's data: employee1.get_info()."
+  },
+  {
+   "term": "Static methods",
+   "text": "Marked with @staticmethod, no self. They can't see any object's attributes. Call them on the class: Employee.is_valid_position(\"Cook\")."
+  },
+  {
+   "term": "When to use one",
+   "text": "General utilities that relate to the class but need no instance or class data, like validating a job title."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Instance vs static",
+   "code": "class Employee:\n    def __init__(self, name, position):\n        self.name = name\n        self.position = position\n\n    def get_info(self):\n        return f\"{self.name} = {self.position}\"\n\n    @staticmethod\n    def is_valid_position(position):\n        valid_positions = [\"Manager\", \"Cashier\", \"Cook\", \"Janitor\"]\n        return position in valid_positions\n\n\nprint(Employee.is_valid_position(\"Cook\"))\nprint(Employee.is_valid_position(\"Rocket Scientist\"))\n\nemployee1 = Employee(\"Eugene\", \"Manager\")\nemployee2 = Employee(\"Squidward\", \"Cashier\")\nemployee3 = Employee(\"SpongeBob\", \"Cook\")\nprint(employee1.get_info())\nprint(employee2.get_info())\nprint(employee3.get_info())",
+   "explain": "is_valid_position works before any employee exists; get_info needs one.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "@staticmethod\ndef helper(x):",
+   "meaning": "Define a static method (no self)"
+  },
+  {
+   "code": "ClassName.helper(x)",
+   "meaning": "Call it on the class"
+  },
+  {
+   "code": "obj.method()",
+   "meaning": "Call an instance method on an object"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Adding self to a static method.",
+   "fix": "Static methods receive no automatic first argument; `def is_valid_position(self, position)` would expect two arguments.",
+   "code": null
+  },
+  {
+   "mistake": "Forgetting @staticmethod.",
+   "fix": "Called on an object, Python then passes the object as the first argument: employee1.is_valid_position(\"Cook\") puts employee1 in position and \"Cook\" is an extra argument → TypeError.",
+   "code": null
+  },
+  {
+   "mistake": "Using self.something inside a static method.",
+   "fix": "There's no self. If you need object data, it should be an instance method.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "Static methods can also be called through an object (employee1.is_valid_position(\"Cook\")), but calling them on the class makes it clear that no object is involved.",
+  "A plain function outside the class would work just as well; a static method is mainly about organisation."
+ ],
+ "guided": [
+  {
+   "prompt": "Make is_even a static method so `MathUtils.is_even(4)` prints `True`.",
+   "starter": "class MathUtils:\n    ___\n    def is_even(number):\n        return number % 2 == 0\n\n\nprint(MathUtils.is_even(4))",
+   "solution": "class MathUtils:\n    @staticmethod\n    def is_even(number):\n        return number % 2 == 0\n\n\nprint(MathUtils.is_even(4))",
+   "hint": "The decorator goes on the line above def.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "True\nFalse",
+   "code": "class Employee:\n    def __init__(self, name, position):\n        self.name = name\n        self.position = position\n\n    def get_info(self):\n        return f\"{self.name} = {self.position}\"\n\n    @staticmethod\n    def is_valid_position(position):\n        valid_positions = [\"Manager\", \"Cashier\", \"Cook\", \"Janitor\"]\n        return position in valid_positions\n\nprint(Employee.is_valid_position(\"Janitor\"))\nprint(Employee.is_valid_position(\"Pirate\"))"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "SpongeBob = Cook",
+   "code": "class Employee:\n    def __init__(self, name, position):\n        self.name = name\n        self.position = position\n\n    def get_info(self):\n        return f\"{self.name} = {self.position}\"\n\n    @staticmethod\n    def is_valid_position(position):\n        valid_positions = [\"Manager\", \"Cashier\", \"Cook\", \"Janitor\"]\n        return position in valid_positions\n\nprint(Employee(\"SpongeBob\", \"Cook\").get_info())"
+  },
+  {
+   "kind": "concept",
+   "question": "When should a method be static instead of an instance method?",
+   "answer": "When it doesn't need any object's data (no self): a general utility related to the class, such as validating or converting a value.",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "Instance methods: take self, work on one object.",
+  "Static methods: @staticmethod, no self, called on the class.",
+  "Use static methods for utilities that need no object data."
+ ],
+ "cards": [
+  {
+   "kind": "concept",
+   "front": "What is a static method?",
+   "back": "A method that belongs to the class, not to an object. It has no self parameter and is marked with @staticmethod.",
+   "code": null,
+   "id": "py058-c1"
+  },
+  {
+   "kind": "syntax",
+   "front": "Call the static method is_valid_position of Employee with \"Cook\".",
+   "back": "Employee.is_valid_position(\"Cook\")",
+   "code": null,
+   "id": "py058-c2"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "21.0",
+   "code": "class Convert:\n    @staticmethod\n    def double(x):\n        return x * 2\n\nprint(Convert.double(10.5))",
+   "id": "py058-c3"
+  },
+  {
+   "kind": "debug",
+   "front": "Why does employee1.is_valid_position(\"Cook\") raise TypeError?",
+   "back": "Without @staticmethod, Python passes employee1 as the first argument, so the call has one argument too many. Add @staticmethod.",
+   "code": "class Employee:\n    def is_valid_position(position):\n        return position in [\"Cook\"]",
+   "id": "py058-c4"
+  },
+  {
+   "kind": "explain",
+   "front": "Why can't a static method use self.name?",
+   "back": "Static methods aren't called on an object, so there is no self; they only see their own parameters.",
+   "code": null,
+   "id": "py058-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "Your Order class needs a helper that checks whether a coupon code is 8 characters. Static or instance method?",
+   "back": "Static: it needs only the code, not any order's data. @staticmethod def is_valid_coupon(code): return len(code) == 8",
+   "code": null,
+   "id": "py058-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Make it static",
+   "objective": "Use the @staticmethod decorator.",
+   "prompt": "`is_valid_position` should work both as `Employee.is_valid_position(\"Cook\")` and through an\nobject. Make it a static method.",
+   "example_in": "employee1.is_valid_position(\"Cook\")",
+   "example_out": "True",
+   "starter": "class Employee:\n    def __init__(self, name, position):\n        self.name = name\n        self.position = position\n\n    def get_info(self):\n        return f\"{self.name} = {self.position}\"\n\n    def is_valid_position(position):\n        valid_positions = [\"Manager\", \"Cashier\", \"Cook\", \"Janitor\"]\n        return position in valid_positions\n\n\nemployee1 = Employee(\"SpongeBob\", \"Cook\")\nprint(Employee.is_valid_position(\"Cook\"))\nprint(employee1.is_valid_position(\"Janitor\"))",
+   "hints": [
+    "Add a decorator line above def is_valid_position.",
+    "@staticmethod"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "True",
+      "True"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "isinstance(vars(Employee)['is_valid_position'], staticmethod)",
+     "name": "declared as a static method",
+     "rand": null
+    }
+   ],
+   "solution": "class Employee:\n    def __init__(self, name, position):\n        self.name = name\n        self.position = position\n\n    def get_info(self):\n        return f\"{self.name} = {self.position}\"\n\n    @staticmethod\n    def is_valid_position(position):\n        valid_positions = [\"Manager\", \"Cashier\", \"Cook\", \"Janitor\"]\n        return position in valid_positions\n\n\nemployee1 = Employee(\"SpongeBob\", \"Cook\")\nprint(Employee.is_valid_position(\"Cook\"))\nprint(employee1.is_valid_position(\"Janitor\"))",
+   "explain": "Without the decorator, calling through an object passes the object as an extra first argument. @staticmethod switches that off.",
+   "id": "py058-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Instance info",
+   "objective": "Write an instance method alongside a static one.",
+   "prompt": "Add an instance method `get_info()` that returns `\"Eugene = Manager\"` (name = position), and\nprint it for both employees.",
+   "example_in": "(no input)",
+   "example_out": "Eugene = Manager\nSquidward = Cashier",
+   "starter": "class Employee:\n    def __init__(self, name, position):\n        self.name = name\n        self.position = position\n\n    @staticmethod\n    def is_valid_position(position):\n        valid_positions = [\"Manager\", \"Cashier\", \"Cook\", \"Janitor\"]\n        return position in valid_positions\n\n\nemployee1 = Employee(\"Eugene\", \"Manager\")\nemployee2 = Employee(\"Squidward\", \"Cashier\")",
+   "hints": [
+    "Instance methods take self.",
+    "return f\"{self.name} = {self.position}\"",
+    "print(employee1.get_info())"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Eugene = Manager",
+      "Squidward = Cashier"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "class Employee:\n    def __init__(self, name, position):\n        self.name = name\n        self.position = position\n\n    def get_info(self):\n        return f\"{self.name} = {self.position}\"\n\n    @staticmethod\n    def is_valid_position(position):\n        valid_positions = [\"Manager\", \"Cashier\", \"Cook\", \"Janitor\"]\n        return position in valid_positions\n\n\nemployee1 = Employee(\"Eugene\", \"Manager\")\nemployee2 = Employee(\"Squidward\", \"Cashier\")\nprint(employee1.get_info())\nprint(employee2.get_info())",
+   "explain": "get_info needs one employee's data, so it's an instance method; is_valid_position doesn't, so it stays static.",
+   "id": "py058-e2"
+  },
+  {
+   "level": "problem",
+   "title": "A converter toolbox",
+   "objective": "Group utility functions as static methods.",
+   "prompt": "Write a class `Converter` with three static methods (results rounded to 1 decimal):\n- `c_to_f(celsius)` → celsius × 9/5 + 32\n- `f_to_c(fahrenheit)` → (fahrenheit − 32) × 5/9\n- `km_to_miles(km)` → km × 0.621371",
+   "example_in": "Converter.c_to_f(100)",
+   "example_out": "212.0",
+   "starter": "class Converter:\n    pass",
+   "hints": [
+    "Each method gets @staticmethod and takes only the value.",
+    "return round(celsius * 9 / 5 + 32, 1)"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "Converter.c_to_f(100) == 212.0 and Converter.c_to_f(-40) == -40.0",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "Converter.f_to_c(212) == 100.0 and Converter.f_to_c(50) == 10.0",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "Converter.km_to_miles(10) == 6.2",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "all(isinstance(vars(Converter)[m], staticmethod) for m in ('c_to_f', 'f_to_c', 'km_to_miles'))",
+     "name": "all static",
+     "rand": null
+    }
+   ],
+   "solution": "class Converter:\n    @staticmethod\n    def c_to_f(celsius):\n        return round(celsius * 9 / 5 + 32, 1)\n\n    @staticmethod\n    def f_to_c(fahrenheit):\n        return round((fahrenheit - 32) * 5 / 9, 1)\n\n    @staticmethod\n    def km_to_miles(km):\n        return round(km * 0.621371, 1)",
+   "explain": "None of these needs an object, so a Converter is never created; the class just groups related utilities under one name.",
+   "id": "py058-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Clean and validate",
+   "objective": "Use static helpers inside the constructor and from outside.",
+   "prompt": "Extend Employee with static methods:\n- `normalize(position)` returns the position stripped of spaces and in Title Case\n  (`\"  cook \"` → `\"Cook\"`)\n- `is_valid_position(position)` normalizes first, then checks the list\n- `parse(line)` turns `\"SpongeBob, cook\"` into the tuple `(\"SpongeBob\", \"Cook\")`\n\nThe constructor stores the **normalized** position.",
+   "example_in": "Employee.parse(\"SpongeBob, cook\")",
+   "example_out": "('SpongeBob', 'Cook')",
+   "starter": "class Employee:\n    def __init__(self, name, position):\n        self.name = name\n        self.position = position\n\n    def get_info(self):\n        return f\"{self.name} = {self.position}\"\n\n    @staticmethod\n    def is_valid_position(position):\n        valid_positions = [\"Manager\", \"Cashier\", \"Cook\", \"Janitor\"]\n        return position in valid_positions",
+   "hints": [
+    "normalize: return position.strip().title()",
+    "Inside the class, call static methods as Employee.normalize(...).",
+    "parse: name, position = line.split(\",\"), then return (name.strip(), Employee.normalize(position))"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "Employee.normalize('  cook ') == 'Cook'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "Employee.is_valid_position(' manager') and not Employee.is_valid_position('pilot')",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "Employee.parse('SpongeBob, cook') == ('SpongeBob', 'Cook')",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "Employee('Sandy', 'janitor ').position == 'Janitor'",
+     "name": "constructor normalizes",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "Employee('Sandy', 'janitor').get_info() == 'Sandy = Janitor'",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "class Employee:\n    def __init__(self, name, position):\n        self.name = name\n        self.position = Employee.normalize(position)\n\n    def get_info(self):\n        return f\"{self.name} = {self.position}\"\n\n    @staticmethod\n    def normalize(position):\n        return position.strip().title()\n\n    @staticmethod\n    def is_valid_position(position):\n        valid_positions = [\"Manager\", \"Cashier\", \"Cook\", \"Janitor\"]\n        return Employee.normalize(position) in valid_positions\n\n    @staticmethod\n    def parse(line):\n        name, position = line.split(\",\")\n        return (name.strip(), Employee.normalize(position))",
+   "explain": "Static helpers can be reused anywhere, including by the constructor and by each other. The cleaning rule lives in exactly one place.",
+   "id": "py058-e4"
+  }
+ ],
+ "video": {
+  "number": 58,
+  "id": "GZYWTm7JoWs",
+  "duration": 357,
+  "title": "Learn Python STATIC METHODS in 5 minutes!",
+  "url": "https://www.youtube.com/watch?v=GZYWTm7JoWs&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "058_static-methods",
+ "notebook": "notebooks/python/058_static-methods.ipynb",
+ "phase": "p1",
+ "module": "p1m5",
+ "module_title": "Object-oriented programming"
+}

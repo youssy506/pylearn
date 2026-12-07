@@ -1,0 +1,400 @@
+{
+ "number": 15,
+ "summary": "Format specifiers inside f-string placeholders: {value:flags}. Covered: decimal precision\n(.2f, .1f, .3f), width (:10), zero padding (:010), left/right/centre alignment (< > ^),\nshowing a sign (+) or a space for positives, the thousands separator (,), and combining\nflags such as {price:+,.2f}.",
+ "objectives": [
+  "Control decimal places with .Nf",
+  "Set a width and alignment for table-like output",
+  "Use zero-padding, sign and thousands separators",
+  "Combine several flags in one specifier"
+ ],
+ "why": "Raw floats look messy (12.340000000001) and columns don't line up. Format specifiers\nchange how a value is *displayed* without changing the value itself.",
+ "terms": [],
+ "concepts": [
+  {
+   "term": "Format spec",
+   "text": "After the value in a placeholder, a colon then flags: f\"{price:.2f}\"."
+  },
+  {
+   "term": ".2f",
+   "text": "Fixed-point with 2 decimals; rounds for display and pads zeros (12.3 -> 12.30)."
+  },
+  {
+   "term": "Width",
+   "text": ":10 reserves 10 characters. Numbers are right-aligned by default, strings left-aligned."
+  },
+  {
+   "term": "Alignment",
+   "text": "< left, > right, ^ centre. A 0 before the width pads numbers with zeros."
+  },
+  {
+   "term": "Sign & separator",
+   "text": "+ shows + for positives, a space leaves room for a sign; , adds thousands separators."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Precision and width",
+   "code": "price1 = 3.14159\nprice2 = -987.65\nprice3 = 12.34\nprint(f\"Price 1 is ${price1:.2f}\")\nprint(f\"Price 2 is ${price2:.2f}\")\nprint(f\"Price 3 is ${price3:.3f}\")\nprint(f\"|{price3:10}|{price3:010}|{price3:<10}|{price3:^10}|\")",
+   "explain": ".3f pads 12.34 to 12.340. Width 10 lines things up.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Signs and thousands",
+   "code": "price1 = 3000.14159\nprice2 = -9870.65\nprint(f\"{price1:+,.2f}\")\nprint(f\"{price2:+,.2f}\")\nprint(f\"{price1: }\")",
+   "explain": "Flags combine: sign, thousands separator, precision — in that order.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "{x:.2f}",
+   "meaning": "2 decimal places"
+  },
+  {
+   "code": "{x:10}",
+   "meaning": "Width 10"
+  },
+  {
+   "code": "{x:010}",
+   "meaning": "Zero-pad to width 10"
+  },
+  {
+   "code": "{x:<10} {x:>10} {x:^10}",
+   "meaning": "Left / right / centre"
+  },
+  {
+   "code": "{x:+}",
+   "meaning": "Always show sign"
+  },
+  {
+   "code": "{x:,}",
+   "meaning": "Thousands separator"
+  },
+  {
+   "code": "{x:+,.2f}",
+   "meaning": "Combined"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Thinking .2f changes the variable.",
+   "fix": "It only affects the text produced. The variable keeps full precision.",
+   "code": null
+  },
+  {
+   "mistake": "Wrong flag order like {x:.2f,}.",
+   "fix": "The order is [fill][align][sign][0][width][,][.precision][type], e.g. {x:>+10,.2f}.",
+   "code": null
+  },
+  {
+   "mistake": "Using .2f on a string.",
+   "fix": "f (fixed-point) only works on numbers: ValueError for strings.",
+   "code": null
+  }
+ ],
+ "accuracy": [],
+ "guided": [
+  {
+   "prompt": "Print 1234567.891 as 1,234,567.89",
+   "starter": "n = 1234567.891\nprint(f\"{n:___}\")",
+   "solution": "n = 1234567.891\nprint(f\"{n:,.2f}\")",
+   "hint": "Thousands separator, then precision.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "3.14|  3.1|0042",
+   "code": "x = 3.14159\nprint(f\"{x:.2f}|{x:5.1f}|{42:04}\")"
+  },
+  {
+   "kind": "concept",
+   "question": "Does f\"{price:.2f}\" round the variable price?",
+   "answer": "No. It formats the displayed text only; price is unchanged.",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "{value:spec} formats for display only.",
+  ".2f decimals, width, 0-pad, < > ^, +, , combine.",
+  "Great for money and aligned tables."
+ ],
+ "cards": [
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "12.30",
+   "code": "print(f\"{12.3:.2f}\")",
+   "id": "py015-c1"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "+1,000.00",
+   "code": "print(f\"{1000:+,.2f}\")",
+   "id": "py015-c2"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "   7\n0007\n(width 4: spaces by default, zeros with 04)",
+   "code": "print(f\"{7:4}\")\nprint(f\"{7:04}\")",
+   "id": "py015-c3"
+  },
+  {
+   "kind": "syntax",
+   "front": "Centre a word in 20 characters.",
+   "back": "f\"{word:^20}\"",
+   "code": null,
+   "id": "py015-c4"
+  },
+  {
+   "kind": "concept",
+   "front": "Default alignment for numbers vs strings when you give a width?",
+   "back": "Numbers right-aligned, strings left-aligned.",
+   "code": null,
+   "id": "py015-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "Print a price list where names take 10 characters and prices show 2 decimals.",
+   "back": "f\"{name:<10}${price:.2f}\"",
+   "code": null,
+   "id": "py015-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Money format",
+   "objective": "Display a float with exactly two decimals.",
+   "prompt": "Ask for a price and print `Price: $<price with 2 decimals>`.",
+   "example_in": "3.14159",
+   "example_out": "Price: $3.14",
+   "starter": "",
+   "hints": [
+    "float(input(...))",
+    "{price:.2f}",
+    "print(f\"Price: ${price:.2f}\")"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "3.14159"
+     ],
+     "expect": [
+      "Price: $3.14"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "12.3"
+     ],
+     "expect": [
+      "Price: $12.30"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "5"
+     ],
+     "expect": [
+      "Price: $5.00"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "price = float(input(\"Price: \"))\nprint(f\"Price: ${price:.2f}\")",
+   "explain": ".2f always shows exactly two decimals: it rounds 3.14159 and pads 12.3 and 5.",
+   "id": "py015-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Aligned receipt line",
+   "objective": "Use width and alignment to build columns.",
+   "prompt": "Ask for an item name and a price. Print one line: the name left-aligned in 10\ncharacters, then `$`, then the price right-aligned in 8 characters with 2 decimals.\ne.g. `pizza     $    5.99`",
+   "example_in": "pizza\n5.99",
+   "example_out": "pizza     $    5.99",
+   "starter": "",
+   "hints": [
+    "{name:<10}",
+    "{price:>8.2f}",
+    "Put the $ between them as plain text."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "pizza",
+      "5.99"
+     ],
+     "expect": [
+      "pizza     $    5.99"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "nachos",
+      "123.5"
+     ],
+     "expect": [
+      "nachos    $  123.50"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "name = input(\"Item: \")\nprice = float(input(\"Price: \"))\nprint(f\"{name:<10}${price:>8.2f}\")",
+   "explain": "Fixed widths make every line the same shape, which is how text tables line up.",
+   "id": "py015-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Big numbers",
+   "objective": "Combine separator, sign and precision.",
+   "prompt": "Ask for a balance change (float, may be negative). Print it with a sign, thousands separators and 2 decimals, e.g. `+1,234,567.80`.",
+   "example_in": "1234567.8",
+   "example_out": "+1,234,567.80",
+   "starter": "",
+   "hints": [
+    "Flags: + then , then .2f",
+    "{change:+,.2f}",
+    "Negative numbers show - automatically."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "1234567.8"
+     ],
+     "expect": [
+      "+1,234,567.80"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "-9870.654"
+     ],
+     "expect": [
+      "-9,870.65"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "0"
+     ],
+     "expect": [
+      "+0.00"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "change = float(input(\"Change: \"))\nprint(f\"{change:+,.2f}\")",
+   "explain": "The flags apply together in a fixed order: sign, grouping, precision.",
+   "id": "py015-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Zero-padded clock",
+   "objective": "Use zero padding to format times.",
+   "prompt": "Ask for hours, minutes and seconds (ints) and print them as `HH:MM:SS` with zero padding, e.g. 7, 5, 3 → `07:05:03`.",
+   "example_in": "7\n5\n3",
+   "example_out": "07:05:03",
+   "starter": "",
+   "hints": [
+    "Width 2 with zero padding: {h:02}",
+    "Three placeholders separated by colons.",
+    "print(f\"{h:02}:{m:02}:{s:02}\")"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "7",
+      "5",
+      "3"
+     ],
+     "expect": [
+      "07:05:03"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "12",
+      "30",
+      "45"
+     ],
+     "expect": [
+      "12:30:45"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "0",
+      "0",
+      "9"
+     ],
+     "expect": [
+      "00:00:09"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "h = int(input(\"Hours: \"))\nm = int(input(\"Minutes: \"))\ns = int(input(\"Seconds: \"))\nprint(f\"{h:02}:{m:02}:{s:02}\")",
+   "explain": "02 means 'width 2, pad with zeros'. You'll reuse exactly this in the countdown timer (lesson 20).",
+   "id": "py015-e4"
+  }
+ ],
+ "video": {
+  "number": 15,
+  "id": "FrvBwdAU2dQ",
+  "duration": 321,
+  "title": "Learn Python format specifiers in 5 minutes!",
+  "url": "https://www.youtube.com/watch?v=FrvBwdAU2dQ&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "015_format-specifiers",
+ "notebook": "notebooks/python/015_format-specifiers.ipynb",
+ "phase": "p1",
+ "module": "p1m2",
+ "module_title": "Strings & loops"
+}

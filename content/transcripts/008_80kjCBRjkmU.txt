@@ -1,0 +1,102 @@
+# 008 Python weight conversion exercise (https://youtu.be/80kjCBRjkmU)
+[00:00] Hey there, it's me again. In today's
+[00:02] topic, we're going to create a weight
+[00:04] converter program in Python. This is an
+[00:06] exercise that will follow up the lesson
+[00:09] on if statements. We'll convert pounds
+[00:11] to kilograms or kilograms to pounds. The
+[00:13] user is going to decide. We will begin
+[00:15] by creating a weight variable. We will
+[00:18] assign some user input.
+[00:20] Enter your weight.
+[00:23] We will convert this input into a
+[00:25] floating point number.
+[00:28] So add that cast.
+[00:29] Then we will ask for a unit. Is this
+[00:32] weight in kilograms or pounds?
+[00:35] Input
+[00:38] kilograms
+[00:39] or
+[00:41] pounds.
+[00:43] We want the user to type in either K for
+[00:45] kilograms or L for pounds.
+[00:49] And these are capital letters by the
+[00:50] way.
+[00:52] Using an if statement, let's first check
+[00:54] to see if our unit
+[00:56] is equal to a capital K. That means the
+[01:00] current weight is in kilograms. We need
+[01:02] to convert that weight to pounds.
+[01:06] Let's reassign weight equal to
+[01:10] our weight
+[01:12] times
+[01:13] 2.205.
+[01:16] Else if unit
+[01:19] is equal to L,
+[01:21] we need to convert to kilograms.
+[01:24] Weight equals weight
+[01:26] divided by 2.205.
+[01:30] Else the user did not type in something
+[01:32] that was valid.
+[01:33] Let's print
+[01:36] using an F string.
+[01:38] Unit
+[01:40] was not valid.
+[01:43] At the end of our program,
+[01:45] we will print the new weight. I'll use
+[01:47] an F string.
+[01:49] Your weight
+[01:51] is
+[01:54] our new weight after it's reassigned.
+[01:56] Now we need a unit of measurement. This
+[01:59] is what I'm thinking do. Within our if
+[02:01] and else if statements,
+[02:03] let's reassign our unit.
+[02:05] We're reassigning unit to be
+[02:08] lbs for pounds.
+[02:11] Else if
+[02:12] unit equals
+[02:15] kgs for kilograms.
+[02:18] In our results, we will display our new
+[02:21] unit.
+[02:22] Let's take a look.
+[02:24] Enter your weight. Actually, I'm just
+[02:26] going to make one change. I'm going to
+[02:27] add colon space.
+[02:30] There, that's much better.
+[02:32] Enter your weight.
+[02:35] Let's say I'm 180 lbs.
+[02:37] This is in pounds. I'll type capital L.
+[02:41] Your weight in kilograms is 81.63.
+[02:45] I think I'm going to round this.
+[02:47] I will enclose the weight variable
+[02:49] within a round function.
+[02:51] We will round to one decimal place.
+[02:54] Let's try this again.
+[02:56] Enter your weight. Maybe I'm 81 kgs.
+[02:59] I'll type K for kilograms.
+[03:02] Your weight is 178.6
+[03:05] lbs.
+[03:06] Let make sure that this else statement
+[03:08] works, too.
+[03:09] Enter your weight.
+[03:11] 180
+[03:13] pizzas.
+[03:14] Pizzas was not valid. So we're still
+[03:17] displaying our output. We would want to
+[03:19] avoid that if somebody doesn't type in a
+[03:21] valid unit.
+[03:23] So let's cut this line,
+[03:26] then paste each within the if and else
+[03:29] if statements.
+[03:31] When we exit the else statement, we're
+[03:32] not printing the output.
+[03:34] So let make sure that this works.
+[03:37] Enter your weight. I am 100 80 pizzas.
+[03:42] Pizza was not valid.
+[03:45] All right, everybody. Well, that is a
+[03:47] weight converter program in Python. I
+[03:49] thought this would be a helpful exercise
+[03:51] now that we have finished the section on
+[03:53] if statements. And yeah, that is a
+[03:55] weight converter program in Python.

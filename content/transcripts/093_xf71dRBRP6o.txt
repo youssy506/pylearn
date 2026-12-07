@@ -1,0 +1,165 @@
+# 093 Build a music player with Python! (https://youtu.be/xf71dRBRP6o)
+[00:00] What is going on everybody? In this video, I thought it'd be pretty fun to walk you through how to create an MP3 player using Python, assuming you have
+[00:07] some MP3 files to work with. I have a folder called music. And within it, I have a few MP3 files. If you do need
+[00:15] some MP3 files to work with, you can always go to YouTube's audio library and download some for non-commercial use. But here are a few songs that I picked.
+[00:24] Now, what I'm going to do is take my music folder. You can name it something else if you want to. And I will drag and drop it into my project folder.
+[00:34] The same one that contains my main Python file. Let's start off with some imports. We will import the OS module.
+[00:42] The OS module interacts with the operating system. We're also going to use Pygame. Import Pygame.
+[00:50] If Pygame is underlined red, you can hover over it, then click install package. Pygame. Pygame [clears throat] has a built-in audio mixer and it's
+[00:58] really convenient to use. Now, another option is within your terminal to install Pygame. You would type pip
+[01:06] install Pygame. But it looks like it has already worked. Now, when creating a program, I like to add the following
+[01:13] line of code. If dunder name is equal to a string of dunder main.
+[01:22] If so, we will call a main function, which we still need to declare. This line of code checks to see if we're
+[01:29] running our main Python file directly or if it's being imported as a module in another script. We're going to be running this file directly.
+[01:37] We need to define a function of main.
+[01:40] Define main. This is where we'll have our main body of code within the main function. What we'll do within the main
+[01:47] function first when we start our program we're going to initialize pygame audio mixer we will access pygame
+[01:56] access its mixer then call the init function to initialize it. Basically mixer is a pygame module for loading and
+[02:05] playing sounds. Now if you would like you can surround this with a try block.
+[02:11] Try and initialize the audio mixer. If we encounter an exception except pygame
+[02:19] error, we'll give it an alias as e. We'll print something like
+[02:27] audio initialization failed.
+[02:32] And we can print the error message too which we've named as e. Then we will return to exit the main function. Now,
+[02:42] if we were to run this within our output, we have a Pygame support prompt. This is kind of annoying. You can actually suppress it.
+[02:52] Here's how. After importing the operating system, but before importing Pygame, we can access the OS module.
+[03:02] Then access environment, which is shortened to E N VI O N
+[03:10] subscript operator pi game_hide support_prompt.
+[03:21] We will set this to a string of hide.
+[03:24] And that should hide that support prompt, which it does. Yeah, it's kind of annoying that you have to do this. I wish we didn't have that support prompt.
+[03:32] Anyways, our audio mixer is initialized.
+[03:36] What can we do now? I'm going to create a variable, a folder. It's going to contain a name, the name of our folder.
+[03:43] Mine is music, but yours might be something different depending on what you named it. Folder equals a string of music. If we're working with file paths, I can use this folder as a variable.
+[03:54] Now, we'll check to see if this folder doesn't exist. If so, we'll print a message. You can write the following.
+[04:03] Let me scroll down a little bit.
+[04:06] If not, access OS access path then call the is dur
+[04:15] function. Path is a module within the OS library. is dur returns true if the file
+[04:21] path we pass in exists. So if we were to take our variable folder and pass that
+[04:28] in. If this folder exists, then we'll return true. But we're using if not if
+[04:35] this folder doesn't exist, what do you want to do? We'll print a message. We'll print I'll use an fring
+[04:44] folder. Then insert the folder variable not found. I'll put this within single quotes too.
+[04:57] And then return to exit the main function up here. I do have a folder called music. Currently if I run this program, nothing happens, which is good.
+[05:08] But let's say that the folder doesn't exist or I misspel the string. music with an extra C.
+[05:17] Well, the folder of music with two C's wasn't found.
+[05:22] So, that's how you can use the is there function to check to see if a folder or directory exists. Now, within this folder, we have to get all the MP3
+[05:31] files. Here's how. This will be a list, a list of MP3 files. We'll name the list
+[05:39] mp3 files equals a list comprehension.
+[05:45] So with the list comprehension, I like to start with the for loop portion first. For every file in then we'll
+[05:54] access the library of os call the list dur function. Then pass in our folder.
+[06:03] list all the files within our folder.
+[06:07] But we'll add an if statement. If the file then call the function of ends with
+[06:16] ends with the file extension of MP3.
+[06:22] If so, return that file.
+[06:27] So basically we're saying for every file in this folder of music, if it's an MP3 file, which they are, return that file.
+[06:37] So just to test it, I'm going to print I will print my MP3 files.
+[06:44] And here they are. I have five MP3 files.
+[06:50] If there are no MP3 files, we can print a message. We'll say if not MP3 files.
+[06:58] If this list is empty, then let's print no
+[07:06] MP3 files found. Just temporarily, I'm going to move these MP3 files to my project folder.
+[07:16] I want this folder to be empty for testing purposes. All right, let's run this.
+[07:23] No MP3 files found. If our folder doesn't contain any MP3 files, we get this message. Let's put those files back.
+[07:35] Moving on to part two. We have a list of MP3 files. I will create a while loop.
+[07:41] While true. This will contain the main loop of our program. If we ever want to exit, we can break to break out of the
+[07:48] loop. Within my loop, I will print. I'll add some text decoration. Just a few asterisks.
+[07:57] MP3 player, a few asterisks again.
+[08:03] And then print my song list.
+[08:10] Here we're going to output all of our songs and we'll use the enumerate function for every index, song in enumerate.
+[08:22] So what the enumerate function does, enumerate returns an enumerate object.
+[08:27] It's an iterator. And when you get the next element in this sequence, it'll return a tpple. It'll return a number to enumerate something and the next item in
+[08:36] the sequence. So we're going to enumerate our MP3 files as well as a number which will serve as the index.
+[08:44] Normally it starts at zero but we'll set that to start at one. So pass in a keyword argument of start equals 1. Now
+[08:54] within this loop we'll use a print statement. We will print we'll use an fstring print the index
+[09:03] a period then insert the song the song name. So now when we run this then just
+[09:10] temporarily I'm going to break because currently we're stuck in an infinite loop with no way to escape. We'll put that in for testing purposes.
+[09:20] So when we run this we should get a list of our songs. I have five songs. Each of these songs is enumerated because we've
+[09:28] used the enumerate function. We have an index and a song name. Now, if we didn't use the enumerate function, it would look something like this.
+[09:40] For every song in MP3 files, output each song.
+[09:45] So, you could write it that way, but I like including those numbers, the index number. We'll need them later anyways.
+[09:52] Okay, let's no longer break. We're going to accept some user input.
+[09:58] We'll say choice input equals call the input function.
+[10:07] New line enter the song number to play. Or if the user wants to quit,
+[10:16] we'll say or capital Q to quit colon space.
+[10:26] Looks like I misspelled input. If the user wants to exit, we have to check to see if this variable is a capital Q. We
+[10:34] can use an if statement. If choice input dot call the upper function just in case they type in a lowercase Q we'll make it
+[10:43] uppercase is equal to a character of capital Q.
+[10:49] That means the user wants to quit. If so let's print a goodbye message
+[10:57] by and break to break out of the infinite loop. Okay let's test it.
+[11:06] MP3 player my song list. Enter the song number to play or Q to quit. You know what? I just want to quit. I will press Q. I can do lowercase Q or capital Q.
+[11:17] And we print by and we exit the program. Good. We can at least escape that loop.
+[11:24] Let's say the user doesn't type in a song number or the letter Q. Let's check to see if the choice input is not a digit.
+[11:34] If not choice input, we can check to see if this is a
+[11:41] digit. Call the is digit method where we will print enter a valid number.
+[11:54] Then we can use continue. Break will break out of the loop.
+[11:59] Continue will skip one cycle. If the user's choice is not a digit, do this.
+[12:06] We'll test it. Enter song number to play or Q to quit. Um, I'm going to type in P for pizza.
+[12:15] Enter a valid number. And then we have that prompt again. We have to enter something valid here. We'll choose a song number.
+[12:23] This will be a variable of choice.
+[12:26] Choice equals. Now our choice input it's a string because when you accept user input it's a string. We'll convert it to
+[12:34] be an integer using explicit type casting. So take your choice input and type cast it to an integer. Now take a
+[12:43] look at this. Let's say I want the first song number one that has an index of zero and the next song would have an
+[12:51] index of one. So on and so forth. We're going to subtract one from our choice input.
+[12:58] The song number doesn't match with the index number. By subtracting one, it will. We have to see if the numbered choice falls within that range of songs
+[13:07] that we have. within an if statement. If zero is less than or equal to our choice
+[13:16] and is it less than call the length function the length of our list of MP3 files.
+[13:26] I have five files within this list. So if my choice falls between zero and four, then we'll play a song. But if it's outside that range, we won't.
+[13:38] For now, I'm going to pass else. We're trying to play something outside of that range. We'll print invalid choice.
+[13:51] Let's test it.
+[13:53] We have song numbers 1 through 5. I'll play song number 42069.
+[14:00] Invalid choice. And we get our prompt again. Okay, let's type in something serious. I'll type in one.
+[14:08] Okay, nothing appears to happen. That's good. Here's where we'll play some music. So rather than pass, we're going
+[14:16] to call a function, but we still need to define that function. We're going to call a function of play music. We'll
+[14:23] pass in our folder as well as pass in our list of MP3 files.
+[14:31] subscript operator the numbered choice. So if choice is zero, we're passing in the first item
+[14:40] within our list. Or if choice was one, that would be the next item. So now we have to define this function of play music.
+[14:49] So scrolling back to the top before our main function, we can actually collapse this. We're going to define a function of play music.
+[15:00] We're passing in two arguments, folder and a song name.
+[15:10] The parameters will be folder, song name.
+[15:17] We'll combine them both folder and song name.
+[15:20] We'll name it file path equals access the library of OS
+[15:28] access the module of path. Then call the join function. We're going to join our folder and our song name.
+[15:39] Basically we're concatenating our folder name and our song name. It'll be a lot easier for us to work with these songs if we need to access them. For some
+[15:48] reason, if this file path doesn't exist, if not access the library of OS access
+[15:57] path, then call the exists function. If this file path doesn't exist because we're using not.
+[16:07] If this file path doesn't exist, we'll print
+[16:12] file not found. then return to return to our main function. Just temporarily for
+[16:21] testing purposes, let's take out not and say file found.
+[16:29] I would like the first song. I'll type in one, hit enter. File found. Okay, that's good.
+[16:37] So, we're checking if that file doesn't exist. So, undo those changes. At this point, we have a valid file path. We're
+[16:46] going to use Pygame audio mixer to load that file. We'll access Pygame,
+[16:54] then access our mixer, access music, then call the load function, then pass in that file path.
+[17:04] Then we're going to play that file after loading it. piameixer dot music.
+[17:13] Then call the play function to play it. We will print I'll use an fstring.
+[17:22] I'll add a new line. Now playing colon space. We will insert
+[17:30] our song name. We don't want to display the full file path when showing the song that we're playing. We're going to use the song name, not file path.
+[17:41] And then we'll add a few commands.
+[17:44] Print commands. A user is going to be able to pause,
+[17:51] capital P for pause, comma, space. We'll do capital R for resume.
+[18:00] Resume after pausing that is and S S for stop.
+[18:07] Okay, let's see if we can play a song.
+[18:10] Uh I will play song number how about four.
+[18:18] All right, it's working. And then we'll stop it by pressing this red square because we have no way to actually stop it yet.
+[18:29] All right, we'll create a loop. While true, we could do the following commands and just break if we want to exit. We
+[18:37] will assign a variable of command equals accept user input. Now for the
+[18:44] prompt. For the prompt I'm going to use a greater than sign space.
+[18:49] Then with our input we will call the upper function to make it uppercase in case the user types in one of these letters lowercase. We'll just convert it
+[18:58] to be uppercase to make it easy. So a user can pause resume and stop. We can use a few if statements for that. So
+[19:06] within our while loop if command is equal to a capital P
+[19:14] then pygame domixer domusic call the pause function to pause the
+[19:23] song and we'll print paused.
+[19:31] else if our command is equal to R they want to resume
+[19:40] and I'll just copy this line of code we're going to unpause
+[19:48] then print resumed
+[19:55] else if our command is s they want to Stop
+[20:03] pygame.mmixer domusic call the stop function.
+[20:08] Then we will print stopped and return. We need return so we can break out of this while loop.
+[20:23] Anything else is an invalid command.
+[20:26] else print invalid command.
+[20:34] And that should be everything. Let's test it.
+[20:43] Okay. MP3 player. My song list. Enter the number song to play. I'll start with one.
+[20:51] I'm going to pause. I'll press P.
+[20:54] The song is paused. I'll resume again by entering R.
+[21:02] Now I'm going to stop by pressing S. Okay. And we're back to the main menu.
+[21:08] I'll pick a different song. I'll pick number two. Oh yeah, that's my jam.
+[21:18] All right. Now I'm going to pause, then resume,
+[21:28] and then stop. Let's try number five.
+[21:38] Pause. Resume. Pause. Resume. Stop. And Q to quit.
+[21:48] Bye. All right, everybody. That is how you can create an MP3 player using Python.

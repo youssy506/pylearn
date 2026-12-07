@@ -1,0 +1,318 @@
+{
+ "number": 2,
+ "summary": "Variables as containers for values, and the four beginner data types: strings, integers,\nfloats and booleans. The video builds f-strings like f\"Hello {first_name}\", prints ages,\nquantities, prices, GPA and distances, and previews using a boolean in an if/else.",
+ "objectives": [
+  "Create variables with the assignment operator =",
+  "Recognise str, int, float and bool values",
+  "Insert variables into text with f-strings",
+  "Use a boolean variable to choose between two messages"
+ ],
+ "why": "Programs need to remember things: a name typed by a user, a running total, whether a user\nis logged in. A variable gives a value a name so you can reuse it. Data types matter because\nthey decide what you can do: you can do arithmetic with 25 but not with \"25\".",
+ "terms": [],
+ "concepts": [
+  {
+   "term": "Variable",
+   "text": "A name that refers to a value. `age = 25` makes the name age refer to 25. The variable then behaves like the value."
+  },
+  {
+   "term": "Assignment (=)",
+   "text": "Stores the value on the right in the name on the left. It is not 'equals' in the maths sense."
+  },
+  {
+   "term": "str",
+   "text": "A string: a series of characters in quotes. \"25\" is text, not a number."
+  },
+  {
+   "term": "int / float",
+   "text": "int = whole number (3, -7). float = number with a decimal portion (10.99, 3.2)."
+  },
+  {
+   "term": "bool",
+   "text": "Exactly True or False (capital T/F). Mostly used inside programs to make decisions."
+  },
+  {
+   "term": "f-string",
+   "text": "f\"...\" lets you put {expressions} inside text. f\"Hello {name}\" inserts the value of name."
+  }
+ ],
+ "examples": [
+  {
+   "title": "The four basic types",
+   "code": "first_name = \"Bro\"        # str\nage = 25                  # int\nprice = 10.99             # float\nis_student = True         # bool\n\nprint(f\"Hello {first_name}\")\nprint(f\"You are {age} years old\")\nprint(f\"The price is ${price}\")\nprint(f\"Are you a student?: {is_student}\")",
+   "explain": "Each {…} inside the f-string is replaced by the variable's value.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "A boolean choosing a message",
+   "code": "is_online = True\nif is_online:\n    print(\"You are online\")\nelse:\n    print(\"You are offline\")",
+   "explain": "You don't need `== True`; the boolean itself is the condition. Change it to False and run again.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Quotes change the meaning",
+   "code": "food = \"pizza\"\nprint(food)          # the value\nprint(\"food\")        # the literal word",
+   "explain": "Without quotes, food is a variable name. With quotes it is just the text 'food'.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "name = value",
+   "meaning": "Assign a value to a variable"
+  },
+  {
+   "code": "f\"Hi {name}\"",
+   "meaning": "f-string: insert a value into text"
+  },
+  {
+   "code": "True / False",
+   "meaning": "The two boolean values (capitalised)"
+  },
+  {
+   "code": "if flag:\\n    ...\\nelse:\\n    ...",
+   "meaning": "Choose code based on a boolean"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Putting the variable name in quotes when printing.",
+   "fix": "print(first_name), not print(\"first_name\").",
+   "code": "name = \"Ada\"\nprint(\"name\")   # prints: name"
+  },
+  {
+   "mistake": "Forgetting the f in an f-string.",
+   "fix": "Without f, the braces are printed literally.",
+   "code": "print(\"Hello {name}\")  # Hello {name}"
+  },
+  {
+   "mistake": "Writing true/false in lowercase.",
+   "fix": "Booleans are True and False.",
+   "code": "is_student = true   # NameError"
+  },
+  {
+   "mistake": "Storing a number in quotes, then doing maths with it.",
+   "fix": "age = 25, not age = \"25\". Quoted digits are text.",
+   "code": null
+  }
+ ],
+ "accuracy": [],
+ "guided": [
+  {
+   "prompt": "Fill in the blanks so the program prints `Ada is 36 years old`.",
+   "starter": "name = ___\nage = ___\nprint(f\"{___} is {___} years old\")",
+   "solution": "name = \"Ada\"\nage = 36\nprint(f\"{name} is {age} years old\")",
+   "hint": "Strings need quotes; integers don't. Inside the f-string, put the variable names in braces.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "Hi Sam, you have 3 items",
+   "code": "name = \"Sam\"\nitems = 3\nprint(f\"Hi {name}, you have {items} items\")"
+  },
+  {
+   "kind": "concept",
+   "question": "Which data type is each value? 7, \"7\", 7.0, True",
+   "answer": "int, str, float, bool",
+   "code": null
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "Hello {name}  — no f, so no substitution",
+   "code": "name = \"Bo\"\nprint(\"Hello {name}\")"
+  }
+ ],
+ "takeaways": [
+  "A variable is a named container for a value; = assigns.",
+  "Four starter types: str (text), int (whole), float (decimal), bool (True/False).",
+  "f-strings insert values: f\"…{variable}…\".",
+  "Booleans can be used directly as if-conditions."
+ ],
+ "cards": [
+  {
+   "kind": "concept",
+   "front": "What does `=` do in Python?",
+   "back": "It assigns: stores the value on the right under the name on the left. (Comparison is ==.)",
+   "code": null,
+   "id": "py002-c1"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "Total: 3",
+   "code": "quantity = 3\nprint(f\"Total: {quantity}\")",
+   "id": "py002-c2"
+  },
+  {
+   "kind": "debug",
+   "front": "Why does this print the braces literally?",
+   "back": "The f prefix is missing. Use f\"Hello {name}\".",
+   "code": "name = \"Ada\"\nprint(\"Hello {name}\")",
+   "id": "py002-c3"
+  },
+  {
+   "kind": "concept",
+   "front": "What data type is \"25\" and why does it matter?",
+   "back": "str (text). You can't do arithmetic with it until you convert it with int().",
+   "code": null,
+   "id": "py002-c4"
+  },
+  {
+   "kind": "apply",
+   "front": "Pick a type for: a price, a number of students, whether a store is open, a username.",
+   "back": "float, int, bool, str",
+   "code": null,
+   "id": "py002-c5"
+  },
+  {
+   "kind": "explain",
+   "front": "Why can you write `if is_online:` instead of `if is_online == True:`?",
+   "back": "An if needs something that is True or False. A bool variable already is one, so comparing it to True adds nothing.",
+   "code": null,
+   "id": "py002-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Profile card",
+   "objective": "Create variables of each type and print them with an f-string.",
+   "prompt": "Create these variables: name = \"Ada\", age = 36, gpa = 3.9, is_student = False.\nThen print exactly:\n\n    Ada is 36 years old\n    GPA: 3.9\n    Student: False",
+   "example_in": "(no input)",
+   "example_out": "Ada is 36 years old\nGPA: 3.9\nStudent: False",
+   "starter": "name = \"Ada\"\n# create age, gpa and is_student\n\n# print the three lines with f-strings",
+   "hints": [
+    "Numbers and booleans are written without quotes.",
+    "Use f-strings: f\"{name} is {age} years old\"",
+    "print(f\"GPA: {gpa}\")"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Ada is 36 years old",
+      "GPA: 3.9",
+      "Student: False"
+     ],
+     "absent": [],
+     "check": "type(age) is int and type(gpa) is float and type(is_student) is bool",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "name = \"Ada\"\nage = 36\ngpa = 3.9\nis_student = False\nprint(f\"{name} is {age} years old\")\nprint(f\"GPA: {gpa}\")\nprint(f\"Student: {is_student}\")",
+   "explain": "The test also checks the *types*, so age must be an int (no quotes), gpa a float and is_student a bool.",
+   "id": "py002-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Order summary",
+   "objective": "Combine several variables in one f-string.",
+   "prompt": "Given item = \"pizza\", quantity = 3 and price = 4.5, create a variable\ntotal = price * quantity and print:\n\n    You ordered 3 pizza(s)\n    Total: $13.5",
+   "example_in": "(no input)",
+   "example_out": "You ordered 3 pizza(s)\nTotal: $13.5",
+   "starter": "item = \"pizza\"\nquantity = 3\nprice = 4.5",
+   "hints": [
+    "Arithmetic works on variables just like on numbers.",
+    "total = price * quantity",
+    "print(f\"You ordered {quantity} {item}(s)\")"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "You ordered 3 pizza(s)",
+      "Total: $13.5"
+     ],
+     "absent": [],
+     "check": "total == 13.5",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "item = \"pizza\"\nquantity = 3\nprice = 4.5\ntotal = price * quantity\nprint(f\"You ordered {quantity} {item}(s)\")\nprint(f\"Total: ${total}\")",
+   "explain": "Variables behave like the values they hold, so price * quantity is 4.5 * 3 = 13.5. In the f-string, the $ is ordinary text placed before the {total} placeholder.",
+   "id": "py002-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Online status",
+   "objective": "Use a boolean to choose output.",
+   "prompt": "Create is_online = False and is_admin = True. Print `You are online` or\n`You are offline` depending on is_online, then on a new line print\n`Admin access` if is_admin is True, otherwise `Standard access`.",
+   "example_in": "(no input)",
+   "example_out": "You are offline\nAdmin access",
+   "starter": "is_online = False\nis_admin = True",
+   "hints": [
+    "You need two separate if/else blocks.",
+    "A boolean can be the whole condition: if is_online:",
+    "Remember the colon and indentation."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "You are offline",
+      "Admin access"
+     ],
+     "absent": [
+      "You are online",
+      "Standard"
+     ],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "is_online = False\nis_admin = True\nif is_online:\n    print(\"You are online\")\nelse:\n    print(\"You are offline\")\nif is_admin:\n    print(\"Admin access\")\nelse:\n    print(\"Standard access\")",
+   "explain": "Each if/else checks its own boolean independently. Because is_online is False the else branch runs; because is_admin is True the if branch runs.",
+   "id": "py002-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Swap two variables",
+   "objective": "Reason about what a variable holds after each assignment.",
+   "prompt": "Start with a = \"left\" and b = \"right\". Swap their values so that a holds \"right\"\nand b holds \"left\", then print `a=right b=left`.\nDon't just retype the strings: your swap must work for ANY two values.",
+   "example_in": "(no input)",
+   "example_out": "a=right b=left",
+   "starter": "a = \"left\"\nb = \"right\"\n# swap here\n\nprint(f\"a={a} b={b}\")",
+   "hints": [
+    "If you write a = b first, the original value of a is lost. Why?",
+    "Save one value in a temporary variable before overwriting it.",
+    "temp = a\na = b\nb = temp   (Python also allows a, b = b, a)"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "a=right b=left"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "a = \"left\"\nb = \"right\"\ntemp = a\na = b\nb = temp\nprint(f\"a={a} b={b}\")",
+   "explain": "Assignment overwrites. Keeping the old value of a in temp lets you restore it into b after a has been replaced. Python's a, b = b, a does the same in one line.",
+   "id": "py002-e4"
+  }
+ ],
+ "video": {
+  "number": 2,
+  "id": "7IoQ5BGkTJo",
+  "duration": 616,
+  "title": "Learn Python VARIABLES in 10 minutes!",
+  "url": "https://www.youtube.com/watch?v=7IoQ5BGkTJo&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "002_variables",
+ "notebook": "notebooks/python/002_variables.ipynb",
+ "phase": "p1",
+ "module": "p1m1",
+ "module_title": "First programs & decisions"
+}

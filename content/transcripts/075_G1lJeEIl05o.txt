@@ -1,0 +1,188 @@
+# 075 Learn Python generators in 8 minutes! (https://youtu.be/G1lJeEIl05o)
+[00:00] Yo, let's talk about generators in
+[00:02] Python. A generator is a function that
+[00:05] behaves like an iterator, meaning it can
+[00:08] be used in a for loop. Basically, with
+[00:10] generators, you can pause a function,
+[00:12] return a value, then resume that
+[00:14] function. Kind of like it's a pause
+[00:16] button. You can pause and unpause a
+[00:19] function. We use yield rather than
+[00:21] return. You can iterate without loading
+[00:24] everything into memory. This is great
+[00:26] for reading large files. Normally, with
+[00:28] a function, you use the return keyword
+[00:30] to return something. If we return a lot
+[00:33] of data, it can be overwhelming.
+[00:35] But, with the yield keyword, it acts
+[00:38] more as a drip faucet. We're receiving
+[00:40] that data one drip at a time. Let's go
+[00:43] over an example.
+[00:45] We'll create a function that will count.
+[00:47] It's going to behave as an iterator, but
+[00:49] it's not going to be a generator at
+[00:50] first. We will define a function to
+[00:54] count to a certain number,
+[00:58] which we will represent as n.
+[01:01] We'll create a list of numbers.
+[01:04] Numbers is an empty list.
+[01:06] And a local variable of count, which we
+[01:09] will set to one cuz we want to start
+[01:11] counting at one.
+[01:13] Within a while loop, while our count is
+[01:17] less than or equal to the number that we
+[01:19] want to count to, which we've stated as
+[01:22] n,
+[01:23] we will do the following.
+[01:25] Take our list of numbers and call the
+[01:28] append method. We will append the
+[01:32] current count.
+[01:33] And then we will increment count by one.
+[01:36] Count plus equals one.
+[01:39] This function will not be a generator
+[01:41] quite yet. We're going to return our
+[01:45] list of numbers.
+[01:47] Since we're returning a list,
+[01:50] this function would behave as an
+[01:52] iterator, so we can use it in a loop.
+[01:54] Let's accept some user input. We'll say
+[01:57] number equals
+[02:00] call the input function, then write a
+[02:02] prompt. Enter a number to count to.
+[02:08] And then we do need to type cast this as
+[02:10] a number. Let's type cast it as an
+[02:12] integer.
+[02:14] Now, with the for loop, for every
+[02:17] number, actually, let's change this to
+[02:19] n. I've already declared a variable as
+[02:22] number.
+[02:23] For every n, meaning number,
+[02:26] in
+[02:27] Now, we'll call this function of count
+[02:29] to, then pass in a number, our number
+[02:32] variable.
+[02:34] We will print each number as n.
+[02:39] Let's test it.
+[02:41] So, let's say I would like to count to
+[02:43] 10.
+[02:45] We get the numbers 1 through 10.
+[02:49] This function, it's behaving as an
+[02:51] iterator. We can use it in a for loop.
+[02:54] We'll receive a list of numbers, which
+[02:56] we iterate through.
+[02:57] But, there's one problem with using the
+[02:59] return keyword.
+[03:01] If we return a lot of data, it can
+[03:03] overload our memory. Let's count up to
+[03:06] like a kajillion.
+[03:09] This is going to take a while.
+[03:10] One eternity later. Okay, looks like
+[03:14] we've encountered a memory error.
+[03:18] And I'm going to terminate this program.
+[03:21] The problem is we're returning too much
+[03:23] data all at once. So, rather than just a
+[03:26] normal function, let's convert this
+[03:28] function to be a generator, so we can
+[03:30] receive these numbers just one at a
+[03:32] time, like it's a drip [clears throat]
+[03:33] faucet. Here are the changes I'm going
+[03:35] to make. Let's delete our list of
+[03:38] numbers.
+[03:39] We no longer need to append our numbers.
+[03:43] Delete the return statement.
+[03:46] Then, within this while loop, we'll use
+[03:48] that yield keyword. Yield the current
+[03:51] count. When we encounter yield, we'll
+[03:54] pause the function, return a value, and
+[03:57] then resume the function again and
+[03:58] continue it. Let's try this again.
+[04:01] Let's start by counting to 10.
+[04:05] Seems to work the same.
+[04:07] Now, let's count to like a kajillion
+[04:10] again.
+[04:12] Well, we can actually see the results.
+[04:16] They're incrementing one at a time.
+[04:18] But, it's still going to take forever,
+[04:20] though. But, you can at least see the
+[04:21] results.
+[04:24] Let's go over another example. We're
+[04:25] going to read a file using a generator.
+[04:28] We'll need some test text to work with.
+[04:30] Let's create a text file.
+[04:32] Just for some text to work with, I'm
+[04:34] going to pull up on Wikipedia the Lord
+[04:38] of the Rings, but pull up a page that
+[04:40] interests you.
+[04:42] I just need some sample text. I'm going
+[04:44] to copy the description of this book.
+[04:47] Uh that's good enough. All right, I'm
+[04:51] going to copy it. And then, somewhere on
+[04:54] my computer,
+[04:56] I'll choose my desktop for convenience.
+[04:58] I'm going to create a new text document.
+[05:02] I'll name it test.
+[05:05] And this is a txt file.
+[05:08] I will paste all that text, then I will
+[05:10] just do a little bit of formatting.
+[05:13] Just to make it look pretty.
+[05:20] All right, that's good enough for now.
+[05:23] I'm going to copy this file location.
+[05:25] We'll need it later. Right click, go to
+[05:28] properties.
+[05:29] Copy this location.
+[05:33] All right, let's get back to this.
+[05:37] We'll create a generator to read a file.
+[05:39] Define a function of read
+[05:43] file.
+[05:44] We'll pass in a file path.
+[05:50] To read a file, you can use with
+[05:54] call the open function,
+[05:56] pass in the file path.
+[06:00] Name it as file.
+[06:04] For every line in my file,
+[06:09] we will use the yield keyword.
+[06:12] Access line,
+[06:14] then call the strip function.
+[06:17] The strip function removes any unwanted
+[06:19] characters from the beginning and the
+[06:21] end of a string.
+[06:23] And that is our generator function.
+[06:26] Let's create a variable of file
+[06:29] _path
+[06:32] equals
+[06:34] within a string, paste that file
+[06:36] location, then include the file name,
+[06:39] including the extension.
+[06:41] My file was test, and the extension was
+[06:44] txt.
+[06:46] And then I'll want to be sure to use
+[06:48] double forward slashes.
+[06:55] All right.
+[06:57] Now, this function, it can be used in a
+[06:59] for loop. It's iterable.
+[07:02] For every line in call my function, my
+[07:05] generator, of read file, pass in my file
+[07:10] path.
+[07:12] And then we will print each line.
+[07:16] And now we should be able to read this
+[07:17] file line by line.
+[07:20] There we go.
+[07:22] Here's the Wikipedia page for the Lord
+[07:24] of the Rings. Now, it's still a small
+[07:26] file,
+[07:28] so a generator probably wasn't
+[07:30] necessary. But, if it was larger, well,
+[07:33] then a generator would work perfect.
+[07:35] But, that's how to use a generator to
+[07:37] read a file.
+[07:38] All right, everybody, those are
+[07:39] generators in Python. They're functions
+[07:41] that behave like an iterator, meaning
+[07:44] they can be used in a loop.
+[07:46] You pause a function, return a value,
+[07:48] then resume. One of the main benefits is
+[07:51] that you can iterate without loading
+[07:52] everything into memory, such as reading
+[07:55] large files.
+[07:56] And well, everybody, those are
+[07:58] generators in Python.

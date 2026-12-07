@@ -1,0 +1,174 @@
+# 053 Learn polymorphism in 8 minutes! (https://youtu.be/tHN8I_4FIt8)
+[00:00] What is going on everybody? So today I
+[00:02] got to talk about polymorphism in
+[00:04] Python. Polymorphism is a programming
+[00:06] concept. It's a Greek word that means to
+[00:09] have many forms or faces. Poly means
+[00:12] many. Morph means form. In programming,
+[00:15] an object can take one of many forms.
+[00:18] There's two ways to achieve
+[00:19] polymorphism. One is through
+[00:20] inheritance. An object could be treated
+[00:23] of the same type as a parent class.
+[00:26] There's also duct typing which we'll
+[00:28] talk about in the next topic. In this
+[00:30] video, we're more focused on
+[00:31] inheritance. What we'll do in this video
+[00:33] is create a class of shape. We'll write
+[00:37] pass as a placeholder. We will create a
+[00:40] class of circle which will inherit from
+[00:43] shape. Again writing pass
+[00:47] class square inherits from shape.
+[00:53] class triangle
+[00:56] which inherits from shape.
+[01:01] If I was to create a circle object,
+[01:03] circle equals circle.
+[01:06] Our circle identifies as a circle. And
+[01:09] since our circle class inherits from the
+[01:11] shape class, our circle is also
+[01:14] considered a shape. It has two forms.
+[01:16] It's a circle and it's a shape. But our
+[01:19] circle isn't a square or a triangle.
+[01:21] That could also apply to our square
+[01:23] class.
+[01:25] Our square is a square. Our square is
+[01:27] also considered a shape, but our square
+[01:29] is not a circle or a triangle. Those are
+[01:32] two possible forms for our square. It's
+[01:34] a square and a shape. So, let's say we
+[01:36] would like to create a list of shapes.
+[01:39] What do they all have in common? Well,
+[01:41] they're all shapes. A descriptive name
+[01:43] for this list would be shapes equals an
+[01:46] empty list. I will instantiate a circle
+[01:50] object, a square object,
+[01:53] and a triangle object.
+[01:57] Our circle is a circle and a shape. Our
+[02:00] square is a square and a shape. Our
+[02:02] triangle is a triangle and a shape. Each
+[02:05] of these objects has two forms or two
+[02:08] faces. Let's fill in some of these
+[02:10] classes. Let's say that with our shape
+[02:13] class, we will define an area method.
+[02:16] define area. I'm going to turn this into
+[02:19] an abstract method. I'll just write
+[02:21] pass. To work with abstract classes, we
+[02:24] need to import that. From ABC
+[02:28] import capital ABC as well as abstract
+[02:33] method preceding the area method, I will
+[02:36] add a decorator of abstract method. Our
+[02:39] circle, square, and triangle classes,
+[02:41] they're all considered shapes. They
+[02:43] inherit from this class. We need to
+[02:45] define an area method for each since
+[02:48] they're all considered a shape. Every
+[02:50] shape has an area with our class of
+[02:53] circle. Let's define a constructor.
+[02:56] Define init.
+[02:59] We will pass in one argument, a radius.
+[03:02] What is the radius of the circle? Assign
+[03:04] an attribute of radius equals the radius
+[03:08] we receive. Let's do this with square.
+[03:11] Define innit
+[03:14] one parameter the length of a side. self
+[03:19] do side equals side. Then triangle
+[03:24] define init.
+[03:28] We have two parameters base and height.
+[03:34] self.base
+[03:36] equals base.
+[03:38] self.height height
+[03:40] equals height.
+[03:42] All right. Now, let's finish defining
+[03:43] these area methods for each class.
+[03:47] We will return
+[03:51] 3.14
+[03:53] times
+[03:55] self.us
+[03:57] to the power of two.
+[03:59] So given a radius, that's how to
+[04:01] calculate the area of a circle. Then
+[04:04] with our square
+[04:07] define area
+[04:10] we will return
+[04:13] self do side to the power of two.
+[04:19] Then with our triangle
+[04:22] define area
+[04:26] return
+[04:28] self.base
+[04:30] time self.height height time 0.5.
+[04:36] Now we have to pass in some arguments.
+[04:38] For our circle, we need a radius. I'll
+[04:40] pick four. For the square, the length of
+[04:42] a side will be five. Then our triangle,
+[04:46] the base will be six. The height will be
+[04:48] seven. We're going to write a loop to
+[04:50] iterate through our shapes. for every
+[04:53] shape in shapes.
+[04:56] Then we're going to print
+[04:58] for every shape called the area method.
+[05:05] And that would give me these numbers.
+[05:08] If you would like, you can format the
+[05:10] output. I'll just use an F string.
+[05:16] I'll add centime squared.
+[05:25] Much better. What if we were to create a
+[05:28] class that's completely unrelated to
+[05:30] shapes?
+[05:32] I will create a class of pizza.
+[05:38] I will define a constructor.
+[05:41] To construct a pizza object, we need a
+[05:44] topping
+[05:46] and a radius. What is the radius of the
+[05:48] pizza?
+[05:50] self.
+[05:52] Equals topping
+[05:56] self.raius
+[05:58] equals radius.
+[06:00] Within my list of shapes, I'll add a
+[06:02] pizza object.
+[06:04] But I have to pass in a topping such as
+[06:07] pepperoni.
+[06:10] And what is the radius of the pizza?
+[06:12] Let's say 15 cm. So, our pizza, our
+[06:17] pizza class doesn't have an area method.
+[06:19] Here's what happens when I run this.
+[06:22] We get an attribute error. Pizza object
+[06:25] has no attribute area.
+[06:28] Our pizza object is considered a pizza,
+[06:31] but it is not considered a shape. It
+[06:33] does not inherit from the shape class at
+[06:36] the top here. You know what? A pizza is
+[06:38] circular. It could be considered a
+[06:40] circle. So, how about this? Let's take
+[06:43] the pizza class. it will inherit from
+[06:45] the circle class. And within our circle
+[06:48] class, we're already assigning the
+[06:51] radius to the radius attribute. So
+[06:53] instead of doing that here within the
+[06:55] constructor for our pizza class, let's
+[06:57] call the super constructor super, which
+[07:00] refers to the parent, use its
+[07:02] constructor,
+[07:04] then pass in the radius we receive.
+[07:07] Let's see if this works. Now
+[07:11] that does. Here is the area of our
+[07:13] pizza. Our pizza is considered a pizza.
+[07:17] It inherits from the circle class. So,
+[07:19] it's also considered a circle. And our
+[07:21] circle class inherits from the shape
+[07:24] class. Our pizza has three forms. Our
+[07:27] pizza is considered a pizza. It's also
+[07:30] considered a circle and it's also
+[07:31] considered a shape. It would make sense
+[07:34] for it to fit into this list of shapes
+[07:36] because our pizza also identifies as a
+[07:39] shape. So that's polymorphism everybody.
+[07:42] It's a Greek word meaning to have many
+[07:44] forms or faces. Poly meaning many, morph
+[07:47] meaning form. In Python, there's two
+[07:49] ways to achieve polymorphism. One
+[07:51] through inheritance. An object could be
+[07:53] treated of the same type as a parent.
+[07:56] And there's also duct typing, which
+[07:58] we'll discuss more in the next topic.
+[08:00] Stay tuned for that. And well everybody,
+[08:02] that's polymorphism in Python.

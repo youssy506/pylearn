@@ -1,0 +1,337 @@
+{
+ "number": 87,
+ "summary": "Line edit widgets (QLineEdit), better known as text boxes. `self.line_edit = QLineEdit(self)`, positioned in\ninitUI with setGeometry(10, 10, 200, 40) and styled with `font-size: 25px; font-family: Arial;`. A text box\nalone does nothing, so add a QPushButton \"Submit\" at (210, 10, 100, 40) with the same font, and connect\n`self.button.clicked.connect(self.submit)`. In submit, `text = self.line_edit.text()` gets what was typed,\nthen print(f\"Hello {text}\"). `self.line_edit.setPlaceholderText(\"Enter your name\")` shows a grey hint in the\nempty box. Typing SpongeBob and pressing Submit prints \"Hello SpongeBob\".",
+ "objectives": [
+  "Create and style a QLineEdit",
+  "Read the typed text with text()",
+  "Trigger processing with a submit button",
+  "Show a hint with setPlaceholderText"
+ ],
+ "why": "Text boxes are how users give your program names, numbers, searches and messages. Reading and validating that\ninput is something almost every app does.",
+ "terms": [
+  "QLineEdit",
+  "text box",
+  "text()",
+  "setText",
+  "setPlaceholderText",
+  "submit",
+  "validation"
+ ],
+ "concepts": [
+  {
+   "term": "QLineEdit(self)",
+   "text": "A single-line text box in the window."
+  },
+  {
+   "term": "text()",
+   "text": "Returns the current contents as a string (always a string, even if the user typed digits)."
+  },
+  {
+   "term": "Submit button",
+   "text": "A QPushButton whose clicked signal calls a method that reads line_edit.text() and does something with it."
+  },
+  {
+   "term": "Placeholder text",
+   "text": "setPlaceholderText(\"Enter your name\") shows a hint that disappears as soon as the user types."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Hello, name",
+   "code": "import sys\nfrom PyQt5.QtWidgets import QApplication, QMainWindow, QLineEdit, QPushButton\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.setGeometry(700, 300, 500, 500)\n        self.line_edit = QLineEdit(self)\n        self.button = QPushButton(\"Submit\", self)\n        self.initUI()\n\n    def initUI(self):\n        self.line_edit.setGeometry(10, 10, 200, 40)\n        self.line_edit.setStyleSheet(\"font-size: 25px; font-family: Arial;\")\n        self.line_edit.setPlaceholderText(\"Enter your name\")\n\n        self.button.setGeometry(210, 10, 100, 40)\n        self.button.setStyleSheet(\"font-size: 25px; font-family: Arial;\")\n        self.button.clicked.connect(self.submit)\n\n    def submit(self):\n        text = self.line_edit.text()\n        print(f\"Hello {text}\")\n\n\ndef main():\n    app = QApplication(sys.argv)\n    window = MainWindow()\n    window.show()\n    sys.exit(app.exec_())\n\n\nif __name__ == \"__main__\":\n    main()",
+   "explain": "Type your name and press Submit.",
+   "stdin": [],
+   "desktop": "PyQt5"
+  },
+  {
+   "title": "Typing, simulated (runs here)",
+   "code": "from qtsim import QLineEdit, QPushButton\n\nline_edit = QLineEdit()\nline_edit.setPlaceholderText(\"Enter your name\")\nbutton = QPushButton(\"Submit\")\nbutton.clicked.connect(lambda: print(f\"Hello {line_edit.text()}\"))\n\nprint(repr(line_edit.text()), \"|\", line_edit.placeholderText())\nline_edit.setText(\"SpongeBob\")      # stands in for the user typing\nbutton.click()",
+   "explain": "In the simulator, setText plays the role of the user typing. PyQt5 can't open windows inside the browser, so the runnable examples and exercises import the same class names from `qtsim`, a small stand-in that ships with PyLearn. Your code is identical to real PyQt5 code except for the import line; on your computer use `from PyQt5.QtWidgets import ...` (and QtGui / QtCore) instead. qtsim doesn't draw anything: tests simulate clicks with `button.click()`.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "self.line_edit = QLineEdit(self)",
+   "meaning": "Create a text box"
+  },
+  {
+   "code": "text = self.line_edit.text()",
+   "meaning": "Read it"
+  },
+  {
+   "code": "self.line_edit.setPlaceholderText(\"Enter your name\")",
+   "meaning": "Hint text"
+  },
+  {
+   "code": "self.button.clicked.connect(self.submit)",
+   "meaning": "Submit on click"
+  },
+  {
+   "code": "self.line_edit.setText(\"\")",
+   "meaning": "Change/clear the contents"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Reading the text in __init__.",
+   "fix": "At that moment the box is still empty. Read it in the slot, when the user submits.",
+   "code": null
+  },
+  {
+   "mistake": "Doing maths on text() directly.",
+   "fix": "It's a string: \"5\" + \"5\" is \"55\". Convert with int() / float() and handle ValueError.",
+   "code": null
+  },
+  {
+   "mistake": "Forgetting the parentheses: self.line_edit.text.",
+   "fix": "That's the method object, not the text.",
+   "code": null
+  },
+  {
+   "mistake": "Not handling an empty box.",
+   "fix": "Users click Submit without typing; check for \"\" (after strip()).",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "The returnPressed signal (beyond the video) lets the Enter key submit too: self.line_edit.returnPressed.connect(self.submit).",
+  "Placeholder text is never returned by text(); an untouched box gives \"\".",
+  "PyQt5 can't open windows inside the browser, so the runnable examples and exercises import the same class names from `qtsim`, a small stand-in that ships with PyLearn. Your code is identical to real PyQt5 code except for the import line; on your computer use `from PyQt5.QtWidgets import ...` (and QtGui / QtCore) instead. qtsim doesn't draw anything: tests simulate clicks with `button.click()`."
+ ],
+ "guided": [
+  {
+   "prompt": "Read the box in submit. Expected output: `Hello SpongeBob`.",
+   "starter": "from qtsim import QLineEdit\n\nline_edit = QLineEdit()\nline_edit.setText(\"SpongeBob\")   # the user typed this\n\n\ndef submit():\n    text = line_edit.___()\n    print(f\"Hello {text}\")\n\n\nsubmit()",
+   "solution": "from qtsim import QLineEdit\n\nline_edit = QLineEdit()\nline_edit.setText(\"SpongeBob\")   # the user typed this\n\n\ndef submit():\n    text = line_edit.text()\n    print(f\"Hello {text}\")\n\n\nsubmit()",
+   "hint": "Which method returns the contents?",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "''",
+   "code": "from qtsim import QLineEdit\nbox = QLineEdit()\nbox.setPlaceholderText('Enter your name')\nprint(repr(box.text()))"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "55",
+   "code": "from qtsim import QLineEdit\nbox = QLineEdit()\nbox.setText('5')\nprint(box.text() + box.text())"
+  },
+  {
+   "kind": "concept",
+   "question": "Why does the video add a button next to the line edit?",
+   "answer": "The text box alone doesn't do anything; clicking the button calls a method that reads the text and uses it.",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "QLineEdit is a text box; text() reads it.",
+  "Process input in a slot (e.g. a Submit button).",
+  "setPlaceholderText for hints.",
+  "Input is always a string: convert and validate."
+ ],
+ "cards": [
+  {
+   "kind": "syntax",
+   "front": "Get the text from self.line_edit.",
+   "back": "text = self.line_edit.text()",
+   "code": null,
+   "id": "py087-c1"
+  },
+  {
+   "kind": "concept",
+   "front": "What is placeholder text?",
+   "back": "A grey hint shown in an empty text box (setPlaceholderText); it's not part of text().",
+   "code": null,
+   "id": "py087-c2"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "Hello Patrick",
+   "code": "from qtsim import QLineEdit\nb = QLineEdit()\nb.setText('Patrick')\nprint(f'Hello {b.text()}')",
+   "id": "py087-c3"
+  },
+  {
+   "kind": "debug",
+   "front": "This prints 'Hello <bound method ...>'. Fix?",
+   "back": "Call the method: self.line_edit.text()",
+   "code": "print(f\"Hello {self.line_edit.text}\")",
+   "id": "py087-c4"
+  },
+  {
+   "kind": "explain",
+   "front": "Why read the text inside submit() and not in __init__?",
+   "back": "__init__ runs when the window is built, before the user types; submit runs when they're done.",
+   "code": null,
+   "id": "py087-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "Make Enter in the text box call self.submit.",
+   "back": "self.line_edit.returnPressed.connect(self.submit)",
+   "code": null,
+   "id": "py087-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Hello, SpongeBob",
+   "objective": "Read a line edit from a button's slot.",
+   "prompt": "Connect the Submit button to submit(), which prints `Hello <text>`. Also give the line edit the\nplaceholder `Enter your name`.",
+   "example_in": "type SpongeBob, click Submit",
+   "example_out": "Hello SpongeBob",
+   "starter": "from qtsim import QMainWindow, QLineEdit, QPushButton\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.line_edit = QLineEdit(self)\n        self.button = QPushButton(\"Submit\", self)\n\n    def submit(self):\n        pass\n\n\nwindow = MainWindow()\nwindow.line_edit.setText(\"SpongeBob\")   # simulate typing\nwindow.button.click()",
+   "hints": [
+    "self.button.clicked.connect(self.submit) and self.line_edit.setPlaceholderText(\"Enter your name\")",
+    "In submit: text = self.line_edit.text() and print(f\"Hello {text}\")"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Hello SpongeBob"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "MainWindow().line_edit.placeholderText() == 'Enter your name'",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "from qtsim import QMainWindow, QLineEdit, QPushButton\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.line_edit = QLineEdit(self)\n        self.button = QPushButton(\"Submit\", self)\n        self.line_edit.setPlaceholderText(\"Enter your name\")\n        self.button.clicked.connect(self.submit)\n\n    def submit(self):\n        text = self.line_edit.text()\n        print(f\"Hello {text}\")\n\n\nwindow = MainWindow()\nwindow.line_edit.setText(\"SpongeBob\")   # simulate typing\nwindow.button.click()",
+   "explain": "The text is read at the moment of the click, so it's whatever the user typed.",
+   "id": "py087-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "No empty names",
+   "objective": "Validate text from a line edit.",
+   "prompt": "Make submit() strip surrounding spaces. If nothing is left, print `Please enter your name`;\notherwise print `Hello <name>`.",
+   "example_in": "\"   \" then \"  Sandy \"",
+   "example_out": "Please enter your name\nHello Sandy",
+   "starter": "from qtsim import QMainWindow, QLineEdit, QPushButton\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.line_edit = QLineEdit(self)\n        self.button = QPushButton(\"Submit\", self)\n        self.button.clicked.connect(self.submit)\n\n    def submit(self):\n        print(f\"Hello {self.line_edit.text()}\")\n\n\nwindow = MainWindow()\nfor typed in [\"   \", \"  Sandy \"]:\n    window.line_edit.setText(typed)\n    window.button.click()",
+   "hints": [
+    "name = self.line_edit.text().strip()",
+    "if not name: print(\"Please enter your name\")"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Please enter your name",
+      "Hello Sandy"
+     ],
+     "absent": [
+      "Hello  "
+     ],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "from qtsim import QMainWindow, QLineEdit, QPushButton\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.line_edit = QLineEdit(self)\n        self.button = QPushButton(\"Submit\", self)\n        self.button.clicked.connect(self.submit)\n\n    def submit(self):\n        name = self.line_edit.text().strip()\n        if not name:\n            print(\"Please enter your name\")\n        else:\n            print(f\"Hello {name}\")\n\n\nwindow = MainWindow()\nfor typed in [\"   \", \"  Sandy \"]:\n    window.line_edit.setText(typed)\n    window.button.click()",
+   "explain": "strip() removes accidental spaces; an empty string is falsy, so `not name` catches blank input.",
+   "id": "py087-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Greet in the window",
+   "objective": "Show results in a label and clear the text box.",
+   "prompt": "Instead of printing, submit() should put `Hello <name>` in self.label and then clear the line edit.",
+   "example_in": "type Patrick, click Submit",
+   "example_out": "label: Hello Patrick, line edit: ''",
+   "starter": "from qtsim import QMainWindow, QLineEdit, QPushButton, QLabel\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.line_edit = QLineEdit(self)\n        self.button = QPushButton(\"Submit\", self)\n        self.label = QLabel(\"\", self)\n        self.button.clicked.connect(self.submit)\n\n    def submit(self):\n        print(f\"Hello {self.line_edit.text()}\")\n\n\nwindow = MainWindow()\nwindow.line_edit.setText(\"Patrick\")\nwindow.button.click()\nprint(window.label.text(), repr(window.line_edit.text()))",
+   "hints": [
+    "self.label.setText(f\"Hello {name}\")",
+    "self.line_edit.clear() (or setText(\"\"))"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Hello Patrick ''"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "from qtsim import QMainWindow, QLineEdit, QPushButton, QLabel\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.line_edit = QLineEdit(self)\n        self.button = QPushButton(\"Submit\", self)\n        self.label = QLabel(\"\", self)\n        self.button.clicked.connect(self.submit)\n\n    def submit(self):\n        name = self.line_edit.text()\n        self.label.setText(f\"Hello {name}\")\n        self.line_edit.clear()\n\n\nwindow = MainWindow()\nwindow.line_edit.setText(\"Patrick\")\nwindow.button.click()\nprint(window.label.text(), repr(window.line_edit.text()))",
+   "explain": "Real apps show results in the window, not the console; clearing the box gets it ready for the next entry.",
+   "id": "py087-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Celsius to Fahrenheit box",
+   "objective": "Convert and validate numeric input from a text box.",
+   "prompt": "convert() reads a Celsius value from the line edit and shows `<F>°F` with one decimal in the label\n(F = C * 9 / 5 + 32). If it isn't a number, show `Please enter a number`.",
+   "example_in": "\"25\" then \"warm\"",
+   "example_out": "77.0°F\nPlease enter a number",
+   "starter": "from qtsim import QMainWindow, QLineEdit, QPushButton, QLabel\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.line_edit = QLineEdit(self)\n        self.line_edit.setPlaceholderText(\"Temperature in °C\")\n        self.button = QPushButton(\"Convert\", self)\n        self.label = QLabel(\"\", self)\n        self.button.clicked.connect(self.convert)\n\n    def convert(self):\n        celsius = self.line_edit.text()\n        self.label.setText(f\"{celsius * 9 / 5 + 32}°F\")\n\n\nwindow = MainWindow()\nfor typed in [\"25\", \"warm\"]:\n    window.line_edit.setText(typed)\n    window.button.click()\n    print(window.label.text())",
+   "hints": [
+    "celsius = float(self.line_edit.text()) inside try:",
+    "except ValueError: show the error message",
+    "self.label.setText(f\"{fahrenheit:.1f}°F\")"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "77.0°F",
+      "Please enter a number"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda w: (w.line_edit.setText('-40'), w.button.click(), w.label.text())[2])(MainWindow()) == '-40.0°F'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda w: (w.line_edit.setText(' 36.6 '), w.button.click(), w.label.text())[2])(MainWindow()) == '97.9°F'",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "from qtsim import QMainWindow, QLineEdit, QPushButton, QLabel\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.line_edit = QLineEdit(self)\n        self.line_edit.setPlaceholderText(\"Temperature in °C\")\n        self.button = QPushButton(\"Convert\", self)\n        self.label = QLabel(\"\", self)\n        self.button.clicked.connect(self.convert)\n\n    def convert(self):\n        try:\n            celsius = float(self.line_edit.text())\n        except ValueError:\n            self.label.setText(\"Please enter a number\")\n            return\n        fahrenheit = celsius * 9 / 5 + 32\n        self.label.setText(f\"{fahrenheit:.1f}°F\")\n\n\nwindow = MainWindow()\nfor typed in [\"25\", \"warm\"]:\n    window.line_edit.setText(typed)\n    window.button.click()\n    print(window.label.text())",
+   "explain": "text() is a string; float() converts it (spaces are fine) and raises ValueError for anything that isn't a number.",
+   "id": "py087-e4"
+  }
+ ],
+ "video": {
+  "number": 87,
+  "id": "4IUWg_wQNSc",
+  "duration": 361,
+  "title": "Python PyQt5 LINE EDITS are easy!",
+  "url": "https://www.youtube.com/watch?v=4IUWg_wQNSc&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "087_python-pyqt5-line-edits-are-easy",
+ "notebook": "notebooks/python/087_python-pyqt5-line-edits-are-easy.ipynb",
+ "phase": "p2",
+ "module": "p2m6",
+ "module_title": "GUI applications (playlist)"
+}

@@ -1,0 +1,387 @@
+{
+ "number": 75,
+ "summary": "A generator is a function that behaves like an iterator, so it can be used in a for loop. It uses\n`yield` instead of return: yield pauses the function, returns a value, and resumes from there the\nnext time, like a pause button or a drip faucet. That lets you iterate without loading everything into\nmemory, which is great for large files. Example: `count_to(n)` first builds a list with a while loop\nand returns it, which works for 10 but runs out of memory (MemoryError) for a huge number. As a\ngenerator (no list, `yield count` inside the loop) the numbers arrive one at a time. Second example:\na `read_file(file_path)` generator opens the file with a with block and, for every line, `yield\nline.strip()` (strip removes unwanted characters such as the newline at the ends); `for line in\nread_file(file_path): print(line)` reads the file line by line.",
+ "objectives": [
+  "Turn a list-returning function into a generator with yield",
+  "Explain how yield pauses and resumes a function",
+  "Read a file line by line with a generator",
+  "Explain the memory benefit of generators"
+ ],
+ "why": "Log files, datasets and streams can be far bigger than your memory. Generators process them one\npiece at a time, and they're the simplest way to write your own iterators.",
+ "terms": [
+  "generator",
+  "yield",
+  "generator object",
+  "lazy",
+  "MemoryError",
+  "strip()"
+ ],
+ "concepts": [
+  {
+   "term": "Generator function",
+   "text": "Any function containing yield. Calling it doesn't run the body yet; it returns a generator object that you iterate over."
+  },
+  {
+   "term": "yield",
+   "text": "Pauses the function, hands out a value, and later resumes right after the yield with all local variables intact."
+  },
+  {
+   "term": "Memory",
+   "text": "return gives all the data at once (a full list in memory). yield gives one item at a time, like a drip faucet."
+  },
+  {
+   "term": "Generators are iterators",
+   "text": "They have __iter__ and __next__ automatically and raise StopIteration when the function ends."
+  },
+  {
+   "term": "Reading files lazily",
+   "text": "for line in file: yield line.strip() hands out one cleaned line at a time without loading the whole file."
+  }
+ ],
+ "examples": [
+  {
+   "title": "List vs generator",
+   "code": "def count_to_list(n):\n    numbers = []\n    count = 1\n    while count <= n:\n        numbers.append(count)\n        count += 1\n    return numbers\n\n\ndef count_to(n):\n    count = 1\n    while count <= n:\n        yield count\n        count += 1\n\n\nprint(count_to_list(5))\nfor number in count_to(5):\n    print(number)\nprint(type(count_to(5)).__name__)",
+   "explain": "Same numbers, but the generator never builds the whole list.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Pause and resume",
+   "code": "def steps():\n    print(\"start\")\n    yield 1\n    print(\"resumed\")\n    yield 2\n    print(\"finished\")\n\n\ngen = steps()\nprint(next(gen))\nprint(next(gen))\ntry:\n    next(gen)\nexcept StopIteration:\n    print(\"no more values\")",
+   "explain": "Each next() runs the function until the next yield, then pauses.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Reading a file with a generator",
+   "code": "with open(\"test.txt\", \"w\") as file:   # setup: sample text\n    file.write(\"The Lord of the Rings\\n  is an epic novel  \\nby J. R. R. Tolkien.\\n\")\n\n\ndef read_file(file_path):\n    with open(file_path, \"r\") as file:\n        for line in file:\n            yield line.strip()\n\n\nfor line in read_file(\"test.txt\"):\n    print(line)",
+   "explain": "strip() removes the newline and surrounding spaces from each line.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "def gen():\n    yield value",
+   "meaning": "A generator function"
+  },
+  {
+   "code": "for item in gen():",
+   "meaning": "Iterate over it"
+  },
+  {
+   "code": "next(generator)",
+   "meaning": "Get the next value manually"
+  },
+  {
+   "code": "yield line.strip()",
+   "meaning": "Hand out one cleaned line"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Using return inside the loop instead of yield.",
+   "fix": "return ends the function after the first value. yield pauses and continues.",
+   "code": null
+  },
+  {
+   "mistake": "Expecting count_to(5) to print or return a list.",
+   "fix": "Calling a generator only creates a generator object. Loop over it or call list() on it.",
+   "code": null
+  },
+  {
+   "mistake": "Reusing a generator.",
+   "fix": "Like any iterator, it's used up after one pass. Call the function again for a fresh one.",
+   "code": null
+  },
+  {
+   "mistake": "Keeping the old list code.",
+   "fix": "If you still build and return a list, you lose the memory benefit.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "For a small file the generator isn't necessary (as the video says); the benefit shows with large files.",
+  "Counting to a 'kajillion' with a generator doesn't run out of memory, but it still takes forever: generators save memory, not time."
+ ],
+ "guided": [
+  {
+   "prompt": "Replace the blank so count_to becomes a generator. Expected output: 1 2 3 on separate lines.",
+   "starter": "def count_to(n):\n    count = 1\n    while count <= n:\n        ___ count\n        count += 1\n\n\nfor number in count_to(3):\n    print(number)",
+   "solution": "def count_to(n):\n    count = 1\n    while count <= n:\n        yield count\n        count += 1\n\n\nfor number in count_to(3):\n    print(number)",
+   "hint": "Which keyword pauses the function and hands out a value?",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "[1, 2, 3]",
+   "code": "def count_to(n):\n    count = 1\n    while count <= n:\n        yield count\n        count += 1\n\nprint(list(count_to(3)))"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "a\nhello\nb",
+   "code": "def gen():\n    yield \"a\"\n    print(\"hello\")\n    yield \"b\"\n\nfor letter in gen():\n    print(letter)"
+  },
+  {
+   "kind": "concept",
+   "question": "What is the main benefit of yield over returning a list?",
+   "answer": "Values are produced one at a time, so the whole sequence never has to be in memory at once (e.g. reading huge files).",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "A function with yield is a generator.",
+  "yield = pause, hand out a value, resume later.",
+  "Generators are iterators: use them in for loops or with next().",
+  "They save memory, which matters for large data like big files."
+ ],
+ "cards": [
+  {
+   "kind": "concept",
+   "front": "What is a generator?",
+   "back": "A function that behaves like an iterator: it uses yield to pause, return a value, then resume.",
+   "code": null,
+   "id": "py075-c1"
+  },
+  {
+   "kind": "syntax",
+   "front": "Generator that yields each stripped line of an open file.",
+   "back": "for line in file:\n    yield line.strip()",
+   "code": null,
+   "id": "py075-c2"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "1\n2",
+   "code": "def two():\n    yield 1\n    yield 2\n\ng = two()\nprint(next(g))\nprint(next(g))",
+   "id": "py075-c3"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "generator",
+   "code": "def count_to(n):\n    yield n\n\nprint(type(count_to(5)).__name__)",
+   "id": "py075-c4"
+  },
+  {
+   "kind": "debug",
+   "front": "Why does this only ever produce 1?",
+   "back": "return ends the function on the first pass. Use yield count to keep going.",
+   "code": "def count_to(n):\n    count = 1\n    while count <= n:\n        return count\n        count += 1",
+   "id": "py075-c5"
+  },
+  {
+   "kind": "explain",
+   "front": "Why might count_to_list(10**10) crash while the generator version keeps going?",
+   "back": "The list version tries to hold every number in memory at once (MemoryError); the generator only ever holds the current count.",
+   "code": null,
+   "id": "py075-c6"
+  },
+  {
+   "kind": "apply",
+   "front": "You need to scan a 20 GB log file. Read it all with read() or use a generator?",
+   "back": "A generator (for line in file: yield ...), so only one line is in memory at a time.",
+   "code": null,
+   "id": "py075-c7"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "count_to as a generator",
+   "objective": "Replace a list with yield.",
+   "prompt": "Turn `count_to(n)` into a generator: remove the list and yield each count instead. The program\nasks for a number and prints 1 up to that number.",
+   "example_in": "5",
+   "example_out": "1\n2\n3\n4\n5",
+   "starter": "def count_to(n):\n    numbers = []\n    count = 1\n    while count <= n:\n        numbers.append(count)\n        count += 1\n    return numbers\n\n\nnumber = int(input(\"Enter a number to count to: \"))\nfor n in count_to(number):\n    print(n)",
+   "hints": [
+    "Delete numbers = [] and the return.",
+    "Replace numbers.append(count) with yield count."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "5"
+     ],
+     "expect": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "3"
+     ],
+     "expect": [],
+     "absent": [],
+     "check": "type(count_to(3)).__name__ == 'generator' and list(count_to(4)) == [1, 2, 3, 4]",
+     "name": "it's a generator",
+     "rand": null
+    }
+   ],
+   "solution": "def count_to(n):\n    count = 1\n    while count <= n:\n        yield count\n        count += 1\n\n\nnumber = int(input(\"Enter a number to count to: \"))\nfor n in count_to(number):\n    print(n)",
+   "explain": "The for loop asks for one value at a time; the generator pauses after each yield instead of building a list.",
+   "id": "py075-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "read_file generator",
+   "objective": "Yield cleaned lines from a file.",
+   "prompt": "Write the generator `read_file(file_path)` that opens the file and yields each line with\n`.strip()` applied. Print every line of story.txt.",
+   "example_in": "(no input)",
+   "example_out": "In a hole in the ground\nthere lived a hobbit.",
+   "starter": "with open(\"story.txt\", \"w\") as file:   # setup\n    file.write(\"  In a hole in the ground\\nthere lived a hobbit.  \\n\")\n\n\ndef read_file(file_path):\n    with open(file_path, \"r\") as file:\n        return file.read()\n\n\nfor line in read_file(\"story.txt\"):\n    print(line)",
+   "hints": [
+    "for line in file:",
+    "yield line.strip()"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "In a hole in the ground\nthere lived a hobbit."
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "list(read_file('story.txt')) == ['In a hole in the ground', 'there lived a hobbit.']",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "type(read_file('story.txt')).__name__ == 'generator'",
+     "name": "it's a generator",
+     "rand": null
+    }
+   ],
+   "solution": "with open(\"story.txt\", \"w\") as file:   # setup\n    file.write(\"  In a hole in the ground\\nthere lived a hobbit.  \\n\")\n\n\ndef read_file(file_path):\n    with open(file_path, \"r\") as file:\n        for line in file:\n            yield line.strip()\n\n\nfor line in read_file(\"story.txt\"):\n    print(line)",
+   "explain": "Looping over the file object gives one line at a time; strip() removes the newline and extra spaces.",
+   "id": "py075-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Find errors lazily",
+   "objective": "Filter lines inside a generator and use next().",
+   "prompt": "Write the generator `find_errors(file_path)` that yields only the stripped lines containing\n`ERROR`. Then print just the **first** error with next().",
+   "example_in": "(no input)",
+   "example_out": "09:01 ERROR disk full",
+   "starter": "with open(\"app.log\", \"w\") as file:   # setup\n    file.write(\"09:00 INFO started\\n09:01 ERROR disk full\\n09:02 INFO retry\\n09:03 ERROR timeout\\n\")\n\n\ndef find_errors(file_path):\n    pass",
+   "hints": [
+    "for line in file: if \"ERROR\" in line: yield line.strip()",
+    "print(next(find_errors(\"app.log\")))"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "09:01 ERROR disk full"
+     ],
+     "absent": [
+      "timeout",
+      "INFO"
+     ],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "list(find_errors('app.log')) == ['09:01 ERROR disk full', '09:03 ERROR timeout']",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "type(find_errors('app.log')).__name__ == 'generator'",
+     "name": "it's a generator",
+     "rand": null
+    }
+   ],
+   "solution": "with open(\"app.log\", \"w\") as file:   # setup\n    file.write(\"09:00 INFO started\\n09:01 ERROR disk full\\n09:02 INFO retry\\n09:03 ERROR timeout\\n\")\n\n\ndef find_errors(file_path):\n    with open(file_path, \"r\") as file:\n        for line in file:\n            if \"ERROR\" in line:\n                yield line.strip()\n\n\nprint(next(find_errors(\"app.log\")))",
+   "explain": "next() runs the generator only until the first yield, so the rest of the file isn't even read.",
+   "id": "py075-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Endless Fibonacci",
+   "objective": "Write an infinite generator and take only what you need.",
+   "prompt": "Write:\n- `fibonacci()`: an endless generator of 0, 1, 1, 2, 3, 5, 8, ...\n- `take(generator, n)`: a list of the next n values (use next())\nEndless generators are fine because values are only made when asked for.",
+   "example_in": "take(fibonacci(), 7)",
+   "example_out": "[0, 1, 1, 2, 3, 5, 8]",
+   "starter": "def fibonacci():\n    pass\n\n\ndef take(generator, n):\n    pass\n\n\nprint(take(fibonacci(), 7))",
+   "hints": [
+    "a, b = 0, 1 then while True: yield a; a, b = b, a + b",
+    "take: [next(generator) for _ in range(n)]"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "[0, 1, 1, 2, 3, 5, 8]"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "take(fibonacci(), 0) == [] and take(fibonacci(), 12)[-1] == 89",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda g: (take(g, 3), take(g, 3))[1])(fibonacci()) == [2, 3, 5]",
+     "name": "the generator remembers its place",
+     "rand": null
+    }
+   ],
+   "solution": "def fibonacci():\n    a, b = 0, 1\n    while True:\n        yield a\n        a, b = b, a + b\n\n\ndef take(generator, n):\n    return [next(generator) for _ in range(n)]\n\n\nprint(take(fibonacci(), 7))",
+   "explain": "while True would hang a normal function, but a generator pauses at every yield, so it only computes the values you ask for. It also remembers where it stopped.",
+   "id": "py075-e4"
+  }
+ ],
+ "video": {
+  "number": 75,
+  "id": "G1lJeEIl05o",
+  "duration": 482,
+  "title": "Learn Python generators in 8 minutes!",
+  "url": "https://www.youtube.com/watch?v=G1lJeEIl05o&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "075_generators",
+ "notebook": "notebooks/python/075_generators.ipynb",
+ "phase": "p1",
+ "module": "p1m6",
+ "module_title": "Advanced Python & libraries"
+}

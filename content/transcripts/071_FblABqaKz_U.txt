@@ -1,0 +1,73 @@
+# 071 How to measure EXECUTION TIME in Python (https://youtu.be/FblABqaKz_U)
+[00:00] Hey, what's going on everybody? So in
+[00:01] today's video, I'm going to show you how
+[00:03] we can calculate execution time in
+[00:05] Python. Say there's some code we would
+[00:07] like to measure. I wrote a little
+[00:09] comment that says your code goes here.
+[00:11] What we're going to do is measure the
+[00:13] time before and after the code. By
+[00:15] finding the difference between these two
+[00:17] points, that will give us the elapsed
+[00:19] time. So in this example, we're going to
+[00:22] need the help of the time module. We
+[00:24] will import time. Preceding the code we
+[00:27] would like to measure, we're going to
+[00:29] create a variable named start time
+[00:31] equals. We will access the time module's
+[00:35] performance counter method.
+[00:39] This method will return an arbitrary
+[00:41] point in time.
+[00:42] Following our code, we need to get the
+[00:44] end time.
+[00:46] I will assign that to a variable. Again,
+[00:48] we're going to access the time module's
+[00:51] performance counter method.
+[00:55] We will create an elapsed time variable.
+[00:59] Elapsed time equals
+[01:02] the end time
+[01:04] minus the start time.
+[01:06] How much time has passed?
+[01:10] Then we will print I'll use an f-string.
+[01:13] The elapsed time is I'll add a
+[01:16] placeholder.
+[01:18] I will display our elapsed time
+[01:21] then the word seconds.
+[01:23] All right, currently I don't have any
+[01:25] code that we're measuring.
+[01:26] Our elapsed time is going to be an
+[01:28] extremely small number.
+[01:31] I don't even know what number that is.
+[01:34] It's 5.2 E
+[01:36] to the -6th power.
+[01:39] All right, now we need some code to
+[01:40] measure.
+[01:41] In this example for our code, let's
+[01:43] create a for loop.
+[01:44] For I in range, we will iterate this
+[01:47] loop 1 million times.
+[01:51] All we'll do is pass. We won't do
+[01:53] anything.
+[01:55] In this program, how long does 1 million
+[01:57] iterations of a take.
+[02:00] 0.06 seconds.
+[02:03] How about 10 million?
+[02:08] 100 million.
+[02:10] This might take a little bit.
+[02:18] 6.8 seconds.
+[02:20] Just to clean up the output, I'm going
+[02:22] to add a format specifier. We're going
+[02:24] to display one digit after the decimal.
+[02:27] I'll add 0.1 F.
+[02:36] 6.7 seconds.
+[02:38] All right, everybody. So that's how you
+[02:39] can calculate execution time in Python.
+[02:42] Before the code you would like to
+[02:43] measure, use the performance counter
+[02:45] method to give you a start time. After
+[02:48] your code, use that method again to give
+[02:50] you an end time. Subtract the start time
+[02:52] from the end time to give you the
+[02:54] elapsed time.
+[02:55] And well, everybody, that's how to
+[02:56] calculate execution time in Python.

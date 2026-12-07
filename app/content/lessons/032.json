@@ -1,0 +1,373 @@
+{
+ "number": 32,
+ "summary": "Functions: reusable blocks of code defined with def and invoked with parentheses.\nhappy_birthday() is called three times instead of repeating code; arguments are sent to\nmatching parameters (name, then name and age) and their ORDER matters; display_invoice\n(username, amount, due_date) uses :.2f; return sends a value back to the caller (add,\nsubtract, multiply, divide) and create_name(first, last) capitalises and returns a full name.",
+ "objectives": [
+  "Define and call functions",
+  "Pass arguments to parameters in the right order",
+  "Return a value and use it at the call site",
+  "Explain the difference between printing and returning"
+ ],
+ "why": "Functions let you write logic once, give it a name and reuse it. They are the main tool for\nbreaking big problems into small, testable pieces — from here on, most exercises ask you to\nwrite functions that tests can call.",
+ "terms": [],
+ "concepts": [
+  {
+   "term": "def",
+   "text": "def name(parameters): followed by an indented body defines a function. Nothing runs until it's called."
+  },
+  {
+   "term": "Call / invoke",
+   "text": "name(arguments) runs the body. Each call is independent."
+  },
+  {
+   "term": "Parameters vs arguments",
+   "text": "Parameters are the placeholder names in the definition; arguments are the actual values in the call."
+  },
+  {
+   "term": "Positional arguments",
+   "text": "Matched to parameters by position: swapping them swaps their meaning."
+  },
+  {
+   "term": "return",
+   "text": "Ends the function and sends a value back; the call expression 'becomes' that value. Without return, a function returns None."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Parameters and order",
+   "code": "def happy_birthday(name, age):\n    print(f\"Happy birthday to {name}!\")\n    print(f\"You are {age} years old!\")\n    print()\n\nhappy_birthday(\"Bro\", 20)\nhappy_birthday(\"Steve\", 30)\nhappy_birthday(30, \"Joe\")   # wrong order -> nonsense",
+   "explain": "Positional arguments map to parameters by position.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Returning values",
+   "code": "def add(x, y):\n    z = x + y\n    return z\n\ndef create_name(first, last):\n    first = first.capitalize()\n    last = last.capitalize()\n    return first + \" \" + last\n\nprint(add(1, 2))\nfull_name = create_name(\"spongebob\", \"squarepants\")\nprint(full_name)",
+   "explain": "add(1, 2) evaluates to 3, which print() then displays.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Invoice",
+   "code": "def display_invoice(username, amount, due_date):\n    print(f\"Hello {username}\")\n    print(f\"Your bill of ${amount:.2f} is due: {due_date}\")\n\ndisplay_invoice(\"BroCode\", 42.50, \"01/01\")",
+   "explain": "Functions can format output too.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "def f(a, b):\\n    ...",
+   "meaning": "Define"
+  },
+  {
+   "code": "f(1, 2)",
+   "meaning": "Call with positional arguments"
+  },
+  {
+   "code": "return value",
+   "meaning": "Send a value back"
+  },
+  {
+   "code": "result = f(1, 2)",
+   "meaning": "Store a returned value"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Printing instead of returning.",
+   "fix": "A function that prints can't be used in calculations; total = add(1, 2) would be None.",
+   "code": "def add(x, y):\n    print(x + y)\n\ntotal = add(1, 2)   # total is None"
+  },
+  {
+   "mistake": "Calling before defining.",
+   "fix": "Python runs top to bottom; define the function above its first call.",
+   "code": null
+  },
+  {
+   "mistake": "Wrong number of arguments.",
+   "fix": "TypeError: happy_birthday() missing 1 required positional argument.",
+   "code": null
+  },
+  {
+   "mistake": "Forgetting the parentheses: happy_birthday",
+   "fix": "Without () you refer to the function object instead of calling it.",
+   "code": null
+  },
+  {
+   "mistake": "Code after return.",
+   "fix": "return ends the function immediately; later lines in that path never run.",
+   "code": null
+  }
+ ],
+ "accuracy": [],
+ "guided": [
+  {
+   "prompt": "Write square(n) that RETURNS n * n; print(square(4)) shows 16.",
+   "starter": "def square(___):\n    ___ n * n\n\nprint(square(4))",
+   "solution": "def square(n):\n    return n * n\n\nprint(square(4))",
+   "hint": "One parameter, one return statement.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "None",
+   "code": "def f():\n    x = 1\n\nprint(f())"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "5",
+   "code": "def f(a, b):\n    return a - b\n\nprint(f(8, 3))"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "-5",
+   "code": "def f(a, b):\n    return a - b\n\nprint(f(3, 8))"
+  },
+  {
+   "kind": "concept",
+   "question": "Why is returning usually better than printing inside a function?",
+   "answer": "The caller decides what to do with a returned value (print it, store it, compute with it, test it).",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "def defines; name() calls.",
+  "Arguments fill parameters by position.",
+  "return hands a value back; no return means None.",
+  "Prefer returning values to printing them."
+ ],
+ "cards": [
+  {
+   "kind": "concept",
+   "front": "Parameter vs argument?",
+   "back": "Parameter: the name in the def line. Argument: the value passed in the call.",
+   "code": null,
+   "id": "py032-c1"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "hi\nNone\n(greet() prints hi, then returns None, which is stored in x)",
+   "code": "def greet():\n    print(\"hi\")\n\nx = greet()\nprint(x)",
+   "id": "py032-c2"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "Happy birthday to 20, you are Bro",
+   "code": "def hb(name, age):\n    print(f\"Happy birthday to {name}, you are {age}\")\n\nhb(20, \"Bro\")",
+   "id": "py032-c3"
+  },
+  {
+   "kind": "debug",
+   "front": "total is None. Why?",
+   "back": "The function prints instead of returning. Use return x + y.",
+   "code": "def add(x, y):\n    print(x + y)\n\ntotal = add(2, 3)",
+   "id": "py032-c4"
+  },
+  {
+   "kind": "concept",
+   "front": "What happens to code after a return statement in the same block?",
+   "back": "It never runs; return exits the function immediately.",
+   "code": null,
+   "id": "py032-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "Write a function that returns the area of a rectangle.",
+   "back": "def area(width, height):\n    return width * height",
+   "code": null,
+   "id": "py032-c6"
+  },
+  {
+   "kind": "explain",
+   "front": "Why do functions make code easier to test?",
+   "back": "A function with inputs (parameters) and an output (return) can be called with known inputs and its result checked, independent of the rest of the program.",
+   "code": null,
+   "id": "py032-c7"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Four arithmetic functions",
+   "objective": "Define functions that return values.",
+   "prompt": "Write add, subtract, multiply and divide, each taking (x, y) and RETURNING the result.",
+   "example_in": "add(1, 2)",
+   "example_out": "3",
+   "starter": "def add(x, y):\n    pass",
+   "hints": [
+    "Replace pass with return x + y.",
+    "Define all four functions.",
+    "Don't print inside them."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "add(1, 2) == 3",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "subtract(1, 2) == -1",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "multiply(3, 4) == 12",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "divide(1, 2) == 0.5",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "def add(x, y):\n    return x + y\n\ndef subtract(x, y):\n    return x - y\n\ndef multiply(x, y):\n    return x * y\n\ndef divide(x, y):\n    return x / y",
+   "explain": "Each call evaluates to its returned value, which the tests compare against the expected number.",
+   "id": "py032-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Full name formatter",
+   "objective": "Transform arguments and return a new string.",
+   "prompt": "Write create_name(first, last) that returns the capitalised full name, e.g. create_name(\"spongebob\", \"SQUAREPANTS\") → \"Spongebob Squarepants\".",
+   "example_in": "create_name(\"spongebob\", \"SQUAREPANTS\")",
+   "example_out": "Spongebob Squarepants",
+   "starter": "def create_name(first, last):\n    pass",
+   "hints": [
+    "capitalize() lowercases the rest too.",
+    "Join with a space.",
+    "return first.capitalize() + \" \" + last.capitalize()"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "create_name(\"spongebob\", \"SQUAREPANTS\") == \"Spongebob Squarepants\"",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "create_name(\"ADA\", \"lovelace\") == \"Ada Lovelace\"",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "def create_name(first, last):\n    first = first.capitalize()\n    last = last.capitalize()\n    return first + \" \" + last",
+   "explain": "Reassigning parameters inside a function only changes the function's local names; the result is handed back with return.",
+   "id": "py032-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Invoice text",
+   "objective": "Return formatted text instead of printing it.",
+   "prompt": "Write invoice(username, amount, due_date) that RETURNS the string\n\"Hello <username>, your bill of $<amount:.2f> is due: <due_date>\".",
+   "example_in": "invoice(\"BroCode\", 42.5, \"01/01\")",
+   "example_out": "Hello BroCode, your bill of $42.50 is due: 01/01",
+   "starter": "",
+   "hints": [
+    "Build an f-string and return it.",
+    "Use :.2f for the amount.",
+    "Parameter order matters."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "invoice(\"BroCode\", 42.5, \"01/01\") == \"Hello BroCode, your bill of $42.50 is due: 01/01\"",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "invoice(\"Joe\", 100.01, \"1/2\") == \"Hello Joe, your bill of $100.01 is due: 1/2\"",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "def invoice(username, amount, due_date):\n    return f\"Hello {username}, your bill of ${amount:.2f} is due: {due_date}\"",
+   "explain": "Returning the text (instead of printing it) means the caller can print it, email it, or test it.",
+   "id": "py032-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Reusable validators",
+   "objective": "Decompose earlier programs into small functions.",
+   "prompt": "Write is_even(n) → bool, grade(score) → \"A\"..\"F\" (90/80/70/60 boundaries), and\nclamp(value, low, high) → value limited to the range [low, high].",
+   "example_in": "grade(85), clamp(15, 0, 10)",
+   "example_out": "'B', 10",
+   "starter": "",
+   "hints": [
+    "is_even: return n % 2 == 0 (a comparison already IS a bool).",
+    "grade: if/elif returning a letter in each branch.",
+    "clamp: if value < low: return low; ..."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "is_even(4) is True and is_even(7) is False",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "grade(90) == \"A\" and grade(85) == \"B\" and grade(59) == \"F\"",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "clamp(15, 0, 10) == 10 and clamp(-3, 0, 10) == 0 and clamp(5, 0, 10) == 5",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "def is_even(n):\n    return n % 2 == 0\n\ndef grade(score):\n    if score >= 90:\n        return \"A\"\n    elif score >= 80:\n        return \"B\"\n    elif score >= 70:\n        return \"C\"\n    elif score >= 60:\n        return \"D\"\n    return \"F\"\n\ndef clamp(value, low, high):\n    if value < low:\n        return low\n    if value > high:\n        return high\n    return value",
+   "explain": "Because return exits immediately, you don't need else after a returning branch. Small, named functions turn earlier scripts into reusable building blocks.",
+   "id": "py032-e4"
+  }
+ ],
+ "video": {
+  "number": 32,
+  "id": "89cGQjB5R4M",
+  "duration": 638,
+  "title": "Functions in Python are easy",
+  "url": "https://www.youtube.com/watch?v=89cGQjB5R4M&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "032_functions-in-python-are-easy",
+ "notebook": "notebooks/python/032_functions-in-python-are-easy.ipynb",
+ "phase": "p1",
+ "module": "p1m4",
+ "module_title": "Functions, scope & modules"
+}

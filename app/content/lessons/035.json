@@ -1,0 +1,348 @@
+{
+ "number": 35,
+ "summary": "Arbitrary arguments: *args packs any number of positional arguments into a tuple\n(add(*args) sums them; display_name(*args) prints any number of names) and **kwargs packs\nkeyword arguments into a dictionary (print_address(**kwargs) loops over values/keys/items).\nA shipping_label(*args, **kwargs) exercise prints the name, then street (plus apartment or\nPO box if present via `\"apt\" in kwargs`) and city/state/zip using kwargs.get().\n*args must come before **kwargs.",
+ "objectives": [
+  "Accept any number of positional arguments with *args",
+  "Accept any number of keyword arguments with **kwargs",
+  "Treat args as a tuple and kwargs as a dict",
+  "Combine both in the correct order"
+ ],
+ "why": "Some functions can't know in advance how many inputs they'll get — print() itself accepts\nany number of values. *args and **kwargs make that possible and appear throughout\nlibraries you'll use later.",
+ "terms": [],
+ "concepts": [
+  {
+   "term": "*args",
+   "text": "Collects extra positional arguments into a tuple named args (the name is convention; the * matters)."
+  },
+  {
+   "term": "**kwargs",
+   "text": "Collects extra keyword arguments into a dict named kwargs."
+  },
+  {
+   "term": "Order",
+   "text": "def f(*args, **kwargs) — and in calls, positional arguments before keyword ones."
+  },
+  {
+   "term": "Packing vs unpacking",
+   "text": "In a def, * PACKS arguments into a tuple. In a call, *seq UNPACKS a sequence into separate arguments."
+  }
+ ],
+ "examples": [
+  {
+   "title": "*args",
+   "code": "def add(*args):\n    total = 0\n    for arg in args:\n        total += arg\n    return total\n\ndef display_name(*args):\n    for arg in args:\n        print(arg, end=\" \")\n    print()\n\nprint(add(1, 2, 3, 4))\ndisplay_name(\"Dr.\", \"Spongebob\", \"Harold\", \"Squarepants\", \"III\")",
+   "explain": "args is a tuple: (1, 2, 3, 4).",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "**kwargs",
+   "code": "def print_address(**kwargs):\n    for key, value in kwargs.items():\n        print(f\"{key}: {value}\")\n\nprint_address(street=\"123 Fake St.\", city=\"Detroit\", state=\"MI\", zip=\"54321\")",
+   "explain": "kwargs is a dict built from the keyword arguments.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Shipping label",
+   "code": "def shipping_label(*args, **kwargs):\n    for arg in args:\n        print(arg, end=\" \")\n    print()\n    if \"apt\" in kwargs:\n        print(f\"{kwargs.get('street')} {kwargs.get('apt')}\")\n    elif \"pobox\" in kwargs:\n        print(f\"{kwargs.get('street')}\")\n        print(f\"{kwargs.get('pobox')}\")\n    else:\n        print(f\"{kwargs.get('street')}\")\n    print(f\"{kwargs.get('city')}, {kwargs.get('state')} {kwargs.get('zip')}\")\n\nshipping_label(\"Dr.\", \"Spongebob\", \"Squarepants\",\n               street=\"123 Fake St.\", pobox=\"PO box #1001\",\n               city=\"Detroit\", state=\"MI\", zip=\"54321\")",
+   "explain": "Note the single quotes inside the double-quoted f-strings.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "def f(*args):",
+   "meaning": "args is a tuple"
+  },
+  {
+   "code": "def f(**kwargs):",
+   "meaning": "kwargs is a dict"
+  },
+  {
+   "code": "def f(*args, **kwargs):",
+   "meaning": "Both, in this order"
+  },
+  {
+   "code": "f(*my_list)",
+   "meaning": "Unpack a list into positional arguments"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "def f(**kwargs, *args):",
+   "fix": "SyntaxError — *args must come before **kwargs.",
+   "code": null
+  },
+  {
+   "mistake": "Using double quotes inside a double-quoted f-string (Python < 3.12).",
+   "fix": "Use single quotes for the dict key: f\"{kwargs.get('city')}\".",
+   "code": null
+  },
+  {
+   "mistake": "Calling with keyword arguments before positional ones.",
+   "fix": "shipping_label(street=..., \"Dr.\") is a SyntaxError.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "The video calls * the 'unpacking operator'. In a function DEFINITION it actually packs arguments into a tuple; it unpacks when used in a CALL, e.g. add(*[1, 2, 3])."
+ ],
+ "guided": [
+  {
+   "prompt": "Write longest(*words) returning the longest word.",
+   "starter": "def longest(*words):\n    best = \"\"\n    for w in ___:\n        if len(w) > len(best):\n            best = ___\n    return best\n\nprint(longest(\"a\", \"abc\", \"ab\"))",
+   "solution": "def longest(*words):\n    best = \"\"\n    for w in words:\n        if len(w) > len(best):\n            best = w\n    return best\n\nprint(longest(\"a\", \"abc\", \"ab\"))",
+   "hint": "words is a tuple you can loop over.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "<class 'tuple'> (1, 2)",
+   "code": "def f(*args):\n    print(type(args), args)\n\nf(1, 2)"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "{'a': 1, 'b': 2}",
+   "code": "def f(**kwargs):\n    print(kwargs)\n\nf(a=1, b=2)"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "6",
+   "code": "def add(*args):\n    return sum(args)\n\nnums = [1, 2, 3]\nprint(add(*nums))"
+  }
+ ],
+ "takeaways": [
+  "*args → tuple of extra positional arguments.",
+  "**kwargs → dict of extra keyword arguments.",
+  "Order: regular, *args, **kwargs.",
+  "* packs in a def, unpacks in a call."
+ ],
+ "cards": [
+  {
+   "kind": "concept",
+   "front": "What type is args inside def f(*args)? And kwargs inside def f(**kwargs)?",
+   "back": "args is a tuple; kwargs is a dict.",
+   "code": null,
+   "id": "py035-c1"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "3",
+   "code": "def count(*args):\n    return len(args)\n\nprint(count(\"a\", \"b\", \"c\"))",
+   "id": "py035-c2"
+  },
+  {
+   "kind": "debug",
+   "front": "Why is this a SyntaxError?",
+   "back": "*args must come before **kwargs.",
+   "code": "def f(**kwargs, *args):\n    pass",
+   "id": "py035-c3"
+  },
+  {
+   "kind": "syntax",
+   "front": "Check whether the keyword argument apt was passed.",
+   "back": "\"apt\" in kwargs",
+   "code": null,
+   "id": "py035-c4"
+  },
+  {
+   "kind": "explain",
+   "front": "What does * do in add(*[1, 2, 3]) versus def add(*args)?",
+   "back": "In the call it unpacks the list into three separate arguments; in the def it packs incoming positional arguments into a tuple.",
+   "code": null,
+   "id": "py035-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "How does print() accept any number of values?",
+   "back": "It's defined with *args (def print(*objects, sep=' ', end='\\n', ...)).",
+   "code": null,
+   "id": "py035-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Sum anything",
+   "objective": "Write a function with *args.",
+   "prompt": "Write add(*args) that returns the sum of any number of numbers (0 numbers → 0). Don't use sum().",
+   "example_in": "add(1, 2, 3)",
+   "example_out": "6",
+   "starter": "",
+   "hints": [
+    "args is a tuple.",
+    "total = 0, then loop and +=.",
+    "return total"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "add(1, 2, 3) == 6",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "add() == 0",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "add(2.5) == 2.5",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "def add(*args):\n    total = 0\n    for arg in args:\n        total += arg\n    return total",
+   "explain": "With no arguments, args is an empty tuple, the loop doesn't run, and 0 is returned.",
+   "id": "py035-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Average with *args",
+   "objective": "Handle the empty case for arbitrary arguments.",
+   "prompt": "Write average(*nums) returning the mean rounded to 2 decimals, or None if no numbers were given.",
+   "example_in": "average(1, 2, 4)",
+   "example_out": "2.33",
+   "starter": "",
+   "hints": [
+    "len(nums) tells you how many arguments came in.",
+    "if not nums: return None",
+    "round(sum(nums) / len(nums), 2)"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "average(1, 2, 4) == 2.33",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "average() is None",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "average(10) == 10",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "def average(*nums):\n    if not nums:\n        return None\n    return round(sum(nums) / len(nums), 2)",
+   "explain": "An empty tuple is falsy, so `if not nums` detects 'no arguments' and avoids dividing by zero.",
+   "id": "py035-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Shipping label",
+   "objective": "Combine *args and **kwargs and handle optional keys.",
+   "prompt": "Write shipping_label(*args, **kwargs) that RETURNS a string of lines joined by \"\\n\":\nline 1: the args joined by spaces; line 2: street, plus \" \" + apt if apt is given;\nline 3: \"<city>, <state> <zip>\".",
+   "example_in": "shipping_label(\"Dr.\", \"Spongebob\", street=\"123 Fake St.\", apt=\"#100\", city=\"Detroit\", state=\"MI\", zip=\"54321\")",
+   "example_out": "Dr. Spongebob\n123 Fake St. #100\nDetroit, MI 54321",
+   "starter": "",
+   "hints": [
+    "\" \".join(args) builds line 1.",
+    "if \"apt\" in kwargs: street += \" \" + kwargs[\"apt\"]",
+    "Build a list of 3 lines and \"\\n\".join() it."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "shipping_label(\"Dr.\", \"Spongebob\", street=\"123 Fake St.\", apt=\"#100\", city=\"Detroit\", state=\"MI\", zip=\"54321\") == \"Dr. Spongebob\\n123 Fake St. #100\\nDetroit, MI 54321\"",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "shipping_label(\"Ada\", street=\"1 Main\", city=\"X\", state=\"Y\", zip=\"1\") == \"Ada\\n1 Main\\nX, Y 1\"",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "def shipping_label(*args, **kwargs):\n    name = \" \".join(args)\n    street = kwargs.get(\"street\")\n    if \"apt\" in kwargs:\n        street += \" \" + kwargs[\"apt\"]\n    city_line = f\"{kwargs.get('city')}, {kwargs.get('state')} {kwargs.get('zip')}\"\n    return \"\\n\".join([name, street, city_line])",
+   "explain": "args holds however many name parts were given; kwargs holds the address fields, and `in` checks for the optional one.",
+   "id": "py035-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Config merger",
+   "objective": "Use **kwargs to override defaults.",
+   "prompt": "Write make_config(**overrides) that starts from defaults\n{\"host\": \"localhost\", \"port\": 8000, \"debug\": False}, applies any overrides, and\nreturns the resulting dict. Unknown keys must raise ValueError(\"unknown option: <key>\").",
+   "example_in": "make_config(port=9000)",
+   "example_out": "{'host': 'localhost', 'port': 9000, 'debug': False}",
+   "starter": "",
+   "hints": [
+    "Copy the defaults into a new dict each call.",
+    "for key, value in overrides.items(): ...",
+    "if key not in config: raise ValueError(f\"unknown option: {key}\")"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "make_config(port=9000) == {\"host\": \"localhost\", \"port\": 9000, \"debug\": False}",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "make_config() == {\"host\": \"localhost\", \"port\": 8000, \"debug\": False}",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "raises(ValueError, make_config, colour=\"red\")",
+     "name": "unknown key raises ValueError",
+     "rand": null
+    }
+   ],
+   "solution": "def make_config(**overrides):\n    config = {\"host\": \"localhost\", \"port\": 8000, \"debug\": False}\n    for key, value in overrides.items():\n        if key not in config:\n            raise ValueError(f\"unknown option: {key}\")\n        config[key] = value\n    return config",
+   "explain": "**kwargs is ideal for 'optional settings' APIs. Validating keys catches typos like prot=9000 that would otherwise be silently ignored. (raise is covered properly in lesson 67.)",
+   "id": "py035-e4"
+  }
+ ],
+ "video": {
+  "number": 35,
+  "id": "Vh__2V2tXUM",
+  "duration": 894,
+  "title": "Python *ARGS & **KWARGS are awesome!",
+  "url": "https://www.youtube.com/watch?v=Vh__2V2tXUM&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "035_python-args-kwargs-are-awesome",
+ "notebook": "notebooks/python/035_python-args-kwargs-are-awesome.ipynb",
+ "phase": "p1",
+ "module": "p1m4",
+ "module_title": "Functions, scope & modules"
+}

@@ -1,0 +1,394 @@
+{
+ "number": 80,
+ "summary": "Getting started with the PyQt5 graphical user interface (GUI). Install it with `pip install PyQt5`. Import\n`sys` (variables used and maintained by the Python interpreter) and, from PyQt5.QtWidgets (widgets are the\nbuilding blocks of a PyQt5 app and start with Q), QApplication and QMainWindow. Boilerplate: a class\nMainWindow(QMainWindow) whose constructor calls super().__init__(); a main() function that creates\n`app = QApplication(sys.argv)` (lets PyQt process command-line arguments), `window = MainWindow()`,\ncalls `window.show()` (windows are hidden by default) and `sys.exit(app.exec_())`: exec_ waits for user\ninput and handles events such as clicks, key presses and closing, so the window stays open; sys.exit\nensures a clean exit. main() runs only `if __name__ == \"__main__\"`. In the constructor:\n`self.setWindowTitle(\"My cool first GUI\")`, `self.setGeometry(x, y, width, height)` (0, 0 is the top-left\ncorner of the screen; 700, 300, 500, 500 is roughly centred) and, with `from PyQt5.QtGui import QIcon`,\n`self.setWindowIcon(QIcon(\"profile_pic.jpg\"))` using a relative or absolute path.",
+ "objectives": [
+  "Install PyQt5 and write the basic application boilerplate",
+  "Explain what QApplication(sys.argv), show() and sys.exit(app.exec_()) do",
+  "Subclass QMainWindow and set the title and geometry",
+  "Set a window icon with QIcon"
+ ],
+ "why": "Desktop GUIs turn scripts into tools other people can use without a terminal. The window/event-loop\nstructure you learn here is the same in almost every GUI framework.",
+ "terms": [
+  "GUI",
+  "PyQt5",
+  "widget",
+  "QApplication",
+  "QMainWindow",
+  "sys.argv",
+  "show()",
+  "exec_()",
+  "event loop",
+  "sys.exit",
+  "setWindowTitle",
+  "setGeometry",
+  "QIcon"
+ ],
+ "concepts": [
+  {
+   "term": "Widgets",
+   "text": "The building blocks of a PyQt5 app (windows, labels, buttons...). Their class names start with Q."
+  },
+  {
+   "term": "QApplication(sys.argv)",
+   "text": "Every PyQt5 program needs exactly one application object. sys.argv passes any command-line arguments to Qt (future-proofing)."
+  },
+  {
+   "term": "Subclassing QMainWindow",
+   "text": "class MainWindow(QMainWindow) inherits everything a window can do; you customise it in __init__ after calling super().__init__()."
+  },
+  {
+   "term": "show() and exec_()",
+   "text": "Windows start hidden, so call window.show(). app.exec_() starts the event loop: it waits for clicks, key presses and closing. Without it the window flashes and disappears."
+  },
+  {
+   "term": "sys.exit(app.exec_())",
+   "text": "Passes the application's exit code to sys.exit for a clean exit."
+  },
+  {
+   "term": "setGeometry(x, y, w, h)",
+   "text": "Position (from the top-left corner of the screen) and size in pixels."
+  }
+ ],
+ "examples": [
+  {
+   "title": "The complete basic window",
+   "code": "import sys\nfrom PyQt5.QtWidgets import QApplication, QMainWindow\nfrom PyQt5.QtGui import QIcon\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.setWindowTitle(\"My cool first GUI\")\n        self.setGeometry(700, 300, 500, 500)\n        self.setWindowIcon(QIcon(\"profile_pic.jpg\"))\n\n\ndef main():\n    app = QApplication(sys.argv)\n    window = MainWindow()\n    window.show()\n    sys.exit(app.exec_())\n\n\nif __name__ == \"__main__\":\n    main()",
+   "explain": "Put an image called profile_pic.jpg next to main.py (or change the name) for the icon.",
+   "stdin": [],
+   "desktop": "PyQt5"
+  },
+  {
+   "title": "The same window with qtsim (runs here)",
+   "code": "import sys\nfrom qtsim import QApplication, QMainWindow, QIcon\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.setWindowTitle(\"My cool first GUI\")\n        self.setGeometry(700, 300, 500, 500)\n        self.setWindowIcon(QIcon(\"profile_pic.jpg\"))\n\n\napp = QApplication(sys.argv)\nwindow = MainWindow()\nwindow.show()\nprint(window.windowTitle())\nprint(window.x(), window.y(), window.width(), window.height())\nprint(window.isVisible())",
+   "explain": "qtsim can't draw, but it remembers what you set, so you can print it. PyQt5 can't open windows inside the browser, so the runnable examples and exercises import the same class names from `qtsim`, a small stand-in that ships with PyLearn. Your code is identical to real PyQt5 code except for the import line; on your computer use `from PyQt5.QtWidgets import ...` (and QtGui / QtCore) instead. qtsim doesn't draw anything: tests simulate clicks with `button.click()`.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "pip install PyQt5",
+   "meaning": "Install (in a terminal)"
+  },
+  {
+   "code": "from PyQt5.QtWidgets import QApplication, QMainWindow",
+   "meaning": "Imports (mind the capitals)"
+  },
+  {
+   "code": "app = QApplication(sys.argv)",
+   "meaning": "The application object"
+  },
+  {
+   "code": "window.show()",
+   "meaning": "Make the window visible"
+  },
+  {
+   "code": "sys.exit(app.exec_())",
+   "meaning": "Run the event loop, then exit cleanly"
+  },
+  {
+   "code": "self.setWindowTitle(\"My cool first GUI\")",
+   "meaning": "Window title"
+  },
+  {
+   "code": "self.setGeometry(700, 300, 500, 500)",
+   "meaning": "x, y, width, height"
+  },
+  {
+   "code": "self.setWindowIcon(QIcon(\"profile_pic.jpg\"))",
+   "meaning": "Window icon (from PyQt5.QtGui)"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Wrong capitalisation in the import.",
+   "fix": "It's PyQt5.QtWidgets, QMainWindow, QApplication. pyqt5 or QtWidgets with a lowercase t won't import.",
+   "code": null
+  },
+  {
+   "mistake": "Forgetting window.show().",
+   "fix": "The window exists but stays hidden.",
+   "code": null
+  },
+  {
+   "mistake": "Forgetting app.exec_().",
+   "fix": "The window appears for a split second and the program ends.",
+   "code": null
+  },
+  {
+   "mistake": "Not calling super().__init__().",
+   "fix": "The QMainWindow part of your object is never set up; PyQt raises an error when you use it.",
+   "code": null
+  },
+  {
+   "mistake": "A wrong icon path.",
+   "fix": "No error, just no icon. Check the file name, extension and folder.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "exec_() has an underscore because exec was a reserved word in Python 2; in recent PyQt5 versions app.exec() works too.",
+  "To centre a window exactly you can compute (screen width - window width) // 2; this lesson's exercises do it with plain arithmetic.",
+  "PyQt5 can't open windows inside the browser, so the runnable examples and exercises import the same class names from `qtsim`, a small stand-in that ships with PyLearn. Your code is identical to real PyQt5 code except for the import line; on your computer use `from PyQt5.QtWidgets import ...` (and QtGui / QtCore) instead. qtsim doesn't draw anything: tests simulate clicks with `button.click()`."
+ ],
+ "guided": [
+  {
+   "prompt": "Give the window its title and a 500 x 500 size at (700, 300). Expected output: `My cool first GUI (700, 300, 500, 500)`.",
+   "starter": "from qtsim import QMainWindow\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.___(\"My cool first GUI\")\n        self.___(700, 300, 500, 500)\n\n\nwindow = MainWindow()\nprint(window.windowTitle(), (window.x(), window.y(), window.width(), window.height()))",
+   "solution": "from qtsim import QMainWindow\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.setWindowTitle(\"My cool first GUI\")\n        self.setGeometry(700, 300, 500, 500)\n\n\nwindow = MainWindow()\nprint(window.windowTitle(), (window.x(), window.y(), window.width(), window.height()))",
+   "hint": "setWindowTitle and setGeometry.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "concept",
+   "question": "What happens if you call window.show() but never app.exec_()?",
+   "answer": "The window appears for a brief moment and the program ends, because no event loop keeps it running.",
+   "code": null
+  },
+  {
+   "kind": "concept",
+   "question": "In setGeometry(0, 0, 500, 500), what do the four numbers mean?",
+   "answer": "x = 0 and y = 0 put the window in the top-left corner of the screen; it is 500 pixels wide and 500 pixels high.",
+   "code": null
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "200 100",
+   "code": "from qtsim import QMainWindow\nw = QMainWindow()\nw.setGeometry(200, 100, 400, 300)\nprint(w.x(), w.y())"
+  }
+ ],
+ "takeaways": [
+  "pip install PyQt5; widgets start with Q.",
+  "QApplication(sys.argv) -> window -> show() -> sys.exit(app.exec_()).",
+  "Subclass QMainWindow and customise it in __init__ after super().__init__().",
+  "setWindowTitle, setGeometry(x, y, w, h), setWindowIcon(QIcon(path))."
+ ],
+ "cards": [
+  {
+   "kind": "concept",
+   "front": "What does app.exec_() do?",
+   "back": "Starts the event loop: it waits for user input and handles events like clicks, key presses and closing the window.",
+   "code": null,
+   "id": "py080-c1"
+  },
+  {
+   "kind": "syntax",
+   "front": "The four lines inside main() of a basic PyQt5 app.",
+   "back": "app = QApplication(sys.argv)\nwindow = MainWindow()\nwindow.show()\nsys.exit(app.exec_())",
+   "code": null,
+   "id": "py080-c2"
+  },
+  {
+   "kind": "syntax",
+   "front": "Set the window icon to logo.png.",
+   "back": "self.setWindowIcon(QIcon(\"logo.png\"))  # from PyQt5.QtGui import QIcon",
+   "code": null,
+   "id": "py080-c3"
+  },
+  {
+   "kind": "debug",
+   "front": "The window flashes and disappears immediately. What's missing?",
+   "back": "The event loop: sys.exit(app.exec_()) after window.show().",
+   "code": null,
+   "id": "py080-c4"
+  },
+  {
+   "kind": "explain",
+   "front": "Why does MainWindow inherit from QMainWindow?",
+   "back": "It gets all the behaviour of a main window for free and lets you customise your own (title, size, widgets) in its constructor.",
+   "code": null,
+   "id": "py080-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "Place a 400 x 300 window in the top-left corner of the screen.",
+   "back": "self.setGeometry(0, 0, 400, 300)",
+   "code": null,
+   "id": "py080-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "My cool first GUI",
+   "objective": "Subclass QMainWindow and set its title and geometry.",
+   "prompt": "In the constructor, set the title to `My cool first GUI` and the geometry to x=700, y=300, width=500,\nheight=500.",
+   "example_in": "MainWindow()",
+   "example_out": "title 'My cool first GUI', geometry (700, 300, 500, 500)",
+   "starter": "from qtsim import QMainWindow   # on your computer: from PyQt5.QtWidgets import QMainWindow\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n\n\nwindow = MainWindow()\nprint(window.windowTitle())",
+   "hints": [
+    "self.setWindowTitle(\"My cool first GUI\")",
+    "self.setGeometry(700, 300, 500, 500)"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "My cool first GUI"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(MainWindow().x(), MainWindow().y(), MainWindow().width(), MainWindow().height()) == (700, 300, 500, 500)",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "from qtsim import QMainWindow   # on your computer: from PyQt5.QtWidgets import QMainWindow\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.setWindowTitle(\"My cool first GUI\")\n        self.setGeometry(700, 300, 500, 500)\n\n\nwindow = MainWindow()\nprint(window.windowTitle())",
+   "explain": "Everything that describes the window goes in its constructor, after the parent is initialised.",
+   "id": "py080-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "The boilerplate",
+   "objective": "Write main() and the __name__ guard.",
+   "prompt": "Complete `main()` so it creates `app = QApplication(sys.argv)`, creates a MainWindow, shows it and\nends with `sys.exit(app.exec_())`. Call main() only when the file is run directly.",
+   "example_in": "(run the file)",
+   "example_out": "(a window is shown; nothing happens when imported)",
+   "starter": "import sys\nfrom qtsim import QApplication, QMainWindow\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.setWindowTitle(\"My cool first GUI\")\n\n\ndef main():\n    pass\n\n\nmain()",
+   "hints": [
+    "Inside main: app = QApplication(sys.argv), window = MainWindow(), window.show(), sys.exit(app.exec_())",
+    "Replace the last line with: if __name__ == \"__main__\":\n    main()"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "raises(SystemExit, main)",
+     "name": "main() ends with sys.exit",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda before: (raises(SystemExit, main), isinstance(__import__('qtsim')._shown[-1], MainWindow) and len(__import__('qtsim')._shown) > before)[1])(len(__import__('qtsim')._shown))",
+     "name": "main() shows a MainWindow",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "imported_output() == ''",
+     "name": "main() doesn't run on import",
+     "rand": null
+    }
+   ],
+   "solution": "import sys\nfrom qtsim import QApplication, QMainWindow\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.setWindowTitle(\"My cool first GUI\")\n\n\ndef main():\n    app = QApplication(sys.argv)\n    window = MainWindow()\n    window.show()\n    sys.exit(app.exec_())\n\n\nif __name__ == \"__main__\":\n    main()",
+   "explain": "This is the skeleton of every PyQt5 program in the series: app, window, show, event loop, clean exit.",
+   "id": "py080-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Centre the window",
+   "objective": "Compute a centred position with integer division.",
+   "prompt": "Write `centered(screen_w, screen_h, w, h)` returning `(x, y, w, h)` so a w x h window sits in the\nmiddle of the screen (use // so the pixels are whole numbers). Use it in the constructor of\nMainWindow, which receives the screen size.",
+   "example_in": "centered(1920, 1080, 500, 500)",
+   "example_out": "(710, 290, 500, 500)",
+   "starter": "from qtsim import QMainWindow\n\n\ndef centered(screen_w, screen_h, w, h):\n    return (0, 0, w, h)\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self, screen_w, screen_h):\n        super().__init__()\n        self.setWindowTitle(\"Centred\")\n\n\nprint(centered(1920, 1080, 500, 500))",
+   "hints": [
+    "x = (screen_w - w) // 2 and y = (screen_h - h) // 2",
+    "In __init__: self.setGeometry(*centered(screen_w, screen_h, 500, 500))"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "(710, 290, 500, 500)"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "centered(1366, 768, 301, 100) == (532, 334, 301, 100)",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda w: (w.x(), w.y(), w.width()))(MainWindow(1280, 720)) == (390, 110, 500)",
+     "name": "window uses it",
+     "rand": null
+    }
+   ],
+   "solution": "from qtsim import QMainWindow\n\n\ndef centered(screen_w, screen_h, w, h):\n    x = (screen_w - w) // 2\n    y = (screen_h - h) // 2\n    return (x, y, w, h)\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self, screen_w, screen_h):\n        super().__init__()\n        self.setWindowTitle(\"Centred\")\n        self.setGeometry(*centered(screen_w, screen_h, 500, 500))\n\n\nprint(centered(1920, 1080, 500, 500))",
+   "explain": "Half of the leftover space goes on each side. setGeometry needs ints, hence //. The * unpacks the tuple into four arguments.",
+   "id": "py080-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "An icon with a fallback",
+   "objective": "Use QIcon and file paths safely.",
+   "prompt": "Write `pick_icon(path, default=\"default_icon.png\")` that returns path if that file exists, otherwise\ndefault. In MainWindow's constructor (which receives icon_path) set the window icon to\n`QIcon(pick_icon(icon_path))`.",
+   "example_in": "pick_icon(\"missing.jpg\")",
+   "example_out": "'default_icon.png'",
+   "starter": "import os\nfrom qtsim import QMainWindow, QIcon\n\nwith open(\"profile_pic.jpg\", \"w\") as f:   # setup: a pretend image file\n    f.write(\"pretend this is a picture\")\n\n\ndef pick_icon(path, default=\"default_icon.png\"):\n    return path\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self, icon_path):\n        super().__init__()\n\n\nprint(pick_icon(\"profile_pic.jpg\"), pick_icon(\"missing.jpg\"))",
+   "hints": [
+    "os.path.exists(path) tells you if the file is there.",
+    "return path if os.path.exists(path) else default",
+    "self.setWindowIcon(QIcon(pick_icon(icon_path)))"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "profile_pic.jpg default_icon.png"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "MainWindow('profile_pic.jpg').windowIcon().path() == 'profile_pic.jpg'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "MainWindow('nope.png').windowIcon().path() == 'default_icon.png'",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "import os\nfrom qtsim import QMainWindow, QIcon\n\nwith open(\"profile_pic.jpg\", \"w\") as f:   # setup: a pretend image file\n    f.write(\"pretend this is a picture\")\n\n\ndef pick_icon(path, default=\"default_icon.png\"):\n    return path if os.path.exists(path) else default\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self, icon_path):\n        super().__init__()\n        self.setWindowIcon(QIcon(pick_icon(icon_path)))\n\n\nprint(pick_icon(\"profile_pic.jpg\"), pick_icon(\"missing.jpg\"))",
+   "explain": "A wrong icon path fails silently in PyQt5, so checking the file first makes the problem visible and gives a sensible default.",
+   "id": "py080-e4"
+  }
+ ],
+ "video": {
+  "number": 80,
+  "id": "Uvqmv3PGiXM",
+  "duration": 549,
+  "title": "Python PyQt5 setup a basic GUI Application!",
+  "url": "https://www.youtube.com/watch?v=Uvqmv3PGiXM&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "080_python-pyqt5-setup-a-basic-gui-application",
+ "notebook": "notebooks/python/080_python-pyqt5-setup-a-basic-gui-application.ipynb",
+ "phase": "p2",
+ "module": "p2m6",
+ "module_title": "GUI applications (playlist)"
+}

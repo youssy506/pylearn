@@ -1,0 +1,453 @@
+{
+ "number": 10,
+ "summary": "Logical operators and, or, not. A temperature check uses `temp > 0 and temp < 30` for a\n'good' range, then rewrites it with or (`temp <= 0 or temp >= 30` means bad). A boolean\n`sunny` shows that `if sunny:` replaces `if sunny == True:` and that `not` flips a result.",
+ "objectives": [
+  "Combine conditions with and / or",
+  "Invert a condition with not",
+  "Rewrite a range check using either and or or"
+ ],
+ "why": "Real rules have several parts: 'between 0 and 30', 'admin or owner', 'not logged in'.\nLogical operators let one condition express all of that.",
+ "terms": [],
+ "concepts": [
+  {
+   "term": "and",
+   "text": "True only if BOTH sides are True. Great for ranges: low < x and x < high."
+  },
+  {
+   "term": "or",
+   "text": "True if AT LEAST ONE side is True."
+  },
+  {
+   "term": "not",
+   "text": "Flips True to False and False to True."
+  },
+  {
+   "term": "Equivalent forms",
+   "text": "'inside the range' with and is the opposite of 'outside the range' with or: not (a and b) == (not a) or (not b)."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Range with and",
+   "code": "temp = 25\nif temp > 0 and temp < 30:\n    print(\"The temperature is good\")\nelse:\n    print(\"The temperature is bad\")",
+   "explain": "Change temp to -10 or 40 to see the else branch.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Same rule with or",
+   "code": "temp = 40\nif temp <= 0 or temp >= 30:\n    print(\"The temperature is bad\")\nelse:\n    print(\"The temperature is good\")",
+   "explain": "Here we describe the BAD case: below/at 0 OR at/above 30.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "not flips a boolean",
+   "code": "sunny = False\nif not sunny:\n    print(\"It is cloudy outside\")\nelse:\n    print(\"It is sunny outside\")",
+   "explain": "not sunny is True when sunny is False.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "a and b",
+   "meaning": "True if both are True"
+  },
+  {
+   "code": "a or b",
+   "meaning": "True if either is True"
+  },
+  {
+   "code": "not a",
+   "meaning": "Opposite of a"
+  },
+  {
+   "code": "0 < t < 30",
+   "meaning": "Python also allows chained comparisons (same as 0 < t and t < 30)"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Writing `if x == 1 or 2:`",
+   "fix": "Each side must be a full condition: if x == 1 or x == 2.",
+   "code": "x = 5\nif x == 1 or 2:\n    print(\"always runs!\")"
+  },
+  {
+   "mistake": "Using and when you mean or.",
+   "fix": "A value can't be both < 0 and > 30. 'Outside a range' needs or.",
+   "code": null
+  },
+  {
+   "mistake": "Over-negating.",
+   "fix": "`not temp < 0` works but `temp >= 0` is clearer.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "Python also supports chained comparisons: `0 < temp < 30` is equivalent to the video's `temp > 0 and temp < 30`."
+ ],
+ "guided": [
+  {
+   "prompt": "Print `weekend` if day is \"Sat\" or \"Sun\", else `weekday`.",
+   "starter": "day = \"Sun\"\nif day == \"Sat\" ___ day == ___:\n    print(\"weekend\")\nelse:\n    print(\"weekday\")",
+   "solution": "day = \"Sun\"\nif day == \"Sat\" or day == \"Sun\":\n    print(\"weekend\")\nelse:\n    print(\"weekday\")",
+   "hint": "Either day qualifies, so use or. Both sides must be full comparisons.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "False True False",
+   "code": "a, b = True, False\nprint(a and b, a or b, not a)"
+  },
+  {
+   "kind": "debug",
+   "question": "Why does this always print 'match'?",
+   "answer": "`or 2` is a separate condition, and 2 is truthy. Write x == 1 or x == 2.",
+   "code": "x = 7\nif x == 1 or 2:\n    print(\"match\")"
+  },
+  {
+   "kind": "concept",
+   "question": "Rewrite `not (t > 0 and t < 30)` without not.",
+   "answer": "t <= 0 or t >= 30",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "and = all must be true; or = at least one; not = flip.",
+  "Ranges: low < x and x < high (or low < x < high).",
+  "Each side of and/or must be a complete condition."
+ ],
+ "cards": [
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "The temperature is bad",
+   "code": "temp = 30\nif temp > 0 and temp < 30:\n    print(\"The temperature is good\")\nelse:\n    print(\"The temperature is bad\")",
+   "id": "py010-c1"
+  },
+  {
+   "kind": "debug",
+   "front": "Why does this always print?",
+   "back": "`or \"q\"` is its own condition and a non-empty string is truthy. Write: if choice == \"Q\" or choice == \"q\":",
+   "code": "choice = \"x\"\nif choice == \"Q\" or \"q\":\n    print(\"quit\")",
+   "id": "py010-c2"
+  },
+  {
+   "kind": "concept",
+   "front": "When is `a or b` False?",
+   "back": "Only when both a and b are False.",
+   "code": null,
+   "id": "py010-c3"
+  },
+  {
+   "kind": "apply",
+   "front": "Check that a password length n is between 8 and 64 inclusive.",
+   "back": "8 <= n and n <= 64   (or 8 <= n <= 64)",
+   "code": null,
+   "id": "py010-c4"
+  },
+  {
+   "kind": "explain",
+   "front": "Why is `not sunny` clearer than `sunny == False`?",
+   "back": "sunny is already a boolean; not expresses 'the opposite of' directly without a redundant comparison.",
+   "code": null,
+   "id": "py010-c5"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Good temperature",
+   "objective": "Use and for a range check.",
+   "prompt": "Ask for a temperature (float). Print `The temperature is good` if it's above 0 AND below 30, otherwise `The temperature is bad`.",
+   "example_in": "25",
+   "example_out": "The temperature is good",
+   "starter": "",
+   "hints": [
+    "Two comparisons joined by and.",
+    "temp > 0 and temp < 30",
+    "Remember to convert input to float."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "25"
+     ],
+     "expect": [
+      "The temperature is good"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "-10"
+     ],
+     "expect": [
+      "bad"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "30"
+     ],
+     "expect": [
+      "bad"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "0"
+     ],
+     "expect": [
+      "bad"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "temp = float(input(\"Temp: \"))\nif temp > 0 and temp < 30:\n    print(\"The temperature is good\")\nelse:\n    print(\"The temperature is bad\")",
+   "explain": "Both comparisons must hold. 0 and 30 themselves fail because the operators are strict (> and <).",
+   "id": "py010-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Quit command",
+   "objective": "Use or to accept several equivalent inputs.",
+   "prompt": "Ask for a command. If it's `q`, `Q` or `quit` print `Goodbye`, otherwise print `Running <command>`.",
+   "example_in": "Q",
+   "example_out": "Goodbye",
+   "starter": "",
+   "hints": [
+    "Three full comparisons joined by or.",
+    "cmd == \"q\" or cmd == \"Q\" or ...",
+    "Don't write cmd == \"q\" or \"Q\"."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "Q"
+     ],
+     "expect": [
+      "Goodbye"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "quit"
+     ],
+     "expect": [
+      "Goodbye"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "q"
+     ],
+     "expect": [
+      "Goodbye"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "list"
+     ],
+     "expect": [
+      "Running list"
+     ],
+     "absent": [
+      "Goodbye"
+     ],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "cmd = input(\"Command: \")\nif cmd == \"q\" or cmd == \"Q\" or cmd == \"quit\":\n    print(\"Goodbye\")\nelse:\n    print(f\"Running {cmd}\")",
+   "explain": "Each side of or must be a complete comparison; otherwise a bare string like \"Q\" is always truthy and the branch always runs.",
+   "id": "py010-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Can I drive?",
+   "objective": "Combine and, or and not in one decision.",
+   "prompt": "Ask for age (int), whether they have a licence (y/n) and whether they are\nbanned (y/n). Print `You can drive` if age >= 18 and they have a licence and are\nNOT banned. Otherwise print `You cannot drive`.",
+   "example_in": "20\ny\nn",
+   "example_out": "You can drive",
+   "starter": "",
+   "hints": [
+    "Turn y/n answers into booleans: has_licence = answer == \"y\"",
+    "banned = input(...) == \"y\"",
+    "if age >= 18 and has_licence and not banned:"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "20",
+      "y",
+      "n"
+     ],
+     "expect": [
+      "You can drive"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "17",
+      "y",
+      "n"
+     ],
+     "expect": [
+      "You cannot drive"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "30",
+      "n",
+      "n"
+     ],
+     "expect": [
+      "You cannot drive"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "30",
+      "y",
+      "y"
+     ],
+     "expect": [
+      "You cannot drive"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "age = int(input(\"Age: \"))\nhas_licence = input(\"Licence? (y/n): \") == \"y\"\nbanned = input(\"Banned? (y/n): \") == \"y\"\nif age >= 18 and has_licence and not banned:\n    print(\"You can drive\")\nelse:\n    print(\"You cannot drive\")",
+   "explain": "A comparison like answer == \"y\" already produces True/False, so you can store it as a boolean and combine it with and/not.",
+   "id": "py010-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Leap year",
+   "objective": "Encode a multi-part rule with and/or.",
+   "prompt": "A year is a leap year if it is divisible by 4 AND not divisible by 100,\nOR if it is divisible by 400. Ask for a year and print `Leap year` or `Not a leap year`.",
+   "example_in": "2000",
+   "example_out": "Leap year",
+   "starter": "",
+   "hints": [
+    "Divisible by 4 means year % 4 == 0.",
+    "Two big parts joined by or; the first part uses and.",
+    "(year % 4 == 0 and year % 100 != 0) or year % 400 == 0"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "2000"
+     ],
+     "expect": [
+      "Leap year"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "1900"
+     ],
+     "expect": [
+      "Not a leap year"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "2024"
+     ],
+     "expect": [
+      "Leap year"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "2023"
+     ],
+     "expect": [
+      "Not a leap year"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "year = int(input(\"Year: \"))\nif (year % 4 == 0 and year % 100 != 0) or year % 400 == 0:\n    print(\"Leap year\")\nelse:\n    print(\"Not a leap year\")",
+   "explain": "Parentheses group the 'divisible by 4 but not 100' part. 1900 fails it (divisible by 100) and isn't divisible by 400; 2000 passes via the or.",
+   "id": "py010-e4"
+  }
+ ],
+ "video": {
+  "number": 10,
+  "id": "W7luvtXeQTA",
+  "duration": 304,
+  "title": "Logical operators in Python are easy",
+  "url": "https://www.youtube.com/watch?v=W7luvtXeQTA&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "010_logical-operators-in-python-are-easy",
+ "notebook": "notebooks/python/010_logical-operators-in-python-are-easy.ipynb",
+ "phase": "p1",
+ "module": "p1m1",
+ "module_title": "First programs & decisions"
+}

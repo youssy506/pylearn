@@ -1,0 +1,174 @@
+# 070 Read files using Python! (https://youtu.be/GWBWQnWNWBI)
+[00:00] What's going on everybody? Today I'm
+[00:01] going to show you how we can read files
+[00:03] using Python. We'll cover plain text,
+[00:06] JSON, and CSV files. In the previous
+[00:09] topic, we have created some sample files
+[00:11] to work with. Here is my plain text
+[00:13] file,
+[00:15] my JSON file,
+[00:18] and my CSV file.
+[00:20] They're all named input. They each have
+[00:23] a different file extension.
+[00:25] For convenience, I will create a
+[00:26] variable, a file path.
+[00:29] We can list a relative file path or an
+[00:31] absolute file path. I'll use an absolute
+[00:34] file path.
+[00:35] I'm going to right click on the file I
+[00:37] would like to read, go to properties,
+[00:40] copy the location,
+[00:42] then paste it,
+[00:44] then add the file name including the
+[00:46] extension. Input, and this is a txt
+[00:49] file.
+[00:51] Within the context of a string,
+[00:53] backslashes are escape sequences for
+[00:56] special characters. We would either need
+[00:58] to use double backslashes or a forward
+[01:00] slash.
+[01:03] Here is the absolute file path to the
+[01:05] file I would like to read.
+[01:08] To read this file, I will add a with
+[01:11] block.
+[01:12] With is a statement. It's going to wrap
+[01:14] a block of code within a context
+[01:16] manager,
+[01:17] and it'll close a file if we open it. It
+[01:20] is good practice to close a file if you
+[01:22] do open it. If you don't, it can lead to
+[01:24] unexpected behavior. We will use the
+[01:27] open function.
+[01:28] The open function has two arguments, our
+[01:31] file path
+[01:33] and a mode.
+[01:35] To read a file, we'll set the mode to be
+[01:37] R for read.
+[01:40] The open function is going to return a
+[01:42] file object, which we will give a
+[01:44] nickname of file,
+[01:47] as file.
+[01:50] When we read our file object, it's going
+[01:52] to return one long string, which we will
+[01:55] assign to a variable named content.
+[01:58] Content equals file.
+[02:01] Use the read method and assign it to
+[02:03] this variable.
+[02:05] Then I'm going to print the content.
+[02:07] Print our content, the content of the
+[02:10] file.
+[02:11] Here's the result.
+[02:14] That is the content of my file. I like
+[02:16] pizza, it's really good.
+[02:21] Let's say we can't find this file.
+[02:23] Perhaps I forget the file extension.
+[02:26] We'll run into a file not found error.
+[02:29] This will interrupt our program. We can
+[02:31] catch exceptions when they happen. Any
+[02:34] dangerous code that may cause an
+[02:36] exception, we can wrap within a try
+[02:38] block.
+[02:40] If there's an exception,
+[02:42] we will catch them
+[02:43] by stating except the name of the
+[02:46] exception. In this case, file not found
+[02:48] error.
+[02:50] Instead of our program being
+[02:51] interrupted,
+[02:52] let's take a different course of action.
+[02:55] We will print
+[02:56] that file was not found.
+[03:00] Let's try this again.
+[03:04] That file was not found. At least our
+[03:07] program isn't being interrupted.
+[03:09] Let's add the file extension back.
+[03:12] What if we don't have permission to read
+[03:14] this file?
+[03:16] To demonstrate that, I'm going to right
+[03:17] click on that file, go to properties,
+[03:21] go to security,
+[03:23] edit the permissions.
+[03:25] I will deny any sort of control.
+[03:29] I will attempt to read this file,
+[03:31] and we get a permission error.
+[03:33] Permission denied.
+[03:34] We could handle this exception as well.
+[03:37] If we encounter
+[03:39] a permission error,
+[03:41] I will print the following.
+[03:44] You do not have permission
+[03:48] to read that file.
+[03:51] Let's run this again.
+[03:53] You do not have permission to read that
+[03:55] file.
+[03:56] Those are a few exceptions we can handle
+[03:59] in case they appear. File not found
+[04:01] errors and permission errors.
+[04:03] Let's say we would like to read a JSON
+[04:05] file. We will need the help of the JSON
+[04:07] module. I will import the JSON module at
+[04:10] the top of my program.
+[04:13] I need to get the file path of this JSON
+[04:15] file.
+[04:17] It's pretty much the same as before in
+[04:19] this case.
+[04:23] The file extension is a JSON file.
+[04:27] There's only one change we're going to
+[04:28] make.
+[04:29] We will assign our variable of content
+[04:32] equal to
+[04:34] access the JSON module,
+[04:36] use the load method, and load our file.
+[04:40] And that should read the contents of my
+[04:42] file.
+[04:43] Here's my JSON file.
+[04:45] Name, SpongeBob, age 30, job, cook.
+[04:50] With the data of your JSON file, you
+[04:52] could access a value given a key.
+[04:55] I will access our content
+[04:58] by its key of name.
+[05:00] That will return the value of SpongeBob.
+[05:03] Age,
+[05:04] 30,
+[05:06] job,
+[05:08] cook.
+[05:09] Now, here's how to read a CSV file.
+[05:12] We will import the CSV module.
+[05:15] The file extension is going to be CSV.
+[05:18] Again, this is on my desktop in the same
+[05:20] location as the previous files.
+[05:22] My content will equal access the CSV
+[05:25] module,
+[05:27] access the reader method,
+[05:29] and pass in our file.
+[05:33] Here's the content currently.
+[05:35] We're given a memory address.
+[05:38] With a CSV file, what we need to do is
+[05:41] read the CSV file line by line.
+[05:44] All of the data is within a collection,
+[05:46] which we need to iterate over.
+[05:50] So, to do that,
+[05:52] we're going to create a for loop. For
+[05:54] every line
+[05:56] in my content, I will print each line.
+[06:02] That's much better.
+[06:04] The format resembles a spreadsheet, like
+[06:06] an Excel spreadsheet. There's rows
+[06:12] and columns.
+[06:15] To get a specified column, we can access
+[06:17] an index.
+[06:19] In my example, our line at index of zero
+[06:23] would give me the first column, name,
+[06:25] SpongeBob, Patrick, Sandy.
+[06:30] The next index would be all the ages of
+[06:32] each person.
+[06:33] 30, 35, 27.
+[06:36] And index two would be the job
+[06:38] positions, cook, unemployed, and
+[06:41] scientist.
+[06:43] If you need a specific column of data
+[06:45] from a CSV file, you can use an index as
+[06:48] one possibility.
+[06:50] All right, everybody. So, those are a
+[06:51] few ways in which we can read files
+[06:53] using Python.

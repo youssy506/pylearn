@@ -1,0 +1,355 @@
+{
+ "number": 85,
+ "summary": "Checkboxes in PyQt5: import QCheckBox from QtWidgets and Qt from QtCore (non-GUI classes, here the check\nstates). `self.checkbox = QCheckBox(\"Do you like food?\", self)`: the text, then the parent. In initUI set a\nstyle sheet (font-size: 30px; font-family: Arial;) and geometry (10, 0, 500, 100). Checkboxes start\nunchecked; `self.checkbox.setChecked(True)` checks it when the window loads. To react, connect the\nstateChanged signal to a slot: `self.checkbox.stateChanged.connect(self.checkbox_changed)`, where\n`def checkbox_changed(self, state)` receives the new state: 2 when checked, 0 when unchecked (1 means\npartially checked). Comparing with 2 isn't readable, so use the constant Qt.Checked:\n`if state == Qt.Checked: print(\"You like food\") else: print(\"You do not like food\")`.",
+ "objectives": [
+  "Create, style and position a QCheckBox",
+  "Set the initial state with setChecked",
+  "Handle stateChanged with a slot that receives the state",
+  "Compare states with Qt.Checked instead of magic numbers"
+ ],
+ "why": "Checkboxes collect yes/no choices: settings, agreements, filters, options. Reacting to their state is the\nbasis of forms that respond as you fill them in.",
+ "terms": [
+  "QCheckBox",
+  "QtCore",
+  "setChecked",
+  "isChecked",
+  "stateChanged",
+  "state",
+  "Qt.Checked",
+  "Qt.Unchecked",
+  "magic number"
+ ],
+ "concepts": [
+  {
+   "term": "QCheckBox(text, parent)",
+   "text": "A box the user can tick, with a text label next to it."
+  },
+  {
+   "term": "setChecked(True)",
+   "text": "Sets the initial state; checkboxes are unchecked by default."
+  },
+  {
+   "term": "stateChanged",
+   "text": "The signal emitted whenever the box is ticked or unticked. Its slot receives the new state as an argument."
+  },
+  {
+   "term": "Check states",
+   "text": "0 = Qt.Unchecked, 1 = Qt.PartiallyChecked, 2 = Qt.Checked. Use the named constants: they're more readable."
+  },
+  {
+   "term": "isChecked()",
+   "text": "Returns True or False: handy when you need the state outside the slot."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Do you like food?",
+   "code": "import sys\nfrom PyQt5.QtWidgets import QApplication, QMainWindow, QCheckBox\nfrom PyQt5.QtCore import Qt\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.setGeometry(700, 300, 500, 500)\n        self.checkbox = QCheckBox(\"Do you like food?\", self)\n        self.initUI()\n\n    def initUI(self):\n        self.checkbox.setStyleSheet(\"font-size: 30px;\"\n                                    \"font-family: Arial;\")\n        self.checkbox.setGeometry(10, 0, 500, 100)\n        self.checkbox.setChecked(False)\n        self.checkbox.stateChanged.connect(self.checkbox_changed)\n\n    def checkbox_changed(self, state):\n        if state == Qt.Checked:\n            print(\"You like food\")\n        else:\n            print(\"You do not like food\")\n\n\ndef main():\n    app = QApplication(sys.argv)\n    window = MainWindow()\n    window.show()\n    sys.exit(app.exec_())\n\n\nif __name__ == \"__main__\":\n    main()",
+   "explain": "Tick and untick the box and watch the console.",
+   "stdin": [],
+   "desktop": "PyQt5"
+  },
+  {
+   "title": "States are numbers (runs here)",
+   "code": "from qtsim import QCheckBox, Qt\n\n\ndef checkbox_changed(state):\n    print(state, \"You like food\" if state == Qt.Checked else \"You do not like food\")\n\n\ncheckbox = QCheckBox(\"Do you like food?\")\ncheckbox.stateChanged.connect(checkbox_changed)\ncheckbox.click()          # tick\ncheckbox.click()          # untick\ncheckbox.setChecked(True)\nprint(checkbox.isChecked(), Qt.Checked, Qt.Unchecked)",
+   "explain": "click() toggles the box like the user would; setChecked also emits stateChanged when the state changes. PyQt5 can't open windows inside the browser, so the runnable examples and exercises import the same class names from `qtsim`, a small stand-in that ships with PyLearn. Your code is identical to real PyQt5 code except for the import line; on your computer use `from PyQt5.QtWidgets import ...` (and QtGui / QtCore) instead. qtsim doesn't draw anything: tests simulate clicks with `button.click()`.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "self.checkbox = QCheckBox(\"Do you like food?\", self)",
+   "meaning": "Create"
+  },
+  {
+   "code": "self.checkbox.setChecked(True)",
+   "meaning": "Start checked"
+  },
+  {
+   "code": "self.checkbox.stateChanged.connect(self.checkbox_changed)",
+   "meaning": "React to changes"
+  },
+  {
+   "code": "def checkbox_changed(self, state):",
+   "meaning": "The slot receives the state"
+  },
+  {
+   "code": "if state == Qt.Checked:",
+   "meaning": "Readable comparison"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Forgetting the state parameter.",
+   "fix": "PyQt5 still calls def checkbox_changed(self) (it drops arguments a slot doesn't accept), but then you can't tell checked from unchecked. Add state.",
+   "code": null
+  },
+  {
+   "mistake": "Comparing with magic numbers.",
+   "fix": "state == 2 works but hides the meaning; use Qt.Checked.",
+   "code": null
+  },
+  {
+   "mistake": "Comparing with True.",
+   "fix": "state is 0/1/2, not a bool. Use state == Qt.Checked or self.checkbox.isChecked().",
+   "code": null
+  },
+  {
+   "mistake": "Forgetting from PyQt5.QtCore import Qt.",
+   "fix": "NameError: name 'Qt' is not defined.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "In PyQt6 the state arrives as an int but Qt.Checked is an enum; compare with Qt.CheckState.Checked.value there (PyQt5, as in the video, compares directly).",
+  "The toggled signal (beyond the video) passes True/False instead of 0/2.",
+  "PyQt5 can't open windows inside the browser, so the runnable examples and exercises import the same class names from `qtsim`, a small stand-in that ships with PyLearn. Your code is identical to real PyQt5 code except for the import line; on your computer use `from PyQt5.QtWidgets import ...` (and QtGui / QtCore) instead. qtsim doesn't draw anything: tests simulate clicks with `button.click()`."
+ ],
+ "guided": [
+  {
+   "prompt": "Print the right message for the state. Expected output: `You like food`.",
+   "starter": "from qtsim import QCheckBox, Qt\n\n\ndef checkbox_changed(state):\n    if state == ___:\n        print(\"You like food\")\n    else:\n        print(\"You do not like food\")\n\n\ncheckbox = QCheckBox(\"Do you like food?\")\ncheckbox.stateChanged.connect(checkbox_changed)\ncheckbox.setChecked(True)",
+   "solution": "from qtsim import QCheckBox, Qt\n\n\ndef checkbox_changed(state):\n    if state == Qt.Checked:\n        print(\"You like food\")\n    else:\n        print(\"You do not like food\")\n\n\ncheckbox = QCheckBox(\"Do you like food?\")\ncheckbox.stateChanged.connect(checkbox_changed)\ncheckbox.setChecked(True)",
+   "hint": "Use the readable constant from the Qt class.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "2\n0",
+   "code": "from qtsim import QCheckBox\nbox = QCheckBox('Food?')\nbox.stateChanged.connect(print)\nbox.click()\nbox.click()"
+  },
+  {
+   "kind": "concept",
+   "question": "What values can the state of a checkbox have in PyQt5?",
+   "answer": "0 (Qt.Unchecked), 1 (Qt.PartiallyChecked) and 2 (Qt.Checked).",
+   "code": null
+  },
+  {
+   "kind": "concept",
+   "question": "Which signal does the video connect for a checkbox, and what does its slot receive?",
+   "answer": "stateChanged; the slot receives the new state as a parameter.",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "QCheckBox(text, self); setChecked for the initial state.",
+  "stateChanged.connect(slot); the slot gets the state.",
+  "Compare with Qt.Checked, not 2.",
+  "isChecked() returns a bool anytime."
+ ],
+ "cards": [
+  {
+   "kind": "syntax",
+   "front": "Connect a checkbox's change signal to self.checkbox_changed.",
+   "back": "self.checkbox.stateChanged.connect(self.checkbox_changed)",
+   "code": null,
+   "id": "py085-c1"
+  },
+  {
+   "kind": "concept",
+   "front": "What does Qt.Checked equal, and why use it?",
+   "back": "2. The named constant makes the code readable for other developers.",
+   "code": null,
+   "id": "py085-c2"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "True",
+   "code": "from qtsim import QCheckBox\nbox = QCheckBox('x')\nbox.setChecked(True)\nprint(box.isChecked())",
+   "id": "py085-c3"
+  },
+  {
+   "kind": "debug",
+   "front": "This always prints 'You like food', even when unticking. Fix?",
+   "back": "The slot ignores the state. Add the parameter and compare: def checkbox_changed(self, state): if state == Qt.Checked: ... else: ...",
+   "code": "def checkbox_changed(self):\n    print(\"You like food\")",
+   "id": "py085-c4"
+  },
+  {
+   "kind": "explain",
+   "front": "Why is `if state == 2:` considered bad style?",
+   "back": "2 is a magic number: readers can't tell what it means. Qt.Checked says it.",
+   "code": null,
+   "id": "py085-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "Make a checkbox start ticked.",
+   "back": "self.checkbox.setChecked(True)",
+   "code": null,
+   "id": "py085-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Do you like food?",
+   "objective": "Create and configure a checkbox.",
+   "prompt": "Create `self.checkbox` with the text `Do you like food?` in the window, set its style sheet to\n`font-size: 30px; font-family: Arial;`, geometry (10, 0, 500, 100), and make it start checked.",
+   "example_in": "MainWindow().checkbox",
+   "example_out": "checked checkbox 'Do you like food?'",
+   "starter": "from qtsim import QMainWindow, QCheckBox\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.initUI()\n\n    def initUI(self):\n        pass",
+   "hints": [
+    "self.checkbox = QCheckBox(\"Do you like food?\", self) (in __init__ before initUI)",
+    "setStyleSheet(\"font-size: 30px; font-family: Arial;\"), setGeometry(10, 0, 500, 100), setChecked(True)"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "MainWindow().checkbox.text() == 'Do you like food?' and MainWindow().checkbox.isChecked()",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "MainWindow().checkbox.styleSheet().replace(' ', '') == 'font-size:30px;font-family:Arial;'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda c: (c.x(), c.y(), c.width(), c.height()))(MainWindow().checkbox) == (10, 0, 500, 100)",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "from qtsim import QMainWindow, QCheckBox\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.checkbox = QCheckBox(\"Do you like food?\", self)\n        self.initUI()\n\n    def initUI(self):\n        self.checkbox.setStyleSheet(\"font-size: 30px; font-family: Arial;\")\n        self.checkbox.setGeometry(10, 0, 500, 100)\n        self.checkbox.setChecked(True)",
+   "explain": "Create in the constructor, configure in initUI, like the video.",
+   "id": "py085-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "React to the state",
+   "objective": "Connect stateChanged and compare with Qt.Checked.",
+   "prompt": "Connect the checkbox's stateChanged signal to checkbox_changed, which prints `You like food` when\nchecked and `You do not like food` when unchecked.",
+   "example_in": "click, click",
+   "example_out": "You like food\nYou do not like food",
+   "starter": "from qtsim import QMainWindow, QCheckBox, Qt\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.checkbox = QCheckBox(\"Do you like food?\", self)\n\n    def checkbox_changed(self):\n        print(\"You like food\")\n\n\nwindow = MainWindow()\nwindow.checkbox.click()\nwindow.checkbox.click()",
+   "hints": [
+    "self.checkbox.stateChanged.connect(self.checkbox_changed) in __init__",
+    "def checkbox_changed(self, state): if state == Qt.Checked: ... else: ..."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "You like food",
+      "You do not like food"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "from qtsim import QMainWindow, QCheckBox, Qt\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.checkbox = QCheckBox(\"Do you like food?\", self)\n        self.checkbox.stateChanged.connect(self.checkbox_changed)\n\n    def checkbox_changed(self, state):\n        if state == Qt.Checked:\n            print(\"You like food\")\n        else:\n            print(\"You do not like food\")\n\n\nwindow = MainWindow()\nwindow.checkbox.click()\nwindow.checkbox.click()",
+   "explain": "stateChanged passes 2 when ticked and 0 when unticked; Qt.Checked names the 2.",
+   "id": "py085-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Pizza toppings",
+   "objective": "Use several checkboxes and isChecked().",
+   "prompt": "The window has one checkbox per topping (self.boxes) and a label. Connect every checkbox's\nstateChanged to update_summary, which sets the label to `Toppings: cheese, ham` (checked toppings in\nlist order) or `Toppings: none`.",
+   "example_in": "tick cheese and ham",
+   "example_out": "Toppings: cheese, ham",
+   "starter": "from qtsim import QMainWindow, QCheckBox, QLabel\n\nTOPPINGS = [\"cheese\", \"pepperoni\", \"ham\", \"mushrooms\"]\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.boxes = [QCheckBox(t, self) for t in TOPPINGS]\n        self.label = QLabel(\"Toppings: none\", self)\n\n    def update_summary(self, state):\n        pass\n\n\nwindow = MainWindow()\nwindow.boxes[0].click()\nwindow.boxes[2].click()\nprint(window.label.text())",
+   "hints": [
+    "for box in self.boxes: box.stateChanged.connect(self.update_summary)",
+    "chosen = [box.text() for box in self.boxes if box.isChecked()]",
+    "self.label.setText(\"Toppings: \" + (\", \".join(chosen) if chosen else \"none\"))"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Toppings: cheese, ham"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda w: (w.boxes[3].click(), w.boxes[3].click(), w.label.text())[2])(MainWindow()) == 'Toppings: none'",
+     "name": "back to none",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda w: (w.boxes[3].click(), w.boxes[1].click(), w.label.text())[2])(MainWindow()) == 'Toppings: pepperoni, mushrooms'",
+     "name": "list order",
+     "rand": null
+    }
+   ],
+   "solution": "from qtsim import QMainWindow, QCheckBox, QLabel\n\nTOPPINGS = [\"cheese\", \"pepperoni\", \"ham\", \"mushrooms\"]\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.boxes = [QCheckBox(t, self) for t in TOPPINGS]\n        self.label = QLabel(\"Toppings: none\", self)\n        for box in self.boxes:\n            box.stateChanged.connect(self.update_summary)\n\n    def update_summary(self, state):\n        chosen = [box.text() for box in self.boxes if box.isChecked()]\n        self.label.setText(\"Toppings: \" + (\", \".join(chosen) if chosen else \"none\"))\n\n\nwindow = MainWindow()\nwindow.boxes[0].click()\nwindow.boxes[2].click()\nprint(window.label.text())",
+   "explain": "One slot can serve many checkboxes: it ignores which one changed and rebuilds the summary from isChecked().",
+   "id": "py085-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "I agree to the terms",
+   "objective": "Enable a button only while a checkbox is checked.",
+   "prompt": "The submit button starts disabled. Checking `I agree` enables it; unchecking disables it again.\nClicking the enabled button sets the label to `Submitted!`.",
+   "example_in": "click submit, tick, click submit",
+   "example_out": "(nothing) then Submitted!",
+   "starter": "from qtsim import QMainWindow, QCheckBox, QPushButton, QLabel, Qt\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.agree = QCheckBox(\"I agree\", self)\n        self.submit = QPushButton(\"Submit\", self)\n        self.label = QLabel(\"\", self)\n        self.submit.clicked.connect(self.on_submit)\n\n    def on_submit(self):\n        self.label.setText(\"Submitted!\")\n\n\nwindow = MainWindow()\nwindow.submit.click()\nprint(repr(window.label.text()))\nwindow.agree.click()\nwindow.submit.click()\nprint(repr(window.label.text()))",
+   "hints": [
+    "Start with self.submit.setDisabled(True).",
+    "Connect self.agree.stateChanged to a slot that calls self.submit.setEnabled(state == Qt.Checked)."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "''",
+      "'Submitted!'"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda w: (w.agree.click(), w.agree.click(), w.submit.isEnabled())[2])(MainWindow()) is False",
+     "name": "unchecking disables again",
+     "rand": null
+    }
+   ],
+   "solution": "from qtsim import QMainWindow, QCheckBox, QPushButton, QLabel, Qt\n\n\nclass MainWindow(QMainWindow):\n    def __init__(self):\n        super().__init__()\n        self.agree = QCheckBox(\"I agree\", self)\n        self.submit = QPushButton(\"Submit\", self)\n        self.label = QLabel(\"\", self)\n        self.submit.setDisabled(True)\n        self.submit.clicked.connect(self.on_submit)\n        self.agree.stateChanged.connect(self.agree_changed)\n\n    def agree_changed(self, state):\n        self.submit.setEnabled(state == Qt.Checked)\n\n    def on_submit(self):\n        self.label.setText(\"Submitted!\")\n\n\nwindow = MainWindow()\nwindow.submit.click()\nprint(repr(window.label.text()))\nwindow.agree.click()\nwindow.submit.click()\nprint(repr(window.label.text()))",
+   "explain": "state == Qt.Checked is already a bool, so it can be passed straight to setEnabled.",
+   "id": "py085-e4"
+  }
+ ],
+ "video": {
+  "number": 85,
+  "id": "VgnUB_vzR9I",
+  "duration": 391,
+  "title": "Create Python checkboxes in 5 minutes!",
+  "url": "https://www.youtube.com/watch?v=VgnUB_vzR9I&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "085_create-python-checkboxes",
+ "notebook": "notebooks/python/085_create-python-checkboxes.ipynb",
+ "phase": "p2",
+ "module": "p2m6",
+ "module_title": "GUI applications (playlist)"
+}

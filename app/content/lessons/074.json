@@ -1,0 +1,390 @@
+{
+ "number": 74,
+ "summary": "An iterator is an object that returns elements one at a time from a sequence or other data stream\nand remembers its position between calls. An object is an iterator if it follows the iterator\nprotocol: `__iter__` returns the object itself, and `__next__` returns the next item and raises\nStopIteration when there are no more. Example: a Dice class with `rolls` and an internal `count`\nstarting at 0; __next__ increments count and returns random.randint(1, 6) while count < rolls,\notherwise raises StopIteration. A Dice object is iterable: `for die in Dice(3): print(die)`, and it\nworks in a list comprehension. Behind the scenes Python translates the for loop into `iterator =\niter(dice)`, then `while True:` with `roll = next(iterator)` in a try block and `except\nStopIteration: break`. iter() calls __iter__ and next() calls __next__.",
+ "objectives": [
+  "Explain what an iterator is and the iterator protocol",
+  "Write a class with __iter__ and __next__",
+  "Raise StopIteration to end the sequence",
+  "Explain how a for loop uses iter() and next() behind the scenes"
+ ],
+ "why": "Every for loop in Python runs on this protocol. Knowing it lets you make your own objects loopable\nand leads straight into generators (next video).",
+ "terms": [
+  "iterator",
+  "iterable",
+  "iterator protocol",
+  "__iter__",
+  "__next__",
+  "StopIteration",
+  "iter()",
+  "next()"
+ ],
+ "concepts": [
+  {
+   "term": "Iterator",
+   "text": "An object that hands out elements one at a time and remembers where it is between calls."
+  },
+  {
+   "term": "__iter__",
+   "text": "Returns the iterator itself (return self). iter(obj) calls it."
+  },
+  {
+   "term": "__next__",
+   "text": "Returns the next element, or raises StopIteration when finished. next(obj) calls it."
+  },
+  {
+   "term": "StopIteration",
+   "text": "The signal that the iterator is exhausted. A for loop catches it and ends quietly."
+  },
+  {
+   "term": "What a for loop really does",
+   "text": "iterator = iter(obj); while True: try: item = next(iterator) ... except StopIteration: break."
+  }
+ ],
+ "examples": [
+  {
+   "title": "A Dice iterator",
+   "code": "import random\n\n\nclass Dice:\n    def __init__(self, rolls):\n        self.rolls = rolls\n        self.count = 0\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        if self.count < self.rolls:\n            self.count += 1\n            return random.randint(1, 6)\n        else:\n            raise StopIteration\n\n\nfor die in Dice(3):\n    print(die)\n\ndice = [die for die in Dice(4)]\nprint(dice)",
+   "explain": "Random rolls each run. The object works in a for loop and in a list comprehension.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "The for loop, translated",
+   "code": "class Countdown:\n    def __init__(self, start):\n        self.current = start\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        if self.current <= 0:\n            raise StopIteration\n        self.current -= 1\n        return self.current + 1\n\n\niterator = iter(Countdown(3))\nwhile True:\n    try:\n        number = next(iterator)\n        print(number)\n    except StopIteration:\n        break",
+   "explain": "This is roughly what `for number in Countdown(3): print(number)` does for you.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "def __iter__(self):\n    return self",
+   "meaning": "Iterator returns itself"
+  },
+  {
+   "code": "def __next__(self):\n    ...\n    raise StopIteration",
+   "meaning": "Next item, or stop"
+  },
+  {
+   "code": "iter(obj)",
+   "meaning": "Calls obj.__iter__()"
+  },
+  {
+   "code": "next(iterator)",
+   "meaning": "Calls iterator.__next__()"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Never raising StopIteration.",
+   "fix": "The for loop never ends. Raise it once all items are returned.",
+   "code": null
+  },
+  {
+   "mistake": "Forgetting to update the position (count).",
+   "fix": "__next__ keeps returning the same thing forever.",
+   "code": null
+  },
+  {
+   "mistake": "Defining __next__ but not __iter__.",
+   "fix": "A for loop calls iter() first: TypeError, object is not iterable.",
+   "code": null
+  },
+  {
+   "mistake": "Expecting to loop over the same iterator twice.",
+   "fix": "Once exhausted it stays exhausted. Create a new one (e.g. Dice(3) again).",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "Lists, strings and dictionaries are iterables, not iterators: iter(my_list) creates a fresh iterator each time, which is why you can loop over a list many times.",
+  "In the video's Dice, the class creates iterator objects; each object can be looped over only once."
+ ],
+ "guided": [
+  {
+   "prompt": "Finish __next__ so the loop prints 1, 2, 3 and then stops.",
+   "starter": "class UpTo:\n    def __init__(self, limit):\n        self.limit = limit\n        self.count = 0\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        if self.count < self.limit:\n            self.count += 1\n            return self.count\n        raise ___\n\n\nfor number in UpTo(3):\n    print(number)",
+   "solution": "class UpTo:\n    def __init__(self, limit):\n        self.limit = limit\n        self.count = 0\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        if self.count < self.limit:\n            self.count += 1\n            return self.count\n        raise StopIteration\n\n\nfor number in UpTo(3):\n    print(number)",
+   "hint": "Which exception tells the for loop there are no more items?",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "a\nb\ndone",
+   "code": "letters = iter([\"a\", \"b\"])\nprint(next(letters))\nprint(next(letters))\ntry:\n    next(letters)\nexcept StopIteration:\n    print(\"done\")"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "[1, 2]\n[]",
+   "code": "numbers = iter([1, 2])\nprint(list(numbers))\nprint(list(numbers))"
+  },
+  {
+   "kind": "concept",
+   "question": "Which two methods make an object an iterator, and what does each do?",
+   "answer": "__iter__ returns the object itself; __next__ returns the next item and raises StopIteration when there are none left.",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "Iterator protocol = __iter__ (return self) + __next__ (next item or StopIteration).",
+  "iter() calls __iter__, next() calls __next__.",
+  "A for loop is iter() + repeated next() until StopIteration.",
+  "Iterators remember their position and are used up after one pass."
+ ],
+ "cards": [
+  {
+   "kind": "concept",
+   "front": "What is an iterator?",
+   "back": "An object that returns elements one at a time and remembers its position between calls (it has __iter__ and __next__).",
+   "code": null,
+   "id": "py074-c1"
+  },
+  {
+   "kind": "syntax",
+   "front": "How does __next__ signal that there are no more items?",
+   "back": "raise StopIteration",
+   "code": null,
+   "id": "py074-c2"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "p\ni",
+   "code": "letters = iter(\"pizza\")\nprint(next(letters))\nprint(next(letters))",
+   "id": "py074-c3"
+  },
+  {
+   "kind": "debug",
+   "front": "Why does this loop never end?",
+   "back": "__next__ never raises StopIteration (and count never changes), so the for loop keeps asking for more.",
+   "code": "class Forever:\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        return 1",
+   "id": "py074-c4"
+  },
+  {
+   "kind": "explain",
+   "front": "What does Python do behind the scenes for `for die in dice:`?",
+   "back": "It calls iter(dice), then repeatedly next() inside a try block, and breaks out when StopIteration is raised.",
+   "code": null,
+   "id": "py074-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "Make a class Repeat(word, times) loopable so it gives word `times` times.",
+   "back": "Add __iter__ returning self and __next__ that counts up and returns word until times is reached, then raises StopIteration.",
+   "code": null,
+   "id": "py074-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Roll the dice",
+   "objective": "Write __next__ for the Dice iterator.",
+   "prompt": "Add `__next__` to Dice: while count < rolls, increase count and return random.randint(1, 6);\notherwise raise StopIteration. The loop rolls 3 dice.",
+   "example_in": "(no input)",
+   "example_out": "6\n1\n1",
+   "starter": "import random\n\n\nclass Dice:\n    def __init__(self, rolls):\n        self.rolls = rolls\n        self.count = 0\n\n    def __iter__(self):\n        return self\n\n\nfor die in Dice(3):\n    print(die)",
+   "hints": [
+    "def __next__(self):",
+    "if self.count < self.rolls: self.count += 1 and return random.randint(1, 6)",
+    "else: raise StopIteration"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "6",
+      "1",
+      "1"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": {
+      "randint": [
+       6,
+       1,
+       1
+      ]
+     }
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "len(list(Dice(4))) == 4 and list(Dice(0)) == []",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "all(1 <= roll <= 6 for roll in Dice(20))",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "import random\n\n\nclass Dice:\n    def __init__(self, rolls):\n        self.rolls = rolls\n        self.count = 0\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        if self.count < self.rolls:\n            self.count += 1\n            return random.randint(1, 6)\n        else:\n            raise StopIteration\n\n\nfor die in Dice(3):\n    print(die)",
+   "explain": "count remembers how many dice were rolled; StopIteration ends the for loop after `rolls` dice.",
+   "id": "py074-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "A for loop without for",
+   "objective": "Use iter(), next() and StopIteration by hand.",
+   "prompt": "Write `my_for(iterable, action)` that calls `action(item)` for every item, using iter(), next() and\na try/except StopIteration instead of a for loop.",
+   "example_in": "my_for('abc', print)",
+   "example_out": "a\nb\nc",
+   "starter": "def my_for(iterable, action):\n    pass\n\n\nmy_for([\"SpongeBob\", \"Patrick\", \"Sandy\"], print)",
+   "hints": [
+    "iterator = iter(iterable)",
+    "while True: try: action(next(iterator))",
+    "except StopIteration: break"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "SpongeBob",
+      "Patrick",
+      "Sandy"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda out: (my_for('abc', out.append), out)[1])([]) == ['a', 'b', 'c']",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda out: (my_for([], out.append), out)[1])([]) == []",
+     "name": "empty iterable",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "'next' in my_for.__code__.co_names and 'iter' in my_for.__code__.co_names",
+     "name": "uses iter() and next()",
+     "rand": null
+    }
+   ],
+   "solution": "def my_for(iterable, action):\n    iterator = iter(iterable)\n    while True:\n        try:\n            item = next(iterator)\n        except StopIteration:\n            break\n        action(item)\n\n\nmy_for([\"SpongeBob\", \"Patrick\", \"Sandy\"], print)",
+   "explain": "That's the translation from the video: iter() once, next() repeatedly, and StopIteration means done.",
+   "id": "py074-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Countdown iterator",
+   "objective": "Design an iterator class from scratch.",
+   "prompt": "Write `Countdown(start)` whose objects give start, start - 1, ..., 1 and then stop.\n`for n in Countdown(3)` prints 3, 2, 1.",
+   "example_in": "list(Countdown(3))",
+   "example_out": "[3, 2, 1]",
+   "starter": "class Countdown:\n    def __init__(self, start):\n        self.current = start",
+   "hints": [
+    "__iter__ returns self.",
+    "__next__: if self.current <= 0, raise StopIteration.",
+    "Otherwise remember the value, subtract 1 from self.current and return the value."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "list(Countdown(3)) == [3, 2, 1] and list(Countdown(0)) == []",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda c: iter(c) is c)(Countdown(2))",
+     "name": "__iter__ returns self",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda c: (list(c), list(c))[1])(Countdown(2)) == []",
+     "name": "used up after one pass",
+     "rand": null
+    }
+   ],
+   "solution": "class Countdown:\n    def __init__(self, start):\n        self.current = start\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        if self.current <= 0:\n            raise StopIteration\n        value = self.current\n        self.current -= 1\n        return value",
+   "explain": "self.current is the remembered position; once it reaches 0 every further next() raises StopIteration.",
+   "id": "py074-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Fibonacci up to a limit",
+   "objective": "Keep more state inside an iterator.",
+   "prompt": "Write `Fibonacci(limit)` that gives the Fibonacci numbers 0, 1, 1, 2, 3, 5, 8, ... that are\n**less than or equal to** limit, then stops. Once finished, next() must keep raising StopIteration.",
+   "example_in": "list(Fibonacci(10))",
+   "example_out": "[0, 1, 1, 2, 3, 5, 8]",
+   "starter": "class Fibonacci:\n    def __init__(self, limit):\n        self.limit = limit\n\n    def __iter__(self):\n        return self",
+   "hints": [
+    "Store two numbers: self.a = 0 and self.b = 1.",
+    "In __next__: if self.a > self.limit, raise StopIteration.",
+    "value = self.a; then self.a, self.b = self.b, self.a + self.b; return value"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "list(Fibonacci(10)) == [0, 1, 1, 2, 3, 5, 8]",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "list(Fibonacci(0)) == [0] and list(Fibonacci(1)) == [0, 1, 1]",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda f: (list(f), raises(StopIteration, next, f))[1])(Fibonacci(5))",
+     "name": "stays exhausted",
+     "rand": null
+    }
+   ],
+   "solution": "class Fibonacci:\n    def __init__(self, limit):\n        self.limit = limit\n        self.a = 0\n        self.b = 1\n\n    def __iter__(self):\n        return self\n\n    def __next__(self):\n        if self.a > self.limit:\n            raise StopIteration\n        value = self.a\n        self.a, self.b = self.b, self.a + self.b\n        return value",
+   "explain": "The iterator keeps the last two numbers as its state; each next() produces one and advances. Because a only grows, it stays exhausted.",
+   "id": "py074-e4"
+  }
+ ],
+ "video": {
+  "number": 74,
+  "id": "k0D3MQwLn7A",
+  "duration": 432,
+  "title": "Learn Python iterators in 7 minutes!",
+  "url": "https://www.youtube.com/watch?v=k0D3MQwLn7A&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "074_iterators",
+ "notebook": "notebooks/python/074_iterators.ipynb",
+ "phase": "p1",
+ "module": "p1m6",
+ "module_title": "Advanced Python & libraries"
+}

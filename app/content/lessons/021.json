@@ -1,0 +1,425 @@
+{
+ "number": 21,
+ "summary": "Collections — single variables that store multiple values: lists [ ] (ordered,\nchangeable, duplicates OK), sets { } (unordered, no duplicates, add/remove allowed),\ntuples ( ) (ordered, unchangeable, duplicates OK). Covered: indexing and slicing lists,\niterating with for, dir() and help(), len(), the in operator, list methods append, remove,\ninsert, sort, reverse, clear, index, count; set methods add, remove, pop, clear; tuple\nmethods index and count.",
+ "objectives": [
+  "Create lists, sets and tuples and pick the right one",
+  "Index, slice and iterate collections",
+  "Use the common list methods and len/in",
+  "Explain why sets have no indexes and drop duplicates"
+ ],
+ "why": "Real data comes in groups: a shopping cart, the letters guessed in a game, coordinates.\nChoosing the right collection gives you the right guarantees (order, uniqueness,\nimmutability) for free.",
+ "terms": [],
+ "concepts": [
+  {
+   "term": "List [ ]",
+   "text": "Ordered, changeable, allows duplicates. fruits[0], fruits.append(x), fruits[1] = y."
+  },
+  {
+   "term": "Set { }",
+   "text": "Unordered, no duplicates. You can add/remove elements but can't index them."
+  },
+  {
+   "term": "Tuple ( )",
+   "text": "Ordered and unchangeable. Good for fixed data (options, coordinates)."
+  },
+  {
+   "term": "Element / index",
+   "text": "Each value is an element; positions start at 0. Out-of-range index → IndexError."
+  },
+  {
+   "term": "in",
+   "text": "x in collection → True/False membership test."
+  },
+  {
+   "term": "Mutating methods return None",
+   "text": "fruits.sort() changes the list in place and returns None."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Lists",
+   "code": "fruits = [\"apple\", \"orange\", \"banana\", \"coconut\"]\nprint(fruits[0], fruits[:3], fruits[::-1])\nprint(len(fruits), \"apple\" in fruits)\nfruits.append(\"pineapple\")\nfruits.remove(\"apple\")\nfruits.insert(0, \"kiwi\")\nfruits.sort()\nprint(fruits)\nprint(fruits.index(\"coconut\"), fruits.count(\"banana\"))",
+   "explain": "Each method changes the same list object in place.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Sets drop duplicates",
+   "code": "fruits = {\"apple\", \"orange\", \"banana\", \"coconut\", \"coconut\"}\nprint(len(fruits))\nfruits.add(\"pineapple\")\nfruits.remove(\"apple\")\nprint(\"apple\" in fruits, \"pineapple\" in fruits)",
+   "explain": "The duplicate coconut is stored once. Printing a set may show any order.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Tuples are fixed",
+   "code": "fruits = (\"apple\", \"orange\", \"banana\", \"coconut\", \"coconut\")\nprint(fruits.index(\"apple\"), fruits.count(\"coconut\"))\nfor fruit in fruits:\n    print(fruit, end=\" \")",
+   "explain": "Tuples only have index() and count(); you can't append.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "[a, b]  {a, b}  (a, b)",
+   "meaning": "list / set / tuple"
+  },
+  {
+   "code": "lst.append(x) lst.insert(i, x) lst.remove(x)",
+   "meaning": "Add / insert / remove"
+  },
+  {
+   "code": "lst.sort() lst.reverse() lst.clear()",
+   "meaning": "In-place changes"
+  },
+  {
+   "code": "lst.index(x) lst.count(x)",
+   "meaning": "Position / occurrences"
+  },
+  {
+   "code": "s.add(x) s.remove(x)",
+   "meaning": "Set add/remove"
+  },
+  {
+   "code": "len(c)  x in c",
+   "meaning": "Size / membership"
+  },
+  {
+   "code": "dir(c)  help(c)",
+   "meaning": "Explore methods"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Indexing a set.",
+   "fix": "Sets are unordered: fruits[0] raises TypeError: 'set' object is not subscriptable.",
+   "code": null
+  },
+  {
+   "mistake": "Writing fruits = fruits.sort().",
+   "fix": "sort() returns None, so fruits becomes None. Just call fruits.sort().",
+   "code": null
+  },
+  {
+   "mistake": "Expecting reverse() to sort descending.",
+   "fix": "reverse() flips the current order. For Z→A, sort() then reverse() (or sort(reverse=True)).",
+   "code": null
+  },
+  {
+   "mistake": "list.remove / index of a missing value.",
+   "fix": "Both raise ValueError; check with in first.",
+   "code": null
+  },
+  {
+   "mistake": "Creating an empty set with {}.",
+   "fix": "{} is an empty dictionary. Use set().",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "The video calls sets 'immutable'. More precisely: a set itself is mutable (you can add/remove), but its ELEMENTS must be immutable/hashable, and you can't change an element in place.",
+  "set.pop() removes an arbitrary element (implementation-dependent), not a truly random one.",
+  "Tuples are slightly faster and lighter than lists, but the main reason to choose one is meaning: a tuple says 'this group is fixed'."
+ ],
+ "guided": [
+  {
+   "prompt": "Add \"grape\" to the list, remove \"banana\", and print how many fruits remain (3).",
+   "starter": "fruits = [\"apple\", \"banana\", \"cherry\"]\nfruits.___(\"grape\")\nfruits.___(\"banana\")\nprint(___(fruits))",
+   "solution": "fruits = [\"apple\", \"banana\", \"cherry\"]\nfruits.append(\"grape\")\nfruits.remove(\"banana\")\nprint(len(fruits))",
+   "hint": "append, remove, len",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "3",
+   "code": "colors = {\"red\", \"blue\", \"red\", \"green\", \"blue\"}\nprint(len(colors))"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "None",
+   "code": "nums = [3, 1, 2]\nprint(nums.sort())"
+  },
+  {
+   "kind": "concept",
+   "question": "Which collection would you use for the fixed options rock/paper/scissors, and why?",
+   "answer": "A tuple: the options are fixed and ordered, and a tuple signals they shouldn't change.",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "list = ordered + changeable; set = unique + unordered; tuple = ordered + fixed.",
+  "Index from 0; sets can't be indexed.",
+  "Methods like sort/append change the list and return None.",
+  "len() and in work on every collection."
+ ],
+ "cards": [
+  {
+   "kind": "concept",
+   "front": "List vs set vs tuple: which allows duplicates, which is ordered, which is changeable?",
+   "back": "List: ordered, changeable, duplicates OK. Set: unordered, unique elements, add/remove OK. Tuple: ordered, unchangeable, duplicates OK.",
+   "code": null,
+   "id": "py021-c1"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "['a', 'b', 'c', 'd']",
+   "code": "x = [\"a\", \"b\", \"c\"]\nx.append(\"d\")\nprint(x)",
+   "id": "py021-c2"
+  },
+  {
+   "kind": "debug",
+   "front": "Why does this crash?",
+   "back": "Sets are unordered and can't be indexed. Use a list, or loop over the set.",
+   "code": "s = {\"a\", \"b\"}\nprint(s[0])",
+   "id": "py021-c3"
+  },
+  {
+   "kind": "debug",
+   "front": "Why is fruits None afterwards?",
+   "back": "sort() sorts in place and returns None. Call fruits.sort() on its own line.",
+   "code": "fruits = [\"b\", \"a\"]\nfruits = fruits.sort()",
+   "id": "py021-c4"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "2",
+   "code": "print((\"a\", \"b\", \"a\").count(\"a\"))",
+   "id": "py021-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "You need to store which letters a player has guessed in hangman (no repeats). Which collection?",
+   "back": "A set: fast membership checks with in and automatically no duplicates.",
+   "code": null,
+   "id": "py021-c6"
+  },
+  {
+   "kind": "syntax",
+   "front": "Create an empty set.",
+   "back": "set()   — {} creates an empty dict.",
+   "code": null,
+   "id": "py021-c7"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "List operations",
+   "objective": "Apply list methods in sequence.",
+   "prompt": "Start with fruits = [\"apple\", \"orange\", \"banana\"]. Append \"coconut\", insert \"kiwi\"\nat index 0, remove \"orange\", then sort. Print the list and then its length.",
+   "example_in": "(no input)",
+   "example_out": "['apple', 'banana', 'coconut', 'kiwi']\n4",
+   "starter": "fruits = [\"apple\", \"orange\", \"banana\"]",
+   "hints": [
+    "append adds to the end.",
+    "insert(0, x) adds at the start.",
+    "sort() then print(fruits) and print(len(fruits))"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "['apple', 'banana', 'coconut', 'kiwi']",
+      "4"
+     ],
+     "absent": [],
+     "check": "fruits == [\"apple\", \"banana\", \"coconut\", \"kiwi\"]",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "fruits = [\"apple\", \"orange\", \"banana\"]\nfruits.append(\"coconut\")\nfruits.insert(0, \"kiwi\")\nfruits.remove(\"orange\")\nfruits.sort()\nprint(fruits)\nprint(len(fruits))",
+   "explain": "Each method modifies the same list in place; sort() orders the final contents alphabetically.",
+   "id": "py021-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Unique words",
+   "objective": "Use a set to remove duplicates.",
+   "prompt": "Ask for 5 words (one per input). Print `Unique: <n>` — how many DIFFERENT words were entered (case-sensitive).",
+   "example_in": "cat\ndog\ncat\nbird\ndog",
+   "example_out": "Unique: 3",
+   "starter": "",
+   "hints": [
+    "Start with words = set()",
+    "Loop 5 times and words.add(...)",
+    "len(words)"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "cat",
+      "dog",
+      "cat",
+      "bird",
+      "dog"
+     ],
+     "expect": [
+      "Unique: 3"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "a",
+      "b",
+      "c",
+      "d",
+      "e"
+     ],
+     "expect": [
+      "Unique: 5"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "x",
+      "x",
+      "x",
+      "x",
+      "x"
+     ],
+     "expect": [
+      "Unique: 1"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "words = set()\nfor i in range(5):\n    words.add(input(\"Word: \"))\nprint(f\"Unique: {len(words)}\")",
+   "explain": "Adding an element that's already in a set does nothing, so the set's size is the number of distinct words.",
+   "id": "py021-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Membership check",
+   "objective": "Use in with a tuple of allowed values.",
+   "prompt": "Allowed colours are the tuple (\"red\", \"green\", \"blue\"). Ask for a colour; print\n`<colour> is allowed` or `<colour> is not allowed` (case-insensitive: Red is allowed).",
+   "example_in": "Red",
+   "example_out": "red is allowed",
+   "starter": "colors = (\"red\", \"green\", \"blue\")",
+   "hints": [
+    "Lowercase the input.",
+    "if color in colors:",
+    "Print the lowercased colour in the message."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "Red"
+     ],
+     "expect": [
+      "red is allowed"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "purple"
+     ],
+     "expect": [
+      "purple is not allowed"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "BLUE"
+     ],
+     "expect": [
+      "blue is allowed"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "colors = (\"red\", \"green\", \"blue\")\ncolor = input(\"Colour: \").lower()\nif color in colors:\n    print(f\"{color} is allowed\")\nelse:\n    print(f\"{color} is not allowed\")",
+   "explain": "`in` scans the tuple for an equal element. Normalising case first lets the user type any capitalisation.",
+   "id": "py021-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Top three scores",
+   "objective": "Combine sorting and slicing on lists.",
+   "prompt": "Ask how many scores, then read that many integer scores. Print the three highest,\nhighest first, as a list (fewer if fewer were entered).",
+   "example_in": "5\n70\n95\n88\n60\n91",
+   "example_out": "[95, 91, 88]",
+   "starter": "",
+   "hints": [
+    "Collect into a list with append.",
+    "sort() then reverse() gives highest first.",
+    "A slice [:3] never fails even if the list is shorter."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "5",
+      "70",
+      "95",
+      "88",
+      "60",
+      "91"
+     ],
+     "expect": [
+      "[95, 91, 88]"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "2",
+      "4",
+      "9"
+     ],
+     "expect": [
+      "[9, 4]"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "n = int(input(\"How many? \"))\nscores = []\nfor i in range(n):\n    scores.append(int(input(\"Score: \")))\nscores.sort()\nscores.reverse()\nprint(scores[:3])",
+   "explain": "Sorting ascending then reversing gives descending order; slicing takes at most three without an IndexError.",
+   "id": "py021-e4"
+  }
+ ],
+ "video": {
+  "number": 21,
+  "id": "gOMW_n2-2Mw",
+  "duration": 906,
+  "title": "Python lists, sets, and tuples explained",
+  "url": "https://www.youtube.com/watch?v=gOMW_n2-2Mw&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "021_python-lists-sets-and-tuples-explained",
+ "notebook": "notebooks/python/021_python-lists-sets-and-tuples-explained.ipynb",
+ "phase": "p1",
+ "module": "p1m3",
+ "module_title": "Collections & games"
+}

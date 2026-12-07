@@ -1,0 +1,298 @@
+# 047 Learn Python Object Oriented Programming! (https://youtu.be/1XE-_s4ZBT8)
+[00:00] Hey everybody. So, we have finally made
+[00:01] it to Python object-oriented
+[00:04] programming. This is a very important
+[00:06] topic. In Python, an object is a bundle
+[00:10] of related attributes and methods.
+[00:12] Attributes are similar to variables to
+[00:15] describe what the object has. So, look
+[00:17] around you right now. You are surrounded
+[00:19] by different real-world objects. Next to
+[00:22] me, I have a phone, a cup, and a book.
+[00:25] Each of these objects can have different
+[00:27] attributes to represent it. For example,
+[00:30] an attribute of the phone next to me
+[00:32] could be version number. I could set
+[00:34] that to be 13. Is on could be another
+[00:37] attribute. Is the phone powered on or
+[00:38] not? That could be true or false. Or
+[00:41] even a price. I have a cup next to me.
+[00:44] What liquid is within the cup? In this
+[00:46] case, coffee. What's the temperature of
+[00:48] the cup? Is the cup empty? Is empty? Or
+[00:52] even a book. What's the title of the
+[00:54] book? That could be a string. How many
+[00:56] pages does the book have? Pages could be
+[00:59] another attribute. Now, objects also
+[01:01] have the capability to do things. They
+[01:04] have methods, which are functions that
+[01:07] belong to an object. People mix up
+[01:09] functions and methods all the time.
+[01:11] They're technically different. Even when
+[01:13] teaching, I tend to make that mistake,
+[01:15] calling a method a function and a
+[01:17] function a method. Usually, people know
+[01:18] what you're referring to, though. A
+[01:20] method is a function that belongs within
+[01:23] an object. What are some actions these
+[01:25] objects can perform? With a phone, you
+[01:28] can make a call or receive a call. Turn
+[01:31] the phone on or turn the phone off.
+[01:34] Those could all be functions. With the
+[01:36] cup, you could fill the cup, drink from
+[01:38] the cup, or empty the cup. With a book,
+[01:41] you can open the book, read the book,
+[01:43] and close the book. An object is a
+[01:46] bundle of related attributes and
+[01:49] methods. They can represent real-world
+[01:52] items. To create many objects, we'll
+[01:55] need to utilize a class. A class is a
+[01:58] type of blueprint used to design the
+[02:01] structure and layout of an object. We
+[02:03] need to design what our objects have,
+[02:06] their attributes, and what they can do,
+[02:09] their methods. We will create a class of
+[02:12] car. We will create some car objects.
+[02:15] class car
+[02:19] To construct a car object, we need a
+[02:21] special type of method called a
+[02:23] constructor. It works similarly to a
+[02:25] function. We will define a function
+[02:29] of double underscore init, meaning
+[02:33] initialize, double underscore again, and
+[02:36] then follow this with a set of
+[02:37] parentheses.
+[02:38] This is our constructor method. We need
+[02:40] this method in order to construct
+[02:42] objects. It's a dunder method, dunder
+[02:45] meaning double underscore. That's a
+[02:47] future topic. I don't want you to be
+[02:49] overloaded with information right now.
+[02:52] All you need to know is that we need
+[02:53] this method in order to create objects.
+[02:56] This method behaves similar to a
+[02:58] function. We need to set up the
+[03:00] parameters. Self is already provided to
+[03:02] us. Self means this object we're
+[03:05] creating right now, this car. So, what
+[03:08] are some attributes that a car should
+[03:10] have?
+[03:11] a model
+[03:13] That could be a string like a BMW.
+[03:17] a year That could be a number.
+[03:20] a color
+[03:22] Let's add a boolean of for sale. Is the
+[03:26] car for sale or not? That's true or
+[03:29] false.
+[03:30] To assign these attributes, we're going
+[03:32] to access self. self.the
+[03:36] name of the attribute self.model
+[03:39] equals the model we receive.
+[03:43] These are parameters. When we receive
+[03:45] the name of a model, we will assign it
+[03:47] to this object.
+[03:49] Let's do this with year, self.year
+[03:53] = year,
+[03:55] self.color
+[03:57] = color,
+[03:59] self.for_sale
+[04:02] = for_sale.
+[04:04] This is an example of a few attributes
+[04:06] that a car might have, a model, year,
+[04:09] color, and if it's for sale or not,
+[04:12] represented by a boolean. Now, to
+[04:14] construct a car object, we need a unique
+[04:16] name for this car. Let's just say car1.
+[04:20] car1 =
+[04:22] Take the name of the class,
+[04:25] add a set of parentheses to invoke the
+[04:27] constructor.
+[04:29] We're going to do this almost exactly
+[04:30] like a function. We have parameters set
+[04:33] up, we need to send a matching number of
+[04:35] arguments. Self is provided to us behind
+[04:38] the scenes automatically. We need a
+[04:40] model, year, color, and if it's for sale
+[04:43] or not.
+[04:44] So, pick a car of your choosing.
+[04:47] I'll pick my favorite car.
+[04:49] The model will be a Mustang. For the
+[04:51] year, I'll go with the recent year of
+[04:54] 2024.
+[04:55] A color, I'll pick red.
+[04:58] Is the car for sale? I like this car, so
+[05:01] no. I will set that to be false. Make
+[05:03] sure false is capitalized.
+[05:06] Let's see what happens if I attempt to
+[05:09] print our car object of car1.
+[05:14] What we're given is the memory address
+[05:17] of this car object, where it's located.
+[05:20] But, I would like one of the attributes
+[05:22] located at this memory address.
+[05:25] Instead of printing the object itself,
+[05:27] we're going to access one of the
+[05:28] attributes found within this car. We
+[05:31] will follow the name of the car with a
+[05:33] dot.
+[05:34] This dot, it's known as the attribute
+[05:37] access operator.
+[05:39] I would like the model of car1.
+[05:43] That would give me Mustang.
+[05:46] Let's access the year.
+[05:47] Take the name of the car, car one
+[05:50] .the the year.
+[05:52] 2024
+[05:54] followed by the color
+[05:56] car one .color
+[06:00] red
+[06:02] car one is it for sale? We'll print
+[06:05] that.
+[06:08] That is false.
+[06:10] Now let's create a second car.
+[06:12] We're going to reuse this class to
+[06:14] create a second car. We will create car
+[06:16] two
+[06:18] = car will pass in some different
+[06:20] arguments.
+[06:22] A Corvette
+[06:24] the year will be 2025
+[06:26] the color will be blue. Is this car for
+[06:29] sale? Let's say that is true.
+[06:32] Instead of accessing car one's
+[06:34] attributes, let's access car two's
+[06:37] attributes.
+[06:39] That would give us
+[06:40] a Corvette, the year is 2025, the color
+[06:43] is blue
+[06:44] for sale is set to true.
+[06:47] Or even a third car.
+[06:49] Car three = a new car
+[06:53] we will pass in a string
+[06:56] of charger
+[06:57] the year 2026
+[07:00] the color will be yellow
+[07:02] is this car for sale? Let's say that is
+[07:04] true as well.
+[07:06] Then I will print car three's
+[07:08] attributes.
+[07:13] The model is charger, the year is 2026,
+[07:15] the color is yellow, for sale is set to
+[07:18] true.
+[07:19] With classes, they can take up a lot of
+[07:22] space for better organization, you can
+[07:25] place them within a new Python file. So
+[07:27] let's cut our class
+[07:31] and we will create a new Python file
+[07:33] within our project folder. File, new
+[07:37] Python file
+[07:39] the name of this Python file is going to
+[07:40] be all lowercase, car.
+[07:45] Then we will paste
+[07:47] the class that we cut originally.
+[07:50] Class car, which has a capital C.
+[07:54] So, from our main Python file, we're
+[07:56] going to import our car file, our car
+[07:59] module.
+[08:01] From the name of the module, car,
+[08:03] import the name of the class, car.
+[08:06] Then when I run this program, nothing
+[08:08] should change.
+[08:10] We should still have access to all of
+[08:11] our car objects.
+[08:15] You could either keep your classes
+[08:17] within your main Python file, or import
+[08:19] them if you would like to organize
+[08:20] things.
+[08:21] Let's talk about methods. Methods are
+[08:24] actions that our objects can perform.
+[08:27] Within our class, we will define a
+[08:29] method
+[08:30] of drive.
+[08:32] Self is going to be provided to us.
+[08:34] When we invoke the drive function, let's
+[08:37] print
+[08:38] you drive the car.
+[08:41] What other things can cars do?
+[08:44] Let's stop.
+[08:47] We will print
+[08:50] you
+[08:52] stop the car.
+[08:56] Let's take car one, access the drive
+[08:59] method.
+[09:02] You drive the car.
+[09:04] Car two also has a drive method. You
+[09:06] drive the car. Same thing with car
+[09:08] three.
+[09:09] You drive the car.
+[09:11] Let's access the stop method.
+[09:15] Car one .stop
+[09:19] car two.stop
+[09:22] and car three.stop
+[09:25] These methods are identical for each car
+[09:28] object.
+[09:29] Instead of printing the word car,
+[09:31] let's insert the model of the car.
+[09:34] I will convert these print statements to
+[09:37] F-strings.
+[09:39] Instead of the word car, let's add a
+[09:40] placeholder.
+[09:42] Let's add self.model.
+[09:46] Self is referring to the object we're
+[09:48] currently working with.
+[09:50] Use the attribute access operator
+[09:53] followed by the name of the attribute.
+[09:55] Let's also do this with the stop method.
+[09:59] self.model
+[10:04] Let's take car one, use the drive
+[10:06] method.
+[10:08] You drive the Mustang.
+[10:09] car one
+[10:11] .stop
+[10:15] You drive the Mustang, you stop the
+[10:16] Mustang.
+[10:18] Let's do this with car two.
+[10:20] You drive the Corvette, you stop the
+[10:22] Corvette.
+[10:24] car three
+[10:26] You drive the Charger, you stop the
+[10:27] Charger.
+[10:30] Now, within our F-strings, let's also
+[10:32] insert
+[10:33] Let's insert the color.
+[10:36] I'll add a placeholder.
+[10:38] self.color
+[10:40] Do this with stop as well.
+[10:43] self
+[10:44] .color
+[10:48] You drive the yellow Charger, you stop
+[10:50] the yellow Charger.
+[10:52] car one
+[10:54] You drive the red Mustang, you stop the
+[10:56] red Mustang. car two
+[10:59] You drive the blue Corvette, you stop
+[11:00] the blue Corvette. Let's add one last
+[11:03] method.
+[11:05] Let's create a method to describe our
+[11:07] car. We'll print the details of the car.
+[11:11] Let's print, I'll use an F-string.
+[11:15] Add three placeholders.
+[11:18] Let's print self
+[11:21] .year
+[11:23] followed by self.color
+[11:26] then self.model.
+[11:31] We'll take car one
+[11:32] use describe method that we created.
+[11:36] Describe car one. Car one is a 2024 red
+[11:41] Mustang. Describe car two.
+[11:44] Car two is a 2025 blue Corvette.
+[11:48] Car three is a 2026 yellow Charger.
+[11:53] All right, everybody. So, those are
+[11:54] objects in Python. An object is a bundle
+[11:58] of related attributes. Attributes are
+[12:01] variables that an object has and
+[12:03] methods. Methods are functions that
+[12:07] belong to an object. They define what
+[12:09] this object can do.
+[12:11] And well, everybody, that is a summary
+[12:13] of object-oriented programming using
+[12:15] Python.

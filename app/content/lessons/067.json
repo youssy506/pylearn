@@ -1,0 +1,443 @@
+{
+ "number": 67,
+ "summary": "An exception is an event that interrupts the normal flow of a program. Examples: ZeroDivisionError\n(1 / 0), TypeError (an operation on the wrong data type, like 1 + \"1\") and ValueError (typecasting\nthe wrong kind of value, like int(\"pizza\")). To handle them gracefully: put dangerous code (anything\nusing user input) in a `try` block; add `except ZeroDivisionError:` and `except ValueError:` blocks\n(they can be chained) with alternative code. Catching everything with `except Exception:` is too\nbroad and considered bad practice, because you should tell the user exactly what went wrong; use it\nonly as a last resort after the specific blocks. The `finally` block always executes, exception or\nnot, and is used for cleanup such as closing files.",
+ "objectives": [
+  "Recognise ZeroDivisionError, TypeError and ValueError",
+  "Wrap dangerous code in try and handle specific exceptions with except",
+  "Chain several except blocks and add a last-resort except Exception",
+  "Use finally for code that must always run"
+ ],
+ "why": "Users type anything, files go missing and networks fail. Exception handling is what keeps a program\nrunning and lets it tell the user exactly what went wrong instead of crashing.",
+ "terms": [
+  "exception",
+  "try",
+  "except",
+  "finally",
+  "ZeroDivisionError",
+  "TypeError",
+  "ValueError",
+  "Exception"
+ ],
+ "concepts": [
+  {
+   "term": "Exception",
+   "text": "An event that interrupts the normal flow of a program. Unhandled, it stops the program with a traceback."
+  },
+  {
+   "term": "try",
+   "text": "Put dangerous code here (e.g. anything using user input). If an exception happens, Python jumps to a matching except block."
+  },
+  {
+   "term": "except",
+   "text": "`except ValueError:` runs only for that exception type. You can chain several except blocks; the first match wins."
+  },
+  {
+   "term": "except Exception",
+   "text": "Catches (almost) all exceptions. Too broad as your only handler; use it as a last resort after the specific ones."
+  },
+  {
+   "term": "finally",
+   "text": "Always executes, whether an exception happened or not. Used for cleanup, like closing a file."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Three common exceptions",
+   "code": "try:\n    1 / 0\nexcept ZeroDivisionError as error:\n    print(\"ZeroDivisionError:\", error)\n\ntry:\n    1 + \"1\"\nexcept TypeError as error:\n    print(\"TypeError:\", error)\n\ntry:\n    int(\"pizza\")\nexcept ValueError as error:\n    print(\"ValueError:\", error)",
+   "explain": "Each one would normally crash the program. `as error` lets you see Python's message.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "The video's program",
+   "code": "try:\n    number = int(input(\"Enter a number: \"))\n    print(1 / number)\nexcept ZeroDivisionError:\n    print(\"You can't divide by zero!\")\nexcept ValueError:\n    print(\"Enter only numbers please!\")\nexcept Exception:\n    print(\"Something went wrong!\")\nfinally:\n    print(\"Do some cleanup here\")",
+   "explain": "Try entering 0, pizza and 4. The finally line prints every time.",
+   "stdin": [
+    "0"
+   ],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "try:\n    ...\nexcept ValueError:\n    ...",
+   "meaning": "Handle one exception type"
+  },
+  {
+   "code": "except ZeroDivisionError:",
+   "meaning": "Chain another except block"
+  },
+  {
+   "code": "except Exception:",
+   "meaning": "Last-resort catch-all"
+  },
+  {
+   "code": "finally:",
+   "meaning": "Always runs"
+  },
+  {
+   "code": "except ValueError as error:",
+   "meaning": "Get the exception object"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Only catching `except Exception:`.",
+   "fix": "The user just sees 'Something went wrong'. Catch specific exceptions first so you can say exactly what happened.",
+   "code": null
+  },
+  {
+   "mistake": "Putting except Exception before the specific blocks.",
+   "fix": "The first matching block wins, so the specific ones never run. Put the catch-all last.",
+   "code": null
+  },
+  {
+   "mistake": "Putting cleanup at the end of the try block.",
+   "fix": "It's skipped when an exception happens. Put it in finally.",
+   "code": null
+  },
+  {
+   "mistake": "Wrapping the whole program in one try.",
+   "fix": "Keep only the dangerous lines in try so you know what can fail.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "A bare `except:` (no type) catches even KeyboardInterrupt and SystemExit, which is worse than except Exception.",
+  "The official Python documentation lists all built-in exceptions under 'Built-in Exceptions'."
+ ],
+ "guided": [
+  {
+   "prompt": "Handle the ValueError. With input `pizza` the program should print `Enter only numbers please!`.",
+   "starter": "try:\n    number = int(input(\"Enter a number: \"))\n    print(1 / number)\nexcept ___:\n    print(\"Enter only numbers please!\")",
+   "solution": "try:\n    number = int(input(\"Enter a number: \"))\n    print(1 / number)\nexcept ValueError:\n    print(\"Enter only numbers please!\")",
+   "hint": "int('pizza') raises which exception?",
+   "stdin": [
+    "pizza"
+   ]
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "You can't divide by zero!\nDone",
+   "code": "try:\n    print(1 / 0)\nexcept ZeroDivisionError:\n    print(\"You can't divide by zero!\")\nfinally:\n    print(\"Done\")"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "TypeError",
+   "code": "try:\n    print(1 + \"1\")\nexcept ValueError:\n    print(\"ValueError\")\nexcept TypeError:\n    print(\"TypeError\")"
+  },
+  {
+   "kind": "concept",
+   "question": "Why is catching only `except Exception` considered bad practice?",
+   "answer": "It's too broad: you can't tell the user what went wrong exactly, and it can hide bugs. Catch specific exceptions first and use Exception only as a last resort.",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "Dangerous code (user input!) goes in try.",
+  "Catch specific exceptions with chained except blocks.",
+  "except Exception is a last resort, placed last.",
+  "finally always runs: use it for cleanup."
+ ],
+ "cards": [
+  {
+   "kind": "concept",
+   "front": "What is an exception?",
+   "back": "An event that interrupts the normal flow of a program, like ZeroDivisionError, TypeError or ValueError.",
+   "code": null,
+   "id": "py067-c1"
+  },
+  {
+   "kind": "concept",
+   "front": "When does a finally block run?",
+   "back": "Always, whether or not an exception happened. It's used for cleanup.",
+   "code": null,
+   "id": "py067-c2"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "Enter only numbers please!",
+   "code": "try:\n    number = int(\"pizza\")\nexcept ZeroDivisionError:\n    print(\"You can't divide by zero!\")\nexcept ValueError:\n    print(\"Enter only numbers please!\")",
+   "id": "py067-c3"
+  },
+  {
+   "kind": "syntax",
+   "front": "Which exception does 1 + \"1\" raise?",
+   "back": "TypeError (unsupported operand types for +: 'int' and 'str').",
+   "code": null,
+   "id": "py067-c4"
+  },
+  {
+   "kind": "debug",
+   "front": "Why does the ZeroDivisionError message never print for input 0?",
+   "back": "except Exception comes first and catches it. Put specific except blocks before the catch-all.",
+   "code": "try:\n    print(1 / int(input()))\nexcept Exception:\n    print(\"Something went wrong\")\nexcept ZeroDivisionError:\n    print(\"You can't divide by zero!\")",
+   "id": "py067-c5"
+  },
+  {
+   "kind": "explain",
+   "front": "Why does the video call user input 'dangerous code'?",
+   "back": "A user can type anything (0, words, nothing), and converting or dividing it can raise exceptions.",
+   "code": null,
+   "id": "py067-c6"
+  },
+  {
+   "kind": "apply",
+   "front": "You open a file in a try block. Where should closing it go?",
+   "back": "In a finally block, so it's closed even if an exception happens.",
+   "code": null,
+   "id": "py067-c7"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Safe division",
+   "objective": "Handle ZeroDivisionError and ValueError.",
+   "prompt": "The program crashes on `0` and on `pizza`. Add try/except so it prints\n`You can't divide by zero!` for 0 and `Enter only numbers please!` for non-numbers.",
+   "example_in": "0",
+   "example_out": "You can't divide by zero!",
+   "starter": "number = int(input(\"Enter a number: \"))\nprint(1 / number)",
+   "hints": [
+    "Indent both lines under try:",
+    "Add except ZeroDivisionError: and except ValueError: blocks."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "0"
+     ],
+     "expect": [
+      "You can't divide by zero!"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "pizza"
+     ],
+     "expect": [
+      "Enter only numbers please!"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "4"
+     ],
+     "expect": [
+      "0.25"
+     ],
+     "absent": [
+      "divide by zero",
+      "numbers"
+     ],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "try:\n    number = int(input(\"Enter a number: \"))\n    print(1 / number)\nexcept ZeroDivisionError:\n    print(\"You can't divide by zero!\")\nexcept ValueError:\n    print(\"Enter only numbers please!\")",
+   "explain": "int('pizza') raises ValueError and 1 / 0 raises ZeroDivisionError. Each except block handles its own type.",
+   "id": "py067-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Always clean up",
+   "objective": "Use finally for code that must always run.",
+   "prompt": "`Do some cleanup here` should print every time, but in the starter it only prints when nothing goes\nwrong. Fix it with a finally block.",
+   "example_in": "0",
+   "example_out": "You can't divide by zero!\nDo some cleanup here",
+   "starter": "try:\n    number = int(input(\"Enter a number: \"))\n    print(1 / number)\n    print(\"Do some cleanup here\")\nexcept ZeroDivisionError:\n    print(\"You can't divide by zero!\")\nexcept ValueError:\n    print(\"Enter only numbers please!\")",
+   "hints": [
+    "Move the cleanup print out of try.",
+    "Add `finally:` after the except blocks and put it there."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "0"
+     ],
+     "expect": [
+      "You can't divide by zero!",
+      "Do some cleanup here"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "pizza"
+     ],
+     "expect": [
+      "Enter only numbers please!",
+      "Do some cleanup here"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "2"
+     ],
+     "expect": [
+      "0.5",
+      "Do some cleanup here"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "try:\n    number = int(input(\"Enter a number: \"))\n    print(1 / number)\nexcept ZeroDivisionError:\n    print(\"You can't divide by zero!\")\nexcept ValueError:\n    print(\"Enter only numbers please!\")\nfinally:\n    print(\"Do some cleanup here\")",
+   "explain": "finally runs whether the try block finished or an except block handled an error.",
+   "id": "py067-e2"
+  },
+  {
+   "level": "problem",
+   "title": "A safe_divide function",
+   "objective": "Catch specific exceptions and a last-resort catch-all inside a function.",
+   "prompt": "Write `safe_divide(a, b)` that returns `a / b`, except:\n- ZeroDivisionError -> return `\"You can't divide by zero!\"`\n- TypeError (e.g. a string) -> return `\"Numbers only, please!\"`\n- any other exception -> return `\"Something went wrong\"`",
+   "example_in": "safe_divide(1, \"1\")",
+   "example_out": "'Numbers only, please!'",
+   "starter": "def safe_divide(a, b):\n    return a / b",
+   "hints": [
+    "return a / b inside try:",
+    "Chain except ZeroDivisionError: and except TypeError:",
+    "except Exception: goes last."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "safe_divide(10, 4) == 2.5",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "safe_divide(1, 0) == \"You can't divide by zero!\"",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "safe_divide(1, '1') == 'Numbers only, please!'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "safe_divide(10 ** 400, 1) == 'Something went wrong'",
+     "name": "unexpected errors hit the catch-all",
+     "rand": null
+    }
+   ],
+   "solution": "def safe_divide(a, b):\n    try:\n        return a / b\n    except ZeroDivisionError:\n        return \"You can't divide by zero!\"\n    except TypeError:\n        return \"Numbers only, please!\"\n    except Exception:\n        return \"Something went wrong\"",
+   "explain": "Specific handlers come first so the message is precise. 10 ** 400 / 1 is too big for a float (OverflowError), which only the catch-all handles.",
+   "id": "py067-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Ask until it works",
+   "objective": "Combine exception handling with a loop.",
+   "prompt": "Keep asking `Enter a number: ` until the user enters a valid, non-zero number. Print the right\nmessage for each bad attempt, then print `1 / N = result` and `Attempts: K`.",
+   "example_in": "pizza\n0\n4",
+   "example_out": "Enter only numbers please!\nYou can't divide by zero!\n1 / 4 = 0.25\nAttempts: 3",
+   "starter": "attempts = 0\ntry:\n    attempts += 1\n    number = int(input(\"Enter a number: \"))\n    print(f\"1 / {number} = {1 / number}\")\nexcept ZeroDivisionError:\n    print(\"You can't divide by zero!\")\nexcept ValueError:\n    print(\"Enter only numbers please!\")",
+   "hints": [
+    "Wrap everything in `while True:`.",
+    "After the successful print, use break to leave the loop.",
+    "Print Attempts after the loop."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "pizza",
+      "0",
+      "4"
+     ],
+     "expect": [
+      "Enter only numbers please!",
+      "You can't divide by zero!",
+      "1 / 4 = 0.25",
+      "Attempts: 3"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "8"
+     ],
+     "expect": [
+      "1 / 8 = 0.125",
+      "Attempts: 1"
+     ],
+     "absent": [
+      "Enter only",
+      "divide by zero"
+     ],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "x",
+      "y",
+      "-2"
+     ],
+     "expect": [
+      "1 / -2 = -0.5",
+      "Attempts: 3"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "attempts = 0\nwhile True:\n    try:\n        attempts += 1\n        number = int(input(\"Enter a number: \"))\n        print(f\"1 / {number} = {1 / number}\")\n        break\n    except ZeroDivisionError:\n        print(\"You can't divide by zero!\")\n    except ValueError:\n        print(\"Enter only numbers please!\")\nprint(f\"Attempts: {attempts}\")",
+   "explain": "When an exception happens, break is skipped and the loop asks again. Only a successful division reaches break.",
+   "id": "py067-e4"
+  }
+ ],
+ "video": {
+  "number": 67,
+  "id": "V_NXT2-QIlE",
+  "duration": 349,
+  "title": "Learn Python EXCEPTION HANDLING in 5 minutes!",
+  "url": "https://www.youtube.com/watch?v=V_NXT2-QIlE&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "067_exception-handling",
+ "notebook": "notebooks/python/067_exception-handling.ipynb",
+ "phase": "p1",
+ "module": "p1m6",
+ "module_title": "Advanced Python & libraries"
+}

@@ -1,0 +1,325 @@
+{
+ "number": 19,
+ "summary": "Nested loops: a loop inside another loop (outer and inner). The video prints 1–9 on one\nline using print(x, end=\"\"), repeats that 3 times with an outer loop (renaming the inner\ncounter to y to avoid a clash), adds a blank print() after each row, and builds a\nrectangle of a chosen symbol from user-entered rows and columns.",
+ "objectives": [
+  "Trace how many times an inner loop body runs",
+  "Use print(end=...) and an empty print() to shape rows",
+  "Use different counter names for inner and outer loops",
+  "Build 2-D text patterns"
+ ],
+ "why": "Grids are everywhere: tables, game boards, images, matrices. Visiting every cell means\n'for each row, for each column' — a nested loop.",
+ "terms": [],
+ "concepts": [
+  {
+   "term": "Outer / inner loop",
+   "text": "The inner loop runs completely for EACH iteration of the outer loop."
+  },
+  {
+   "term": "Total iterations",
+   "text": "outer × inner. 3 rows × 9 columns = 27 inner iterations."
+  },
+  {
+   "term": "end=",
+   "text": "print(x, end=\"\") replaces the default newline so output stays on one line."
+  },
+  {
+   "term": "Row break",
+   "text": "An empty print() after the inner loop moves to the next line."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Three rows of 1–9",
+   "code": "for x in range(3):\n    for y in range(1, 10):\n        print(y, end=\"\")\n    print()",
+   "explain": "print() is in the outer loop only: one newline per row.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Rectangle",
+   "code": "rows = int(input(\"Enter the # of rows: \"))\ncolumns = int(input(\"Enter the # of columns: \"))\nsymbol = input(\"Enter a symbol to use: \")\nfor x in range(rows):\n    for y in range(columns):\n        print(symbol, end=\"\")\n    print()",
+   "explain": "The outer loop controls rows, the inner loop columns.",
+   "stdin": [
+    "3",
+    "5",
+    "*"
+   ],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "print(x, end=\"\")",
+   "meaning": "No newline after x"
+  },
+  {
+   "code": "print()",
+   "meaning": "Just a newline"
+  },
+  {
+   "code": "for r in range(rows):\\n    for c in range(cols):",
+   "meaning": "Visit every cell"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Reusing the same counter name in both loops.",
+   "fix": "Inner and outer counters must differ (x and y, row and col).",
+   "code": null
+  },
+  {
+   "mistake": "Putting the row-ending print() inside the inner loop.",
+   "fix": "Then every symbol gets its own line. It belongs after the inner loop, in the outer loop's body.",
+   "code": null
+  }
+ ],
+ "accuracy": [],
+ "guided": [
+  {
+   "prompt": "Print a 2×4 grid of #.",
+   "starter": "for r in range(___):\n    for c in range(___):\n        print(\"#\", end=___)\n    ___",
+   "solution": "for r in range(2):\n    for c in range(4):\n        print(\"#\", end=\"\")\n    print()",
+   "hint": "Outer = rows, inner = columns, newline after each row.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "**\n**\n**",
+   "code": "for i in range(3):\n    for j in range(2):\n        print(\"*\", end=\"\")\n    print()"
+  },
+  {
+   "kind": "concept",
+   "question": "How many times does the innermost print run for range(4) outer and range(5) inner?",
+   "answer": "20 (4 × 5).",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "Inner loop completes fully per outer iteration.",
+  "end=\"\" keeps output on a line; print() ends a row.",
+  "Different counter names per level."
+ ],
+ "cards": [
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "12\n12",
+   "code": "for a in range(2):\n    for b in range(1, 3):\n        print(b, end=\"\")\n    print()",
+   "id": "py019-c1"
+  },
+  {
+   "kind": "concept",
+   "front": "Outer loop range(3), inner range(4): how many inner iterations in total?",
+   "back": "12",
+   "code": null,
+   "id": "py019-c2"
+  },
+  {
+   "kind": "debug",
+   "front": "Why does every * appear on its own line?",
+   "back": "The empty print() is inside the inner loop. Dedent it to the outer loop.",
+   "code": "for r in range(2):\n    for c in range(3):\n        print(\"*\", end=\"\")\n        print()",
+   "id": "py019-c3"
+  },
+  {
+   "kind": "apply",
+   "front": "How would you print a right triangle of * with 4 rows (1, 2, 3, 4 stars)?",
+   "back": "for r in range(1, 5): for c in range(r): print(\"*\", end=\"\"); then print() — the inner range depends on r.",
+   "code": null,
+   "id": "py019-c4"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Symbol rectangle",
+   "objective": "Rebuild the nested-loop rectangle.",
+   "prompt": "Ask for rows, columns and a symbol, then print a rectangle of that symbol.",
+   "example_in": "2\n4\n$",
+   "example_out": "$$$$\n$$$$",
+   "starter": "",
+   "hints": [
+    "Outer loop: rows. Inner: columns.",
+    "print(symbol, end=\"\")",
+    "print() after the inner loop"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "2",
+      "4",
+      "$"
+     ],
+     "expect": [
+      "$$$$\n$$$$\n"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "3",
+      "1",
+      "*"
+     ],
+     "expect": [
+      "*\n*\n*\n"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "rows = int(input(\"Rows: \"))\ncolumns = int(input(\"Columns: \"))\nsymbol = input(\"Symbol: \")\nfor r in range(rows):\n    for c in range(columns):\n        print(symbol, end=\"\")\n    print()",
+   "explain": "Each outer iteration prints one complete row: `columns` symbols and then a newline.",
+   "id": "py019-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Right triangle",
+   "objective": "Make the inner loop depend on the outer counter.",
+   "prompt": "Ask for a height n and print a triangle: row 1 has 1 `*`, row 2 has 2 … row n has n.",
+   "example_in": "4",
+   "example_out": "*\n**\n***\n****",
+   "starter": "",
+   "hints": [
+    "Row numbers 1..n: range(1, n + 1)",
+    "Inner loop runs `row` times.",
+    "for c in range(row):"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "4"
+     ],
+     "expect": [
+      "*\n**\n***\n****\n"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "1"
+     ],
+     "expect": [
+      "*\n"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "n = int(input(\"Height: \"))\nfor row in range(1, n + 1):\n    for c in range(row):\n        print(\"*\", end=\"\")\n    print()",
+   "explain": "Using the outer counter as the inner loop's limit makes each row one longer than the previous.",
+   "id": "py019-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Multiplication table",
+   "objective": "Use both counters in the computation.",
+   "prompt": "Ask for n and print an n×n multiplication table; each number followed by a single space, one row per line.",
+   "example_in": "3",
+   "example_out": "1 2 3 \n2 4 6 \n3 6 9 ",
+   "starter": "",
+   "hints": [
+    "Values come from both counters: r * c",
+    "Counters from 1 to n inclusive.",
+    "print(r * c, end=\" \")"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "3"
+     ],
+     "expect": [
+      "1 2 3 \n2 4 6 \n3 6 9 \n"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "1"
+     ],
+     "expect": [
+      "1 \n"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "n = int(input(\"n: \"))\nfor r in range(1, n + 1):\n    for c in range(1, n + 1):\n        print(r * c, end=\" \")\n    print()",
+   "explain": "Cell (r, c) holds r × c; nested loops visit every (r, c) pair exactly once.",
+   "id": "py019-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Hollow box",
+   "objective": "Decide what to print per cell using the position.",
+   "prompt": "Ask for a size n (>= 2) and print a hollow square: `#` on the border, a space inside.\nFor n = 4:\n\n    ####\n    #  #\n    #  #\n    ####",
+   "example_in": "4",
+   "example_out": "####\n#  #\n#  #\n####",
+   "starter": "",
+   "hints": [
+    "A cell is on the border if it's in the first/last row or first/last column.",
+    "r == 0 or r == n - 1 or c == 0 or c == n - 1",
+    "Print \"#\" or \" \" with end=\"\""
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "4"
+     ],
+     "expect": [
+      "####\n#  #\n#  #\n####\n"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "2"
+     ],
+     "expect": [
+      "##\n##\n"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "n = int(input(\"Size: \"))\nfor r in range(n):\n    for c in range(n):\n        if r == 0 or r == n - 1 or c == 0 or c == n - 1:\n            print(\"#\", end=\"\")\n        else:\n            print(\" \", end=\"\")\n    print()",
+   "explain": "Inside the nested loops you know each cell's coordinates, so a condition on (r, c) decides what to draw. This is how grids in games are rendered.",
+   "id": "py019-e4"
+  }
+ ],
+ "video": {
+  "number": 19,
+  "id": "APWy6Pc83gE",
+  "duration": 335,
+  "title": "Nested loops in Python are easy",
+  "url": "https://www.youtube.com/watch?v=APWy6Pc83gE&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "019_nested-loops-in-python-are-easy",
+ "notebook": "notebooks/python/019_nested-loops-in-python-are-easy.ipynb",
+ "phase": "p1",
+ "module": "p1m2",
+ "module_title": "Strings & loops"
+}

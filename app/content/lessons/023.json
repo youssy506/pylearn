@@ -1,0 +1,331 @@
+{
+ "number": 23,
+ "summary": "2D collections: a list made of lists, like a grid or spreadsheet. groceries =\n[fruits, vegetables, meats]; groceries[0] returns a whole row and groceries[0][0] one\nelement (row, column); out-of-range columns raise IndexError; inner lists needn't be\nnamed; nested for loops print the grid; 2D tuples / lists of tuples / tuples of sets are\npossible; exercise: a phone num_pad as a 2D tuple printed with nested loops.",
+ "objectives": [
+  "Create and index a 2D list with [row][col]",
+  "Iterate a 2D collection with nested loops",
+  "Choose list vs tuple for the inner/outer collections"
+ ],
+ "why": "Tables, boards (tic-tac-toe, chess), images (rows of pixels) and matrices are all 2D.\nThe same [row][col] idea extends to the matrices behind machine learning later.",
+ "terms": [],
+ "concepts": [
+  {
+   "term": "2D list",
+   "text": "A list whose elements are lists: grid = [[1, 2], [3, 4]]."
+  },
+  {
+   "term": "grid[r]",
+   "text": "One index returns the whole row (an inner list)."
+  },
+  {
+   "term": "grid[r][c]",
+   "text": "Two indexes return one element: row r, column c."
+  },
+  {
+   "term": "Nested iteration",
+   "text": "for row in grid: for item in row: … visits every element."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Groceries grid",
+   "code": "groceries = [[\"apple\", \"orange\", \"banana\", \"coconut\"],\n             [\"celery\", \"carrots\", \"potatoes\"],\n             [\"chicken\", \"fish\", \"turkey\"]]\nprint(groceries[0])\nprint(groceries[0][0], groceries[1][2], groceries[2][1])\nfor collection in groceries:\n    for food in collection:\n        print(food, end=\" \")\n    print()",
+   "explain": "Rows can have different lengths in Python.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Number pad",
+   "code": "num_pad = ((1, 2, 3),\n           (4, 5, 6),\n           (7, 8, 9),\n           (\"*\", 0, \"#\"))\nfor row in num_pad:\n    for num in row:\n        print(num, end=\" \")\n    print()",
+   "explain": "A tuple of tuples: fixed, ordered — perfect for a keypad layout.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "grid[r][c]",
+   "meaning": "Element at row r, column c"
+  },
+  {
+   "code": "grid[r]",
+   "meaning": "Entire row r"
+  },
+  {
+   "code": "for row in grid:\\n    for x in row:",
+   "meaning": "Every element"
+  },
+  {
+   "code": "len(grid), len(grid[0])",
+   "meaning": "Rows, columns"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Swapping the indexes.",
+   "fix": "It's grid[row][col]: first pick the row, then the column within it.",
+   "code": null
+  },
+  {
+   "mistake": "Assuming all rows have the same length.",
+   "fix": "Python allows ragged rows; groceries[1][3] raises IndexError.",
+   "code": null
+  },
+  {
+   "mistake": "Building a grid with [[0] * 3] * 3.",
+   "fix": "That repeats the SAME inner list 3 times — changing one row changes all. Use a loop to create separate rows.",
+   "code": null
+  }
+ ],
+ "accuracy": [],
+ "guided": [
+  {
+   "prompt": "Print the centre value of the 3×3 grid (5).",
+   "starter": "grid = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nprint(grid[___][___])",
+   "solution": "grid = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nprint(grid[1][1])",
+   "hint": "Middle row index, middle column index.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "[4, 5, 6] 6 7",
+   "code": "g = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nprint(g[1], g[1][2], g[2][0])"
+  },
+  {
+   "kind": "concept",
+   "question": "Why might num_pad be a tuple of tuples rather than a list of lists?",
+   "answer": "The layout never changes; tuples express that and prevent accidental edits.",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "2D = collection of collections.",
+  "grid[r] is a row; grid[r][c] is an element.",
+  "Nested loops traverse rows then columns."
+ ],
+ "cards": [
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "fish",
+   "code": "g = [[\"apple\", \"kiwi\"], [\"cod\", \"fish\"]]\nprint(g[1][1])",
+   "id": "py023-c1"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "['c', 'd']",
+   "code": "g = [[\"a\", \"b\"], [\"c\", \"d\"]]\nprint(g[1])",
+   "id": "py023-c2"
+  },
+  {
+   "kind": "debug",
+   "front": "Why IndexError?",
+   "back": "Row 1 only has 3 elements (indexes 0–2).",
+   "code": "g = [[\"a\", \"b\", \"c\", \"d\"], [\"e\", \"f\", \"g\"]]\nprint(g[1][3])",
+   "id": "py023-c3"
+  },
+  {
+   "kind": "syntax",
+   "front": "Number of rows and columns of a rectangular grid?",
+   "back": "len(grid) rows, len(grid[0]) columns",
+   "code": null,
+   "id": "py023-c4"
+  },
+  {
+   "kind": "apply",
+   "front": "How would you store a tic-tac-toe board?",
+   "back": "A 3×3 list of lists (changeable, ordered), e.g. [[\" \"]*3 for _ in range(3)] — separate row lists.",
+   "code": null,
+   "id": "py023-c5"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Grid lookup",
+   "objective": "Index a 2D tuple with user-supplied coordinates.",
+   "prompt": "Use num_pad = ((1, 2, 3), (4, 5, 6), (7, 8, 9), (\"*\", 0, \"#\")).\nAsk for a row and a column (0-based) and print the key at that position.",
+   "example_in": "3\n2",
+   "example_out": "#",
+   "starter": "num_pad = ((1, 2, 3), (4, 5, 6), (7, 8, 9), (\"*\", 0, \"#\"))",
+   "hints": [
+    "Convert both inputs to int.",
+    "num_pad[row][col]",
+    "Row 3 is the bottom row."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "3",
+      "2"
+     ],
+     "expect": [
+      "#"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "1",
+      "1"
+     ],
+     "expect": [
+      "5"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "0",
+      "0"
+     ],
+     "expect": [
+      "1"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "num_pad = ((1, 2, 3), (4, 5, 6), (7, 8, 9), (\"*\", 0, \"#\"))\nrow = int(input(\"Row: \"))\ncol = int(input(\"Column: \"))\nprint(num_pad[row][col])",
+   "explain": "The first index selects the inner tuple (row), the second selects within it (column).",
+   "id": "py023-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Row and column sums",
+   "objective": "Traverse a 2D list two different ways.",
+   "prompt": "Given grid = [[1, 2, 3], [4, 5, 6], [7, 8, 9]], print the sum of each row on one\nline, then the sum of each column on the next line (numbers separated by spaces).",
+   "example_in": "(no input)",
+   "example_out": "6 15 24 \n12 15 18 ",
+   "starter": "grid = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]",
+   "hints": [
+    "Row sums: for row in grid: add its elements.",
+    "Column sums: loop over column index c, then over every row r: grid[r][c].",
+    "Print with end=\" \" and a print() between the two lines."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "6 15 24",
+      "12 15 18"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "grid = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]\nfor row in grid:\n    total = 0\n    for x in row:\n        total += x\n    print(total, end=\" \")\nprint()\nfor c in range(len(grid[0])):\n    total = 0\n    for r in range(len(grid)):\n        total += grid[r][c]\n    print(total, end=\" \")\nprint()",
+   "explain": "Swapping which loop is outer changes the traversal order: rows first gives row sums, columns first gives column sums.",
+   "id": "py023-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Seat finder",
+   "objective": "Search a 2D grid and report coordinates.",
+   "prompt": "seats = [[\"X\", \"X\", \" \"], [\"X\", \" \", \"X\"], [\"X\", \"X\", \"X\"]] where \"X\" is taken.\nPrint the row and column of the FIRST free seat (scan row by row) as `Row 0, Seat 2`,\nor `Sold out` if every seat is taken. Test it by editing seats too.",
+   "example_in": "(no input)",
+   "example_out": "Row 0, Seat 2",
+   "starter": "seats = [[\"X\", \"X\", \" \"], [\"X\", \" \", \"X\"], [\"X\", \"X\", \"X\"]]",
+   "hints": [
+    "Nested loops with indexes.",
+    "When you find \" \", remember the position and stop.",
+    "A flag variable tells you after the loops whether anything was found."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Row 0, Seat 2"
+     ],
+     "absent": [
+      "Row 1"
+     ],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "seats = [[\"X\", \"X\", \" \"], [\"X\", \" \", \"X\"], [\"X\", \"X\", \"X\"]]\nfound = False\nfor r in range(len(seats)):\n    for c in range(len(seats[r])):\n        if seats[r][c] == \" \" and not found:\n            print(f\"Row {r}, Seat {c}\")\n            found = True\nif not found:\n    print(\"Sold out\")",
+   "explain": "break only exits the inner loop, so a flag (found) is a simple way to stop reporting after the first match.",
+   "id": "py023-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Transpose",
+   "objective": "Build a new 2D list from an existing one.",
+   "prompt": "Ask for rows and columns, then read rows × columns integers row by row into a 2D list.\nPrint the TRANSPOSED grid (rows become columns), each row as a Python list.",
+   "example_in": "2\n3\n1\n2\n3\n4\n5\n6",
+   "example_out": "[1, 4]\n[2, 5]\n[3, 6]",
+   "starter": "",
+   "hints": [
+    "Read into grid with an inner list per row.",
+    "The transposed grid has `columns` rows.",
+    "new_row = [grid[r][c] for each r] — build it with a loop and append."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "2",
+      "3",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6"
+     ],
+     "expect": [
+      "[1, 4]\n[2, 5]\n[3, 6]"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "1",
+      "1",
+      "7"
+     ],
+     "expect": [
+      "[7]"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "rows = int(input(\"Rows: \"))\ncols = int(input(\"Columns: \"))\ngrid = []\nfor r in range(rows):\n    row = []\n    for c in range(cols):\n        row.append(int(input(\"Value: \")))\n    grid.append(row)\nfor c in range(cols):\n    new_row = []\n    for r in range(rows):\n        new_row.append(grid[r][c])\n    print(new_row)",
+   "explain": "Element (r, c) of the original becomes (c, r) of the transpose. Transposing matrices is a core operation in linear algebra (Phase 5).",
+   "id": "py023-e4"
+  }
+ ],
+ "video": {
+  "number": 23,
+  "id": "Xy6qeQWQwFw",
+  "duration": 519,
+  "title": "Python 2D collections are easy!",
+  "url": "https://www.youtube.com/watch?v=Xy6qeQWQwFw&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "023_python-2d-collections-are-easy",
+ "notebook": "notebooks/python/023_python-2d-collections-are-easy.ipynb",
+ "phase": "p1",
+ "module": "p1m3",
+ "module_title": "Collections & games"
+}

@@ -1,0 +1,66 @@
+# 079 Request API data using Python in 8 minutes! (https://youtu.be/JVQNywo4AbU)
+[00:00] hey everybody in this video I'm going to show you how we can connect to an API using python in this demonstration we're going to connect to the Poke API to get
+[00:08] some information on a Pokémon of our choosing I'm assuming that most of us are familiar with Pokémon I thought it'd be a fun example so according to this
+[00:16] API we can look up a Pokémon such as Pikachu then we can get the stats for
+[00:24] Pikachu such as Pikachu's name height ID number and all sorts of
+[00:31] moves and abilities that a Pikachu may have we will need this URL but we'll handle that
+[00:39] later our first step is that we're going to import the requests library to make an API request however when I run this I
+[00:48] have a module not found error no module named requests requests is one package will have to install it's not normally
+[00:56] included with the standard python download if I was to go to my folder go to my virtual environment library site
+[01:04] packages there is no package for requests we'll have to download that with pycharm and vs code there is a
+[01:12] built-in terminal that we can use to download the request package we can use pip pip is a package manager for
+[01:19] python it's normally included when you install python we'll type pip install
+[01:26] requests it'll take just a second and now we have that package of requests within our project
+[01:34] folder if I run this again that error goes away process finished with exit Code Zero that means
+[01:42] there were no errors going back to our Pokemon API we will need this
+[01:48] URL let me zoom in so you can see it I'm going to store that as a base URL
+[01:58] so it's easier to work with for convenience I'm going to create a function name get
+[02:07] Pokemon info to get some info on a Pokémon we'll have to pass in the name of a Pokemon
+[02:13] for now I'll write pass outside of this function let's say we have a variable of Pokemon
+[02:21] name pick a Pokemon I will pick Pikachu for now then I will call the get Pokemon info
+[02:29] function then pass in my Pokémon name remember that your parameters can be named different than your arguments
+[02:37] when you send data to a function you can rename it to something else temporarily now that we have the name of the Pokémon we would like to look up we
+[02:45] can complete the URL this will be an F string so with our Pokemon API we have
+[02:53] the base URL followed by the word Pokemon then the name of a Pokemon
+[03:00] so we have the basee URL I'll add a placeholder and insert it forward slash the word
+[03:07] Pokemon slash the name of that Pokémon in this example it's going to be
+[03:14] Pikachu we now have the full URL we'll access the request module use
+[03:21] the get method and pass in that URL this method is going to return a response object which I will assign to
+[03:30] response response is a response object and I'm just going to print our response just to see what we're working
+[03:40] with here's our response object it has a status code this is an HTTP status code
+[03:46] of 200 200 means the response was okay here's a few examples of response
+[03:53] codes you're probably familiar with 404 not found
+[04:00] so we are looking for 200 the response is okay after we get our
+[04:08] response I'll add an if statement if our response our response object does have an attribute of status
+[04:16] code to read what the status code is if this status code is equal to 200 that
+[04:23] means the response is okay but for now I'll write pass else I'm going to print the
+[04:30] following else I'm going to print failed to retrieve
+[04:38] data and I will print the status code of the response
+[04:45] object so temporarily I will print data retrieved if it was
+[04:53] successful I can't spell okay we have our data data was retrieved
+[05:01] if our status code of our response object is equal to 200 I will take our response object and
+[05:09] use the Json method our response is a Json format using this method we'll convert it to a
+[05:15] python dictionary it will consist of key value pairs much like a Json file but I'm going to assign that to a variable
+[05:24] of Pokemon data so it's easier to work with
+[05:31] then I will print our Pokemon data so here's the data on Pikachu it's
+[05:41] really difficult to read all this you can see some keywords we have abilities base experience this is an
+[05:49] extremely large dictionary once we have our dictionary I will return that dictionary of Pokemon
+[05:58] data back to the place where we called this function and I will store that as a
+[06:04] variable Pokemon info equals get Pokemon info pass in a Pokemon's
+[06:12] name and now we should have a dictionary that we can work with let me zoom
+[06:19] out if our dictionary exists we can use the if keyword if Pokémon info if that's true
+[06:27] if it exists this will be true I will print the following I'll use an F string to access the value of a
+[06:36] dictionary we can access it by a key we'll take our dictionary of Pokemon info access the key of
+[06:45] name let's see what happens exactly we get Pikachu let's get Pikachu's ID
+[06:53] number we will access the key of ID the given value is 25 Pikachu is the 25th
+[07:01] Pokemon in the franchise let's get Pikachu's
+[07:09] height Pikachu's height is four I don't know what unit of measurement they use in that franchise 4et or 4 Ines I don't
+[07:17] know let's get Pikachu's weight Pikachu's weight is 60 60 lb 60
+[07:27] kog I don't know just to make this look nice I'm going to add Name
+[07:36] ID height and weight that looks much better let's pick
+[07:45] a different Pokemon I will pick my favorite Pokemon of
+[07:54] tyion failed to retrieve data does that have to be a lowercase
+[08:01] yes it does okay so name tyan I'll follow the name with the capitalize method to make it
+[08:12] capital there we go so my favorite Pokemon is tyan ID is 157 Ty loan's height is 17
+[08:21] and weight is 795 all right everybody that is one way in which we can connect to an API using python also tell tell me what your
+[08:29] favorite Pokémon is in the comment section down below

@@ -1,0 +1,462 @@
+{
+ "number": 43,
+ "summary": "A project video: a credit card number validator. After reading the number as a string, the\nprogram removes dashes and spaces with replace() and reverses the string with the slice [::-1].\nIt then adds the digits in the odd places with `for x in card_number[::2]` (casting each character\nwith int(), otherwise you get \"unsupported operand type\"), and doubles every second digit with\n`card_number[1::2]`. A doubled digit of 10 or more is split and added together with `x % 10 + 1`.\nIf the sum of both totals is divisible by 10 the number is valid. The video tests it with made-up\nnumbers (invalid) and sample test numbers found online (valid).",
+ "objectives": [
+  "Clean user input with str.replace() and reverse a string with [::-1]",
+  "Pick every second character with the slices [::2] and [1::2]",
+  "Convert characters to numbers with int() before adding them",
+  "Implement the five validation steps (the Luhn checksum) as a complete program",
+  "Explain what the checksum can and can't prove about a card number"
+ ],
+ "why": "This is the first project that is mostly *algorithm*: a written list of steps you turn into code.\nThat translation (steps → variables → loops) is the core skill of programming. The same checksum\nis used for card numbers, IMEI phone numbers and many ID numbers.",
+ "terms": [
+  "checksum",
+  "Luhn algorithm",
+  "slice step",
+  "type casting",
+  "modulus"
+ ],
+ "concepts": [
+  {
+   "term": "The steps",
+   "text": "1) remove dashes/spaces, 2) add the digits in the odd places from right to left, 3) double every second digit from the right, and if the result has two digits add those digits together, 4) add the totals of steps 2 and 3, 5) the number is valid if that sum is divisible by 10."
+  },
+  {
+   "term": "Why reverse first?",
+   "text": "The steps count from the **right**. Reversing with `card_number[::-1]` lets us count from index 0 instead, so 'odd places from the right' becomes `[::2]` and 'every second digit' becomes `[1::2]`."
+  },
+  {
+   "term": "Slices with a step",
+   "text": "`s[::2]` takes indexes 0, 2, 4, ...; `s[1::2]` takes 1, 3, 5, ...; `s[::-1]` walks backwards through the whole string."
+  },
+  {
+   "term": "Strings hold characters",
+   "text": "Looping over a string gives one-character strings. `total += x` fails with TypeError (int + str) until you write `int(x)`."
+  },
+  {
+   "term": "Splitting a two-digit number",
+   "text": "A doubled digit is at most 9 × 2 = 18. For 10–18 the digits are 1 and `x % 10`, so their sum is `x % 10 + 1` (e.g. 18 → 1 + 8 = 9)."
+  }
+ ],
+ "examples": [
+  {
+   "title": "Cleaning and reversing",
+   "code": "card_number = \"1234-5678 9012\"\ncard_number = card_number.replace(\"-\", \"\")\ncard_number = card_number.replace(\" \", \"\")\nprint(card_number)\nprint(card_number[::-1])",
+   "explain": "replace() returns a new string with every dash (then every space) replaced by an empty string. [::-1] reverses it.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Every second digit",
+   "code": "reversed_number = \"654321\"\nprint(reversed_number[::2])    # odd places from the right\nprint(reversed_number[1::2])   # every second digit\n\nfor x in reversed_number[1::2]:\n    x = int(x) * 2\n    if x >= 10:\n        x = 1 + (x % 10)\n    print(x, end=\" \")",
+   "explain": "The doubled digits 5→10→1, 3→6 and 1→2 show the two-digit rule in action.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "The complete validator",
+   "code": "sum_odd_digits = 0\nsum_even_digits = 0\ntotal = 0\n\n# Step 1: clean up the input and reverse it\ncard_number = input(\"Enter a credit card #: \")\ncard_number = card_number.replace(\"-\", \"\")\ncard_number = card_number.replace(\" \", \"\")\ncard_number = card_number[::-1]\n\n# Step 2: add the digits in the odd places (from the right)\nfor x in card_number[::2]:\n    sum_odd_digits += int(x)\n\n# Step 3: double every second digit; split two-digit results\nfor x in card_number[1::2]:\n    x = int(x) * 2\n    if x >= 10:\n        sum_even_digits += (1 + (x % 10))\n    else:\n        sum_even_digits += x\n\n# Step 4 and 5\ntotal = sum_odd_digits + sum_even_digits\nif total % 10 == 0:\n    print(\"VALID\")\nelse:\n    print(\"INVALID\")",
+   "explain": "Try 4111-1111-1111-1111, a published *test* number (valid), then change any one digit (invalid).",
+   "stdin": [
+    "4111-1111-1111-1111"
+   ],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "s.replace(\"-\", \"\")",
+   "meaning": "Remove every dash"
+  },
+  {
+   "code": "s[::-1]",
+   "meaning": "Reverse a string"
+  },
+  {
+   "code": "s[::2]",
+   "meaning": "Characters at indexes 0, 2, 4, ..."
+  },
+  {
+   "code": "s[1::2]",
+   "meaning": "Characters at indexes 1, 3, 5, ..."
+  },
+  {
+   "code": "int(x)",
+   "meaning": "Turn a digit character into a number"
+  },
+  {
+   "code": "total % 10 == 0",
+   "meaning": "Divisible by 10?"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Adding characters without int().",
+   "fix": "Each x from a string is a str. `sum_odd_digits += int(x)`.",
+   "code": "total = 0\nfor x in \"123\":\n    total += x   # TypeError: unsupported operand type(s)"
+  },
+  {
+   "mistake": "Doubling the wrong digits.",
+   "fix": "After reversing, the digits to double start at index 1: `card_number[1::2]`, not `[::2]`.",
+   "code": null
+  },
+  {
+   "mistake": "Forgetting to remove spaces as well as dashes.",
+   "fix": "Users type numbers in groups of four. Call replace() for both, or int() fails on the space.",
+   "code": null
+  },
+  {
+   "mistake": "Splitting with x // 10 + x % 10 but then also adding x.",
+   "fix": "Add either the doubled digit (if < 10) or the split sum (if ≥ 10), never both. Use if/else.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "These steps are the **Luhn algorithm** (also called mod 10). It catches every single mistyped digit and most swaps of two neighbouring digits. It does **not** prove that a card exists or has money: it only checks that the number is well-formed.",
+  "Never type a real card number into a practice program or website you don't trust. Payment providers publish test numbers for exactly this purpose, such as 4111 1111 1111 1111.",
+  "`1 + (x % 10)` only works because a doubled digit is never more than 18. A general way to add the digits of any number is `x // 10 + x % 10` for two-digit numbers."
+ ],
+ "guided": [
+  {
+   "prompt": "Finish the loop so it adds the odd-place digits of the reversed number `86420` (expected output: `Sum: 12`).",
+   "starter": "reversed_number = \"86420\"\nsum_odd_digits = 0\n\nfor x in reversed_number[___]:\n    sum_odd_digits += ___(x)\n\nprint(f\"Sum: {sum_odd_digits}\")",
+   "solution": "reversed_number = \"86420\"\nsum_odd_digits = 0\n\nfor x in reversed_number[::2]:\n    sum_odd_digits += int(x)\n\nprint(f\"Sum: {sum_odd_digits}\")",
+   "hint": "Odd places from the right are indexes 0, 2, 4 of the reversed string: 8 + 4 + 0.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "4321",
+   "code": "print(\"12-34\".replace(\"-\", \"\")[::-1])"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "246",
+   "code": "print(\"123456\"[1::2])"
+  },
+  {
+   "kind": "debug",
+   "question": "This crashes with TypeError. Fix it.",
+   "answer": "x is a string. Write `total += int(x)`.",
+   "code": "total = 0\nfor x in \"4111\":\n    total += x"
+  }
+ ],
+ "takeaways": [
+  "Turn a written list of steps into variables, then one block of code per step.",
+  "replace() cleans input; [::-1] reverses; [::2] and [1::2] pick alternate characters.",
+  "Characters from a string need int() before arithmetic.",
+  "The checksum proves a number is well-formed, not that it's real."
+ ],
+ "cards": [
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "531",
+   "code": "print(\"12345\"[::-1][::2])",
+   "id": "py043-c1"
+  },
+  {
+   "kind": "predict",
+   "front": "A doubled digit is 16. What is printed?",
+   "back": "7",
+   "code": "x = 16\nprint(1 + (x % 10))",
+   "id": "py043-c2"
+  },
+  {
+   "kind": "syntax",
+   "front": "Remove every space from the string s.",
+   "back": "s = s.replace(\" \", \"\")",
+   "code": null,
+   "id": "py043-c3"
+  },
+  {
+   "kind": "debug",
+   "front": "Why does this crash?",
+   "back": "Iterating over a string gives str characters; `+=` with an int needs int(x).",
+   "code": "total = 0\nfor x in \"123\":\n    total += x",
+   "id": "py043-c4"
+  },
+  {
+   "kind": "explain",
+   "front": "Why does the validator reverse the card number before looping?",
+   "back": "The rules count positions from the right. After reversing, the rightmost digit is index 0, so the odd places are [::2] and the digits to double are [1::2].",
+   "code": null,
+   "id": "py043-c5"
+  },
+  {
+   "kind": "concept",
+   "front": "What does a passing Luhn check tell you about a card number?",
+   "back": "Only that it's well-formed (no single-digit typo, most swaps). Not that the card exists, is active or has funds.",
+   "code": null,
+   "id": "py043-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Clean and reverse",
+   "objective": "Prepare the input the way step 1 does.",
+   "prompt": "Ask for a card number, remove all dashes **and** spaces, then print it reversed.",
+   "example_in": "1234-5678 9012",
+   "example_out": "210987654321",
+   "starter": "card_number = input(\"Enter a credit card #: \")\nprint(card_number)",
+   "hints": [
+    "Two replace() calls: one for \"-\", one for \" \".",
+    "Reverse with the slice [::-1].",
+    "card_number = card_number.replace(\"-\", \"\").replace(\" \", \"\")\nprint(card_number[::-1])"
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "1234-5678 9012"
+     ],
+     "expect": [
+      "210987654321"
+     ],
+     "absent": [
+      "-"
+     ],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "12 34"
+     ],
+     "expect": [
+      "4321"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "card_number = input(\"Enter a credit card #: \")\ncard_number = card_number.replace(\"-\", \"\")\ncard_number = card_number.replace(\" \", \"\")\nprint(card_number[::-1])",
+   "explain": "replace() returns a new string, so we reassign card_number each time. The slice [::-1] steps backwards from the end.",
+   "id": "py043-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Double a digit",
+   "objective": "Implement step 3's doubling rule as a function.",
+   "prompt": "Write `double_digit(digit)` that doubles a single digit (0–9). If the result has two digits,\nreturn the sum of those two digits instead.\n\n`double_digit(4)` → `8`, `double_digit(5)` → `1` (10 → 1 + 0), `double_digit(9)` → `9` (18 → 1 + 8)",
+   "example_in": "double_digit(7)",
+   "example_out": "5",
+   "starter": "def double_digit(digit):\n    return digit * 2",
+   "hints": [
+    "Store digit * 2 in a variable first.",
+    "If it's 10 or more, the two digits are 1 and x % 10.",
+    "if x >= 10:\n    return 1 + (x % 10)\nreturn x"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "double_digit(0) == 0",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "double_digit(4) == 8",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "double_digit(5) == 1",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "double_digit(7) == 5",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "double_digit(9) == 9",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "def double_digit(digit):\n    x = digit * 2\n    if x >= 10:\n        return 1 + (x % 10)\n    return x",
+   "explain": "Doubling 0–9 gives at most 18, so a two-digit result always starts with 1. Its digits add up to 1 + (x % 10).",
+   "id": "py043-e2"
+  },
+  {
+   "level": "problem",
+   "title": "The full validator",
+   "objective": "Assemble all five steps into a working program.",
+   "prompt": "Ask for a card number and print `VALID` or `INVALID` using the five steps from the video.\nThe input may contain dashes or spaces.",
+   "example_in": "4111-1111-1111-1111",
+   "example_out": "VALID",
+   "starter": "sum_odd_digits = 0\nsum_even_digits = 0\n\ncard_number = input(\"Enter a credit card #: \")\ncard_number = card_number.replace(\"-\", \"\").replace(\" \", \"\")\ncard_number = card_number[::-1]\n\n# Step 2: add the digits in the odd places\n\n# Step 3: double every second digit (split two-digit results)\n\n# Step 4 and 5: total, then VALID / INVALID",
+   "hints": [
+    "Step 2: `for x in card_number[::2]:` and add int(x).",
+    "Step 3: `for x in card_number[1::2]:`, double int(x), then add either x or 1 + (x % 10).",
+    "total = sum_odd_digits + sum_even_digits\nif total % 10 == 0: print VALID, else INVALID."
+   ],
+   "tests": [
+    {
+     "stdin": [
+      "4111-1111-1111-1111"
+     ],
+     "expect": [
+      "VALID"
+     ],
+     "absent": [
+      "INVALID"
+     ],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "4111 1111 1111 1112"
+     ],
+     "expect": [
+      "INVALID"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "1234-5678-9012-3456"
+     ],
+     "expect": [
+      "INVALID"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [
+      "79927398713"
+     ],
+     "expect": [
+      "VALID"
+     ],
+     "absent": [
+      "INVALID"
+     ],
+     "check": null,
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "sum_odd_digits = 0\nsum_even_digits = 0\ntotal = 0\n\n# Step 1: clean up the input and reverse it\ncard_number = input(\"Enter a credit card #: \")\ncard_number = card_number.replace(\"-\", \"\")\ncard_number = card_number.replace(\" \", \"\")\ncard_number = card_number[::-1]\n\n# Step 2: add the digits in the odd places (from the right)\nfor x in card_number[::2]:\n    sum_odd_digits += int(x)\n\n# Step 3: double every second digit; split two-digit results\nfor x in card_number[1::2]:\n    x = int(x) * 2\n    if x >= 10:\n        sum_even_digits += (1 + (x % 10))\n    else:\n        sum_even_digits += x\n\n# Step 4 and 5\ntotal = sum_odd_digits + sum_even_digits\nif total % 10 == 0:\n    print(\"VALID\")\nelse:\n    print(\"INVALID\")",
+   "explain": "Reversing turns 'from the right' into 'from index 0'. Odd places are added as they are; the others are doubled and split if needed. A total divisible by 10 means the checksum holds.",
+   "id": "py043-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "Find the missing check digit",
+   "objective": "Reuse the validator as a function to solve a new problem.",
+   "prompt": "1. Write `is_valid(card_number)` that returns True/False. It must accept dashes and spaces,\n   and return False if anything else isn't a digit (including an empty string).\n2. Write `check_digit(partial)` that returns the digit (0–9) which, added to the **end** of\n   `partial`, makes a valid number. This is how card numbers are actually generated.\n\n`check_digit(\"7992739871\")` → `3` because 79927398713 is valid.",
+   "example_in": "check_digit(\"411111111111111\")",
+   "example_out": "1",
+   "starter": "def is_valid(card_number):\n    return False\n\n\ndef check_digit(partial):\n    return 0",
+   "hints": [
+    "In is_valid, clean the string, then `if not card_number.isdigit(): return False` (\"\".isdigit() is False).",
+    "The body of is_valid is the validator from the problem exercise, returning `total % 10 == 0`.",
+    "check_digit: `for digit in range(10):` and test is_valid(partial + str(digit))."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "is_valid(\"79927398713\") == True",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "is_valid(\"79927398710\") == False",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "is_valid(\"4111-1111-1111-1111\") == True",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "is_valid(\"4111-abcd\") == False",
+     "name": "rejects letters",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "is_valid(\"\") == False",
+     "name": "rejects empty input",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "check_digit(\"7992739871\") == 3",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "check_digit(\"411111111111111\") == 1",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "def is_valid(card_number):\n    card_number = card_number.replace(\"-\", \"\").replace(\" \", \"\")\n    if not card_number.isdigit():\n        return False\n    card_number = card_number[::-1]\n    total = 0\n    for x in card_number[::2]:\n        total += int(x)\n    for x in card_number[1::2]:\n        x = int(x) * 2\n        if x >= 10:\n            x = 1 + (x % 10)\n        total += x\n    return total % 10 == 0\n\n\ndef check_digit(partial):\n    for digit in range(10):\n        if is_valid(partial + str(digit)):\n            return digit",
+   "explain": "Wrapping the steps in a function that *returns* a Boolean makes them reusable: check_digit simply tries all ten endings. Exactly one of them makes the total divisible by 10, because changing the last digit changes the total by one each time.",
+   "id": "py043-e4"
+  }
+ ],
+ "video": {
+  "number": 43,
+  "id": "LqXIJjcRmGI",
+  "duration": 534,
+  "title": "Credit card validator in Python",
+  "url": "https://www.youtube.com/watch?v=LqXIJjcRmGI&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "043_credit-card-validator-in-python",
+ "notebook": "notebooks/python/043_credit-card-validator-in-python.ipynb",
+ "phase": "p1",
+ "module": "p1m4",
+ "module_title": "Functions, scope & modules"
+}

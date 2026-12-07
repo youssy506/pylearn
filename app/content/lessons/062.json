@@ -1,0 +1,366 @@
+{
+ "number": 62,
+ "summary": "The @property decorator defines a method that's accessed like an attribute, which lets you add extra\nlogic when an attribute is read, written or deleted: a getter to read, a setter to write and a deleter\nto delete. The video's Rectangle stores `_width` and `_height`; the leading underscore marks them as\nprotected/internal. `@property def width(self)` returns the value formatted with one decimal plus \"cm\",\nso `rectangle.width` gives \"3.0cm\". `@width.setter def width(self, new_width)` only accepts values greater\nthan zero and otherwise prints \"Width must be greater than zero\" (the same for height). `@width.deleter`\nruns on `del rectangle.width`, deletes `_width` and prints \"Width has been deleted\".",
+ "objectives": [
+  "Store internal data in underscore attributes",
+  "Write a getter with @property that formats or computes a value",
+  "Write a setter with @name.setter that validates new values",
+  "Write a deleter and use the del keyword"
+ ],
+ "why": "Properties let a class keep control of its data while users still write simple code like\n`rect.width = 5`. You can add validation or formatting later without changing every place that\nuses the attribute.",
+ "terms": [
+  "@property",
+  "getter",
+  "setter",
+  "deleter",
+  "protected attribute",
+  "underscore convention",
+  "del"
+ ],
+ "concepts": [
+  {
+   "term": "_width",
+   "text": "A leading underscore means 'internal, don't touch from outside'. Python doesn't enforce it, but editors warn about it."
+  },
+  {
+   "term": "Getter",
+   "text": "@property above def width(self) makes rectangle.width call the method (no parentheses) and return its result."
+  },
+  {
+   "term": "Setter",
+   "text": "@width.setter above def width(self, new_width) runs on rectangle.width = 5. Validate, then store in self._width."
+  },
+  {
+   "term": "Deleter",
+   "text": "@width.deleter runs on del rectangle.width."
+  },
+  {
+   "term": "Naming",
+   "text": "The getter, setter and deleter all share the property's name (width); the stored value uses a different one (_width), otherwise the property would call itself forever."
+  }
+ ],
+ "examples": [
+  {
+   "title": "A rectangle with validated sides",
+   "code": "class Rectangle:\n    def __init__(self, width, height):\n        self._width = width\n        self._height = height\n\n    @property\n    def width(self):\n        return f\"{self._width:.1f}cm\"\n\n    @property\n    def height(self):\n        return f\"{self._height:.1f}cm\"\n\n    @width.setter\n    def width(self, new_width):\n        if new_width > 0:\n            self._width = new_width\n        else:\n            print(\"Width must be greater than zero\")\n\n    @height.setter\n    def height(self, new_height):\n        if new_height > 0:\n            self._height = new_height\n        else:\n            print(\"Height must be greater than zero\")\n\n    @width.deleter\n    def width(self):\n        del self._width\n        print(\"Width has been deleted\")\n\n    @height.deleter\n    def height(self):\n        del self._height\n        print(\"Height has been deleted\")\n\n\nrectangle = Rectangle(3, 4)\n\nrectangle.width = 0\nrectangle.height = -1\nrectangle.width = 5\nrectangle.height = 6\n\nprint(rectangle.width)\nprint(rectangle.height)\n\ndel rectangle.width\ndel rectangle.height",
+   "explain": "Invalid values are rejected with a message; valid ones are stored and read back formatted.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "@property\ndef width(self):\n    return self._width",
+   "meaning": "Getter"
+  },
+  {
+   "code": "@width.setter\ndef width(self, new_width):",
+   "meaning": "Setter (runs on obj.width = ...)"
+  },
+  {
+   "code": "@width.deleter\ndef width(self):",
+   "meaning": "Deleter (runs on del obj.width)"
+  },
+  {
+   "code": "del obj.width",
+   "meaning": "Delete an attribute"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Storing the value in self.width inside the property.",
+   "fix": "That calls the setter again and again (RecursionError). Store it in self._width.",
+   "code": null
+  },
+  {
+   "mistake": "Calling the getter with parentheses: rectangle.width().",
+   "fix": "A property is accessed like an attribute; width() tries to call the returned string.",
+   "code": null
+  },
+  {
+   "mistake": "Defining the setter before the @property getter.",
+   "fix": "@width.setter needs the width property to exist already, so the getter comes first.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "The video's constructor assigns self._width directly, so Rectangle(0, 4) skips validation. Assigning self.width = width in __init__ would send it through the setter.",
+  "A property with a getter but no setter is read-only: assigning to it raises AttributeError."
+ ],
+ "guided": [
+  {
+   "prompt": "Make `circle.radius` print `5.0 cm`.",
+   "starter": "class Circle:\n    def __init__(self, radius):\n        self._radius = radius\n\n    ___\n    def radius(self):\n        return f\"{self.___:.1f} cm\"\n\n\ncircle = Circle(5)\nprint(circle.radius)",
+   "solution": "class Circle:\n    def __init__(self, radius):\n        self._radius = radius\n\n    @property\n    def radius(self):\n        return f\"{self._radius:.1f} cm\"\n\n\ncircle = Circle(5)\nprint(circle.radius)",
+   "hint": "A getter is decorated with @property and reads the internal underscore attribute.",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "Width must be greater than zero\n3.0cm",
+   "code": "class Rectangle:\n    def __init__(self, width, height):\n        self._width = width\n        self._height = height\n\n    @property\n    def width(self):\n        return f\"{self._width:.1f}cm\"\n\n    @property\n    def height(self):\n        return f\"{self._height:.1f}cm\"\n\n    @width.setter\n    def width(self, new_width):\n        if new_width > 0:\n            self._width = new_width\n        else:\n            print(\"Width must be greater than zero\")\n\n    @height.setter\n    def height(self, new_height):\n        if new_height > 0:\n            self._height = new_height\n        else:\n            print(\"Height must be greater than zero\")\n\n    @width.deleter\n    def width(self):\n        del self._width\n        print(\"Width has been deleted\")\n\n    @height.deleter\n    def height(self):\n        del self._height\n        print(\"Height has been deleted\")\n\nr = Rectangle(3, 4)\nr.width = -2\nprint(r.width)"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "7",
+   "code": "class Rectangle:\n    def __init__(self, width, height):\n        self._width = width\n        self._height = height\n\n    @property\n    def width(self):\n        return f\"{self._width:.1f}cm\"\n\n    @property\n    def height(self):\n        return f\"{self._height:.1f}cm\"\n\n    @width.setter\n    def width(self, new_width):\n        if new_width > 0:\n            self._width = new_width\n        else:\n            print(\"Width must be greater than zero\")\n\n    @height.setter\n    def height(self, new_height):\n        if new_height > 0:\n            self._height = new_height\n        else:\n            print(\"Height must be greater than zero\")\n\n    @width.deleter\n    def width(self):\n        del self._width\n        print(\"Width has been deleted\")\n\n    @height.deleter\n    def height(self):\n        del self._height\n        print(\"Height has been deleted\")\n\nr = Rectangle(3, 4)\nr.width = 7\nprint(r._width)"
+  },
+  {
+   "kind": "debug",
+   "question": "Setting width causes RecursionError. Why?",
+   "answer": "The setter assigns to self.width, which calls the setter again forever. Store the value in self._width.",
+   "code": "@width.setter\ndef width(self, new_width):\n    self.width = new_width"
+  }
+ ],
+ "takeaways": [
+  "@property turns a method into an attribute-style getter.",
+  "@name.setter validates writes; @name.deleter handles del.",
+  "Keep the real value in an underscore attribute.",
+  "Users write obj.width = 5; the class keeps control."
+ ],
+ "cards": [
+  {
+   "kind": "concept",
+   "front": "What does @property let you do?",
+   "back": "Access a method like an attribute, so you can add logic when the attribute is read (getter), written (setter) or deleted (deleter).",
+   "code": null,
+   "id": "py062-c1"
+  },
+  {
+   "kind": "syntax",
+   "front": "Declare the setter for a property named height.",
+   "back": "@height.setter\ndef height(self, new_height):",
+   "code": null,
+   "id": "py062-c2"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "4.0cm",
+   "code": "class Rectangle:\n    def __init__(self, width, height):\n        self._width = width\n        self._height = height\n\n    @property\n    def width(self):\n        return f\"{self._width:.1f}cm\"\n\n    @property\n    def height(self):\n        return f\"{self._height:.1f}cm\"\n\n    @width.setter\n    def width(self, new_width):\n        if new_width > 0:\n            self._width = new_width\n        else:\n            print(\"Width must be greater than zero\")\n\n    @height.setter\n    def height(self, new_height):\n        if new_height > 0:\n            self._height = new_height\n        else:\n            print(\"Height must be greater than zero\")\n\n    @width.deleter\n    def width(self):\n        del self._width\n        print(\"Width has been deleted\")\n\n    @height.deleter\n    def height(self):\n        del self._height\n        print(\"Height has been deleted\")\n\nprint(Rectangle(3, 4).height)",
+   "id": "py062-c3"
+  },
+  {
+   "kind": "debug",
+   "front": "Why does rectangle.width() raise TypeError: 'str' object is not callable?",
+   "back": "width is a property; reading rectangle.width already returns the string. Remove the parentheses.",
+   "code": null,
+   "id": "py062-c4"
+  },
+  {
+   "kind": "explain",
+   "front": "Why store the value in self._width instead of self.width?",
+   "back": "self.width is the property itself; assigning to it would call the setter again (infinite recursion). The underscore name holds the raw data.",
+   "code": null,
+   "id": "py062-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "A Person's age must never be negative. How do you enforce it while still allowing person.age = 30?",
+   "back": "Store self._age; add @property age (return it) and @age.setter that only assigns when the value is >= 0.",
+   "code": null,
+   "id": "py062-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "A formatted getter",
+   "objective": "Write a @property getter.",
+   "prompt": "Rename the stored attribute to `_width` and add a `width` property that returns it with one\ndecimal and `cm`: `Rectangle(3, 4).width` → `\"3.0cm\"`.",
+   "example_in": "print(rectangle.width)",
+   "example_out": "3.0cm",
+   "starter": "class Rectangle:\n    def __init__(self, width, height):\n        self.width = width\n        self.height = height\n\n\nrectangle = Rectangle(3, 4)\nprint(rectangle.width)",
+   "hints": [
+    "In __init__: self._width = width.",
+    "@property\ndef width(self):\n    return f\"{self._width:.1f}cm\""
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "3.0cm"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "rectangle._width == 3",
+     "name": "raw value stored in _width",
+     "rand": null
+    }
+   ],
+   "solution": "class Rectangle:\n    def __init__(self, width, height):\n        self._width = width\n        self.height = height\n\n    @property\n    def width(self):\n        return f\"{self._width:.1f}cm\"\n\n\nrectangle = Rectangle(3, 4)\nprint(rectangle.width)",
+   "explain": "Reading rectangle.width now runs the getter, which formats the raw number kept in _width.",
+   "id": "py062-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Validate the width",
+   "objective": "Write a setter that rejects bad values.",
+   "prompt": "Add a setter for width: values greater than 0 are stored, anything else prints\n`Width must be greater than zero` and leaves the width unchanged.",
+   "example_in": "rectangle.width = 0",
+   "example_out": "Width must be greater than zero",
+   "starter": "class Rectangle:\n    def __init__(self, width, height):\n        self._width = width\n        self._height = height\n\n    @property\n    def width(self):\n        return f\"{self._width:.1f}cm\"\n\n\nrectangle = Rectangle(3, 4)\nrectangle.width = 0\nrectangle.width = 5\nprint(rectangle.width)",
+   "hints": [
+    "@width.setter\ndef width(self, new_width):",
+    "if new_width > 0: self._width = new_width, else print the message."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Width must be greater than zero",
+      "5.0cm"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda r: (setattr(r, 'width', -3), r._width)[1])(Rectangle(2, 2)) == 2",
+     "name": "invalid value doesn't change it",
+     "rand": null
+    }
+   ],
+   "solution": "class Rectangle:\n    def __init__(self, width, height):\n        self._width = width\n        self._height = height\n\n    @property\n    def width(self):\n        return f\"{self._width:.1f}cm\"\n\n    @width.setter\n    def width(self, new_width):\n        if new_width > 0:\n            self._width = new_width\n        else:\n            print(\"Width must be greater than zero\")\n\n\nrectangle = Rectangle(3, 4)\nrectangle.width = 0\nrectangle.width = 5\nprint(rectangle.width)",
+   "explain": "Assignment to the property runs the setter, which decides whether to store the value. The rest of the program still just writes rectangle.width = 5.",
+   "id": "py062-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Temperature with a computed property",
+   "objective": "Combine a validated property with a read-only computed one.",
+   "prompt": "Write `Temperature(celsius)` with:\n- a `celsius` property (getter returns the number) whose setter rejects values below\n  -273.15 by printing `Below absolute zero` and keeping the old value\n- a read-only `fahrenheit` property: celsius × 9/5 + 32",
+   "example_in": "t = Temperature(100); t.fahrenheit",
+   "example_out": "212.0",
+   "starter": "class Temperature:\n    def __init__(self, celsius):\n        self._celsius = celsius",
+   "hints": [
+    "@property def celsius(self): return self._celsius",
+    "@celsius.setter: if new_celsius < -273.15, print the message; else store it.",
+    "@property def fahrenheit(self): return self._celsius * 9 / 5 + 32 (no setter)"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "Temperature(100).fahrenheit == 212.0 and Temperature(100).celsius == 100",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda t: (setattr(t, 'celsius', 30), t.fahrenheit)[1])(Temperature(0)) == 86.0",
+     "name": "setter updates fahrenheit too",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda t: (setattr(t, 'celsius', -300), t.celsius)[1])(Temperature(20)) == 20",
+     "name": "rejects below absolute zero",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "raises(AttributeError, setattr, Temperature(0), 'fahrenheit', 50)",
+     "name": "fahrenheit is read-only",
+     "rand": null
+    }
+   ],
+   "solution": "class Temperature:\n    def __init__(self, celsius):\n        self._celsius = celsius\n\n    @property\n    def celsius(self):\n        return self._celsius\n\n    @celsius.setter\n    def celsius(self, new_celsius):\n        if new_celsius < -273.15:\n            print(\"Below absolute zero\")\n        else:\n            self._celsius = new_celsius\n\n    @property\n    def fahrenheit(self):\n        return self._celsius * 9 / 5 + 32",
+   "explain": "fahrenheit isn't stored at all; it's computed from _celsius whenever it's read, so the two can never disagree. With no setter, assigning to it raises AttributeError.",
+   "id": "py062-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "A protected balance",
+   "objective": "Design a class whose data can only change through rules.",
+   "prompt": "Write `Account(owner)`:\n- `balance` is a **read-only** property (starts at 0); it changes only via `deposit(amount)`,\n  which ignores amounts of 0 or less\n- `owner` is a property whose setter strips spaces and ignores empty names\n  (prints `Owner can't be empty`)\n- deleting owner (`del account.owner`) prints `Owner removed` and sets it to `None`",
+   "example_in": "a = Account(' Ann '); a.deposit(50); a.owner, a.balance",
+   "example_out": "('Ann', 50)",
+   "starter": "class Account:\n    def __init__(self, owner):\n        self.owner = owner\n        self.balance = 0",
+   "hints": [
+    "Store _balance and _owner. Make the constructor assign self.owner = owner so it goes through the setter.",
+    "balance: only a @property getter, no setter.",
+    "@owner.deleter: print the message and set self._owner = None."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda a: (a.deposit(50), a.deposit(-5), a.balance)[2])(Account('Ann')) == 50",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "raises(AttributeError, setattr, Account('Ann'), 'balance', 1000)",
+     "name": "balance is read-only",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "Account('  Ann ').owner == 'Ann'",
+     "name": "owner is stripped",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda a: (setattr(a, 'owner', '   '), a.owner)[1])(Account('Ann')) == 'Ann'",
+     "name": "empty names ignored",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda a: (delattr(a, 'owner'), a.owner)[1])(Account('Ann')) is None",
+     "name": "deleter",
+     "rand": null
+    }
+   ],
+   "solution": "class Account:\n    def __init__(self, owner):\n        self._owner = None\n        self.owner = owner\n        self._balance = 0\n\n    @property\n    def balance(self):\n        return self._balance\n\n    def deposit(self, amount):\n        if amount > 0:\n            self._balance += amount\n\n    @property\n    def owner(self):\n        return self._owner\n\n    @owner.setter\n    def owner(self, new_owner):\n        new_owner = new_owner.strip()\n        if new_owner:\n            self._owner = new_owner\n        else:\n            print(\"Owner can't be empty\")\n\n    @owner.deleter\n    def owner(self):\n        print(\"Owner removed\")\n        self._owner = None",
+   "explain": "Without a setter, nobody can write account.balance = 1000. The only way in is deposit(), which enforces the rule. Routing the constructor through the owner setter means the stripping rule applies from the start.",
+   "id": "py062-e4"
+  }
+ ],
+ "video": {
+  "number": 62,
+  "id": "HkbQ_NaH0Lc",
+  "duration": 463,
+  "title": "Learn Python @property in 7 minutes!",
+  "url": "https://www.youtube.com/watch?v=HkbQ_NaH0Lc&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "062_property",
+ "notebook": "notebooks/python/062_property.ipynb",
+ "phase": "p1",
+ "module": "p1m5",
+ "module_title": "Object-oriented programming"
+}

@@ -1,0 +1,361 @@
+{
+ "number": 57,
+ "summary": "A nested class is a class defined inside another class (an inner class inside an outer class). The\nbenefits: closely related classes are grouped logically, details that don't matter outside the outer\nclass stay encapsulated, and the namespace stays clean. The video first shows a naming conflict (two\ntop-level classes called Employee), then avoids it by nesting one Employee inside `Company` and\nanother inside `Nonprofit`, since names only clash within the same scope. The worked example: Company\nhas a constructor (company_name, an empty `employees` list), `add_employee(name, position)` that\nbuilds `self.Employee(name, position)` and appends it, and `list_employees()` returning a list\ncomprehension of each employee's get_details(). Two companies (the Krusty Krab and the Chum Bucket)\neach keep their own employees.",
+ "objectives": [
+  "Define an inner class inside an outer class",
+  "Create inner-class objects from the outer class with self.Inner(...)",
+  "Use nesting to avoid naming conflicts between same-named classes",
+  "Keep a list of inner objects and summarise them with a list comprehension"
+ ],
+ "why": "Large programs import many modules, and two of them may both define Employee, Node or Config.\nNesting a helper class inside the class that uses it keeps it out of the way and makes the\nrelationship obvious.",
+ "terms": [
+  "nested class",
+  "inner class",
+  "outer class",
+  "namespace",
+  "naming conflict",
+  "scope"
+ ],
+ "concepts": [
+  {
+   "term": "Inner and outer class",
+   "text": "`class Company:` with `class Employee:` indented inside it. Employee belongs to Company's namespace: its full name is Company.Employee."
+  },
+  {
+   "term": "Naming conflicts",
+   "text": "Two top-level classes called Employee: the second silently replaces the first. Company.Employee and Nonprofit.Employee can both exist because they live in different scopes."
+  },
+  {
+   "term": "Creating inner objects",
+   "text": "Inside a Company method, `self.Employee(name, position)` builds an employee. From outside you'd write `Company.Employee(...)`."
+  },
+  {
+   "term": "Watch the indentation",
+   "text": "Company's own __init__ and methods are indented at the Company level, not inside Employee."
+  }
+ ],
+ "examples": [
+  {
+   "title": "A company and its employees",
+   "code": "class Company:\n    class Employee:\n        def __init__(self, name, position):\n            self.name = name\n            self.position = position\n\n        def get_details(self):\n            return f\"{self.name} {self.position}\"\n\n    def __init__(self, company_name):\n        self.company_name = company_name\n        self.employees = []\n\n    def add_employee(self, name, position):\n        new_employee = self.Employee(name, position)\n        self.employees.append(new_employee)\n\n    def list_employees(self):\n        return [employee.get_details() for employee in self.employees]\n\n\ncompany1 = Company(\"Krusty Krab\")\ncompany1.add_employee(\"Eugene\", \"Manager\")\ncompany1.add_employee(\"SpongeBob\", \"Cook\")\ncompany1.add_employee(\"Squidward\", \"Cashier\")\n\ncompany2 = Company(\"Chum Bucket\")\ncompany2.add_employee(\"Sheldon\", \"Manager\")\ncompany2.add_employee(\"Karen\", \"Assistant\")\n\nfor employee in company1.list_employees():\n    print(employee)\nfor employee in company2.list_employees():\n    print(employee)",
+   "explain": "Each company object keeps its own list of inner Employee objects.",
+   "stdin": [],
+   "desktop": null
+  },
+  {
+   "title": "Same name, no conflict",
+   "code": "class Company:\n    class Employee:\n        kind = \"company employee\"\n\n\nclass Nonprofit:\n    class Employee:\n        kind = \"nonprofit employee\"\n\n\nprint(Company.Employee.kind)\nprint(Nonprofit.Employee.kind)\nprint(Company.Employee is Nonprofit.Employee)",
+   "explain": "Two classes named Employee coexist because each lives inside a different outer class.",
+   "stdin": [],
+   "desktop": null
+  }
+ ],
+ "syntax": [
+  {
+   "code": "class Outer:\n    class Inner:\n        ...",
+   "meaning": "Define a nested class"
+  },
+  {
+   "code": "self.Inner(args)",
+   "meaning": "Create an inner object inside an outer method"
+  },
+  {
+   "code": "Outer.Inner(args)",
+   "meaning": "Create one from outside"
+  },
+  {
+   "code": "[e.get_details() for e in self.employees]",
+   "meaning": "Summarise the inner objects"
+  }
+ ],
+ "mistakes": [
+  {
+   "mistake": "Writing Employee(...) inside a Company method.",
+   "fix": "The inner class isn't a global name. Use self.Employee(...) (or Company.Employee(...)).",
+   "code": null
+  },
+  {
+   "mistake": "Indenting the outer class's methods inside the inner class.",
+   "fix": "Then they become Employee methods. Company's __init__ and add_employee must line up with `class Employee:`.",
+   "code": null
+  },
+  {
+   "mistake": "Two top-level classes with the same name.",
+   "fix": "The later definition overwrites the earlier one without any warning. Nest them or rename them.",
+   "code": null
+  }
+ ],
+ "accuracy": [
+  "Python has no truly private classes: Company.Employee is still reachable from outside. Nesting signals that it's an internal detail of Company.",
+  "An inner class doesn't automatically know about the outer object (an Employee has no link to its Company unless you pass one in)."
+ ],
+ "guided": [
+  {
+   "prompt": "Make add_employee create inner Employee objects. Expected output: `SpongeBob Cook`.",
+   "starter": "class Company:\n    class Employee:\n        def __init__(self, name, position):\n            self.name = name\n            self.position = position\n\n        def get_details(self):\n            return f\"{self.name} {self.position}\"\n\n    def __init__(self, company_name):\n        self.company_name = company_name\n        self.employees = []\n\n    def add_employee(self, name, position):\n        new_employee = ___.Employee(name, position)\n        self.employees.append(new_employee)\n\n    def list_employees(self):\n        return [employee.get_details() for employee in self.employees]\n\n\ncompany = Company(\"Krusty Krab\")\ncompany.add_employee(\"SpongeBob\", \"Cook\")\nprint(company.list_employees()[0])",
+   "solution": "class Company:\n    class Employee:\n        def __init__(self, name, position):\n            self.name = name\n            self.position = position\n\n        def get_details(self):\n            return f\"{self.name} {self.position}\"\n\n    def __init__(self, company_name):\n        self.company_name = company_name\n        self.employees = []\n\n    def add_employee(self, name, position):\n        new_employee = self.Employee(name, position)\n        self.employees.append(new_employee)\n\n    def list_employees(self):\n        return [employee.get_details() for employee in self.employees]\n\n\ncompany = Company(\"Krusty Krab\")\ncompany.add_employee(\"SpongeBob\", \"Cook\")\nprint(company.list_employees()[0])",
+   "hint": "Inside a method, reach the inner class through the object (self).",
+   "stdin": []
+  }
+ ],
+ "check": [
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "False",
+   "code": "class A:\n    class Item:\n        pass\n\nclass B:\n    class Item:\n        pass\n\nprint(A.Item is B.Item)"
+  },
+  {
+   "kind": "predict",
+   "question": "What is printed?",
+   "answer": "2\n1",
+   "code": "class Company:\n    class Employee:\n        def __init__(self, name, position):\n            self.name = name\n            self.position = position\n\n        def get_details(self):\n            return f\"{self.name} {self.position}\"\n\n    def __init__(self, company_name):\n        self.company_name = company_name\n        self.employees = []\n\n    def add_employee(self, name, position):\n        new_employee = self.Employee(name, position)\n        self.employees.append(new_employee)\n\n    def list_employees(self):\n        return [employee.get_details() for employee in self.employees]\n\nc1 = Company(\"Krusty Krab\")\nc2 = Company(\"Chum Bucket\")\nc1.add_employee(\"SpongeBob\", \"Cook\")\nc1.add_employee(\"Squidward\", \"Cashier\")\nc2.add_employee(\"Karen\", \"Assistant\")\nprint(len(c1.employees))\nprint(len(c2.employees))"
+  },
+  {
+   "kind": "concept",
+   "question": "Name the three benefits of nested classes from the video.",
+   "answer": "Logical grouping of closely related classes, encapsulating details that aren't relevant outside the outer class, and a cleaner namespace (fewer naming conflicts).",
+   "code": null
+  }
+ ],
+ "takeaways": [
+  "A nested class lives in its outer class's namespace: Outer.Inner.",
+  "Same-named classes don't clash in different outer classes.",
+  "Create inner objects with self.Inner(...) inside the outer class.",
+  "Each outer object can keep its own list of inner objects."
+ ],
+ "cards": [
+  {
+   "kind": "concept",
+   "front": "What is a nested class?",
+   "back": "A class defined inside another class. The inner class lives in the outer class's namespace (Outer.Inner).",
+   "code": null,
+   "id": "py057-c1"
+  },
+  {
+   "kind": "syntax",
+   "front": "Inside a Company method, create an inner Employee named name with position.",
+   "back": "self.Employee(name, position)",
+   "code": null,
+   "id": "py057-c2"
+  },
+  {
+   "kind": "predict",
+   "front": "What is printed?",
+   "back": "Cook",
+   "code": "class Company:\n    class Employee:\n        def __init__(self, position):\n            self.position = position\n\nprint(Company.Employee(\"Cook\").position)",
+   "id": "py057-c3"
+  },
+  {
+   "kind": "debug",
+   "front": "Why does this raise NameError: name 'Employee' is not defined?",
+   "back": "Employee is nested inside Company, so it isn't a global name. Write self.Employee(...).",
+   "code": "class Company:\n    class Employee:\n        pass\n\n    def hire(self):\n        return Employee()",
+   "id": "py057-c4"
+  },
+  {
+   "kind": "explain",
+   "front": "Why might you nest Employee inside Company instead of writing it at the top level?",
+   "back": "It groups related code, signals Employee only matters to Company, and avoids clashing with another Employee class (e.g. a nonprofit's) in a big program.",
+   "code": null,
+   "id": "py057-c5"
+  },
+  {
+   "kind": "apply",
+   "front": "A Library class needs a small Shelf class used nowhere else. Where do you put it?",
+   "back": "Nest it: class Library: class Shelf: ..., and create shelves with self.Shelf(...).",
+   "code": null,
+   "id": "py057-c6"
+  }
+ ],
+ "exercises": [
+  {
+   "level": "beginner",
+   "title": "Two employees, no conflict",
+   "objective": "Use nesting to avoid a naming conflict.",
+   "prompt": "Both Employee classes are top-level, so the second overwrites the first. Nest the first inside\n`class Company:` and the second inside `class Nonprofit:` so the program prints\n`I work for a company` and `I work for a nonprofit`.",
+   "example_in": "(no input)",
+   "example_out": "I work for a company\nI work for a nonprofit",
+   "starter": "class Employee:\n    def describe(self):\n        return \"I work for a company\"\n\n\nclass Employee:\n    def describe(self):\n        return \"I work for a nonprofit\"\n\n\nprint(Company.Employee().describe())\nprint(Nonprofit.Employee().describe())",
+   "hints": [
+    "Write `class Company:` and indent the first Employee class under it.",
+    "Do the same with `class Nonprofit:` for the second one."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "I work for a company",
+      "I work for a nonprofit"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "Company.Employee is not Nonprofit.Employee",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "'Employee' not in globals()",
+     "name": "no top-level Employee",
+     "rand": null
+    }
+   ],
+   "solution": "class Company:\n    class Employee:\n        def describe(self):\n            return \"I work for a company\"\n\n\nclass Nonprofit:\n    class Employee:\n        def describe(self):\n            return \"I work for a nonprofit\"\n\n\nprint(Company.Employee().describe())\nprint(Nonprofit.Employee().describe())",
+   "explain": "Each Employee now lives in a different namespace, so neither replaces the other.",
+   "id": "py057-e1"
+  },
+  {
+   "level": "intermediate",
+   "title": "Hire employees",
+   "objective": "Create inner objects from an outer method.",
+   "prompt": "Finish `add_employee(name, position)` so it creates a `Company.Employee` and appends it to\n`self.employees`.",
+   "example_in": "company.add_employee(\"SpongeBob\", \"Cook\")",
+   "example_out": "len(company.employees) == 1",
+   "starter": "class Company:\n    class Employee:\n        def __init__(self, name, position):\n            self.name = name\n            self.position = position\n\n        def get_details(self):\n            return f\"{self.name} {self.position}\"\n\n    def __init__(self, company_name):\n        self.company_name = company_name\n        self.employees = []\n\n    def add_employee(self, name, position):\n        pass\n\n    def list_employees(self):\n        return [employee.get_details() for employee in self.employees]\n\n\ncompany = Company(\"Krusty Krab\")\ncompany.add_employee(\"Eugene\", \"Manager\")\ncompany.add_employee(\"SpongeBob\", \"Cook\")",
+   "hints": [
+    "new_employee = self.Employee(name, position)",
+    "self.employees.append(new_employee)"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "len(company.employees) == 2",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "isinstance(company.employees[1], Company.Employee) and company.employees[1].position == 'Cook'",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "Company('Chum Bucket').employees == []",
+     "name": "each company has its own list",
+     "rand": null
+    }
+   ],
+   "solution": "class Company:\n    class Employee:\n        def __init__(self, name, position):\n            self.name = name\n            self.position = position\n\n        def get_details(self):\n            return f\"{self.name} {self.position}\"\n\n    def __init__(self, company_name):\n        self.company_name = company_name\n        self.employees = []\n\n    def add_employee(self, name, position):\n        new_employee = self.Employee(name, position)\n        self.employees.append(new_employee)\n\n    def list_employees(self):\n        return [employee.get_details() for employee in self.employees]\n\n\ncompany = Company(\"Krusty Krab\")\ncompany.add_employee(\"Eugene\", \"Manager\")\ncompany.add_employee(\"SpongeBob\", \"Cook\")",
+   "explain": "self.Employee looks up the inner class through the company object. The new object is stored in this company's own list.",
+   "id": "py057-e2"
+  },
+  {
+   "level": "problem",
+   "title": "Two companies, two rosters",
+   "objective": "List the inner objects of separate outer objects.",
+   "prompt": "Write `list_employees()` (return a list of each employee's get_details()) and print both\ncompanies' employees, one per line:\n\n    Eugene Manager\n    SpongeBob Cook\n    Sheldon Manager",
+   "example_in": "(no input)",
+   "example_out": "Eugene Manager\nSpongeBob Cook\nSheldon Manager",
+   "starter": "class Company:\n    class Employee:\n        def __init__(self, name, position):\n            self.name = name\n            self.position = position\n\n        def get_details(self):\n            return f\"{self.name} {self.position}\"\n\n    def __init__(self, company_name):\n        self.company_name = company_name\n        self.employees = []\n\n    def add_employee(self, name, position):\n        new_employee = self.Employee(name, position)\n        self.employees.append(new_employee)\n\n\n\ncompany1 = Company(\"Krusty Krab\")\ncompany1.add_employee(\"Eugene\", \"Manager\")\ncompany1.add_employee(\"SpongeBob\", \"Cook\")\ncompany2 = Company(\"Chum Bucket\")\ncompany2.add_employee(\"Sheldon\", \"Manager\")",
+   "hints": [
+    "return [employee.get_details() for employee in self.employees]",
+    "Loop over company1.list_employees() and print each item, then company2."
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [
+      "Eugene Manager",
+      "SpongeBob Cook",
+      "Sheldon Manager"
+     ],
+     "absent": [],
+     "check": null,
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "company2.list_employees() == ['Sheldon Manager']",
+     "name": null,
+     "rand": null
+    }
+   ],
+   "solution": "class Company:\n    class Employee:\n        def __init__(self, name, position):\n            self.name = name\n            self.position = position\n\n        def get_details(self):\n            return f\"{self.name} {self.position}\"\n\n    def __init__(self, company_name):\n        self.company_name = company_name\n        self.employees = []\n\n    def add_employee(self, name, position):\n        new_employee = self.Employee(name, position)\n        self.employees.append(new_employee)\n\n    def list_employees(self):\n        return [employee.get_details() for employee in self.employees]\n\n\ncompany1 = Company(\"Krusty Krab\")\ncompany1.add_employee(\"Eugene\", \"Manager\")\ncompany1.add_employee(\"SpongeBob\", \"Cook\")\ncompany2 = Company(\"Chum Bucket\")\ncompany2.add_employee(\"Sheldon\", \"Manager\")\n\nfor employee in company1.list_employees():\n    print(employee)\nfor employee in company2.list_employees():\n    print(employee)",
+   "explain": "The same class code serves both companies, but each object's employees list is separate.",
+   "id": "py057-e3"
+  },
+  {
+   "level": "challenge",
+   "title": "A team with numbered players",
+   "objective": "Design an outer class that manages inner objects with a rule.",
+   "prompt": "Write `Team(name)` with a nested class `Player(name, number)`.\n- `add_player(name, number)` creates a Team.Player and returns True, or returns False if that\n  shirt number is already taken in **this** team\n- `roster()` returns strings like `\"#10 Messi\"` in the order players were added",
+   "example_in": "team.add_player(\"Messi\", 10)",
+   "example_out": "True",
+   "starter": "class Team:\n    pass",
+   "hints": [
+    "Team.__init__ stores the name and an empty players list.",
+    "Before creating a player, loop over self.players and return False if any has the same number.",
+    "roster: [f\"#{p.number} {p.name}\" for p in self.players]"
+   ],
+   "tests": [
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda t: (t.add_player('Messi', 10), t.add_player('Neymar', 10)))(Team('A')) == (True, False)",
+     "name": "numbers must be unique",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda t: (t.add_player('Messi', 10), t.add_player('Suarez', 9), t.roster())[2])(Team('A')) == ['#10 Messi', '#9 Suarez']",
+     "name": null,
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda a, b: (a.add_player('X', 1), b.add_player('Y', 1)))(Team('A'), Team('B')) == (True, True)",
+     "name": "teams are independent",
+     "rand": null
+    },
+    {
+     "stdin": [],
+     "expect": [],
+     "absent": [],
+     "check": "(lambda t: (t.add_player('Z', 7), isinstance(t.players[0], Team.Player))[1])(Team('A'))",
+     "name": "players are Team.Player objects",
+     "rand": null
+    }
+   ],
+   "solution": "class Team:\n    class Player:\n        def __init__(self, name, number):\n            self.name = name\n            self.number = number\n\n    def __init__(self, name):\n        self.name = name\n        self.players = []\n\n    def add_player(self, name, number):\n        for player in self.players:\n            if player.number == number:\n                return False\n        self.players.append(self.Player(name, number))\n        return True\n\n    def roster(self):\n        return [f\"#{player.number} {player.name}\" for player in self.players]",
+   "explain": "Player is only meaningful inside a team, so it's nested. The outer class enforces the team-level rule (unique numbers) while the inner class just holds one player's data.",
+   "id": "py057-e4"
+  }
+ ],
+ "video": {
+  "number": 57,
+  "id": "zxPODCF4KEw",
+  "duration": 589,
+  "title": "Learn Python NESTED CLASSES in 9 minutes!",
+  "url": "https://www.youtube.com/watch?v=zxPODCF4KEw&list=PLZPZq0r_RZOOkUQbat8LyQii36cJf2SWT"
+ },
+ "slug": "057_nested-classes",
+ "notebook": "notebooks/python/057_nested-classes.ipynb",
+ "phase": "p1",
+ "module": "p1m5",
+ "module_title": "Object-oriented programming"
+}

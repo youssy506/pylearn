@@ -1,0 +1,200 @@
+# 076 Learn Python generator expressions in 9 minutes! (https://youtu.be/ZBlxaXMN_hU)
+[00:00] All right, everybody. In this video, I'm
+[00:02] going to explain generator expressions
+[00:04] in Python. A generator expression, it's
+[00:07] similar to a list comprehension. We use
+[00:09] a set of parenthesis rather than a set
+[00:11] of straight brackets. A generator
+[00:13] expression, it creates a generator.
+[00:15] They're iterable. They yield values one
+[00:18] at a time. And by using a generator
+[00:20] expression, there's no need to define a
+[00:22] function or use yield. However, they're
+[00:24] less flexible than generator functions,
+[00:27] and they can only be used once. they're
+[00:29] not reusable. Basically, you follow this
+[00:31] formula. It's very similar to a list
+[00:33] comprehension. Within a set of
+[00:35] parenthesis, you have some expression
+[00:37] for every value in an iterable. In the
+[00:41] last video, we've created a generator
+[00:43] function that counts up to a certain
+[00:45] number. It yields values one at a time
+[00:48] rather than dumping all of the values at
+[00:50] once like a normal function with return.
+[00:53] Yield pauses the function, returns a
+[00:55] value, then continues the function
+[00:56] again. We're going to recreate a similar
+[00:59] program, but use a generator expression
+[01:01] instead. Here's how. I'm going to delete
+[01:04] this function. We'll accept some user
+[01:06] input, which I will name number. We're
+[01:08] counting up to a certain number. We'll
+[01:10] need some input. Input.
+[01:13] Enter a number to count up.
+[01:18] Then we will type cast this as an
+[01:20] integer because normally user input is a
+[01:23] string. All right. Now we'll write a
+[01:25] generator expression. A generator
+[01:28] expression, it returns an object. The
+[01:31] object is iterable. So you can use it in
+[01:33] a for loop. With our object name, let's
+[01:36] name it counter. Counter equals a
+[01:40] generator expression. You need a set of
+[01:42] parenthesis. The formula is similar to a
+[01:45] list comprehension
+[01:47] expression for value in iterable. To
+[01:51] best explain this, we'll start with the
+[01:53] for loop portion. For every value for
+[01:57] our loop variable, let's name it count.
+[02:00] For every count in, then we need
+[02:03] something iterable. We can use the range
+[02:05] function. That's an option. For the
+[02:08] range of numbers between 1,
+[02:11] our number, our user input, but we'll
+[02:13] add plus one because this argument is
+[02:16] exclusive, not inclusive. So if we need
+[02:19] to count to 10, the range of numbers
+[02:21] will be 1 comma 11 exclusive. Now we do
+[02:26] need an expression. We can take our loop
+[02:29] variable and do stuff with it before
+[02:31] assigning it. We're not going to do
+[02:32] anything with it. We'll just rewrite
+[02:34] count for the expression. So al together
+[02:38] count for count in then use the range
+[02:41] function and this should work. So this
+[02:45] is our generator expression. It's
+[02:47] assigning an object. The object is
+[02:50] iterable, so we can use it in a loop.
+[02:52] For every number, um, but it looks like
+[02:55] I already have a number variable. Let's
+[02:57] rename this to something else. We'll
+[02:59] just say n, n for short. For every n
+[03:03] number in our counter,
+[03:07] we will print each number of n. Let's
+[03:12] test it.
+[03:14] Enter a number to count up to. Let's
+[03:16] count up to 10. There we go. 1 through
+[03:19] 10.
+[03:21] All right. Now, I'm going to count up to
+[03:22] something ridiculous like a cajillion.
+[03:26] And we're getting each value one at a
+[03:28] time. But this is going to take forever.
+[03:30] So, I'm going to terminate this program.
+[03:34] But we know that it works. With our
+[03:36] generator expression, there's no need to
+[03:38] define a function or use yield. However,
+[03:41] a generator expression is less flexible
+[03:43] with its logic because within a
+[03:45] function, you can write some really
+[03:47] complex stuff and these aren't reusable.
+[03:49] They're not within a function. So, we
+[03:51] can't call them repeatedly. Another
+[03:53] great place to use a generator
+[03:54] expression is when reading a file.
+[03:56] Here's how we can do that. So, on my
+[03:59] desktop in the previous video, we've
+[04:01] created a test file that contains some
+[04:03] sample text. I'm going to copy this file
+[04:07] location. Right click, go to properties,
+[04:10] copy this location. We'll need it. We
+[04:14] will create a file path variable equal
+[04:18] to within a string. Paste that file
+[04:21] path. Include the file name and the
+[04:24] extension. And we'll need to use double
+[04:27] backslashes.
+[04:30] There we go. All right. When opening and
+[04:34] closing files, we'll want to use a width
+[04:36] block.
+[04:37] with call the open function. Then you
+[04:40] can pass in that file path
+[04:44] as file. The as keyword, it assigns a
+[04:48] resource as a variable name, the file
+[04:51] that we're opening.
+[04:53] The width block will handle opening and
+[04:55] closing any resources. Now, normally
+[04:58] with a generator expression, it won't
+[05:00] close any resources such as files
+[05:01] automatically. That's why we're putting
+[05:03] it within a width block. Now we need to
+[05:05] write a generator expression. We'll say
+[05:08] lines. Lines will be an object. The
+[05:11] object that's returned to us via a
+[05:13] generator expression. We need a set of
+[05:16] parenthesis and then follow this
+[05:18] formula. Expression for value in
+[05:21] iterable. But I like to start with the
+[05:23] for loop portion first.
+[05:26] For every line in my iterable of file,
+[05:31] my file is an iterable.
+[05:34] Then we'll need an expression. What do
+[05:36] we want to do with each line?
+[05:39] I'm going to return each line. But we
+[05:42] could write something more complex if we
+[05:44] need to. For example, follow this with
+[05:47] strip.
+[05:49] This will strip any unnecessary white
+[05:50] space.
+[05:52] So that's our generator expression. We
+[05:55] could use the object returned to us in
+[05:57] the loop.
+[05:59] for every line in my object of lines. We
+[06:04] will print each line.
+[06:08] And let's see if this works, which it
+[06:11] does.
+[06:12] Here are the contents of that text file.
+[06:16] All right, here's a challenge round.
+[06:18] Within your generator expression, you
+[06:21] can add an if condition.
+[06:23] If condition,
+[06:26] we'll create a range of numbers and
+[06:28] square all of them with a generator
+[06:30] expression. We'll accept some user
+[06:31] input. Number equals accept some user
+[06:35] input.
+[06:37] Enter a number to square up two. Then
+[06:44] type cast this as an integer.
+[06:49] We'll write a generator expression. It
+[06:51] returns an object. This object will be
+[06:54] squares.
+[06:56] Then we'll write a generator expression
+[06:59] for every value in iterable. We'll start
+[07:02] with that portion.
+[07:04] For every
+[07:06] let's say for every x in my range of 1,
+[07:12] our number + one.
+[07:16] Then the expression we will take x then
+[07:19] square it. x to the power of two
+[07:24] and then we can print our squares.
+[07:27] For every square in squares,
+[07:33] print each square.
+[07:37] Let's run it. Enter a number to square
+[07:40] up to. Let's find all squares up to 10.
+[07:45] So 1^2 is 1, 2 is 4, 3 squar is 9, 4 is
+[07:50] 16, so on and so forth to 10, 10 squared
+[07:54] is 100. Now we'll add an if condition.
+[07:57] After the iterable, you can add an if
+[07:59] condition.
+[08:01] Let's return a value only if x is even.
+[08:04] To check to see if a number is even, you
+[08:06] can write the following code. If x
+[08:10] modulus 2 modulus gives you the
+[08:13] remainder of any division. If x is odd,
+[08:16] modulus 2, it returns 1. If it's even,
+[08:19] it returns zero. So if x modulus 2
+[08:23] equals z, that means x is even in this
+[08:26] case. Let's change the name of the
+[08:28] object returned to us. We'll name this
+[08:30] even squares. It only holds the squares
+[08:33] of even numbers.
+[08:36] Let's test that again. Enter a number to
+[08:38] square up to 10
+[08:41] 2 4 2 6 2 8 2 10 squared.
+[08:47] So with a generator expression, you can
+[08:49] add an if condition, too. All right,
+[08:51] everybody. So those are generator
+[08:53] expressions. They're similar to a list
+[08:56] comprehension. They create a generator
+[08:58] that yields values one at a time. And
+[09:01] well everybody, those are generator
+[09:03] expressions in Python.
